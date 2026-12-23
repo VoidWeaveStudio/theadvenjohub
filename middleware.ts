@@ -13,7 +13,7 @@ const DEV_CONNECT_SOURCES = [
   'wss://localhost:3001',
 ];
 
-function buildConnectSrc(): string {
+function buildConnectSrc(sbs = false): string {
   const sources = [ 
     "'self'",
     'blob:',
@@ -33,6 +33,8 @@ function buildConnectSrc(): string {
     ...MOBILE_WALLET_ADAPTER_SOCKETS,
   ];
 
+  if (sbs) sources.push('wss://sbs-public-arena.theadvenjo.workers.dev');
+
   if (isDev) {
     sources.push(...DEV_CONNECT_SOURCES);
   }
@@ -40,7 +42,7 @@ function buildConnectSrc(): string {
   return `connect-src ${sources.join(' ')}`;
 }
 
-function buildCsp(nonce: string): string {
+function buildCsp(nonce: string, sbs = false): string {
   const directives = [
     "default-src 'self'",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
@@ -48,7 +50,7 @@ function buildCsp(nonce: string): string {
     "img-src 'self' https: blob: data:",
     "media-src 'self' blob: data:",
     "worker-src 'self' blob:",
-    buildConnectSrc(),
+    buildConnectSrc(sbs),
     "frame-src 'none'",
     "object-src 'none'",
     "base-uri 'self'",
@@ -132,7 +134,7 @@ export function middleware(request: NextRequest) {
   }
 
   const nonce = crypto.randomUUID().replace(/-/g, '');
-  const csp = buildCsp(nonce);
+  const csp = buildCsp(nonce, pathname === '/sbs' || pathname === '/sbs/');
 
   const language = resolveLanguage({
     override: request.nextUrl.searchParams.get('lang'),

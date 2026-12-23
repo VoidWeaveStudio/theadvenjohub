@@ -13,6 +13,7 @@ import { GameCard } from "./components/GameCard";
 import { FeaturedCarousel } from "./components/FeaturedCarousel";
 import { CategoryBar } from "./components/CategoryBar";
 import type { StoreCategory, StoreGame } from "./types";
+import { SbsCard } from "@/features/sbs/SbsCard";
 
 export default function StorePage() {
   const { t, language } = useLanguage();
@@ -82,6 +83,8 @@ export default function StorePage() {
           <p className="mt-3 text-base text-text-secondary sm:text-lg">{t("store.subtitle")}</p>
         </div>
       </section>
+
+      <SbsCard />
 
       {loading ? (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

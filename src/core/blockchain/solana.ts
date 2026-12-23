@@ -79,7 +79,7 @@ export async function getTokenBalance(wallet: string, mint: string): Promise<num
 
 export async function testConnection(): Promise<boolean> {
   try {
-    const connection = new Connection(getRpcUrl(), "confirmed");
+    const connection = new Connection(getRpcUrl(), { commitment: "confirmed", disableRetryOnRateLimit: true });
     await connection.getSlot();
     return true;
   } catch (error: any) {
