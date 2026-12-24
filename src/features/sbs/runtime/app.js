@@ -84,7 +84,7 @@ function lab(){
  '</div><div class="box"><div class="box-title"><h3>'+esc(t('outcomes'))+'</h3></div>'+(r.states.length?r.states.map(x=>'<div class="line-item"><span>'+esc(names.reason(x.state))+'</span><b>'+esc(count(x.count))+'</b><small>'+esc(count(x.coins))+' '+esc(t('coins'))+'</small></div>').join(''):empty('waiting'))+'</div></div>'+treatment(r)
 }
 function history(){
- return heading('rounds')+'<section class="box">'+(data.recent.length?data.recent.map(a=>'<div class="line-item"><strong>#'+esc(count(a.id))+' · '+esc(stamp(a.start))+'</strong><small>'+esc(stamp(a.end))+'</small><b>'+esc(a.outcome?.teams?.length?a.outcome.teams.map(i=>names.team(i)).join(' / '):t('noRound'))+'</b></div>').join(''):empty('noRound'))+'</section>'+
+ return heading('rounds')+'<section class="box">'+(data.recent.length?data.recent.map(a=>'<div class="line-item"><strong>#'+esc(count(a.id))+' · '+esc(stamp(a.start))+'</strong><small>'+esc(stamp(a.end))+'</small><b>'+esc(a.status==='invalid'?t('roundInvalid'):a.outcome?.teams?.length?a.outcome.teams.map(i=>names.team(i)).join(' / '):t('noRound'))+'</b></div>').join(''):empty('noRound'))+'</section>'+
  '<div class="grid split"><section class="box"><div class="box-title"><h3>'+esc(t('realized'))+'</h3></div>'+plot()+'</section><section class="box"><div class="box-title"><h3>'+esc(t('recent'))+'</h3></div>'+tape()+'</section></div>'
 }
 function activate(next,focus){

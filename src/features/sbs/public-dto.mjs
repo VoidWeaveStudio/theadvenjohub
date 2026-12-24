@@ -1,4 +1,3 @@
-// Public SBS interface only. Copy verbatim into the site's src/features/sbs/public-dto.mjs.
 export const MAX_PUBLIC = 128 * 1024, OFFLINE_AFTER = 300_000, MAX_ARCHIVE_VIEW = 7 * 86_400_000;
 const time = v => Number.isSafeInteger(v) && v >= 1_577_836_800_000 && v < 4_102_444_800_000;
 const int = (min, max) => v => Number.isSafeInteger(v) && v >= min && v <= max;
@@ -10,9 +9,27 @@ const number = int(0, 1_000_000_000_000), cash = int(-1_000_000_000_000_000, 1_0
 const amount = int(0, 1_000_000_000_000_000), fraction = fin(0, 1), team = int(0,3), positive = int(1, 1_000_000);
 const bool = v => typeof v === 'boolean', player = int(1,80);
 const tags = ['SP','WA','PR','PU'];
+const ranges=[[5,50],[30,80],[50,150],[100,250]],unit=1_000_000,startCash=1_000_000_000;
+const isum=(rows,key)=>rows.reduce((n,r)=>n+BigInt(r[key]),0n);
+const winRate=(wins,closed)=>closed?wins/closed:null;
+const coherentPlayer=p=>{
+ const [low,high]=ranges[p.team],a=BigInt(p.allocated),cash=BigInt(p.cash),net=BigInt(p.net);
+ const status=p.cash<low*unit?p.open?'funds_locked':'out':'active';
+ return p.low===low&&p.high===high&&p.stake>=low&&p.stake<=high&&p.closed+p.open===p.opened&&p.wins<=p.closed&&p.unknown<=p.open&&p.coins<=p.opened&&
+  p.winRate===winRate(p.wins,p.closed)&&p.status===status&&cash+a===BigInt(startCash)+net&&
+  a>=BigInt(p.open*low*unit)&&a<=BigInt(p.open*high*unit)&&
+  (p.unknown>0?p.marked===null&&p.equity===null:p.marked!==null&&p.equity!==null&&BigInt(p.equity)===cash+BigInt(p.marked)&& (p.open!==0||p.marked===0));
+};
+function coherentTeam(t,rows,teams){
+ const [low,high]=ranges[t.id];const keys=['cash','net','opened','closed','wins','fees','open','unknown','allocated'];
+ const rank=t.closed?1+teams.filter(x=>x.closed&&x.net>t.net).length:null;
+ return t.low===low&&t.high===high&&rows.length===20&&keys.every(k=>BigInt(t[k])===isum(rows,k))&&
+  t.winRate===winRate(t.wins,t.closed)&&t.active===rows.filter(p=>p.status!=='out').length&&t.rank===rank&&
+  (rows.some(p=>p.equity===null)?t.equity===null:t.equity!==null&&BigInt(t.equity)===isum(rows,'equity'));
+}
 const strategyNames = 'control early confirmed rebound flow buyers volume reversal follow patient defense depth balanced momentum distributed breakout stable adaptive swing hold'.split(' ');
 const stageName = one('regime signal entry expiry transport route shadow ablation');
-const allReasons = one('freshBuy minSlots devSale buyCount minFlow buyers share concentration slotCrowding growth depth confirmation catRisk empty funds positionCap alreadyOpen cooldown route size costOrLiquidity no_reserve no_fill_price no_entry_price no_exit_price storage_low_space missed_under1 positionOrFunds risk_protection unverified_reserves limited_context fixed_baseline missing stale unknown_token_fee cost range unverified_pool unknown_launch_slot missing_network_fx unsupported_pair exit_only unknown_swap_fee disconnect migration restart round pending sold capacity creator stop target trail demand drawdown research_horizon admitted evaluated curve_closed invalid_quote position size_mismatch other');
+const allReasons = one('freshBuy minSlots devSale buyCount minFlow buyers share concentration slotCrowding growth depth confirmation catRisk empty funds positionCap alreadyOpen cooldown route size costOrLiquidity no_reserve no_fill_price no_entry_price no_exit_price storage_low_space missed_under1 positionOrFunds risk_protection unverified_reserves limited_context fixed_baseline missing stale unknown_token_fee cost range unverified_pool unknown_launch_slot missing_network_fx unsupported_pair exit_only unknown_swap_fee disconnect migration restart round pending sold capacity creator stop target trail demand drawdown research_horizon admitted evaluated curve_closed invalid_quote position size_mismatch time_limit unverified_fx fx_missing_or_stale fx_pair fx_disagreement fx_jump fx_warming fx_replayed internal_error route_unresolved route_mismatch other');
 const reason = v => allReasons(v);
 const code = v => {
  if (v === 'other') return true;
@@ -21,7 +38,7 @@ const code = v => {
  return (p.length === 2 && stageName(p[0]) && allReasons(p[1])) ||
     (p.length === 3 && p[0] === 'ablation' && p[1] === 'admitted' && allReasons(p[2]));
 };
-const modelVersion = v => typeof v === 'string' && /^cb-v1-[0-9]{1,13}-[0-9]{1,12}$/.test(v);
+const modelVersion = v => typeof v === 'string' && /^cb-v[12]-[0-9]{1,13}-[0-9]{1,12}$/.test(v);
 const orbitVersion = v => typeof v === 'string' && /^orbit-v1-[0-9]{1,13}$/.test(v);
 const dict = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const fields = value => ({object:value});
@@ -42,7 +59,7 @@ const def = fields({
   wins:number,winRate:nullable(fraction),fees:amount,unknown:int(0,60),allocated:amount,equity:nullable(amount),active:int(0,20),rank:nullable(int(1,4))}),4),
  chart:list(240, fields({at:time,team,net:cash})),
  tape:list(12, fields({player,venue:one('Pump.fun PumpSwap'),size:amount,closed:time,net:cash,fees:amount,reason})),
- recent:list(20,fields({id:positive,start:time,end:time,outcome:fields({teams:list(4,team)})})),
+ recent:list(20,fields({id:positive,start:time,end:time,outcome:fields({teams:list(4,team)}),status:optional(one('invalid ranked provisional no_trades'))})),
  research:fields({
    states:list(60,fields({state:reason,count:number,coins:number})),rejects:list(30,fields({code,n:number})),
    opportunity:fields({count:number,strong:number}),participation:fields({closed:number,uniqueMints:number}),
@@ -79,9 +96,11 @@ function verified(value, strict) {
  const s = clean(def,value,strict);
  if (s.round.start > s.asOf || s.round.endsAt <= s.round.start ||
      s.roster.some((p,i) => p.id!==i+1 || p.team!==Math.floor(i/20) ||
-       p.tag!==tags[p.team]+'-'+String(i%20+1).padStart(2,'0') || p.strategy!==strategyNames[i%20] ||
-       p.stake<p.low || p.stake>p.high || p.closed+p.open!==p.opened || p.wins>p.closed || p.unknown>p.open) ||
-     s.teams.some((p,i) => p.id!==i || p.closed+p.open!==p.opened || p.wins>p.closed || p.unknown>p.open) ||
+       p.tag!==tags[p.team]+'-'+String(i%20+1).padStart(2,'0') ||
+       !coherentPlayer(p)) ||
+     s.teams.some((p,i) => p.id!==i || !coherentTeam(p,s.roster.slice(i*20,(i+1)*20),s.teams)) ||
+     isum(s.roster,'cash')+isum(s.roster,'allocated')!==BigInt(s.round.budget)+isum(s.roster,'net') ||
+     s.roster.some(p=>{const tape=s.tape.filter(x=>x.player===p.id);return tape.length>p.closed||isum(tape,'fees')>BigInt(p.fees)||tape.some(x=>x.size<p.low*unit||x.size>p.high*unit)}) ||
      s.chart.some(p=>p.at>s.asOf || p.at<s.round.start) ||
      s.tape.some(p=>p.closed>s.asOf || p.closed<s.round.start) ||
      s.recent.some(p=>p.start>p.end || p.end>s.round.start)) throw Error('invalid_snapshot');
@@ -110,7 +129,6 @@ export function projectPublicArena(value) {
  const scores = metrics.scores ?? {};
  const thinChart = (() => {
    if (!Array.isArray(value.chart) || value.chart.length <= 240) return value.chart;
-   // Keep first and last sample for each team. Sample actual points, no interpolation.
    return [0,1,2,3].flatMap(t => {
      const rows=value.chart.filter(x=>x.team===t);
      return rows.length<=60?rows:Array.from({length:60},(_,i)=>rows[Math.floor(i*(rows.length-1)/59)]);
