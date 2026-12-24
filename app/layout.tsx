@@ -3,6 +3,8 @@ import "@/core/init";
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import "@/core/styles/globals.css";
+import "@/core/styles/holiday.css";
+import { SiteBackground } from "@/core/ui/SiteBackground";
 import { Inter, Oxanium } from "next/font/google";
 import { Header } from "@/core/ui/Header";
 import { SolanaProviders } from "@/core/providers/SolanaProviders";
@@ -107,12 +109,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
       </head>
       <body className={`${inter.variable} ${oxanium.variable} text-foreground font-sans antialiased`}>
-        <div className="site-background" aria-hidden="true" />
+        <SiteBackground />
         <LanguageProvider initialLanguage={language}>
           <SolanaProviders>
             <Header />
             <main className="relative z-10 min-h-screen pb-12 sm:pb-16">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-8">
+              <div className="site-page-frame max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-8">
                 {children}
               </div>
             </main>

@@ -82,8 +82,8 @@ export default function SupportPage() {
   ];
 
   return (
-    <div className="max-w-2xl mx-auto px-6 py-8">
-      <h1 className="text-3xl font-bold text-foreground mb-6">{t("support.title")}</h1>
+    <div className="holiday-support max-w-2xl mx-auto px-6 py-8">
+      <section className="holiday-heading holiday-panel mb-6 p-6"><h1 className="text-3xl font-bold text-foreground">{t("support.title")}</h1></section>
 
       <div className="card p-6 mb-6">
         <h2 className="text-xl font-semibold text-foreground mb-4">{t("support.contactUs")}</h2>
@@ -104,9 +104,9 @@ export default function SupportPage() {
       <div className="card p-6">
         <h2 className="text-xl font-semibold text-foreground mb-4">{t("support.community")}</h2>
 
-        <div className="space-y-3">
+        <div className="holiday-support-links space-y-3">
           {links.map((link, index) => (
-            <div key={index} className="flex items-center justify-between py-2 border-b border-border last:border-0">
+            <div key={index} className="holiday-support-link flex items-center justify-between py-2 border-b border-border last:border-0">
               <div className="flex items-center gap-3">
                 <span className="text-xl">{link.icon}</span>
                 <span className="text-foreground font-medium">{link.label}</span>

@@ -8,8 +8,8 @@ export default function AboutPage() {
   const { t } = useLanguage();
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-      <div className="text-center mb-8 sm:mb-12">
+    <div className="holiday-about max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div className="holiday-heading holiday-panel text-center mb-8 sm:mb-12">
         <h1 className="text-2xl sm:text-4xl font-bold text-foreground mb-3 sm:mb-4">{t("about.title")}</h1>
         <p className="text-base sm:text-lg text-text-secondary max-w-2xl mx-auto">
           {t("about.subtitle")}
@@ -110,7 +110,7 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div className="text-center">
+      <div className="holiday-panel p-6 text-center">
         <h3 className="text-lg font-semibold text-foreground mb-3 sm:mb-4">{t("about.joinJourney")}</h3>
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
           <Link href="/forum" className="btn-primary px-4 sm:px-6 py-2 sm:py-3 font-medium text-sm sm:text-base">

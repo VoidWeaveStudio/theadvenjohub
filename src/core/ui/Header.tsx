@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import { Store, Tag, MessageSquare, Info, Headphones, Download } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -72,11 +73,11 @@ export function Header() {
   const truncateAddress = (addr: string) => `${addr.slice(0, 4)}...${addr.slice(-4)}`;
 
   const links = [
-    { href: "/", label: "nav.store" },
-    { href: "/marketplace", label: "nav.marketplace" },
-    { href: "/forum", label: "nav.forum" },
-    { href: "/about", label: "nav.about" },
-    { href: "/support", label: "nav.support" },
+    { href: "/", label: "nav.store", icon: Store },
+    { href: "/marketplace", label: "nav.marketplace", icon: Tag },
+    { href: "/forum", label: "nav.forum", icon: MessageSquare },
+    { href: "/about", label: "nav.about", icon: Info },
+    { href: "/support", label: "nav.support", icon: Headphones },
   ];
 
   if (!mounted) return null;
@@ -91,7 +92,7 @@ export function Header() {
 
         <Link
           href="/"
-          className="flex items-center gap-2 flex-shrink-0 z-50 min-h-[44px]"
+          className="seasonal-brand flex items-center gap-2 flex-shrink-0 z-50 min-h-[44px]"
           onClick={() => setMobileMenuOpen(false)}
         >
           <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center bg-surface">
@@ -100,23 +101,25 @@ export function Header() {
           <span className="text-lg font-semibold text-foreground tracking-tight whitespace-nowrap">{t("header.appName")}</span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1 justify-center flex-1 min-w-0 px-1">
+        <nav className="seasonal-nav hidden md:flex items-center gap-1 justify-center flex-1 min-w-0 px-1">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
+              aria-current={pathname === link.href ? "page" : undefined}
               className={`px-2 py-1.5 text-sm font-medium rounded-md transition-colors whitespace-nowrap ${pathname === link.href
                 ? "bg-surface text-foreground"
                 : "text-text-secondary hover:text-foreground hover:bg-surface/50"
                 }`}
             >
+              <link.icon className="seasonal-nav-icon" aria-hidden="true" />
               {t(link.label)}
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2 flex-shrink-0">
-          <div className="hidden md:flex items-center gap-2">
+          <div className="seasonal-actions hidden md:flex items-center gap-2">
             <ThemeSwitcher />
             <LanguageSwitcher />
 
@@ -124,8 +127,9 @@ export function Header() {
               <a
                 href="/api/client/download"
                 download="TANJO-Client-latest.exe"
-                className="btn-secondary px-3 sm:px-4 py-1.5 text-sm font-medium whitespace-nowrap"
+                className="seasonal-download btn-secondary px-3 sm:px-4 py-1.5 text-sm font-medium whitespace-nowrap"
               >
+                <Download className="seasonal-download-icon" aria-hidden="true" />
                 {t("header.downloadApp")}
               </a>
             )}
@@ -147,12 +151,12 @@ export function Header() {
                 </button>
               </div>
             ) : (
-              <LoginButton />
+              <LoginButton className="holiday-primary" />
             )}
           </div>
 
           <button
-            className="md:hidden p-2 text-foreground hover:bg-surface rounded-lg flex-shrink-0 z-50 relative tap-target"
+            className="seasonal-menu-toggle md:hidden p-2 text-foreground hover:bg-surface rounded-lg flex-shrink-0 z-50 relative tap-target"
             aria-label={t("header.openMenu")}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
@@ -169,23 +173,25 @@ export function Header() {
 
         {mobileMenuOpen && createPortal(
           <div
-            className="md:hidden fixed left-0 right-0 bottom-0 z-[60]"
+            className="seasonal-menu-portal md:hidden fixed left-0 right-0 bottom-0 z-[60]"
             style={{ top: "var(--header-height, 64px)" }}
           >
             <div className="absolute inset-0 bg-black/70" onClick={() => setMobileMenuOpen(false)} />
-            <div className="relative h-full overflow-y-auto overscroll-contain bg-zinc-900 border-b border-zinc-700 pb-safe">
+            <div className="seasonal-menu-panel relative h-full overflow-y-auto overscroll-contain bg-zinc-900 border-b border-zinc-700 pb-safe">
               <div className="px-4 py-6 space-y-3">
                 {links.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`block px-4 py-4 rounded-xl text-lg font-semibold transition-colors ${pathname === link.href
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    className={`seasonal-menu-link block px-4 py-4 rounded-xl text-lg font-semibold transition-colors ${pathname === link.href
                       ? "bg-primary text-white"
                       : "text-foreground bg-zinc-800 hover:bg-zinc-700"
                       }`}
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    {t(link.label)}
+                    <link.icon className="seasonal-nav-icon" aria-hidden="true" />
+              {t(link.label)}
                   </Link>
                 ))}
 
@@ -198,7 +204,7 @@ export function Header() {
                   <a
                     href="/api/client/download"
                     download
-                    className="block w-full text-center px-4 py-4 rounded-xl border border-zinc-700 text-foreground font-semibold hover:bg-zinc-800 transition-colors bg-zinc-900"
+                    className="seasonal-menu-link block w-full text-center px-4 py-4 rounded-xl border border-zinc-700 text-foreground font-semibold hover:bg-zinc-800 transition-colors bg-zinc-900"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {t("header.downloadApp")}

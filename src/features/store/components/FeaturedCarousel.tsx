@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/core/i18n/LanguageContext";
 import { PlatformBadges } from "@/features/shared/PlatformBadge";
 import { GameStatusChip, normalizeGameStatus } from "@/features/shared/GameStatusChip";
@@ -45,7 +45,7 @@ function FeaturedSlide({ game, state, turning, dir, priority }: FeaturedSlidePro
       data-dir={dir}
       className="fc-slide group col-start-1 row-start-1 grid lg:grid-cols-5"
     >
-      <div className="relative aspect-video overflow-hidden bg-surface-elevated lg:col-span-3 lg:aspect-auto lg:min-h-[340px]">
+      <div className="holiday-feature-art relative aspect-video overflow-hidden bg-surface-elevated lg:col-span-3 lg:aspect-auto lg:min-h-[340px]">
         {game.coverImage ? (
           <Image
             src={game.coverImage}
@@ -62,7 +62,7 @@ function FeaturedSlide({ game, state, turning, dir, priority }: FeaturedSlidePro
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-surface/60" />
       </div>
 
-      <div className="flex flex-col justify-center gap-4 bg-surface p-6 sm:p-8 lg:col-span-2">
+      <div className="holiday-feature-detail flex flex-col justify-center gap-4 bg-surface p-6 sm:p-8 lg:col-span-2">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
           <Sparkles className="h-4 w-4" aria-hidden="true" />
           {t("store.featured")}
@@ -191,10 +191,24 @@ export function FeaturedCarousel({ games }: { games: StoreGame[] }) {
             priority={position === 0}
           />
         ))}
+        {count > 1 && (
+          <>
+            <button type="button" className="holiday-carousel-arrow holiday-carousel-prev" disabled={transition !== null}
+              aria-label={`${t("store.featured")}: ${games[(shown - 1 + count) % count].title}`}
+              onClick={() => go((shown - 1 + count) % count, -1)}>
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <button type="button" className="holiday-carousel-arrow holiday-carousel-next" disabled={transition !== null}
+              aria-label={`${t("store.featured")}: ${games[(shown + 1) % count].title}`}
+              onClick={() => go((shown + 1) % count, 1)}>
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </>
+        )}
       </div>
 
       {count > 1 && (
-        <div className="mt-3 flex items-center justify-center">
+        <div className="holiday-carousel-controls mt-3 flex items-center justify-center">
           {games.map((game, position) => (
             <button
               key={game.id}
@@ -202,7 +216,7 @@ export function FeaturedCarousel({ games }: { games: StoreGame[] }) {
               onClick={() => go(position, position > shown ? 1 : -1)}
               aria-label={game.title}
               aria-current={position === shown}
-              className="border-0 bg-transparent p-1.5 hover:bg-transparent"
+              className="holiday-carousel-dot border-0 bg-transparent p-1.5 hover:bg-transparent"
             >
               <span
                 className={`block h-2 rounded-full transition-all duration-500 ${

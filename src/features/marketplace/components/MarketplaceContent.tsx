@@ -137,15 +137,17 @@ export default function MarketplaceContent() {
   const displayedLots = useMemo(() => lots, [lots]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div className="holiday-market max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-      <div className="mb-6 flex flex-col sm:flex-row sm:items-center gap-3">
+      <section className="holiday-heading holiday-panel mb-6 p-6"><h1 className="text-3xl font-bold text-foreground">{t("nav.marketplace")}</h1></section>
+      <div className="holiday-toolbar holiday-panel mb-6 flex flex-col sm:flex-row sm:items-center gap-3">
         <input
           type="text"
           placeholder={t("marketplace.search")}
+          aria-label={t("marketplace.search")}
           value={filters.search}
           onChange={(e) => handleFilterChange({ search: e.target.value })}
-          className="input-field flex-1 min-w-[200px]"
+          className="input-field flex-1 min-w-0"
         />
 
         <div className="flex items-center gap-2 sm:ml-auto">
@@ -154,7 +156,7 @@ export default function MarketplaceContent() {
             onFilterChange={handleFilterChange}
           />
 
-          <div className="hidden sm:flex items-center gap-1 p-1 bg-surface border border-border rounded-lg">
+          <div className="holiday-view-mode hidden sm:flex items-center gap-1 p-1 bg-surface border border-border rounded-lg">
             <button
               onClick={() => setViewMode("grid")}
               className={`p-2 rounded-md transition-all ${viewMode === "grid"
@@ -162,6 +164,7 @@ export default function MarketplaceContent() {
                 : "text-text-secondary hover:text-foreground"
                 }`}
               aria-label={t("marketplace.gridView")}
+              aria-pressed={viewMode === "grid"}
             >
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
@@ -174,6 +177,7 @@ export default function MarketplaceContent() {
                 : "text-text-secondary hover:text-foreground"
                 }`}
               aria-label={t("marketplace.listView")}
+              aria-pressed={viewMode === "list"}
             >
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
@@ -188,7 +192,7 @@ export default function MarketplaceContent() {
           <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
         </div>
       ) : displayedLots.length === 0 ? (
-        <div className="text-center text-text-secondary py-12">
+        <div className="holiday-panel text-center text-text-secondary py-12">
           <p className="text-lg mb-2">🛒 {t("marketplace.empty")}</p>
           <p className="text-sm">{t("marketplace.emptyHint")}</p>
         </div>

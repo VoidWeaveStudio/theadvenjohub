@@ -132,13 +132,15 @@ export default function ForumContent() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+    <div className="holiday-forum space-y-6">
+      <section className="holiday-heading holiday-panel p-6"><h1 className="text-3xl font-bold text-foreground">{t("nav.forum")}</h1></section>
+      <div className="holiday-toolbar holiday-panel flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex min-w-0 gap-2 overflow-x-auto pb-2 scrollbar-hide">
           {CATEGORIES.map(cat => (
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
+              aria-pressed={selectedCategory === cat.id}
               className={`px-4 min-h-[44px] text-sm font-medium rounded-md whitespace-nowrap transition-all ${selectedCategory === cat.id
                   ? "bg-primary/10 text-primary border border-primary/30"
                   : "text-text-secondary hover:text-foreground hover:bg-surface/50 border border-transparent"

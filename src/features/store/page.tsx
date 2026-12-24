@@ -73,8 +73,8 @@ export default function StorePage() {
   const showCarousel = category === "all" && needle === "";
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
-      <section className="relative mb-8 overflow-hidden rounded-3xl border border-border bg-surface px-5 py-8 sm:mb-10 sm:px-10 sm:py-12">
+    <div className="holiday-store mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+      <section className="holiday-panel holiday-heading relative mb-8 overflow-hidden rounded-3xl border border-border bg-surface px-5 py-8 sm:mb-10 sm:px-10 sm:py-12">
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-violet-500/10 blur-3xl" />
 
@@ -87,7 +87,7 @@ export default function StorePage() {
       <SbsCard />
 
       {loading ? (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="holiday-game-grid grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {[...Array(6)].map((_, i) => (
             <div key={i} className="card animate-pulse overflow-hidden">
               <div className="aspect-video bg-surface-elevated" />
@@ -100,12 +100,12 @@ export default function StorePage() {
           ))}
         </div>
       ) : games.length === 0 ? (
-        <div className="py-16 text-center text-text-secondary">
+        <div className="holiday-panel py-16 text-center text-text-secondary">
           <p className="mb-2 text-lg">🎮 {t("store.noGames")}</p>
           <p className="text-sm">{t("store.noGamesHint")}</p>
         </div>
       ) : (
-        <div className="space-y-8">
+        <div className="holiday-catalog space-y-8">
           {showCarousel && <FeaturedCarousel games={slides} />}
 
           <CategoryBar
@@ -131,7 +131,7 @@ export default function StorePage() {
               {needle === "" && <p className="mt-1 text-sm text-text-secondary">{t("store.emptyCategoryHint")}</p>}
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="holiday-game-grid grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {visible.map((game) => (
                 <GameCard key={game.id} game={game} />
               ))}
@@ -140,7 +140,7 @@ export default function StorePage() {
         </div>
       )}
 
-      <div className="mt-12 text-center sm:mt-16">
+      <div className="holiday-footer mt-12 text-center sm:mt-16">
         <div className="flex flex-col items-center justify-center gap-2 px-2 text-xs text-text-muted sm:flex-row sm:gap-4">
           <span>
             © {new Date().getFullYear()} VoidWeave Studio. {t("store.footer")}

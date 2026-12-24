@@ -56,7 +56,7 @@ export function MarketplaceFilters({ filters, onFilterChange }: MarketplaceFilte
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-72 bg-surface border border-border rounded-xl shadow-2xl z-50 overflow-hidden">
+        <div className="holiday-market-filter-menu absolute right-0 mt-2 w-72 bg-surface border border-border rounded-xl shadow-2xl z-50 overflow-hidden">
           <div className="p-4 space-y-4">
             <div>
               <label className="block text-sm font-medium text-text-secondary mb-2">
