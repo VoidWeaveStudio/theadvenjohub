@@ -93,3 +93,19 @@ export const terminalLocale=Object.fromEntries(Object.entries({
  id:['Terminal perdagangan','Laba/rugi bersih tercatat','Titik data tercatat dalam rentang ini belum cukup.','Nilai masuk transaksi simulasi tertutup yang ditampilkan','Peta tim','Dana dalam posisi','Swap yang diamati','Aset dipilih','Posisi dibuka','Posisi ditutup','Waktu','Nilai'],
  fil:['Terminal ng kalakalan','Naitalang netong P&L','Kulang ang naitalang datos sa saklaw na ito.','Halaga ng pagbukas ng mga ipinakitang trade na naisara','Mapa ng mga koponan','Pondo sa mga posisyon','Mga naobserbahang swap','Napiling asset','Binuksang posisyon','Isinarang posisyon','Oras','Halaga']
 }).map(([lang,v])=>[lang,Object.fromEntries(['terminalTitle','observedPoints','plotWaiting','paperVolume','squadMap','positionsBudget','swapsSeen','event_selection','event_entry','event_exit','stamp','size'].map((k,i)=>[k,v[i]]))]))
+
+
+for(const [lang,terms] of Object.entries({
+ en:['Partially closed positions','Realized P&L from partial exits'],
+ ru:['Частично закрытые позиции','Реализованный P&L частичных выходов'],
+ be:['Часткова закрытыя пазіцыі','Рэалізаваны P&L частковых выхадаў'],
+ es:['Posiciones cerradas parcialmente','P&L realizado de salidas parciales'],
+ it:['Posizioni chiuse parzialmente','P&L realizzato da uscite parziali'],
+ zh:['部分平仓的仓位','部分平仓的已实现盈亏'],
+ 'zh-tw':['部分平倉的部位','部分平倉的已實現損益'],
+ ja:['一部決済済みのポジション','部分決済の実現損益'],
+ ko:['부분 청산된 포지션','부분 청산 실현 손익'],
+ vi:['Vị thế đã đóng một phần','Lãi/lỗ đã thực hiện khi đóng một phần'],
+ id:['Posisi ditutup sebagian','Laba/rugi terealisasi dari penutupan sebagian'],
+ fil:['Bahagyang naisara na posisyon','Natamong P&L mula sa bahagyang pagsasara']
+})){Object.assign(terminalLocale[lang],{partialOpen:terms[0],partialNet:terms[1]})}

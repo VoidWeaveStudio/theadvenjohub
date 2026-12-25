@@ -15,15 +15,19 @@ const winRate=(wins,closed)=>closed?wins/closed:null;
 const coherentPlayer=p=>{
  const [low,high]=ranges[p.team],a=BigInt(p.allocated),cash=BigInt(p.cash),net=BigInt(p.net);
  const status=p.cash<low*unit?p.open?'funds_locked':'out':'active';
+ const partial=p.partialOpen??0,partialNet=p.partialNet??0;
  return p.low===low&&p.high===high&&p.stake>=low&&p.stake<=high&&p.closed+p.open===p.opened&&p.wins<=p.closed&&p.unknown<=p.open&&p.coins<=p.opened&&
   p.winRate===winRate(p.wins,p.closed)&&p.status===status&&cash+a===BigInt(startCash)+net&&
-  a>=BigInt(p.open*low*unit)&&a<=BigInt(p.open*high*unit)&&
+  partial<=p.open&&(partial>0)===Object.hasOwn(p,'partialOpen')&&(partial>0)===Object.hasOwn(p,'partialNet')&&Number.isSafeInteger(partialNet)&&
+  a>=BigInt((p.open-partial)*low*unit+partial)&&a<=BigInt(p.open*high*unit)&&
   (p.unknown>0?p.marked===null&&p.equity===null:p.marked!==null&&p.equity!==null&&BigInt(p.equity)===cash+BigInt(p.marked)&& (p.open!==0||p.marked===0));
 };
 function coherentTeam(t,rows,teams){
  const [low,high]=ranges[t.id];const keys=['cash','net','opened','closed','wins','fees','open','unknown','allocated'];
  const rank=t.closed?1+teams.filter(x=>x.closed&&x.net>t.net).length:null;
+ const partial=rows.reduce((n,r)=>n+(r.partialOpen??0),0),partialNet=rows.reduce((n,r)=>n+BigInt(r.partialNet??0),0n);
  return t.low===low&&t.high===high&&rows.length===20&&keys.every(k=>BigInt(t[k])===isum(rows,k))&&
+  (t.partialOpen??0)===partial&&(partial>0)===Object.hasOwn(t,'partialOpen')&&(partial>0)===Object.hasOwn(t,'partialNet')&&BigInt(t.partialNet??0)===partialNet&&
   t.winRate===winRate(t.wins,t.closed)&&t.active===rows.filter(p=>p.status!=='out').length&&t.rank===rank&&
   (rows.some(p=>p.equity===null)?t.equity===null:t.equity!==null&&BigInt(t.equity)===isum(rows,'equity'));
 }
@@ -38,7 +42,7 @@ const code = v => {
  return (p.length === 2 && stageName(p[0]) && allReasons(p[1])) ||
     (p.length === 3 && p[0] === 'ablation' && p[1] === 'admitted' && allReasons(p[2]));
 };
-const modelVersion = v => typeof v === 'string' && /^cb-v[12]-[0-9]{1,13}-[0-9]{1,12}$/.test(v);
+const modelVersion = v => typeof v === 'string' && /^cb-v[123]-[0-9]{1,13}-[0-9]{1,12}$/.test(v);
 const orbitVersion = v => typeof v === 'string' && /^orbit-v1-[0-9]{1,13}$/.test(v);
 const dict = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const fields = value => ({object:value});
@@ -54,9 +58,9 @@ const def = fields({
  roster:list(80, fields({id:player,tag:v=>typeof v==='string'&&/^(SP|WA|PR|PU)-(0[1-9]|1[0-9]|20)$/.test(v),team,strategy:one(strategyNames.join(' ')),
   low:int(5,250),high:int(5,250),stake:int(5,250),cash:amount,opened:number,closed:number,wins:number,winRate:nullable(fraction),
   net:cash,fees:amount,coins:number,open:int(0,3),allocated:amount,marked:nullable(amount),equity:nullable(amount),draw:amount,
-  status:one('active out funds_locked'),unknown:int(0,3)}),80),
+  status:one('active out funds_locked'),unknown:int(0,3),partialOpen:optional(int(1,3)),partialNet:optional(cash)}),80),
  teams:list(4, fields({id:team,low:int(5,250),high:int(5,250),players:v=>v===20,cash:amount,net:cash,open:int(0,60),closed:number,opened:number,
-  wins:number,winRate:nullable(fraction),fees:amount,unknown:int(0,60),allocated:amount,equity:nullable(amount),active:int(0,20),rank:nullable(int(1,4))}),4),
+  wins:number,winRate:nullable(fraction),fees:amount,unknown:int(0,60),allocated:amount,equity:nullable(amount),active:int(0,20),rank:nullable(int(1,4)),partialOpen:optional(int(1,60)),partialNet:optional(cash)}),4),
  chart:list(240, fields({at:time,team,net:cash})),
  tape:list(12, fields({player,venue:one('Pump.fun PumpSwap'),size:amount,closed:time,net:cash,fees:amount,reason})),
  recent:list(20,fields({id:positive,start:time,end:time,outcome:fields({teams:list(4,team)}),status:optional(one('invalid ranked provisional no_trades'))})),

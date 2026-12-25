@@ -72,6 +72,7 @@ export function mountArena(root,{playerRank,assetAvatar}){
   const total=k=>a.teams.reduce((n,row)=>n+(Number.isFinite(row[k])?row[k]:0),0), net=total('net')
   const cols=[['realized',fmt.cash(net),cssMoney(net)],['open',fmt.count(total('open'))],['closed',fmt.count(total('closed'))],
    ['positionsBudget',fmt.cash(total('allocated'))],['swapsSeen',fmt.count(market.swaps)],['subscriptions',market.subscriptions==null?'–':fmt.count(market.subscriptions)+'/2']]
+  if(total('partialOpen'))cols.push(['partialOpen',fmt.count(total('partialOpen'))],['partialNet',fmt.cash(total('partialNet')),cssMoney(total('partialNet'))])
   get('.term-metrics').innerHTML=cols.map(items).join('')
   if(a.fixture)get('.term-meta').insertAdjacentHTML('beforeend','<span class="term-fixture">'+esc(t('fixtureMark'))+'</span>')
   tick()
@@ -105,7 +106,7 @@ export function mountArena(root,{playerRank,assetAvatar}){
   const label=preferred?'selectedFighter':current.final&&current.final.status!=='ranked'?'player':'leadingFighter'
   get('.term-agent').innerHTML=p?'<div class="term-agent-id">'+assetAvatar(p.id,teamColor(p.team))+'<div><small>'+esc(t(label))+'</small><strong>'+esc(p.tag)+
     '</strong></div>'+state(p)+(preferred?button('clear','', '×','aria-label="'+esc(t('closeDetail'))+'"'):'')+'</div>'+
-   '<div class="term-agent-metrics">'+items(['realized',fmt.cash(p.net),cssMoney(p.net)])+items(['winRate',fmt.rate(p.winRate)])+items(['open',fmt.count(p.open)])+
+   '<div class="term-agent-metrics">'+items(['realized',fmt.cash(p.net),cssMoney(p.net)])+items(['winRate',fmt.rate(p.winRate)]) +items(['open',fmt.count(p.open)])+(p.partialOpen?items(['partialOpen',fmt.count(p.partialOpen)])+items(['partialNet',fmt.cash(p.partialNet),cssMoney(p.partialNet)]):'')+
     '</div>'+(latest?'<div class="term-agent-event"><span>'+esc(t('event_'+latest.kind))+'</span><time>'+esc(new Intl.DateTimeFormat(txt.lang,{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(latest.at))+'</time></div>':'')
    :'<p class="terminal-empty compact">'+esc(t('noLeader'))+'</p>'
   get('.term-state-key').innerHTML=['active','out','fundsLocked','unknownMark'].map(k=>'<span class="term-agent-state '+k+'"><i></i>'+esc(t(k))+'</span>').join('')
