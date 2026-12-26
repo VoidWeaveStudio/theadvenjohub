@@ -57,11 +57,11 @@ function roster(){
  const pick=nav.dataset.selected===''?null:Number(nav.dataset.selected)
  return heading('playerBoard')+'<div class="filter"><button data-team="all" class="'+(chosen==='all'?'active':'')+'" aria-pressed="'+(chosen==='all')+'">'+esc(t('all'))+'</button>'+
  data.teams.map(a=>'<button class="'+(String(a.id)===chosen?'active':'')+'" aria-pressed="'+(String(a.id)===chosen)+'" data-team="'+a.id+'">'+esc(names.team(a.id))+'</button>').join('')+
- '<label class="sr" for="state-filter">'+esc(t('status'))+'</label><select class="search" id="state-filter">'+['all','active','out','fundsLocked','unknownMark'].map(x=>'<option value="'+x+'" '+(x===chosenState?'selected':'')+'>'+esc(t(x==='all'?'status':x))+'</option>').join('')+'</select><label class="sr" for="find">'+esc(t('search'))+'</label><input class="search" id="find" placeholder="'+esc(t('search'))+'" value="'+esc(query)+'"><label class="sr" for="sort">'+esc(t('results'))+'</label><select class="search" id="sort">'+
+ '<label class="sr" for="state-filter">'+esc(t('status'))+'</label><select class="search" id="state-filter">'+['all','active','out','fundsLocked','unknownMark'].map(x=>'<option value="'+x+'" '+(x===chosenState?'selected':'')+'>'+esc(t(x==='all'?'status':x))+'</option>').join('')+'</select><label class="sr" for="find">'+esc(t('search'))+'</label><input class="search" id="find" placeholder="'+esc(t('search'))+'" value="'+esc(query)+'"><label class="sr" for="sort">'+esc(lang==='ru'?'Сортировать по':'Sort by')+'</label><select class="search" id="sort">'+
  [['net','realized'],['winRate','winRate'],['closed','closed'],['cash','cash']].map(([v,l])=>'<option value="'+v+'" '+(sort===v?'selected':'')+'>'+esc(t(l))+'</option>').join('')+'</select></div>'+
  '<div class="rank-scroll box ranked-player"><table class="battle-rank"><thead><tr><th scope="col">#</th>'+['player','team','strategy','status','range','realized','winRate','closed','open','fees','cash','equity','drawdown'].map(n=>'<th scope="col">'+esc(t(n))+'</th>').join('')+'</tr></thead><tbody>'+
  ans.map(p=>'<tr class="'+(rankings.get(p.id)===1?'rank-leader ':'')+(pick===p.id?'rank-select':'')+'"><th scope="row">'+esc(count(rankings.get(p.id)))+'</th><td><span class="player-pick">'+avatar(p.id,teamColor(p.team))+esc(p.tag)+'</span></td><td>'+esc(names.team(p.team))+'</td>'+
- '<td>'+esc(names.strat(p.strategy))+'</td><td>'+mark(p)+'</td><td>'+esc(cash(p.stake*1000000,true))+'</td><td class="'+style(p.net)+'">'+esc(cash(p.net))+'</td><td>'+esc(rate(p.winRate))+'</td><td>'+esc(count(p.closed))+'</td><td>'+esc(count(p.open))+'</td><td>'+esc(cash(p.fees))+'</td><td>'+esc(cash(p.cash))+'</td><td>'+esc(cash(p.equity))+'</td><td>'+esc(cash(p.draw))+'</td></tr>').join('')+'</tbody></table></div>'
+ '<td>'+esc(names.strat(p.strategy))+(data.round.id===4?'<small> · '+esc(armName(p.id))+'</small>':'')+'</td><td>'+mark(p)+'</td><td>'+esc(cash(p.stake*1000000,true))+'</td><td class="'+style(p.net)+'">'+esc(cash(p.net))+'</td><td>'+esc(rate(p.winRate))+'</td><td>'+esc(count(p.closed))+'</td><td>'+esc(count(p.open))+'</td><td>'+esc(cash(p.fees))+'</td><td>'+esc(cash(p.cash))+'</td><td>'+esc(cash(p.equity))+'</td><td>'+esc(cash(p.draw))+'</td></tr>').join('')+'</tbody></table></div>'
 }
 const moneyCell=n=>'<td class="'+style(n)+'">'+esc(cash(n))+'</td>'
 function treatment(r){
@@ -75,11 +75,30 @@ function treatment(r){
  ['player','closed','observedWin','score','mean','median','tail','afterBest','trim','dropped','bestMint','largest'].map(x=>'<th scope="col">'+esc(t(x))+'</th>').join('')+
  '</tr></thead><tbody>'+report.map(x=>{const p0=data.roster.find(p=>p.id===x.player);return '<tr><th scope="row">'+esc(p0?.tag??x.player)+(x.fragile?' ⚠':'')+'</th><td>'+esc(count(x.n))+'</td><td>'+esc(count(x.coins))+'</td>'+moneyCell(x.n?x.net:null)+moneyCell(x.mean)+moneyCell(x.median)+moneyCell(x.p05)+moneyCell(x.withoutBest)+moneyCell(x.withoutTop5)+'<td>'+esc(count(x.top5Removed))+'</td>'+moneyCell(x.bestMint)+moneyCell(x.largestMint??x.bestMint)+'</tr>'}).join('')+'</tbody></table></div></details>'
 }
+function armName(id){
+ const i=(id-1)%4
+ return (lang==='ru'?['Контроль','Расход ≤ 2%','Расход ≤ 3%','Отбор ≤ 3%']:['Control','Cost ≤ 2%','Cost ≤ 3%','Selective ≤ 3%'])[i]
+}
+function experiments(){
+ if(data.round.id!==4)return ''
+ const ru=lang==='ru'
+ const head=ru?['Правило','Входы','Закрыто','В плюс','Итог','На доллар','Комиссии','Остатки']:['Rule','Entries','Closed','Wins','Net','Per dollar','Fees','Residual']
+ const caption=ru?'Раунд 4 · Сравнение правил входа':'Round 4 · Entry rules'
+ const detail=ru?'В каждой четвёрке одинаковые сигналы и размер ставки. Расход включает покупку, невозвратный ATA и оценку продажи. Отбор может пропустить вход. Доходность на доллар рассчитана по проданной доле.':'Each group of four uses the same signals and stake. Costs include purchase, non-refundable ATA and estimated sale. Selective players may abstain. Returns use the sold cost basis.'
+ const lines=[0,1,2,3].map(i=>{
+  const rows=data.roster.filter(p=>(p.id-1)%4===i)
+  const sum=k=>rows.reduce((a,p)=>a+p[k],0)
+  const basis=rows.reduce((n,p)=>n+p.stake*1000000*p.opened-p.allocated,0)
+  return '<tr><th scope="row">'+esc(armName(i+1))+'</th>'+[count(sum('opened')),count(sum('closed')),sum('closed')?rate(sum('wins')/sum('closed')):'—',cash(sum('net')),basis>0?rate(sum('net')/basis):'—',cash(sum('fees')),cash(sum('allocated'))].map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>'
+ }).join('')
+ const missing=data.roster.reduce((n,p)=>n+p.unknown,0)
+ return '<section class="box"><div class="box-title"><h3>'+esc(caption)+'</h3><span class="pill">'+esc((ru?'Без цены · ':'Unpriced · ')+count(missing))+'</span></div><p>'+esc(detail)+'</p><div class="table-scroll"><table><thead><tr>'+head.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+lines+'</tbody></table></div></section>'
+}
 function lab(){
  const f=data.market,r=data.research,a=r.opportunity
  const info=(key,n,foot)=>'<article class="info"><p>'+esc(t(key))+'</p><strong>'+esc(n)+'</strong><p>'+esc(foot)+'</p></article>'
- return heading('lab')+'<div class="grid info-grid">'+info('market',t(f.state),t('supportedVenue'))+info('subscriptions',count(f.subscriptions)+'/2',t('dexHint'))+info('freshness',f.reserveAge==null?'—':count(f.reserveAge)+' ms','Pump.fun '+count(f.pumpAge)+' ms · PumpSwap '+count(f.swapAge)+' ms')+info('model',r.model.version?t('currentModel'):t('noModel'),'Orbit: '+(r.orbit.version||'—'))+
- info('candidates',count(a.count),t('strong')+': '+count(a.strong))+info('shadow',count(r.states.reduce((s,x)=>s+x.count,0)),t('trials'))+info('closed',count(r.participation.closed),count(r.participation.uniqueMints)+' '+t('coins'))+info('data',count(f.swaps),'RPC '+count(f.limits)+' · '+count(f.quotes)+' '+t('freshness'))+'</div>'+
+ return heading('lab')+experiments()+'<div class="box-title"><span>'+esc(lang==='ru'?'Возраст публикации':'Snapshot age')+'</span><b data-sbs-age>'+esc(data.final?stamp(data.asOf):count(Math.max(0,Math.floor((Date.now()-data.asOf)/1000)))+' s')+'</b></div>'+'<div class="grid info-grid">'+info('market',t(f.state),t('supportedVenue'))+info('subscriptions',count(f.subscriptions)+'/2',t('dexHint'))+info('freshness',f.reserveAge==null?'—':count(f.reserveAge)+' ms','Pump.fun '+count(f.pumpAge)+' ms · PumpSwap '+count(f.swapAge)+' ms')+info('model',r.model.version?t('currentModel'):t('noModel'),'Orbit: '+(r.orbit.version||'—'))+
+ info('candidates',count(a.count),t('strong')+': '+count(a.strong))+info('shadow',count(r.states.reduce((s,x)=>s+x.count,0)),t('trials'))+info('closed',count(r.participation.closed),count(r.participation.uniqueMints)+' '+t('coins'))+info('data',count(f.swaps),'RPC '+count(f.limits)+' · '+count(f.quotes)+' '+(lang==='ru'?'котировок':'quotes'))+'</div>'+
  '<div class="grid split"><div class="box"><div class="box-title"><h3>'+esc(t('reasons'))+'</h3></div>'+(r.rejects.length?r.rejects.map(x=>'<div class="line-item"><span>'+esc(names.reason(x.code))+'</span><small>'+esc(names.reason(x.code.split(':')[0]))+'</small><b>'+esc(count(x.n))+'</b></div>').join(''):empty('waiting'))+
  '</div><div class="box"><div class="box-title"><h3>'+esc(t('outcomes'))+'</h3></div>'+(r.states.length?r.states.map(x=>'<div class="line-item"><span>'+esc(names.reason(x.state))+'</span><b>'+esc(count(x.count))+'</b><small>'+esc(count(x.coins))+' '+esc(t('coins'))+'</small></div>').join(''):empty('waiting'))+'</div></div>'+treatment(r)
 }
@@ -120,6 +139,8 @@ function localize(){
 }
 function countdown(){
  if(!data)return
+ const ageNode=root.querySelector('[data-sbs-age]')
+ if(ageNode)ageNode.textContent=data.final?stamp(data.asOf):count(Math.max(0,Math.floor((Date.now()-data.asOf)/1000)))+' s'
  if(!data.final&&Date.now()-data.asOf>=maxView){data=null;offline=true;draw();return}
  if(!data.final&&!offline&&Date.now()-data.asOf>=(stream?45_000:300_000)){offline=true;data={...data,market:{...data.market,state:'offline',subscriptions:null,pumpAge:null,swapAge:null,reserveAge:null}};draw();return}
  stage?.tick()
