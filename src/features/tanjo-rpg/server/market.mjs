@@ -65,6 +65,6 @@ export async function marketAction(q,userId,state,action,now){
  inv.shards-=lot.price;
  const result=await q("UPDATE tanjo_rpg_market SET status='sold',buyer_id=$2::uuid,settled_at=$3::timestamptz WHERE id=$1::uuid AND status='open' RETURNING id",[id,userId,at]);
  if(result.length!==1)fail('listing_unavailable');
- await q("INSERT INTO tanjo_rpg_mail(id,user_id,event_key,kind,payload,created_at) VALUES($1::uuid,$2::uuid,$3,'market_sale',$4::jsonb,$5::timestamptz)",[randomUUID(),lot.seller_id,'sale:'+id,JSON.stringify({shards:lot.price,item:lot.item,qty:lot.qty}),at]);
+ await q("INSERT INTO tanjo_rpg_mail(id,user_id,event_key,kind,payload,created_at) VALUES($1::uuid,$2::uuid,$3,'market_sale',$4::text::jsonb,$5::timestamptz)",[randomUUID(),lot.seller_id,'sale:'+id,JSON.stringify({shards:lot.price,item:lot.item,qty:lot.qty}),at]);
  return {kind:'purchased',listingId:id};
 }
