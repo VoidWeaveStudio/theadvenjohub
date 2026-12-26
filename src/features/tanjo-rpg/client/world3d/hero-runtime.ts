@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {AssetSession,type AssetLease} from './asset-cache';
+import {settleAll} from './scene-assets';
 
 export const HERO_ASSET_ROOT='/tanjo-pets-assets/glb/hero/';
 export const HERO_WALK_SPEED=1.38/(34/30);
@@ -115,9 +116,9 @@ export class HeroRuntime{
 export async function loadHeroRuntime(armed=false,provided?:AssetSession):Promise<HeroRuntime>{
  const session=provided??new AssetSession();let core:AssetLease|undefined,runtime:HeroRuntime|undefined;
  try{
-  const [gameplay,contract,slots]=await Promise.all([session.json<Gameplay>(HERO_ASSET_ROOT+'GameplayClips.json'),session.json<Attachment>(HERO_ASSET_ROOT+'AttachmentContract.json'),session.json<Slots>(HERO_ASSET_ROOT+'RuntimeSlots.json')]);
+  const [gameplay,contract,slots,model]=await settleAll([session.json<Gameplay>(HERO_ASSET_ROOT+'GameplayClips.json'),session.json<Attachment>(HERO_ASSET_ROOT+'AttachmentContract.json'),session.json<Slots>(HERO_ASSET_ROOT+'RuntimeSlots.json'),session.acquireGLTF(HERO_ASSET_ROOT+'TANJO-Summoner-V41.glb').then(lease=>{core=lease;return lease})] as const);
   if(contract.main!=='TANJO-Summoner-V41.glb'||contract.weapon!=='AstralCompass-Weapon.glb'||contract.alternate_mask!=='IvoryVeil-Mask.glb'||!contract.weapon_emitter.includes('StaffEmitter')||slots.joint_count!==70)throw new Error('Unexpected hero asset contract');
-  core=await session.acquireGLTF(HERO_ASSET_ROOT+contract.main);
+  core=model;
   const astral=await core.node(slots.slots['Mask/Astral'].node_index),staff=core.scene.getObjectByName(contract.weapon_attach_socket);if(!astral||!staff)throw new Error('Hero attachment absent');runtime=new HeroRuntime(core,session,!provided,gameplay,contract,slots,astral,staff);if(armed)await runtime.setStaff(true);return runtime
  }catch(error){if(runtime)runtime.dispose();else{core?.release();if(!provided)session.dispose()}throw error}
 }

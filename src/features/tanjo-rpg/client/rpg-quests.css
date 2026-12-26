@@ -1,0 +1,29 @@
+.rpg-quest-journal{display:grid;gap:12px}
+.rpg-quest-filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.tanjo-rpg-root .rpg-quest-filters button{display:flex;align-items:center;gap:6px;min-width:0;padding:7px 9px;border-radius:9px;font-size:12px;color:#ebdebe;background:#152337;border:1px solid #9e80595e}
+.tanjo-rpg-root .rpg-quest-filters button[aria-pressed=true]{background:#5f492c;border-color:#ebc985;color:#fff3d7}
+.rpg-quest-filters b{font-size:11px;line-height:16px;border-radius:9px;min-width:17px;padding:0 3px;background:#0b132779}
+.rpg-quest-status{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.rpg-quest-status span{display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border-radius:8px;font-size:11px;border:1px solid #738ba56e;color:#d8e6f1;background:#142338}
+.rpg-quest-status [data-quest-progress=completed]{color:#a9ebc3;border-color:#66b486;background:#1d3d39}
+.rpg-quest-status [data-quest-progress=incomplete]{color:#f5d5ac}
+.rpg-quest-status [data-quest-mode=tracked],.rpg-quest-status [data-quest-reward]{color:#ffe7b3;border-color:#c4a064;background:#493d2b}
+.rpg-quest-status [data-quest-mode=hidden]{color:#b7bfd0;border-color:#8391a2;background:#253147}
+.rpg-quest-visibility{margin-top:10px;display:flex;flex-wrap:wrap;gap:7px}
+.tanjo-rpg-root .rpg-quest-visibility button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:36px;font-size:12px;padding:6px 8px}
+.tanjo-rpg-root .rpg-quest-visibility button[aria-pressed=true]{border-color:#e2bc76;color:#ffe5ae}
+.rpg-quest-empty{padding:16px;color:#cbd7e3;border:1px dashed #a694714f;border-radius:10px}
+.rpg-starter-journal li small{margin-left:auto;font-size:10px;color:inherit;line-height:1.2;text-align:right}
+.rpg-starter-journal li b{margin-left:0}
+.rpg-map [data-pin=starter-rift][data-rift=locked],.tanjo-rpg-root .rpg-map-regions [data-rift=locked]{color:#b9c4d6;background:#263349;border-color:#7c8da4;box-shadow:none}
+.rpg-map [data-pin=starter-rift][data-rift=done],.tanjo-rpg-root .rpg-map-regions [data-rift=done]{color:#b5e4c9;background:#245041;border-color:#84b89c;box-shadow:none}
+@media(max-width:650px),(max-height:450px){.rpg-quest-filters{gap:4px}.tanjo-rpg-root .rpg-quest-filters button{font-size:11px;padding:6px;min-height:32px}.rpg-quest-status span{font-size:10px}.rpg-quest-visibility button{min-height:32px}}
+@media(max-height:450px) and (orientation:landscape){.tanjo-rpg-root .rpg-quest-hud{max-width:min(250px,36vw);padding:6px 8px;gap:6px}.rpg-quest-hud strong{font-size:11px}}
+ .rpg-map [data-quest-marker]{z-index:3}
+@media (pointer:coarse) and (max-height:500px) and (orientation:landscape){
+ .rpg-map-art{width:min(100%,calc(max(145px,100dvh - 125px)*1.777));justify-self:center}
+ .tanjo-rpg-root .rpg-map-pin{padding:6px;min-width:33px;min-height:33px;border-radius:50%}
+ .rpg-map-pin span{display:none}
+ .rpg-map-regions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rpg-map-regions button{font-size:11px;min-height:34px;padding:5px;white-space:normal;text-align:center}
+}

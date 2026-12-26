@@ -3,11 +3,12 @@ import {speciesById,levelOf} from '../shared/catalog.mjs';
 import {GameError} from './protocol.mjs';
 const fail=(code,status=409)=>{throw new GameError(code,status)};
 export function checkStarter(s){
- if(s.starter===undefined||s.starter===null)return;
+ if(s.starter==null&&s.intro==='home'&&!s.run&&!s.legacy.imported&&s.companions.length===1&&s.companions[0].name&&s.companions[0].xp===0&&s.companions[0].evolution===0&&s.summoner.xp===0&&/^[a-f0-9]{64}$/i.test(s.portalSeed??'')&&s.stats.summons===1&&s.stats.wins===0&&s.highestFloor===0)beginStarter(s,s.companions[0]);
+ if(s.starter==null)return;
  const q=s.starter;
  if(!q||!STARTER_STAGES.includes(q.stage)||!s.companions.some(p=>p.id===q.companionId&&p.name))fail('state_invalid',503);
 }
-export function beginStarter(s,p){if(s.companions.length===1&&!s.legacy.imported&&s.starter===undefined)s.starter={stage:'mentor',companionId:p.id}}
+export function beginStarter(s,p){if(s.companions.length===1&&!s.legacy.imported&&s.starter==null)s.starter={stage:'mentor',companionId:p.id}}
 export function meetMentor(s){if(s.intro!=='home'||s.run||s.starter?.stage!=='mentor')fail('not_ready');s.starter.stage='surface'}
 export function requireStarterRift(s){if(s.starter?.stage!=='surface')fail('locked')}
 export function requireGreatDungeon(s){if(!greatDungeonUnlocked(s))fail('starter_locked')}

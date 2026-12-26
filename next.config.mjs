@@ -111,6 +111,16 @@ const nextConfig = {
         ],
       },
       {
+        source: "/tanjo-pets-assets/glb/:path*",
+        has: [{ type: "query", key: "v", value: "[a-f0-9]{16}" }],
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
         source: "/api/client/download",
         headers: [
           {

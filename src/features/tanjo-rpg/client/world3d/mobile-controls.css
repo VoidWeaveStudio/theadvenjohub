@@ -1,0 +1,33 @@
+.rpg-mobile-move,.rpg-mobile-actions{position:absolute;z-index:4;pointer-events:none;user-select:none;-webkit-user-select:none}
+.rpg-mobile-move{left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));}
+.tanjo-rpg-root .rpg-touch-stick{position:relative;display:block;pointer-events:auto;width:clamp(100px,19dvh,132px);height:clamp(100px,19dvh,132px);min-width:0;min-height:0;max-width:none;border:1px solid #c6e3dba8;border-radius:50%;padding:0;background:radial-gradient(circle,#16293bc7,#10203495 60%,#1429386e);box-shadow:inset 0 0 14px #adc9c638,0 5px 18px #040a1960;touch-action:none;overflow:visible;transition:none}
+.rpg-touch-stick-ring{position:absolute;inset:15%;border:1px solid #a4d9d659;border-radius:50%;pointer-events:none;background:linear-gradient(transparent 49%,#cee6d31f 49% 51%,transparent 51%),linear-gradient(90deg,transparent 49%,#cee6d31f 49% 51%,transparent 51%)}
+.rpg-touch-stick-knob{position:absolute;left:50%;top:50%;width:44%;height:44%;border:1px solid #c8f4e9b3;border-radius:50%;background:radial-gradient(circle at 36% 28%,#a5c5c9eb,#3e6879eb 52%,#243a57f5);box-shadow:0 4px 12px #081727bd,inset 0 1px 3px #ecfff9ae;transform:translate(-50%,-50%);pointer-events:none}
+.rpg-touch-stick[data-active=true]{border-color:#e9d19fcc;}
+.rpg-mobile-actions{right:max(15px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,52px);grid-template-rows:repeat(2,52px);gap:7px;align-items:center;justify-items:center}
+.tanjo-rpg-root .rpg-mobile-actions button{pointer-events:auto;display:flex;align-items:center;justify-content:center;width:52px;height:52px;min-width:52px;min-height:52px;padding:0;border-radius:50%;border:1px solid #cfd6b798;background:radial-gradient(circle at 35% 25%,#426679da,#17283cda);color:#f5e1bc;box-shadow:0 5px 14px #06101a72,inset 0 1px 0 #e0edc842;touch-action:manipulation}
+.tanjo-rpg-root .rpg-mobile-actions button[data-touch-jump]{grid-column:2;grid-row:2}
+.tanjo-rpg-root .rpg-mobile-actions button[data-touch-interact]{grid-column:1;grid-row:2}
+.tanjo-rpg-root .rpg-mobile-actions button[data-touch-run]{grid-column:2;grid-row:1;flex-direction:column;gap:1px}
+.rpg-touch-run>span{font-size:10px;line-height:1.05;max-width:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tanjo-rpg-root .rpg-mobile-orientation{position:absolute;inset:0;z-index:60;display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:radial-gradient(ellipse at 47% 28%,#38566b,#121e31 57%,#090e19);text-align:center;overflow:auto}
+.rpg-mobile-orientation-card{width:min(330px,100%);display:grid;gap:14px;justify-items:center}
+.rpg-mobile-orientation-card>p{color:#c9d5e4;line-height:1.5}
+.rpg-rotate-icon{display:grid;place-items:center;color:var(--gold);border-radius:18px;transform:rotate(90deg);width:84px;height:84px;border:1px solid #ead4a268;background:#263d5063;box-shadow:0 0 30px #a0c4bd28}
+.tanjo-rpg-root .rpg-mobile-orientation-card button{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+@media(pointer:coarse){
+ .tanjo-rpg-root .rpg-movement-toggle{display:none!important}
+ .tanjo-rpg-root [data-tanjo-world]{overscroll-behavior:none}
+ .tanjo-rpg-root button[data-interaction-hint]:not([data-ritual-pointer=true]){pointer-events:auto}
+}
+@media(pointer:coarse) and (orientation:landscape){
+ .tanjo-rpg-root .rpg-side-nav{flex-flow:row wrap;justify-content:flex-end;align-content:flex-start;max-width:min(58vw,350px);gap:4px;top:max(7px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right))}
+ .tanjo-rpg-root .rpg-side-nav button{width:44px;height:44px;min-width:44px;min-height:44px}
+ .tanjo-rpg-root .rpg-starter-hud{max-width:min(38vw,300px)}
+}
+@media(pointer:coarse) and (max-height:360px){
+ .rpg-mobile-move{bottom:max(8px,env(safe-area-inset-bottom))}
+ .rpg-mobile-actions{bottom:max(8px,env(safe-area-inset-bottom));grid-template-columns:repeat(2,46px);grid-template-rows:repeat(2,46px);gap:5px}
+ .tanjo-rpg-root .rpg-mobile-actions button{width:46px;height:46px;min-width:46px;min-height:46px}
+ .tanjo-rpg-root .rpg-touch-stick{width:94px;height:94px}
+}

@@ -4,6 +4,9 @@ import { elementColor, essenceColor, type Props } from './shapes';
 import {ritualCanToggle} from '../ritual-selection';
 import {starterLabel} from '../starter-i18n.mjs';
 import { World } from './world';
+import {initialAssetStage,type AssetStage} from './scene-assets';
+import './scene-loading.css';
+import {MobileControls,MobileLandscapePrompt} from './MobileControls';
 
 import { rpgText } from '../rpg-i18n.mjs';
 const cameraHints=rpgText as Record<string,Record<string,string>>;
@@ -17,21 +20,26 @@ function SceneFallback({scene,cue,party=[],enemies=[],companions=[],phase,active
 }
 export function TanjoRpgScene(props:Props){
   const root=useRef<HTMLDivElement>(null),engine=useRef<World|null>(null),fresh=useRef(props);
-  const [fallback,setFallback]=useState(false),[touch,setTouch]=useState(false),[generation,setGeneration]=useState(0);
+  const [fallback,setFallback]=useState(false),[touch,setTouch]=useState(false),[generation,setGeneration]=useState(0),[assetStage,setAssetStage]=useState<AssetStage>(initialAssetStage);
   useEffect(()=>{fresh.current=props;engine.current?.update(props)},[props]);
   useEffect(()=>{const host=root.current;if(!host)return;let world:World|null=null,active=true,canvas:HTMLCanvasElement|null=null;
     const touchMedia=matchMedia('(pointer:coarse)'),motion=matchMedia('(prefers-reduced-motion:reduce)');
     const touchChange=()=>setTouch(touchMedia.matches),motionChange=()=>{world?.update(fresh.current)};
     touchChange();touchMedia.addEventListener('change',touchChange);motion.addEventListener('change',motionChange);
-    const lost=(e:Event)=>{e.preventDefault();if(active){world?.suspendLook();setFallback(true)}},restore=()=>{if(active)setGeneration(v=>v+1)};
-    try{world=new World(host,fresh.current);engine.current=world;canvas=world.renderer.domElement;canvas.addEventListener('webglcontextlost',lost);canvas.addEventListener('webglcontextrestored',restore);setFallback(false)}catch{setFallback(true)}
+    const publish=(stage:AssetStage)=>{if(!active)return;setAssetStage(stage);fresh.current.onAssetStageChange?.(stage)};
+    const illustrationStage:AssetStage={status:'ready',loaded:0,total:0};
+    const lost=(e:Event)=>{e.preventDefault();if(active){world?.suspendLook();setFallback(true);publish(illustrationStage)}},restore=()=>{if(active)setGeneration(v=>v+1)};
+    try{world=new World(host,fresh.current,publish);engine.current=world;canvas=world.renderer.domElement;canvas.addEventListener('webglcontextlost',lost);canvas.addEventListener('webglcontextrestored',restore);setFallback(false)}catch{setFallback(true);publish(illustrationStage)}
     return ()=>{active=false;canvas?.removeEventListener('webglcontextlost',lost);canvas?.removeEventListener('webglcontextrestored',restore);world?.dispose();engine.current=null;touchMedia.removeEventListener('change',touchChange);motion.removeEventListener('change',motionChange)}
   },[generation]);
   useEffect(()=>{if(fallback&&props.cursorMode==='look')props.onCursorModeChange?.('ui')},[fallback,props.cursorMode,props.onCursorModeChange]);
-  const mobile=touch&&(props.scene==='home'||props.scene==='overworld')&&!fallback&&!props.cameraPaused;
+  const mobile=touch&&(props.scene==='home'||props.scene==='overworld')&&!fallback;
+  const labels=cameraHints[props.locale??'en']??cameraHints.en;
   return <div ref={root} tabIndex={0} role="group" data-tanjo-world={props.scene} data-renderer={fallback?'illustration':'webgl'} aria-label={cameraHints[props.locale??'en']?.cameraHint??cameraHints.en.cameraHint} style={{position:'relative',width:'100%',height:'100%',minHeight:0,overflow:'hidden',outlineOffset:-3,backgroundColor:'#323450',isolation:'isolate'}}>
     {fallback&&<SceneFallback {...props}/>}
-    {mobile&&<div style={{position:'absolute',bottom:'calc(max(10px,env(safe-area-inset-bottom)) + 79px)',left:'max(8px,env(safe-area-inset-left))',display:'grid',gridTemplateColumns:'repeat(3,37px)',gridTemplateRows:'repeat(2,37px)',gap:2,zIndex:1}}>{[['ArrowUp','↑',2,1],['ArrowLeft','←',1,2],['ArrowDown','↓',2,2],['ArrowRight','→',3,2]].map(([key,label,col,row])=><button key={key} type="button" aria-label={String(label)} onPointerDown={e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);engine.current?.movement(String(key),true)}} onPointerUp={()=>engine.current?.movement(String(key),false)} onLostPointerCapture={()=>engine.current?.movement(String(key),false)} onPointerCancel={()=>engine.current?.movement(String(key),false)} style={{gridColumn:col,gridRow:row,border:'1px solid #dfcfb280',background:'#282139ae',color:'#fff0d4',padding:0,borderRadius:8,touchAction:'none',font:'bold 16px system-ui'}}>{label}</button>)}</div>}
+    {!fallback&&assetStage.status!=='ready'&&<div className="rpg-scene-loader" role={assetStage.status==='error'?'alert':'status'} aria-live="polite" data-scene-loader={assetStage.status}><div className="rpg-scene-loader-card"><div className="rpg-scene-loader-seal" aria-hidden="true"><i/><b/></div><strong>The Last Summoners</strong><span>{assetStage.status==='error'?labels.errorGeneric:labels.loading}</span>{assetStage.status==='error'?<button type="button" className="rpg-secondary" data-asset-retry onClick={()=>engine.current?.retryAssets()}>{labels.retry}</button>:<><progress max={Math.max(1,assetStage.total)} value={assetStage.loaded} aria-label={labels.loading}/>{assetStage.total>0&&<small>{assetStage.loaded} / {assetStage.total}</small>}</>}</div></div>}
+    <MobileLandscapePrompt host={root} locale={props.locale} touch={touch}/>
+    {mobile&&<MobileControls engine={engine} locale={props.locale} disabled={props.cameraPaused||assetStage.status!=='ready'}/>}
     {fallback&&props.scene==='overworld'&&!props.cameraPaused&&<button data-interaction="townhall" type="button" className="rpg-secondary" style={{position:'absolute',left:'50%',bottom:100,transform:'translateX(-50%)',zIndex:2}} onClick={()=>props.onInteract?.('townhall')}>{starterLabel(props.locale??'en','mentorName')}</button>}
     {fallback&&props.scene==='ritual'&&!props.cue&&<div style={{position:'absolute',inset:'69% 8% auto',display:'flex',justifyContent:'center',gap:4,flexWrap:'wrap'}}>{Object.entries({...elementColor,...essenceColor}).map(([id,col])=><button type="button" title={id} aria-label={id} aria-pressed={props.selected?.includes(id)??false} disabled={!ritualCanToggle(props.selected??[],id,props.ritualLocked)} key={id} onClick={()=>props.onInteract?.(id)} style={{width:22,height:22,border:props.selected?.includes(id)?'3px solid white':'1px solid #364',borderRadius:'50%',background:'#'+col.toString(16).padStart(6,'0')}}/>)}</div>}
   </div>;

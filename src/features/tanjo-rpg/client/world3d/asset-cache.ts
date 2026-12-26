@@ -10,6 +10,16 @@ type Entry={url:string;refs:number;used:number;retain:boolean;promise:Promise<GL
 export type AssetLease={scene:T.Group;animations:T.AnimationClip[];node:(index:number)=>Promise<T.Object3D>;release:()=>void};
 type Config={maxEntries?:number;maxTextureMiB?:number;load?:(url:string)=>Promise<GLTF>};
 
+async function fetchAsset<T>(url:string,read:(response:Response)=>Promise<T>):Promise<T>{
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),90000);
+ try{const r=await fetch(versionedAssetUrl(url),{signal:controller.signal});if(!r.ok)throw new Error('Asset HTTP '+r.status);return await read(r)}finally{clearTimeout(timer)}
+}
+async function parseAsset(loader:GLTFLoader,url:string):Promise<GLTF>{
+ const bytes=await fetchAsset(url,r=>r.arrayBuffer());let expired=false,timer:ReturnType<typeof setTimeout>|undefined;
+ const parsed=loader.parseAsync(bytes,url.slice(0,url.lastIndexOf('/')+1)).then(gltf=>{if(!expired)return gltf;const r=collect(gltf.scenes.length?gltf.scenes:[gltf.scene],gltf.animations);for(const o of r.instances)o.dispose();for(const o of r.skeletons)o.dispose();for(const o of r.geometries)o.dispose();for(const o of r.materials)o.dispose();for(const o of r.textures)o.dispose();for(const o of r.bitmaps)o.close();throw new Error('Asset decode expired')});
+ try{return await Promise.race([parsed,new Promise<never>((_,reject)=>{timer=setTimeout(()=>{expired=true;reject(new Error('Asset decode timed out'))},90000)})])}finally{if(timer!==undefined)clearTimeout(timer)}
+}
+
 function meshLike(o:T.Object3D):o is T.Mesh{const m=o as T.Mesh;return !!m.geometry&&!!m.material}
 function collect(roots:T.Object3D[],clips:T.AnimationClip[]=[]):ResourceSet{
  const geometries=new Set<T.BufferGeometry>(),materials=new Set<T.Material>(),textures=new Set<T.Texture>(),skeletons=new Set<T.Skeleton>(),instances=new Set<T.InstancedMesh>(),bitmaps=new Set<ImageBitmap>(),imageSources=new Set<unknown>(),buffers=new Set<ArrayBufferLike>();let bytes=0;
@@ -39,11 +49,11 @@ export class AssetSession{
  private decoderClosed=false;
  constructor(options:Config={}){
   this.maxEntries=Math.max(1,options.maxEntries??18);this.maxBytes=Math.max(32,options.maxTextureMiB??640)*1024**2;
-  if(options.load)this.load=options.load;else{const loader=new GLTFLoader(),draco=new DRACOLoader();draco.setDecoderPath('/tanjo-pets-assets/glb/draco/');draco.setWorkerLimit(2);loader.setDRACOLoader(draco);this.draco=draco;this.load=url=>loader.loadAsync(versionedAssetUrl(url))}
+  if(options.load)this.load=options.load;else{const loader=new GLTFLoader(),draco=new DRACOLoader();draco.setDecoderPath('/tanjo-pets-assets/glb/draco/');draco.setWorkerLimit(2);loader.setDRACOLoader(draco);this.draco=draco;this.load=url=>parseAsset(loader,url)}
  }
  stats(){let bytes=0,leases=0;for(const e of this.entries.values()){bytes+=e.resources?.bytes??0;leases+=e.refs}return {entries:this.entries.size,pending:this.pending,leases,hits:this.hits,misses:this.misses,loads:this.loads,evictions:this.evictions,estimatedMiB:Math.round(bytes/1024**2),closed:this.closed}}
  private assertOpen(){if(this.closed)throw new Error('Asset session closed')}
- json<TData>(url:string):Promise<TData>{this.assertOpen();let p=this.documents.get(url);if(!p){p=fetch(versionedAssetUrl(url)).then(r=>{if(!r.ok)throw new Error('Asset manifest '+r.status);return r.json()}).catch(error=>{if(this.documents.get(url)===p)this.documents.delete(url);throw error});this.documents.set(url,p)}return p as Promise<TData>}
+ json<TData>(url:string):Promise<TData>{this.assertOpen();let p=this.documents.get(url);if(!p){p=fetchAsset(url,r=>r.json()).catch(error=>{if(this.documents.get(url)===p)this.documents.delete(url);throw error});this.documents.set(url,p)}return p as Promise<TData>}
  private own(r:ResourceSet){for(const set of [r.geometries,r.materials,r.textures,r.skeletons,r.instances,r.bitmaps])for(const object of set)this.owners.set(object,(this.owners.get(object)??0)+1)}
  private disown(r:ResourceSet){const groups:[Iterable<object>,(o:any)=>void][]=[[r.instances,o=>o.dispose()],[r.skeletons,o=>o.dispose()],[r.geometries,o=>o.dispose()],[r.materials,o=>o.dispose()],[r.textures,o=>o.dispose()],[r.bitmaps,o=>o.close()]];for(const [set,dispose] of groups)for(const o of set){const refs=this.owners.get(o)??0;if(refs>1)this.owners.set(o,refs-1);else if(refs===1){this.owners.delete(o);dispose(o)}}}
  private evict(e:Entry){if(e.refs||!e.source||this.entries.get(e.url)!==e)return;this.entries.delete(e.url);this.evictions++;if(e.resources)this.disown(e.resources);for(const scene of e.source.scenes)scene.removeFromParent();e.source=undefined;e.resources=undefined}

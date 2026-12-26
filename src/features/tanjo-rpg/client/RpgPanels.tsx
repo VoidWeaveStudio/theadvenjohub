@@ -1,11 +1,12 @@
 'use client';
 import {useState} from 'react';
-import {ELEMENTS,TIERS,SPECIES,GATES,FLOORS,QUESTS,xpThresholds,speciesById} from '../shared/catalog.mjs';
+import {ELEMENTS,TIERS,SPECIES,GATES,FLOORS,xpThresholds,speciesById} from '../shared/catalog.mjs';
 import {bossName} from '../shared/content-names.mjs';
 import {petName} from '../../tanjo-pets/client/i18n.js';
 import {evolutionImage} from '../../tanjo-pets/client/evolution-assets.js';
 import {skillName} from '../shared/content-names.mjs';
-import {StarterJournal,type StarterData} from './StarterQuests';
+import {StarterJournal,QuestStatus,QuestVisibilityControls,type StarterData,type QuestVisibility,type QuestEntry} from './StarterQuests';
+import {questEntries,filterQuests} from '../shared/quest-journal.mjs';
 
 type Action={type:string;[key:string]:unknown};
 type Companion={id:string;petId:number;name:string|null;nameMode?:string;level:number;xp:number;evolution:number;power:number;element:string;role:string;rarity:string;creditEarned:boolean};
@@ -13,7 +14,7 @@ type Mail={id:string;kind:string;read:boolean;createdAt:number;claimed:boolean;p
 type Portal={id:string;status:string;power:number;end:number;next:number;cycle:number;element:string;difficulty:number};
 type Listing={id:string;item:string;qty:number;price:number;mine:boolean;createdAt:number};
 type Data={
- starter:StarterData|null;greatDungeonUnlocked?:boolean;intro:string;companions:Companion[];team:string[];teamPower:number;inventory:{shards:number;xpCores:number;cores:Record<string,number[]>};
+ starter:StarterData|null;questVisibility?:Record<string,QuestVisibility>;greatDungeonUnlocked?:boolean;intro:string;companions:Companion[];team:string[];teamPower:number;inventory:{shards:number;xpCores:number;cores:Record<string,number[]>};
  freeSummons:number;run:unknown;highestFloor:number;portals:Portal[];calendar:{next:number;ready:boolean};
  daily:{clears:number;portals:number;care:string[];claimed:string[]};storyClaimed:string[];
  mail:Mail[];market:Listing[];stats:Record<string,number>;summoner:{level:number;xp:number;power:number};achievements:string[];
@@ -43,7 +44,7 @@ const itemTypes=['xp_core',...ELEMENTS.flatMap(e=>TIERS.map((_,i)=>'core:'+e+':'
 function timer(ms:number){const s=Math.max(0,Math.ceil(ms/1000)),m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 
 export function RpgPanels({panel,data,locale,tr,busy,dispatch,now,startMode,setStartMode,selectedComp,setSelectedComp,onNewRitual,refresh,onNavigate}:Props){
- const [item,setItem]=useState('xp_core'),[qty,setQty]=useState('1'),[price,setPrice]=useState('32'),[xpQty,setXpQty]=useState('1'),[dismantleQty,setDismantleQty]=useState('1'),[encyclopedia,setEncyclopedia]=useState(false),[selectedMailId,setSelectedMailId]=useState('');
+ const [item,setItem]=useState('xp_core'),[qty,setQty]=useState('1'),[price,setPrice]=useState('32'),[xpQty,setXpQty]=useState('1'),[dismantleQty,setDismantleQty]=useState('1'),[encyclopedia,setEncyclopedia]=useState(false),[selectedMailId,setSelectedMailId]=useState(''),[questFilter,setQuestFilter]=useState<'all'|'tracked'|'completed'|'incomplete'|'hidden'>('all');
  const add=(i:number)=>(extras[locale]??extras.en)[i];
  const inv=data.inventory;
  const target=data.companions.find(c=>c.id===selectedComp)??data.companions.find(c=>c.id===data.team[0])??data.companions[0];
@@ -108,10 +109,15 @@ export function RpgPanels({panel,data,locale,tr,busy,dispatch,now,startMode,setS
    </article>;
   }))}</div></>;
  }
- if(panel==='quests')return <><StarterJournal starter={data.starter} tr={tr} level={data.companions.find(c=>c.id===data.starter?.companionId)?.level} onNavigate={onNavigate}/><div className="rpg-grid">{QUESTS.map(q=>{
-  const progress=q.id==='dailyClear'?data.daily.clears:q.id==='dailyPortal'?data.daily.portals:q.id==='dailyCare'?data.daily.care.length:data.highestFloor,claimed=(q.kind==='daily'?data.daily.claimed:data.storyClaimed).includes(q.id);
-  return <article className="rpg-card" key={q.id} data-state={claimed?"done":progress>=q.target?"ready":"locked"}><h3>{tr('quest_'+q.id)}</h3><p>{Math.min(progress,q.target)} / {q.target}</p><progress max={q.target} value={Math.min(progress,q.target)}/><p>{rewardLine(q.xp,q.shards)} · {tr('core')} ×1</p>{button(tr(claimed?'claimed':'claim'),{type:'quest',id:q.id},claimed||progress<q.target)}</article>;
- })}</div></>;
+ if(panel==='quests'){
+  const entries=questEntries(data) as QuestEntry[],shown=filterQuests(entries,questFilter) as QuestEntry[],visibility=(id:string,value:QuestVisibility)=>{void dispatch({type:'questVisibility',id,visibility:value})};
+  const filters=['all','tracked','completed','incomplete','hidden'] as const;
+  return <div className="rpg-quest-journal"><nav className="rpg-quest-filters" aria-label={tr('openJournal')}>{filters.map(f=><button type="button" key={f} data-quest-filter={f} aria-pressed={questFilter===f} onClick={()=>setQuestFilter(f)}>{tr('quest'+f[0].toUpperCase()+f.slice(1))} <b>{filterQuests(entries,f).length}</b></button>)}</nav>
+  {!shown.length&&<p className="rpg-quest-empty" data-quest-empty>{tr('questEmpty')}</p>}
+  {shown.find(q=>q.kind==='starter')&&<StarterJournal starter={data.starter} entry={shown.find(q=>q.kind==='starter')!} tr={tr} level={data.companions.find(c=>c.id===data.starter?.companionId)?.level} busy={blocked} onVisibility={visibility} onNavigate={onNavigate}/>}
+  <div className="rpg-grid">{shown.filter(q=>q.kind!=='starter').map(q=><article className="rpg-card" data-quest-id={q.id} key={q.id} data-state={q.claimed?'done':q.complete?'ready':'locked'}><h3>{tr(q.title)}</h3><QuestStatus entry={q} tr={tr}/><p>{q.progress} / {q.target}</p><progress max={q.target} value={q.progress}/><p>{rewardLine(q.xp??0,q.shards??0)} · {tr('core')} ×1</p>{button(tr(q.claimed?'claimed':'claim'),{type:'quest',id:q.id},q.claimed||!q.complete)}<QuestVisibilityControls entry={q} tr={tr} busy={blocked} onVisibility={visibility}/></article>)}</div>
+  </div>;
+ }
  if(panel==='mail'){
   const chosen=data.mail.find(m=>m.id===selectedMailId),hasRewards=(m:Mail)=>Number(m.payload.shards??0)>0||Number(m.payload.core?.qty??0)>0;
   const stamp=(m:Mail)=>Number.isFinite(m.createdAt)?new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(m.createdAt):'';

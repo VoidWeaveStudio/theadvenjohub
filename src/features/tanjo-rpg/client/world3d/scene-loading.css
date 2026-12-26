@@ -1,0 +1,15 @@
+.tanjo-rpg-root .rpg-scene-loader{position:absolute;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#24465a 0%,#15273d 31%,#0d1527 68%,#090e19 100%);padding:max(10px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));text-align:center;pointer-events:auto}
+.rpg-scene-loader-card{display:grid;justify-items:center;gap:12px;width:min(310px,80%);color:#e9dfc6;transform:translateY(-7%)}
+.rpg-scene-loader-card>strong{font:700 clamp(17px,3.8vw,24px)/1.2 Georgia,serif;letter-spacing:.025em;color:#fbe5b1;text-shadow:0 0 20px #d3ad6470}
+.rpg-scene-loader-card>span{font-size:14px;color:#d7e5e5}
+.rpg-scene-loader-card>progress{height:5px;width:100%}
+.rpg-scene-loader-card>small{font-variant-numeric:tabular-nums}
+.rpg-scene-loader-seal{position:relative;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;border:1px solid #c5a86d99;box-shadow:0 0 30px #6fbbb422,inset 0 0 16px #9ccfce24}
+.rpg-scene-loader-seal::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px dashed #bdc8b88c;animation:rpg-seal-spin 7s linear infinite}
+.rpg-scene-loader-seal>i,.rpg-scene-loader-seal>b{position:absolute;border:1px solid #a9e1d6;box-shadow:0 0 14px #93e6cc70;transform:rotate(45deg);width:27px;height:27px}
+.rpg-scene-loader-seal>b{width:12px;height:12px;background:#c2ead3;border:0;box-shadow:0 0 18px #a7ffcd;animation:rpg-seal-pulse 2s ease-in-out infinite}
+.rpg-scene-loader[data-scene-loader=error] .rpg-scene-loader-seal::before,.rpg-scene-loader[data-scene-loader=error] .rpg-scene-loader-seal>b{animation:none}
+@keyframes rpg-seal-spin{to{transform:rotate(360deg)}}
+@keyframes rpg-seal-pulse{50%{opacity:.48;transform:rotate(45deg) scale(.8)}}
+@media(max-height:440px){.rpg-scene-loader-card{gap:6px;transform:translateY(-17%)}.rpg-scene-loader-seal{width:45px;height:45px}}
+@media(prefers-reduced-motion:reduce){.rpg-scene-loader-seal::before,.rpg-scene-loader-seal>b{animation:none}}

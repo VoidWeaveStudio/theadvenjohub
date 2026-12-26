@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {AssetSession,type AssetLease} from './asset-cache';
 import {partitionLocationZones,splitInstanceRecords} from './spatial-zones';
+import {settleAll} from './scene-assets';
 type Vec=number[];
 type Quality='low'|'medium'|'high';
 type Obj=Record<string,any>;
@@ -41,12 +42,12 @@ function steps(from:T.Vector3,dx:number,dz:number,check:(p:T.Vector3,x:number,z:
 function materialMap(m:T.Material|T.Material[]){return (Array.isArray(m)?m[0]:m) as T.MeshBasicMaterial}
 async function temple(a:Assets,group:T.Group,low:boolean):Promise<LocationRuntime>{
  const base=path+'temple/',m=await a.json<Obj>(base+'temple-runtime.Compact.json'),file=(key:string)=>base+m.assets[key].file;
- let main:AssetLease;try{main=await a.glb(file(low?m.preferredStatic.mobile:m.preferredStatic.desktop))}catch{main=await a.glb(file(low?m.preferredStatic.portableFallbackMobile:m.preferredStatic.portableFallbackDesktop))}
+ const mainLoad=()=>a.glb(file(low?m.preferredStatic.mobile:m.preferredStatic.desktop)).catch(()=>a.glb(file(low?m.preferredStatic.portableFallbackMobile:m.preferredStatic.portableFallbackDesktop)));
+ const [main,props,active,ambient]=await settleAll([mainLoad(),a.glb(file('props')),a.glb(file('active')),a.glb(file('ambient'))] as const);
  group.add(main.scene);baked(main.scene);partitionLocationZones(main.scene,'temple');
- const props=await a.glb(file('props'));
  for(const def of m.instancedProps){const mesh=firstMesh(await meshAt(props,def.prototypeNodeIndex));for(const records of Object.values(def.zones) as Obj[][]){const inst=new T.InstancedMesh(mesh.geometry,mesh.material,records.length);records.forEach((r,i)=>inst.setMatrixAt(i,basis(r.matrixColumnMajor)));inst.instanceMatrix.needsUpdate=true;inst.computeBoundingBox();inst.computeBoundingSphere();group.add(inst)}}
- const active=await a.glb(file('active'));group.add(active.scene);baked(active.scene);
- const ambient=await a.glb(file('ambient'));group.add(ambient.scene);transparent(ambient.scene);if(low){const dust=await meshAt(ambient,m.ambientFx.dustNodeIndex);dust.visible=false}
+ group.add(active.scene);baked(active.scene);
+ group.add(ambient.scene);transparent(ambient.scene);if(low){const dust=await meshAt(ambient,m.ambientFx.dustNodeIndex);dust.visible=false}
  const activeNodes=new Map<string,T.Object3D>(),flows=new Map<string,{line:T.Line;dot:T.Mesh;start:T.Vector3;end:T.Vector3}>();
  const markers:LocationMarker[]=[],map=new Map<string,Obj>(),runtimeTints=new Map<string,{mat:T.MeshBasicMaterial|T.MeshStandardMaterial;color:T.Color}[]>();
  const addFlow=(id:string,start:T.Vector3,end:T.Vector3,color:number)=>{const mid=start.clone().lerp(end,.5).add(new T.Vector3(0,.9,0)),curve=new T.QuadraticBezierCurve3(start,mid,end),line=new T.Line(new T.BufferGeometry().setFromPoints(curve.getPoints(low?14:28)),new T.LineBasicMaterial({color,transparent:true,opacity:.70,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}));line.visible=false;const dot=new T.Mesh(new T.SphereGeometry(.072,8,6),new T.MeshBasicMaterial({color,transparent:true,opacity:.9,toneMapped:false}));dot.visible=false;group.add(line,dot);flows.set(id,{line,dot,start,end})};
@@ -95,11 +96,11 @@ function homeRouter(nav:T.Mesh[],treads:T.Vector3[],bottom:T.Vector3,top:T.Vecto
 }
 
 async function home(a:Assets,group:T.Group,low:boolean):Promise<LocationRuntime>{
- const base=path+'home/',m=await a.json<Obj>(base+'Interactions-YUp.json'),navigation=await a.json<Obj>(base+'Navigation-YUp.Compact.json'),im=await a.json<Obj>(base+'Instance-Manifest.Compact.json');
- const main=await a.glb(base+(low?'SummonerHome-Mobile.glb':'SummonerHome-HD.glb'));group.add(main.scene);baked(main.scene);partitionLocationZones(main.scene,'home');
+ const base=path+'home/';
+ const [m,navigation,im,main,templates,optional,collision]=await settleAll([a.json<Obj>(base+'Interactions-YUp.json'),a.json<Obj>(base+'Navigation-YUp.Compact.json'),a.json<Obj>(base+'Instance-Manifest.Compact.json'),a.glb(base+(low?'SummonerHome-Mobile.glb':'SummonerHome-HD.glb')),a.glb(base+'SummonerHome-InstanceTemplates.glb'),a.glb(base+'SummonerHome-OptionalFX.glb'),a.glb(base+'SummonerHome-Collision.glb')] as const);group.add(main.scene);baked(main.scene);partitionLocationZones(main.scene,'home');
  const original=lookup(main.scene,'BATCH_PropInstances');if(!original)throw new Error('Missing merged props');
  const atlas=materialMap(firstMesh(original).material).map;if(!atlas)throw new Error('Missing baked atlas');
- const templates=await a.glb(base+'SummonerHome-InstanceTemplates.glb');const instances:T.InstancedMesh[]=[];
+ const instances:T.InstancedMesh[]=[];
  const mat=new T.MeshBasicMaterial({map:atlas,toneMapped:false,fog:false});mat.onBeforeCompile=s=>{s.vertexShader='attribute vec2 instanceUvOffset; attribute vec2 instanceUvScale;\n'+s.vertexShader;s.vertexShader=s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n#ifdef USE_MAP\nvMapUv=vMapUv*instanceUvScale+instanceUvOffset;\n#endif')};mat.customProgramCacheKey=()=> 'tanjo-home-atlas-v1';
  for(const def of im.groups as Obj[]){const node=lookup(templates.scene,def.instance_group);if(!node)continue;const allRecords=def.instances.filter((i:Obj)=>Array.isArray(i.gltf_uv_offset));if(!allRecords.length)continue;const proto=firstMesh(node);
   for(const records of splitInstanceRecords<Obj>(allRecords,r=>r.gltf_world_matrix_column_major)){const geometry=proto.geometry.clone(),offset=new Float32Array(records.length*2),scale=new Float32Array(records.length*2);
@@ -107,8 +108,8 @@ async function home(a:Assets,group:T.Group,low:boolean):Promise<LocationRuntime>
    const inst=new T.InstancedMesh(geometry,mat,records.length);records.forEach((i:Obj,n:number)=>inst.setMatrixAt(n,basis(i.gltf_world_matrix_column_major)));inst.instanceMatrix.needsUpdate=true;inst.computeBoundingBox();inst.computeBoundingSphere();instances.push(inst);group.add(inst);
   }
  }if(instances.reduce((s,i)=>s+i.count,0)!==im.stats.actual_per_instance_atlas_rects)throw new Error('Incomplete instance atlas');original.visible=false;
- const optional=await a.glb(base+'SummonerHome-OptionalFX.glb');group.add(optional.scene);baked(optional.scene);for(const node of optional.scene.children)node.visible=false;const log=lookup(optional.scene,'FIRE_NEW_LOG_VISUAL');
- const collision=await a.glb(base+'SummonerHome-Collision.glb');collision.scene.updateMatrixWorld(true);const nav:T.Mesh[]=[],solid:T.Box3[]=[],bounds=new T.Box3().setFromObject(main.scene);
+ group.add(optional.scene);baked(optional.scene);for(const node of optional.scene.children)node.visible=false;const log=lookup(optional.scene,'FIRE_NEW_LOG_VISUAL');
+ collision.scene.updateMatrixWorld(true);const nav:T.Mesh[]=[],solid:T.Box3[]=[],bounds=new T.Box3().setFromObject(main.scene);
  collision.scene.traverse(o=>{if(!isMesh(o))return;const kind=o.userData.kind;if(kind==='navigation_proxy'){for(const mat of Array.isArray(o.material)?o.material:[o.material])mat.side=T.DoubleSide;nav.push(o)}else if(kind==='collision_proxy'||kind==='upper_rail'||kind==='upper_floor'){if(!/COLfloor/.test(o.name.replace(/[^A-Za-z]/g,'')))solid.push(new T.Box3().setFromObject(o))}});
  const allMarkers=new Map<string,Obj>((m.markers as Obj[]).map(k=>[k.name,k])),controls=new Map<string,Obj>((m.controls as Obj[]).map(c=>[c.anchor,c]));
  const anchor=(id:string)=>allMarkers.has(id)?V(allMarkers.get(id)!.position_gltf):undefined;

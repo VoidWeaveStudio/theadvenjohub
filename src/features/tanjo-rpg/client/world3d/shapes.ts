@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type {AssetStage} from './scene-assets';
 
 export const ink={ivory:0xffe7b7,stone:0x514d70,gold:0xe4b76d,aqua:0x8bffe2,blue:0x364878,ruby:0xec6b68};
 export const elementColor:Record<string,number>={fire:0xff825c,water:0x67ceff,earth:0xa1dc8b,air:0xbadcfa,light:0xffe8a4,shadow:0xab88f9,lightning:0xffcb64,arcane:0xdf8ff8};
@@ -14,7 +15,7 @@ export type Companion={id:string,petId:number,name?:string|null,element?:string,
 export type Unit={id:string,name:string,petId?:number,role:string,element:string,hp:number,maxHp:number};
 export type Cue={id:string,scene:string,candidate?:number,effect?:'summon'|'dissolve'|'leave'|'refuse'|'burn'|'none'};
 export type SceneName='overworld'|'temple'|'home'|'dungeon'|'battle'|'aftermath'|'island'|'below'|'breach'|'summoners'|'ritual';
-export type Props={scene:SceneName,cue?:Cue,companions?:Companion[],party?:Unit[],enemies?:Unit[],event?:{seq:number,actor:string,target?:string,kind:string,damage?:number,heal?:number,skill?:string,actionDuration?:number,eventElapsed?:number}|null,phase?:'travel'|'combat'|'won'|'lost'|'retreat'|'breach',wave?:number,theme?:string,onInteract?:(id:string)=>void,reducedMotion?:boolean,selected?:string[],ritualLocked?:boolean,locale?:string,graphics?:'low'|'medium'|'high',shadows?:boolean,fpsLimit?:30|45|60,cameraPaused?:boolean,cueProgress?:number,target?:string|null,onTarget?:(id:string)=>void,onHomeActivity?:(station:string)=>void,cursorMode?:'look'|'ui',onCursorModeChange?:(mode:'look'|'ui')=>void,activeUnit?:string|null};
+export type Props={scene:SceneName,cue?:Cue,companions?:Companion[],party?:Unit[],enemies?:Unit[],event?:{seq:number,actor:string,target?:string,kind:string,damage?:number,heal?:number,skill?:string,actionDuration?:number,eventElapsed?:number}|null,phase?:'travel'|'combat'|'won'|'lost'|'retreat'|'breach',wave?:number,theme?:string,onInteract?:(id:string)=>void,reducedMotion?:boolean,selected?:string[],ritualLocked?:boolean,locale?:string,graphics?:'low'|'medium'|'high',shadows?:boolean,fpsLimit?:30|45|60|90|120|144,onAssetStageChange?:(stage:AssetStage)=>void,cameraPaused?:boolean,cueProgress?:number,target?:string|null,onTarget?:(id:string)=>void,onHomeActivity?:(station:string)=>void,cursorMode?:'look'|'ui',onCursorModeChange?:(mode:'look'|'ui')=>void,activeUnit?:string|null};
 export type Marker={id:string,x:number,y?:number,z:number,r:number,semantic?:string,floor?:number};
 function archGeometry(){const s=new T.Shape();for(let i=0;i<=16;i++){const a=Math.PI*i/16,x=Math.cos(a)*.5,y=Math.sin(a)*.5;i?s.lineTo(x,y):s.moveTo(x,y)}for(let i=16;i>=0;i--){const a=Math.PI*i/16;s.lineTo(Math.cos(a)*.37,Math.sin(a)*.37)}s.closePath();return new T.ExtrudeGeometry(s,{depth:1,bevelEnabled:false}).translate(0,0,-.5)}
 export class Workshop{
