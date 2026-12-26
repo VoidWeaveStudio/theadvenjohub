@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/basement/systems/CoinFeedSystem.ts
 import * as THREE from "three";
 import { tokenTextureCache } from "../../../../../../utils/TokenTextureCache";
 import { fetchJsonShared } from "../../../../../../utils/apiCache";
@@ -112,7 +111,7 @@ export class CoinFeedSystem {
     startBackgroundTasks() {
         const start = () => {
             this.startupHandle = null;
-            if (this.disposed) return;  
+            if (this.disposed) return;
             this.startMemeCoinPoller();
             this.startCoinSpawner();
             this.startQueueClearer();

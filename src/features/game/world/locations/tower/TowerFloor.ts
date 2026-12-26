@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/TowerFloor.ts
 import * as THREE from "three";
 import { Location } from "../../Location";
 import { ResourceManager } from "../../../core/ResourceManager";

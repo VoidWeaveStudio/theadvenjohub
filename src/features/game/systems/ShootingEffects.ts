@@ -1,4 +1,3 @@
-// src/features/game/systems/ShootingEffects.ts
 import * as THREE from "three";
 import { ResourceManager } from "../core/ResourceManager";
 

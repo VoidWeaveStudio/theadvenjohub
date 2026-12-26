@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/systems/GrassField.ts
 import * as THREE from "three";
 import { bakeTerrainDepthMap, DepthMap } from "../utils/waterDepthMap";
 import { FOLIAGE_PALETTE_GLSL, WorldLighting, WORLD_LIGHTING_FUNCTIONS_GLSL, WORLD_LIGHTING_UNIFORMS_GLSL } from "../utils/worldLighting";
@@ -28,7 +27,7 @@ const HEIGHT_MAP_RESOLUTION = 1024;
 const FIELD_RESOLUTION = 256;
 const FIELD_WORLD_SIZE = 420;
 
-const grassVertexShader = /* glsl */`
+const grassVertexShader =  `
     precision highp float;
 
     ${WORLD_LIGHTING_UNIFORMS_GLSL}
@@ -200,7 +199,7 @@ const grassVertexShader = /* glsl */`
     }
 `;
 
-const grassFragmentShader = /* glsl */`
+const grassFragmentShader =  `
     precision highp float;
 
     ${WORLD_LIGHTING_UNIFORMS_GLSL}

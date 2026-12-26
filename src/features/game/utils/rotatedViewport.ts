@@ -1,4 +1,3 @@
-// src/features/game/utils/rotatedViewport.ts
 export const GAME_ROOT_ID = "game-root";
 
 const ROTATED_FLAG = "gameRotated";

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/utils/towerTextures.ts
 import * as THREE from "three";
 
 export interface TowerTextureSet {

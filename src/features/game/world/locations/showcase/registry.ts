@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/registry.ts
 import type { Location } from "../../Location";
 import { LAUNCH_INFO, SHOWCASE_INFO, ShowcaseId, ShowcaseInfo } from "./config";
 import { ChurchRoom } from "./rooms/ChurchRoom";

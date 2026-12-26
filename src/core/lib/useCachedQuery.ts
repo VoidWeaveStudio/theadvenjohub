@@ -1,4 +1,3 @@
-// src/core/lib/useCachedQuery.ts
 import useSWR, { SWRConfiguration } from 'swr';
 
 const fetcher = async (url: string) => {

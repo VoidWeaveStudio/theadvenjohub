@@ -1,4 +1,3 @@
-// src/core/lib/solanaClient.ts
 import { Connection, PublicKey } from "@solana/web3.js";
 
 const RPC_PATH = "/api/solana/rpc";

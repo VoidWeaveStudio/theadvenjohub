@@ -1,4 +1,3 @@
-// app/api/internal/game/companions/dust/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { dustCompanion } from "@/core/lib/companionInventory";

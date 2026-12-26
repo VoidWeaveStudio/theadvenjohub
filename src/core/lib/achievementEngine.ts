@@ -1,4 +1,3 @@
-// src/core/lib/achievementEngine.ts
 import { db } from "@/core/database";
 import { userAchievements } from "@/core/database/schema";
 import { ACHIEVEMENTS, AchievementMetric } from "@/core/lib/achievements";

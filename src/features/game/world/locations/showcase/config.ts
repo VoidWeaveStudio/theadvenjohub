@@ -1,8 +1,7 @@
-// src/features/game/world/locations/showcase/config.ts
 export const SECOND_WORLD_ID = "tower-token-gates";
 export const BASEMENT_ID = "tower-basement";
 
-export type ShowcaseId = 
+export type ShowcaseId =
     | "show-launch"
     | "show-church"
     | "show-war"
@@ -96,8 +95,7 @@ export const SHOWCASE_INFO: ShowcaseInfo[] = [
         ringAngle: (Math.PI * 12) / 7,
         ringHeight: -2,
     },
-    // The ring was a full heptagon, so this one sits between the church and war gates
-    // rather than renumbering the seven that were already placed.
+
     {
         id: "show-news",
         nameKey: "g.showcase.news.name",

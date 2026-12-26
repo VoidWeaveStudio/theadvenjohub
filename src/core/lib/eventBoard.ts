@@ -1,4 +1,3 @@
-// src/core/lib/eventBoard.ts
 import { db } from "@/core/database";
 import { eventRuns, gameNicknames, users } from "@/core/database/schema";
 import { and, asc, desc, eq, sql } from "drizzle-orm";
@@ -6,7 +5,6 @@ import type { EventBoardEntry } from "@/features/game/data/eventDoors";
 
 export const EVENT_BOARD_LIMIT = 10;
 
-// One row per player: their single best run, ties broken by who got there first.
 export async function loadEventBoard(
     gameId: string,
     eventId: string,

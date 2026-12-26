@@ -1,4 +1,3 @@
-// src/core/lib/adminLiveSync.ts
 import { db } from "@/core/database";
 import {
     users,
@@ -137,19 +136,11 @@ async function flushCommands(commands: AdminGameCommand[]): Promise<string[]> {
     return done;
 }
 
-/**
- * Writes the queued changes straight to the database for players no live session
- * is going to pick them up for. Everything the game server still owns is left
- * alone so the two writers never fight over the same value.
- */
 export async function flushPendingForUser(userId: string): Promise<number> {
     const now = Date.now();
     const pending = (await readAdminGameCommands()).filter((command) => {
         if (command.userId !== userId) return false;
 
-        // A command already handed to the game server is in flight; its ack or
-        // its rejection decides what happens to it, so writing it here too would
-        // apply the same delta twice.
         return command.deliveredAt === null || now - command.deliveredAt > LIVE_DELIVERY_GRACE_MS;
     });
 
@@ -175,10 +166,6 @@ export async function flushStaleCommands(onlineUserIds: string[] | null): Promis
     const stale = (await readAdminGameCommands()).filter((command) => {
         if (online?.has(command.userId)) return false;
 
-        // Age is the signal either way: a session that was going to take this
-        // would have acknowledged it seconds ago. Waiting also keeps a second
-        // game server, whose roster this one does not know about, from having
-        // its deliveries written out from under it.
         const age = now - Math.max(command.createdAt, command.deliveredAt ?? 0);
         return age > LIVE_DELIVERY_GRACE_MS;
     });
@@ -187,13 +174,6 @@ export async function flushStaleCommands(onlineUserIds: string[] | null): Promis
     return (await flushCommands(stale)).length;
 }
 
-/**
- * The single entry point every admin mutation of session-owned state goes
- * through. While the player is in a live session the game server owns the value
- * in memory and overwrites the row on its next save, so the change is handed to
- * it as a delta instead of being written here — writing both would either lose
- * the grant or roll the player back to the last autosave.
- */
 export async function applyLiveOps(userId: string, ops: LiveOp[]): Promise<{ mode: DeliveryMode }> {
     if (ops.length === 0) return { mode: "db" };
 

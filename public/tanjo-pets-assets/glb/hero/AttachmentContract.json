@@ -1,0 +1,198 @@
+{
+  "source_master_sha256": "fc815f9a57da2d3f2beb82b4752cf12a710b67adea01397f752416e80a9221b4",
+  "portable_stage_sha256": "02fc67ba13444a0da07e9ebd301a7e56c7bcb27e4506bb9efac09ecf7f68dd60",
+  "units": "metres",
+  "gltf_axis": "Y-up, character forward +Z (from Blender -Y)",
+  "main": "TANJO-Summoner-V41.glb",
+  "weapon": "AstralCompass-Weapon.glb",
+  "alternate_mask": "IvoryVeil-Mask.glb",
+  "default_mask": "Astral in character mesh nodes; always exactly one visible mask",
+  "mask_attach_socket": "TANJO_HeadMaskSocket; alternative skinned masks rebind matching named joints/rest/IBMs; rigid cosmetic masks may use head socket",
+  "weapon_attach_socket": "TANJO_StaffSocket",
+  "weapon_root_origin": "grip origin; identity local transform when parented to TANJO_StaffSocket",
+  "weapon_emitter": "attached weapon node StaffEmitter, not fixed core reference; world transform drives FX",
+  "character_weapon_default_visibility": false,
+  "runtime_attach_weapon_in_dungeon_only": true,
+  "grip_reference": "TANJO_GripAtSocket",
+  "default_emitter_reference": "TANJO_DefaultEmitterReference",
+  "socket_authoring_local_matrices": {
+    "TANJO_StaffSocket": [
+      [
+        1.0,
+        -1.7874585614267337e-14,
+        -8.99280565243082e-15,
+        0.0029999669641256332
+      ],
+      [
+        8.992807346496715e-15,
+        7.549790126404332e-08,
+        1.0,
+        -0.22000010311603546
+      ],
+      [
+        -1.7874585614267337e-14,
+        -1.0,
+        7.549790126404332e-08,
+        -0.004000004846602678
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "TANJO_GripAtSocket": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "TANJO_DefaultEmitterReference": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.7789999842643738
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "TANJO_HeadMaskSocket": [
+      [
+        1.0,
+        7.345862794816378e-17,
+        -7.216449660063518e-15,
+        -5.3309257008749e-10
+      ],
+      [
+        -7.345860147838418e-17,
+        1.0,
+        3.725290298461914e-09,
+        -0.22645379602909088
+      ],
+      [
+        7.216449660063518e-15,
+        -3.725290298461914e-09,
+        1.0,
+        1.5575510659004976e-08
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "source_weapon_local_shaft_axis": "+Z in Blender (+Y in glTF asset); emitter local Z .779m",
+  "rig_bone_names": [
+    "Root",
+    "Pelvis",
+    "Spine",
+    "Chest",
+    "Neck",
+    "Head",
+    "Hair.L.01",
+    "Hair.L.02",
+    "Hair.R.01",
+    "Hair.R.02",
+    "Hair.Back.01",
+    "Hair.Back.02",
+    "Shoulder.L",
+    "UpperArm.L",
+    "Forearm.L",
+    "Hand.L",
+    "Index.01.L",
+    "Index.02.L",
+    "Index.03.L",
+    "Middle.01.L",
+    "Middle.02.L",
+    "Middle.03.L",
+    "Ring.01.L",
+    "Ring.02.L",
+    "Ring.03.L",
+    "Little.01.L",
+    "Little.02.L",
+    "Little.03.L",
+    "Thumb.01.L",
+    "Thumb.02.L",
+    "Thumb.03.L",
+    "Mantle.L",
+    "Shoulder.R",
+    "UpperArm.R",
+    "Forearm.R",
+    "Hand.R",
+    "Index.01.R",
+    "Index.02.R",
+    "Index.03.R",
+    "Middle.01.R",
+    "Middle.02.R",
+    "Middle.03.R",
+    "Ring.01.R",
+    "Ring.02.R",
+    "Ring.03.R",
+    "Little.01.R",
+    "Little.02.R",
+    "Little.03.R",
+    "Thumb.01.R",
+    "Thumb.02.R",
+    "Thumb.03.R",
+    "Weapon",
+    "Emitter",
+    "Mantle.R",
+    "Thigh.L",
+    "Shin.L",
+    "Foot.L",
+    "Toe.L",
+    "Skirt.Front.L.01",
+    "Skirt.Front.L.02",
+    "Skirt.Back.L.01",
+    "Skirt.Back.L.02",
+    "Thigh.R",
+    "Shin.R",
+    "Foot.R",
+    "Toe.R",
+    "Skirt.Front.R.01",
+    "Skirt.Front.R.02",
+    "Skirt.Back.R.01",
+    "Skirt.Back.R.02"
+  ],
+  "slots": "Use named skinned mesh groups and extras; do not merge/enable across replaceable garment groups; keep base coverage conservative."
+}

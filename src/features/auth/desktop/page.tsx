@@ -1,4 +1,3 @@
-// src/features/auth/desktop/page.tsx
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
@@ -13,7 +12,7 @@ export default function DesktopAuthPage() {
   const router = useRouter();
   const { t } = useLanguage();
   const { connect, publicKey, wallet, connected, select, connecting, disconnect } = useWallet();
-  
+
   const [status, setStatus] = useState<"idle" | "selecting" | "connecting" | "signing" | "success" | "error">("idle");
   const [error, setError] = useState<string>("");
   const [showWalletSelector, setShowWalletSelector] = useState(false);
@@ -46,17 +45,17 @@ export default function DesktopAuthPage() {
 
     try {
       select(walletName as any);
-      
+
       await connect();
     } catch (err: any) {
       console.error("[TANJO Desktop Wallet Error]", err);
-      
+
       if (err.name === "WalletNotReadyError") {
         setError(`${walletName} is not installed. Please install it first.`);
       } else {
         setError(err.message || "Failed to connect wallet");
       }
-      
+
       setStatus("error");
       setSelectedWalletName(null);
     }
@@ -150,7 +149,7 @@ export default function DesktopAuthPage() {
       }
 
       setStatus("success");
-      
+
       setTimeout(() => {
         window.location.href = deepLink;
       }, 500);
@@ -166,7 +165,7 @@ export default function DesktopAuthPage() {
 
     } catch (err: any) {
       console.error("[TANJO Desktop Auth Error]", err);
-      
+
       if (err.code === 4001 || err.message?.includes("rejected") || err.message?.includes("User rejected")) {
         setError(t("auth.signatureCancelled") || "Signature cancelled");
       } else if (err.message?.includes("not supported")) {
@@ -176,7 +175,7 @@ export default function DesktopAuthPage() {
       } else {
         setError(err.message || "Failed to authorize");
       }
-      
+
       setStatus("error");
     }
   }, [publicKey, wallet, selectedWalletName, t]);
@@ -185,9 +184,9 @@ export default function DesktopAuthPage() {
     setStatus("idle");
     setError("");
     setSelectedWalletName(null);
-    
+
     disconnect().catch(() => {});
-    
+
     setTimeout(() => {
       const savedWallet = localStorage.getItem("selectedWallet");
       if (savedWallet) {
@@ -220,8 +219,8 @@ export default function DesktopAuthPage() {
           </div>
           <h1 className="text-xl font-bold text-foreground mb-2">TANJO Desktop</h1>
           <p className="text-text-secondary text-sm">
-            {status === "connecting" 
-              ? `Connecting to ${selectedWalletName}...` 
+            {status === "connecting"
+              ? `Connecting to ${selectedWalletName}...`
               : `Sign the message in ${selectedWalletName}...`
             }
           </p>

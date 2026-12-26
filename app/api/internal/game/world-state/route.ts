@@ -1,4 +1,3 @@
-// app/api/internal/game/world-state/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { getWorldState, setWorldState, mergeWorldState, normalizeWorldState } from "@/core/lib/worldState";

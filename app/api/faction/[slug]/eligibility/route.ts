@@ -1,4 +1,3 @@
-// app/api/faction/[slug]/eligibility/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/core/database";
 import { factionMembers, factions, gameLicenses } from "@/core/database/schema";

@@ -1,4 +1,3 @@
-// app/api/internal/game/admin-commands/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import {
@@ -26,9 +25,6 @@ export async function POST(req: NextRequest) {
         const body = await req.json().catch(() => ({}));
         const protocol = Number(body?.protocol) || 1;
 
-        // A game server that still speaks the old drain-on-read protocol cannot
-        // acknowledge anything, so handing it commands would drop them. It gets
-        // nothing and the queue is drained to the database instead.
         if (protocol < ADMIN_COMMAND_PROTOCOL) {
             await flushStaleCommands(null);
             return NextResponse.json({ commands: [], protocol: ADMIN_COMMAND_PROTOCOL, upgradeRequired: true });

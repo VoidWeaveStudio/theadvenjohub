@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/systems/HoloTerminalSystem.ts
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { WorldStatusData } from "../../../../network/NetworkManager";
@@ -39,7 +38,7 @@ const UNLOCK_NOTES: Record<string, string> = {
     tower: "g.holo.towerNote",
 };
 
-const holoVertexShader = /* glsl */`
+const holoVertexShader =  `
     varying vec2 vHoloUv;
     varying vec3 vHoloView;
     varying vec3 vHoloNormal;
@@ -53,7 +52,7 @@ const holoVertexShader = /* glsl */`
     }
 `;
 
-const holoFragmentShader = /* glsl */`
+const holoFragmentShader =  `
     uniform sampler2D uPanel;
     uniform float uTime;
     uniform vec3 uTint;
@@ -155,8 +154,6 @@ export class HoloTerminalSystem {
         this.texture.generateMipmaps = true;
         this.uniforms.uPanel.value = this.texture;
 
-        // The panel is a canvas, and draw() skips work when nothing changed —
-        // so a language switch clears the cache key and redraws once.
         this.stopLanguageWatch = onLanguageChange(() => {
             this.renderedKey = "";
             this.draw();

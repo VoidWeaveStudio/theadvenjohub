@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/utils/terrainMaterial.ts
 import * as THREE from "three";
 import { FOLIAGE_PALETTE, FOLIAGE_PALETTE_GLSL } from "./worldLighting";
 import { SEA_LEVEL } from "../worldConfig";
@@ -58,7 +57,7 @@ export function disposeTerrainTextures(textures: TerrainTextures) {
     }
 }
 
-const terrainCommon = /* glsl */`
+const terrainCommon =  `
     uniform sampler2D uSandMap;
     uniform sampler2D uSandRough;
     uniform sampler2D uSandNormal;
@@ -84,7 +83,7 @@ ${FOLIAGE_PALETTE_GLSL}
     }
 `;
 
-const terrainWeights = /* glsl */`
+const terrainWeights =  `
     float terrainSlope = 1.0 - clamp(vTerrainNormal.y, 0.0, 1.0);
     float terrainHeight = vTerrainPos.y;
 

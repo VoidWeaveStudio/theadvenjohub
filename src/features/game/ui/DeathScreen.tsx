@@ -1,4 +1,3 @@
-// src/features/game/ui/DeathScreen.tsx
 "use client";
 
 import { Building2, Home, Mountain, Package, ShieldCheck } from "lucide-react";

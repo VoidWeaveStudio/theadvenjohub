@@ -1,4 +1,3 @@
-// app/profile/page.tsx
 import { Suspense } from "react";
 import ProfileContent from "@/features/profile/page";
 

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/moon/MoonSky.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import {
@@ -22,7 +21,7 @@ const STAR_COLORS = [
     0xfff2d8, 0xffd9a8, 0xffb98a, 0xd8e8ff,
 ];
 
-const starVertex = /* glsl */`
+const starVertex =  `
     precision highp float;
 
     attribute vec3 aSeed;
@@ -47,7 +46,7 @@ const starVertex = /* glsl */`
     }
 `;
 
-const starFragment = /* glsl */`
+const starFragment =  `
     precision highp float;
 
     uniform sampler2D uMap;
@@ -63,7 +62,7 @@ const starFragment = /* glsl */`
     }
 `;
 
-const earthVertex = /* glsl */`
+const earthVertex =  `
     precision highp float;
 
     varying vec2 vEarthUv;
@@ -79,7 +78,7 @@ const earthVertex = /* glsl */`
     }
 `;
 
-const earthFragment = /* glsl */`
+const earthFragment =  `
     precision highp float;
 
     uniform sampler2D uDay;
@@ -125,7 +124,7 @@ const earthFragment = /* glsl */`
     }
 `;
 
-const atmosphereFragment = /* glsl */`
+const atmosphereFragment =  `
     precision highp float;
 
     uniform vec3 uSunDir;

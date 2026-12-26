@@ -1,4 +1,3 @@
-// src/features/game/ui/TournamentPanel.tsx
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -55,9 +54,6 @@ export function TournamentPanel({
         [tournaments, selectedId]
     );
 
-    // GameClient passes fresh closures every render, so the polling effects below
-    // read them through a ref instead of listing them as dependencies — otherwise
-    // every render would tear down and re-arm the interval and fire a request.
     const callbacksRef = useRef({ onRefresh, onRequestEntries });
     callbacksRef.current = { onRefresh, onRequestEntries };
 
@@ -69,8 +65,6 @@ export function TournamentPanel({
         wasOpenRef.current = isOpen;
     }, [isOpen]);
 
-    // Keep a contest selected whenever the current tab has any, so the detail
-    // pane is never blank while the list on the left is full.
     useEffect(() => {
         if (!isOpen) return;
         if (visible.some((entry) => entry.id === selectedId)) return;
@@ -81,8 +75,6 @@ export function TournamentPanel({
         setPostDraft(selected?.myXPostUrl ?? "");
     }, [selected?.id, selected?.myXPostUrl]);
 
-    // The roster changes as other players vote, so it is polled while the detail
-    // pane is on screen rather than only when it opens.
     useEffect(() => {
         if (!isOpen || !selectedId) return;
         callbacksRef.current.onRequestEntries(selectedId);
@@ -234,8 +226,8 @@ export function TournamentPanel({
             }
             return (
                 <div className="h-32 w-44 flex-shrink-0 overflow-hidden rounded-lg border border-white/10 bg-black/40">
-                    {/* Blob-hosted upload, same as every other player-supplied
-                        image in the game UI — plain img, no optimizer host list. */}
+                    {
+}
                     <img src={entry.shotUrl} alt="" className="h-full w-full object-cover" />
                 </div>
             );

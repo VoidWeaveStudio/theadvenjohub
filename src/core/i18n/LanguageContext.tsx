@@ -1,4 +1,3 @@
-// src/core/i18n/LanguageContext.tsx
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, ReactNode } from "react";
@@ -12,6 +11,7 @@ import {
   setLanguageCookie,
 } from "@/core/i18n/index";
 import { LANGUAGES } from "@/core/i18n/types";
+import { normaliseTag } from "@/core/i18n/detect";
 
 interface LanguageContextType {
   language: Language;
@@ -22,6 +22,14 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 const SUPPORTED = new Set<string>(LANGUAGES);
+
+function keepLanguageQueryInSync(next: Language) {
+  const url = new URL(window.location.href);
+  if (url.searchParams.has("lang") && url.searchParams.get("lang") !== next) {
+    url.searchParams.set("lang", next);
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+  }
+}
 
 function interpolate(text: string, vars?: Record<string, string | number>): string {
   if (!vars) return text;
@@ -37,33 +45,29 @@ export function LanguageProvider({
 }) {
   const [language, setLanguageState] = useState<Language>(initialLanguage);
 
-  // The world outside React (three.js labels, canvas text) reads the module level
-  // language, so it is moved in the same tick as the state. Doing it in an effect
-  // instead left every render one language behind, which is how the page and the
-  // game ended up showing two different languages at once.
   const applyLanguage = useCallback((next: Language, persist: boolean) => {
     setActiveLanguage(next);
     if (persist) {
       setLanguageCookie(next);
       broadcastLanguage(next);
+      keepLanguageQueryInSync(next);
     }
     setLanguageState(next);
   }, []);
 
   useEffect(() => {
+    const override = normaliseTag(new URLSearchParams(window.location.search).get("lang") ?? "");
     const stored = readStoredLanguage();
     const initial = stored ?? initialLanguage;
 
     setActiveLanguage(initial);
     if (initial !== language) setLanguageState(initial);
 
-    // Nothing stored yet means the server picked this from Accept-Language; write
-    // it down so every later render and every other tab agree on it.
-    if (!stored) {
+    if (override || !stored) {
       setLanguageCookie(initial);
       broadcastLanguage(initial);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, []);
 
   useEffect(() => {
@@ -78,10 +82,9 @@ export function LanguageProvider({
       const next = event.newValue as Language;
       if (next === language) return;
 
-      // Another tab made the choice. Follow it without writing the cookie back,
-      // so two open tabs cannot keep overwriting each other.
       setActiveLanguage(next);
       setLanguageState(next);
+      keepLanguageQueryInSync(next);
     };
 
     window.addEventListener("storage", handleStorage);

@@ -1,9 +1,8 @@
-// app/api/client/sync/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/core/auth/lib/auth";
 import { db } from "@/core/database";
 import { gameLicenses, games, marketplacePurchases, marketplaceLots } from "@/core/database/schema";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 
 const PAGE_SIZE = 50;
 
@@ -11,7 +10,7 @@ export async function GET(req: NextRequest) {
   try {
     const authResult = await requireAuth(req);
     if (authResult instanceof NextResponse) {
-      return authResult; 
+      return authResult;
     }
 
     const { user } = authResult;
@@ -35,7 +34,7 @@ export async function GET(req: NextRequest) {
         .where(eq(gameLicenses.userId, user.userId))
         .limit(limit)
         .offset(offset),
-      
+
       db
         .select({
           lotId: marketplacePurchases.lotId,
@@ -47,7 +46,7 @@ export async function GET(req: NextRequest) {
         })
         .from(marketplacePurchases)
         .leftJoin(marketplaceLots, eq(marketplacePurchases.lotId, marketplaceLots.id))
-        .where(eq(marketplacePurchases.userId, user.userId))
+        .where(and(eq(marketplacePurchases.userId, user.userId),eq(marketplacePurchases.status,"confirmed")))
         .limit(limit)
         .offset(offset)
     ]);

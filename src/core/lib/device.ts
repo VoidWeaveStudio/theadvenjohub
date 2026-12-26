@@ -1,4 +1,3 @@
-// src/core/lib/device.ts
 export type WalletBrowser = "phantom" | "solflare" | "okx" | "backpack" | "coinbase" | "trust";
 
 export interface DeviceInfo {

@@ -1,4 +1,3 @@
-// src/core/ui/Modal.tsx
 "use client";
 
 import { ReactNode, useEffect, useState } from "react";
@@ -42,11 +41,11 @@ export function Modal({ isOpen, onClose, title, children, size = "md" }: ModalPr
   };
 
   return createPortal(
-    <div 
+    <div
       className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-6"
       onClick={onClose}
     >
-      <div 
+      <div
         className="absolute inset-0 bg-black/70 backdrop-blur-sm"
         aria-hidden="true"
       />

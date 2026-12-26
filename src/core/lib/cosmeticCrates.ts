@@ -1,4 +1,3 @@
-// src/core/lib/cosmeticCrates.ts
 import { randomInt } from "crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/core/database";

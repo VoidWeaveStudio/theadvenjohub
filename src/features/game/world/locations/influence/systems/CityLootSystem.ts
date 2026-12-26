@@ -1,4 +1,3 @@
-// src/features/game/world/locations/influence/systems/CityLootSystem.ts
 import * as THREE from "three";
 import { CITY_LOOT } from "../cityLayout";
 

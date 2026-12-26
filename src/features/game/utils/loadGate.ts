@@ -1,5 +1,3 @@
-// src/features/game/utils/loadGate.ts
-
 export class LoadGate {
     private resolver: (() => void) | null = null;
     private opened = false;

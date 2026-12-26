@@ -1,4 +1,3 @@
-// app/layout.tsx
 import "@/core/init";
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
@@ -14,7 +13,7 @@ import { resolveLanguage } from "@/core/i18n/detect";
 import type { Language } from "@/core/i18n/types";
 
 const inter = Inter({
-  subsets: ["latin", "cyrillic"], 
+  subsets: ["latin", "cyrillic"],
   display: "swap",
   preload: true,
   fallback: ["system-ui", "arial"],

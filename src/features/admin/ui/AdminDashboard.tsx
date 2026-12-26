@@ -1,4 +1,3 @@
-// src/features/admin/ui/AdminDashboard.tsx
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -42,6 +41,7 @@ import { AdminInfluencePanel } from "./AdminInfluencePanel";
 import { AdminOverview } from "./AdminOverview";
 import { AdminPurchasesTable } from "./AdminPurchasesTable";
 import { AdminBotsPanel } from "./AdminBotsPanel";
+import { AdminSummonersPanel } from "./AdminSummonersPanel";
 import { AdminTableRef } from "./AdminTableRef";
 import { Badge, Panel } from "./AdminKit";
 
@@ -64,7 +64,8 @@ type AdminSection =
     | "events"
     | "support"
     | "chat"
-    | "bots";
+    | "bots"
+    | "summoners";
 
 interface NavEntry {
     id: AdminSection;
@@ -80,6 +81,12 @@ const NAV: { group: string; items: NavEntry[] }[] = [
         items: [
             { id: "overview", label: "Overview", title: "Overview", subtitle: "Live numbers across players, revenue and the world", icon: LayoutDashboard },
             { id: "players", label: "Players", title: "Players", subtitle: "Search, inspect, grant and revoke everything a player owns", icon: Users },
+        ],
+    },
+    {
+        group: "The Last Summoners",
+        items: [
+            { id: "summoners", label: "Game accounts", title: "The Last Summoners", subtitle: "Guest, linked and wallet accounts, game progress and activity", icon: Gamepad2 },
         ],
     },
     {
@@ -172,6 +179,7 @@ export function AdminDashboard() {
         const map: Record<AdminSection, React.RefObject<AdminTableRef | null> | null> = {
             overview: null,
             bots: null,
+            summoners: null,
             players: playersRef,
             factions: factionsRef,
             quests: questsRef,
@@ -272,6 +280,7 @@ export function AdminDashboard() {
                 {section === "overview" && <AdminOverview refreshKey={refreshTick} onNavigate={(next) => setSection(next as AdminSection)} />}
                 {section === "players" && <AdminPlayersTable ref={playersRef} />}
                 {section === "bots" && <AdminBotsPanel refreshKey={refreshTick} />}
+                {section === "summoners" && <AdminSummonersPanel refreshKey={refreshTick} />}
                 {section === "factions" && <AdminFactionsTable ref={factionsRef} />}
                 {section === "quests" && (
                     <Panel title="Faction quests">

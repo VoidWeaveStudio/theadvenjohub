@@ -1,4 +1,3 @@
-// app/api/promo-code/redeem/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/core/database";
@@ -89,9 +88,7 @@ export async function POST(req: NextRequest) {
       minTokenAmount,
     });
     if (!joinResult.ok) {
-      // faction_not_found is practically unreachable here (we just found the
-      // faction above) — only possible on a concurrent-delete race. Map it to
-      // invalid_code so the client doesn't need a case it can't otherwise hit.
+
       const mappedError = joinResult.error === "faction_not_found" ? "invalid_code" : joinResult.error;
       const mappedStatus = joinResult.error === "faction_not_found" ? 404 : joinResult.status;
       return NextResponse.json({ error: mappedError }, { status: mappedStatus, headers: formatRateLimitHeaders(rl) });
@@ -116,9 +113,7 @@ export async function POST(req: NextRequest) {
           gameId: faction.gameId,
           wallet: user.wallet,
           txSignature: null,
-          // The real payment (1,000,000 TNJ) is recorded on
-          // factions.promoCodePurchaseTx — leaving price at 0 here avoids
-          // double-counting revenue if game.price is ever summed across licenses.
+
           price: 0,
           purchasedAt: new Date(),
           isActive: true,

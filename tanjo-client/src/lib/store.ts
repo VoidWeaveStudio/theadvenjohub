@@ -1,4 +1,3 @@
-// src/lib/store.ts
 import { Store } from '@tauri-apps/plugin-store';
 import { encryptSensitive, decryptSensitive, isSensitiveKey } from './crypto';
 

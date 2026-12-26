@@ -1,4 +1,3 @@
-// src/features/forum/page.tsx
 import { Suspense } from "react";
 import ForumContent from "./components/ForumContent";
 

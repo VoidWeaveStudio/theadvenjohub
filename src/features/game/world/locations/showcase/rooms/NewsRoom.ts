@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/NewsRoom.ts
 import * as THREE from "three";
 import { ShowcaseRoom } from "../ShowcaseRoom";
 import { ResourceManager } from "../../../../core/ResourceManager";
@@ -6,9 +5,7 @@ import { SHOWCASE_INFO_BY_ID, ShowcaseInfo } from "../config";
 import type { ShowcaseActor } from "../actors/ShowcaseActor";
 import { clearSceneSubtitle, setSceneSubtitle } from "../scene/subtitles";
 import { prefersMobileProfile } from "@/features/game/core/graphicsSettings";
-// The volumetric shaft lives with the church because that is where it was written, but
-// the shader is set-agnostic — a studio lamp is the same problem as a window beam, so it
-// is reused rather than copied.
+
 import { ChurchLight, type ShaftSpec } from "./church/ChurchLight";
 import {
     bookTexture,
@@ -59,8 +56,7 @@ export class NewsRoom extends ShowcaseRoom {
     }
 
     protected buildAtmosphere(): void {
-        // A studio is a closed box: no sky, and the mood is all lamps. The haze is only
-        // dense enough to give the lamp shafts something to sit in.
+
         this.scene.background = new THREE.Color(0x05070c);
         this.scene.fog = new THREE.FogExp2(0x070a11, 0.0125);
 
@@ -101,8 +97,6 @@ export class NewsRoom extends ShowcaseRoom {
         this.buildClutter();
         this.buildCast(rm);
 
-        // Captured before the additive shafts exist, so the reflections pick up the
-        // screens and the lamps rather than the glow passes drawn on top of them.
         this.captureEnvironment();
         this.buildShafts();
     }
@@ -123,9 +117,7 @@ export class NewsRoom extends ShowcaseRoom {
     }
 
     private buildShell(): void {
-        // Glossy and dark: a studio floor is polished, and with the environment map
-        // captured above it carries the screens as reflections instead of needing a
-        // second render pass for a mirror.
+
         const floor = this.mesh(
             new THREE.PlaneGeometry(44, 44),
             this.textured(this.tex.grid([5, 5], 0x0e111a, 0x1b2130), { roughness: 0.16, metalness: 0.62 }),
@@ -147,8 +139,6 @@ export class NewsRoom extends ShowcaseRoom {
             this.collisionGrid.insertOrientedBox(side * 21.6, 0, 1.2, 36, 0, 0, 16);
         }
 
-        // The exit gate sits in this wall, so the studio reads as a closed box instead
-        // of a floor that stops with the void behind it.
         const front = this.mesh(new THREE.BoxGeometry(44, 16, 0.8), wall, [0, 8, FRONT_Z]);
         this.scene.add(front);
         this.collisionGrid.insertOrientedBox(0, FRONT_Z, 44, 1.2, 0, 0, 16);
@@ -157,7 +147,6 @@ export class NewsRoom extends ShowcaseRoom {
         ceiling.castShadow = false;
         this.scene.add(ceiling);
 
-        // A skirt of dark acoustic panelling breaks the flat wall at eye height.
         const acoustic = this.matte(0x11141b, 0.96, 0.02);
         for (const z of [-12, -4, 4, 12]) {
             for (const side of [-1, 1]) {
@@ -281,8 +270,6 @@ export class NewsRoom extends ShowcaseRoom {
         this.scene.add(body);
         this.collisionGrid.insertOrientedBox(0, DESK_Z, 7.4, 2.3, 0, 0, 1.15);
 
-        // A curved return on each end, so the desk reads as built for broadcast rather
-        // than as a box someone sat behind.
         for (const side of [-1, 1]) {
             const wing = this.mesh(new THREE.CylinderGeometry(1.15, 1.15, 1.15, 18, 1, false, 0, Math.PI), shell, [side * 3.7, 0.58, DESK_Z], [0, side < 0 ? 0 : Math.PI, 0]);
             this.scene.add(wing);
@@ -374,8 +361,6 @@ export class NewsRoom extends ShowcaseRoom {
                 housing.castShadow = false;
                 this.scene.add(housing);
 
-                // Barn doors: four flaps make the lamp read as a studio fresnel instead
-                // of a floating cube.
                 for (const flap of [[0.52, 0, 0.5], [-0.52, 0, -0.5], [0, 0.52, 0.5], [0, -0.52, -0.5]] as Array<[number, number, number]>) {
                     const door = this.mesh(new THREE.BoxGeometry(flap[0] === 0 ? 0.8 : 0.06, flap[1] === 0 ? 0.06 : 0.8, 0.5), lampShell, [x + flap[0], 10.72 + flap[1], z + 0.3], [0.4, 0, 0]);
                     door.castShadow = false;
@@ -448,7 +433,6 @@ export class NewsRoom extends ShowcaseRoom {
     private buildClutter(): void {
         const cable = this.matte(0x0c0e13, 0.92, 0.04);
 
-        // Cable runs taped along the floor between the rigs and the wall.
         const runs: Array<[number, number, number, number]> = [
             [-6.6, 4.4, -14, -12],
             [7.4, 6.2, 16, -12],
@@ -465,8 +449,6 @@ export class NewsRoom extends ShowcaseRoom {
             this.scene.add(run);
         }
 
-        // Monitors on stands, angled so the anchor can read them and the camera still
-        // catches their glow.
         for (const side of [-1, 1]) {
             const stand = new THREE.Group();
             stand.position.set(side * 5.4, 0, DESK_Z + 3.6);
@@ -491,8 +473,6 @@ export class NewsRoom extends ShowcaseRoom {
             this.collisionGrid.insertCylinder(new THREE.Vector3(side * 5.4, 1, DESK_Z + 3.6), 0.6, 2);
         }
 
-        // Teleprompter: the glass faces the anchor, so the player sees it edge-on with
-        // the text bouncing off it, which is how one actually looks on a set.
         const prompterMap = this.scroll(prompterTexture(this.bin, this.info.accent), "y", -0.03);
         prompterMap.repeat.set(1, 1.1);
 
@@ -522,7 +502,6 @@ export class NewsRoom extends ShowcaseRoom {
         this.scene.add(prompter);
         this.collisionGrid.insertCylinder(new THREE.Vector3(0, 1, DESK_Z + 5.4), 0.7, 2);
 
-        // Apple boxes and a coffee crate left at the edge of frame.
         const crate = this.matte(0x4a3a28, 0.92, 0.04);
         this.scene.add(this.mesh(new THREE.BoxGeometry(1.1, 0.5, 0.8), crate, [-12.4, 0.25, 8.2], [0, 0.4, 0]));
         this.scene.add(this.mesh(new THREE.BoxGeometry(0.9, 0.44, 0.7), crate, [-12.1, 0.72, 8.5], [0, 0.9, 0]));
@@ -560,8 +539,6 @@ export class NewsRoom extends ShowcaseRoom {
             solid: false,
         }, this.collisionGrid);
 
-        // Scripted, so the crowd's own idle wandering never stands the anchor up mid
-        // broadcast — this one only moves when a bulletin comes in.
         this.anchor?.setScripted(true);
 
         const operator = this.crowd.createActor(rm, {
@@ -575,9 +552,6 @@ export class NewsRoom extends ShowcaseRoom {
         operator?.setScripted(true);
     }
 
-    // Called when the server sends back a synthesised bulletin: the caption, the mouth,
-    // the nameplate and the on-air lamps all run off the real clip length rather than a
-    // guess from the text.
     public speak(text: string, duration: number): void {
         this.speechRemaining = Math.max(0.6, duration);
         this.anchor?.setTalking(true, text);
@@ -612,8 +586,6 @@ export class NewsRoom extends ShowcaseRoom {
             this.tally.opacity = onAir ? 0.85 + Math.sin(this.elapsed * 9) * 0.15 : 0.18;
         }
 
-        // The nameplate slides up while the anchor talks and drops away after, the way a
-        // real lower third does.
         if (this.lowerThird && this.lowerThirdMaterial) {
             const target = onAir ? 1 : 0;
             const eased = THREE.MathUtils.damp(this.lowerThirdMaterial.opacity, target, 6, delta);

@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useNotifications.ts
 import { useCallback, useRef, useState } from "react";
 import { SoundManager } from "../../core/SoundManager";
 

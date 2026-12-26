@@ -1,4 +1,3 @@
-// src/features/game/world/locations/events/rooms/Dust2.ts
 import * as THREE from "three";
 import { TowerFloor } from "../../tower/TowerFloor";
 import { ResourceManager } from "../../../../core/ResourceManager";
@@ -374,8 +373,6 @@ export class Dust2 extends TowerFloor {
         }
     }
 
-    // The toothed parapet is what the eye reads as this map before anything
-    // else, so every wall top gets one, plus the roof beams poking out below it.
     private buildCrenellations() {
         const merlonSize = 1.05;
         const merlonGap = 1.75;
@@ -635,8 +632,6 @@ export class Dust2 extends TowerFloor {
         );
     }
 
-    // Anything a bullet has to stop at goes in as an axis-aligned box: that is
-    // the only list the shot raycast and the ground probe both read.
     private insertSolid(x: number, z: number, width: number, depth: number, minY: number, maxY: number) {
         this.collisionGrid.insert(new THREE.Box3(
             new THREE.Vector3(x - width / 2, minY, z - depth / 2),

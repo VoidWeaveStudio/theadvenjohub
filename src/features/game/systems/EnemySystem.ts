@@ -1,4 +1,3 @@
-// src/features/game/systems/EnemySystem.ts
 import * as THREE from "three";
 import { System } from "./System";
 import { Enemy } from "../entities/Enemy";
@@ -13,7 +12,7 @@ export class EnemySystem extends System {
     private pendingSyncResolvers: (() => void)[] = [];
 
     public onEnemySpawn?: (id: string, hitbox: THREE.Mesh) => void;
-    public onEnemyDespawn?: (id: string) => void; 
+    public onEnemyDespawn?: (id: string) => void;
     public onEnemyEliminated?: (killerId: string) => void;
 
     init(scene: THREE.Scene, network: NetworkManager, getGroundHeight: (x: number, z: number) => number) {

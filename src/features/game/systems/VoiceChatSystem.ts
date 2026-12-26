@@ -1,4 +1,3 @@
-// src/features/game/systems/VoiceChatSystem.ts
 const ICE_SERVERS: RTCIceServer[] = [
     { urls: "stun:stun.l.google.com:19302" },
     { urls: "stun:stun1.l.google.com:19302" },
@@ -12,7 +11,7 @@ interface PeerEntry {
     ignoreOffer: boolean;
 }
 
-export class VoiceChatSystem { 
+export class VoiceChatSystem {
     private peers: Map<string, PeerEntry> = new Map();
     private nearbyIds: Set<string> = new Set();
     private pendingCandidates: Map<string, RTCIceCandidateInit[]> = new Map();

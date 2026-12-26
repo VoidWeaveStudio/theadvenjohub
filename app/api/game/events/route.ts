@@ -1,4 +1,3 @@
-// app/api/game/events/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/core/database";
 import { eventConfigs, games } from "@/core/database/schema";

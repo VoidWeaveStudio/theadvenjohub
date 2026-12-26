@@ -1,4 +1,3 @@
-// src/features/game/entities/questMarker.ts
 import * as THREE from "three";
 
 export type QuestMarkerKind = "available" | "turnin" | "target";

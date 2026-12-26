@@ -1,4 +1,3 @@
-// src/features/game/ui/FactionsWindow.tsx
 "use client";
 
 import Image from "next/image";

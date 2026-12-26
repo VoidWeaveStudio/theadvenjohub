@@ -1,4 +1,3 @@
-// src/core/lib/tournamentStore.ts
 import { and, asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { del, put } from "@vercel/blob";
 import { db } from "@/core/database";
@@ -46,8 +45,6 @@ function epoch(value: Date | null): number | null {
     return value ? value.getTime() : null;
 }
 
-// The billboard only ever shows published contests; drafts stay admin-only and
-// archived ones drop out of the game entirely.
 async function loadPublished(gameId: string, limit: number): Promise<Tournament[]> {
     return db
         .select()
@@ -85,8 +82,6 @@ async function entriesOf(tournamentIds: string[], includeRemoved = false): Promi
         .limit(TOURNAMENT_LIMITS.entriesLimit * tournamentIds.length);
 }
 
-// xp24h has no submission step, so its ranking is the XP a player gained since
-// joining. Everything else ranks on votes.
 async function xpGainedFor(gameId: string, entries: Entry[]): Promise<Map<string, number>> {
     const userIds = [...new Set(entries.map((entry) => entry.userId))];
     if (userIds.length === 0) return new Map();
@@ -116,18 +111,13 @@ function rankEntries(kind: string, entries: Entry[], likes: Map<string, number>,
         const scoreA = byLikes ? likes.get(a.id) ?? 0 : xp.get(a.id) ?? 0;
         const scoreB = byLikes ? likes.get(b.id) ?? 0 : xp.get(b.id) ?? 0;
         if (scoreA !== scoreB) return scoreB - scoreA;
-        // Ties go to whoever committed first — the earliest submission, falling
-        // back to the join time for xp24h where nothing is ever submitted.
+
         const timeA = (a.submittedAt ?? a.joinedAt).getTime();
         const timeB = (b.submittedAt ?? b.joinedAt).getTime();
         return timeA - timeB;
     });
 }
 
-// A finished contest keeps its result forever: the tallies are written back once
-// and the winner is stamped on the row, so the history list never recomputes.
-// Both writes are single statements — a 200-entry contest would otherwise mean
-// 200 round trips over the HTTP driver.
 async function freezeResults(tournament: Tournament): Promise<string | null> {
     await db.execute(sql`
         update ${tournamentEntries}
@@ -162,8 +152,7 @@ async function freezeResults(tournament: Tournament): Promise<string | null> {
                 needsSubmission ? isNotNull(tournamentEntries.submittedAt) : undefined
             )
         )
-        // Ties go to whoever committed first — the earliest submission, falling
-        // back to the join time for xp24h where nothing is ever submitted.
+
         .orderBy(desc(score), asc(sql`coalesce(${tournamentEntries.submittedAt}, ${tournamentEntries.joinedAt})`))
         .limit(1);
 
@@ -202,8 +191,6 @@ export async function listTournaments(
 
     const ids = rows.map((row) => row.id);
 
-    // The board only needs a headcount plus the viewer's own row — pulling every
-    // entry of every contest would be thousands of rows on a 30-second poll.
     const counts = await entryCounts(ids);
 
     const mineRows = viewerUserId
@@ -337,8 +324,6 @@ export async function joinTournament(
     const user = await db.query.users.findFirst({ where: eq(users.id, userId) });
     if (!user) return { ok: false, error: "not_found" };
 
-    // An entry an admin hid stays hidden: re-joining must not be a way to undo
-    // moderation. Only the admin panel can put it back.
     const existing = await db.query.tournamentEntries.findFirst({
         where: and(eq(tournamentEntries.tournamentId, tournamentId), eq(tournamentEntries.userId, userId)),
     });
@@ -355,8 +340,6 @@ export async function joinTournament(
         ),
     });
 
-    // The unique (tournament_id, user_id) index is what actually prevents a
-    // double join; a re-join just refreshes the display name.
     const inserted = await db
         .insert(tournamentEntries)
         .values({
@@ -386,12 +369,6 @@ async function myEntry(tournamentId: string, userId: string): Promise<Entry | nu
     return row && row.status === "joined" ? row : null;
 }
 
-// The painted texture lives in the player's own skins folder, which is pruned to
-// the last few uploads. Copying it into a per-entry blob makes the submission
-// survive the next repaint.
-// The stored URL is written by the game server, which only accepts blob-store
-// hosts — re-checked here anyway so this never becomes a way to make the server
-// fetch an arbitrary address if that validation is ever loosened upstream.
 function isBlobStoreUrl(raw: string): boolean {
     try {
         const parsed = new URL(raw);
@@ -459,9 +436,6 @@ export async function submitSkin(
         .set({ skinUrl: snapshot, submittedAt: new Date(), updatedAt: new Date() })
         .where(eq(tournamentEntries.id, entry.id));
 
-    // Resubmitting leaves the previous snapshot orphaned; drop it, but only if it
-    // was one of ours (the very first submit may point straight at the player's
-    // own skin blob when the copy failed).
     if (entry.skinUrl && entry.skinUrl !== snapshot && entry.skinUrl.includes(`/tournaments/${tournamentId}/`)) {
         await del(entry.skinUrl).catch((error) => {
             console.error("[tournamentStore] stale snapshot delete failed:", error);
@@ -483,8 +457,6 @@ export async function submitShot(
     const entry = await myEntry(tournamentId, userId);
     if (!entry) return { ok: false, error: "not_joined" };
 
-    // Only a blob this very player uploaded through our own endpoint counts —
-    // the client never gets to point an entry at an arbitrary URL.
     if (typeof shotUrl !== "string" || shotUrl.length > 512) return { ok: false, error: "invalid_shot" };
     let parsed: URL;
     try {
@@ -531,8 +503,6 @@ export async function setEntryPost(
     return { ok: true, value: { xPostUrl: value } };
 }
 
-// One vote per account per tournament. Voting for the entry you already voted
-// for takes the vote back; voting for another one moves it.
 export async function likeEntry(
     tournamentId: string,
     userId: string,

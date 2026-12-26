@@ -1,4 +1,3 @@
-// src/features/game/world/locations/events/EventRoom.ts
 import * as THREE from "three";
 import { TowerFloor } from "../tower/TowerFloor";
 import { ResourceManager } from "../../../core/ResourceManager";

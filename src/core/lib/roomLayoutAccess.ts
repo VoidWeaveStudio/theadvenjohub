@@ -1,4 +1,3 @@
-// src/core/lib/roomLayoutAccess.ts
 import { db } from "@/core/database";
 import { factions } from "@/core/database/schema";
 import { eq } from "drizzle-orm";

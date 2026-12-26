@@ -1,4 +1,3 @@
-// src/core/database/index.ts
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import * as schema from "./schema";
@@ -10,22 +9,22 @@ export const db = drizzle(sql, { schema });
 export { getCache, setCache, deleteCache };
 
 export async function safeQuery<T>(
-  fn: () => Promise<T>, 
-  maxRetries = 2, 
+  fn: () => Promise<T>,
+  maxRetries = 2,
   baseDelay = 200
 ): Promise<T> {
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
       return await Promise.race([
         fn(),
-        new Promise<T>((_, reject) => 
+        new Promise<T>((_, reject) =>
           setTimeout(() => reject(new Error("DB_TIMEOUT")), 8000)
         )
       ]);
     } catch (err: any) {
       if (attempt === maxRetries) throw err;
-      if (err.message?.includes("ECONNRESET") || 
-          err.message?.includes("fetch failed") || 
+      if (err.message?.includes("ECONNRESET") ||
+          err.message?.includes("fetch failed") ||
           err.message?.includes("DB_TIMEOUT")) {
         await new Promise(res => setTimeout(res, baseDelay * Math.pow(2, attempt)));
         continue;

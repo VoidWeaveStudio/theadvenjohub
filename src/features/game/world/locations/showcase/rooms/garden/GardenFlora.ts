@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/garden/GardenFlora.ts
 import * as THREE from "three";
 import { loadPropSet, type PropModel } from "../../../main-world/utils/propModels";
 import type { CollisionGrid } from "../../../../CollisionGrid";

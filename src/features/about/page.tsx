@@ -1,4 +1,3 @@
-// src/features/about/page.tsx
 "use client";
 
 import Link from "next/link";
@@ -123,6 +122,12 @@ export default function AboutPage() {
         <p className="text-xs text-text-muted mt-4 sm:mt-6">
           {t("about.footer")} © {new Date().getFullYear()} • {t("about.footerText")}
         </p>
+        <details className="mt-4 text-sm text-text-secondary">
+          <summary className="cursor-pointer">Credits</summary>
+          <p><a href="https://sketchfab.com/models/6a2952e0ebdd41fa93cefda6ae0a4102">Low Poly Trees Free</a> by Nicholas-3D · <a href="https://sketchfab.com/models/a2a6237a270840e198cc7db1c47f1ef7">Tree</a> by DJMaesen · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Geometry simplified and textures recompressed.</p>
+          <p><a href="https://github.com/mrdoob/three.js">three.js</a> · waternormals.jpg</p>
+          <p className="whitespace-pre-line">{"The MIT License\n\nCopyright © 2010-2026 three.js authors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE."}</p>
+        </details>
       </div>
     </div>
   );

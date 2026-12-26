@@ -1,4 +1,3 @@
-// src/features/game/ui/questText.ts
 import { QuestInfoData, QuestType } from "../network/NetworkManager";
 import { NPC_DIALOGUES_BY_ID, type NpcId } from "../data/npcDialogues";
 import { QUEST_INTERACTION_BY_NPC } from "./hooks/useQuestState";
@@ -34,8 +33,6 @@ export function questGiverName(npc: string, t: Translate): string {
   return entry ? t(entry.name) : t("g.quest.someGiver");
 }
 
-// A one-line description of what turning the quest in actually pays out, used
-// wherever the plain Ash figure would be misleading or zero.
 export function questRewardLabel(quest: QuestInfoData, t: Translate): string | null {
   const reward = quest.reward;
   if (!reward) return quest.rewardAsh > 0 ? t("g.sola.reward", { amount: quest.rewardAsh }) : null;

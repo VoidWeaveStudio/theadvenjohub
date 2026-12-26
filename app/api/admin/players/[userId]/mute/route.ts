@@ -1,4 +1,3 @@
-// app/api/admin/players/[userId]/mute/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/core/admin/requireAdmin";
 import { db } from "@/core/database";

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/PersonalRoom.ts
 import * as THREE from "three";
 import { TowerFloor } from "../TowerFloor";
 import { ResourceManager } from "../../../../core/ResourceManager";

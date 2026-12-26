@@ -1,5 +1,3 @@
-// src/core/lib/adminScopes.ts
-
 export const GRANT_SCOPES = [
     "license",
     "ash",

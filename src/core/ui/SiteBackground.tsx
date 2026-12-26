@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import {GAME_ROUTE} from "@/features/tanjo-rpg/shared/branding.mjs";
 
 const PAGES = new Map([
   ["/", "store"],
@@ -9,6 +10,9 @@ const PAGES = new Map([
   ["/about", "about"],
   ["/support", "support"],
   ["/sbs", "sbs"],
+  [GAME_ROUTE, "store"],
+  ["/tanjo-pets", "store"],
+  ["/tanjo-rpg", "store"],
   ["/privacy", "winter"],
 ]);
 

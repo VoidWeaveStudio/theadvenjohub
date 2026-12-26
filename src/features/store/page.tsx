@@ -14,6 +14,7 @@ import { FeaturedCarousel } from "./components/FeaturedCarousel";
 import { CategoryBar } from "./components/CategoryBar";
 import type { StoreCategory, StoreGame } from "./types";
 import { SbsCard } from "@/features/sbs/SbsCard";
+import { TanjoPetsCard } from "@/features/tanjo-pets/TanjoPetsCard";
 
 export default function StorePage() {
   const { t, language } = useLanguage();
@@ -85,6 +86,7 @@ export default function StorePage() {
       </section>
 
       <SbsCard />
+      <TanjoPetsCard />
 
       {loading ? (
         <div className="holiday-game-grid grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

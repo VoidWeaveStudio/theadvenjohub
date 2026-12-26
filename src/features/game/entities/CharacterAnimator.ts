@@ -1,4 +1,3 @@
-// src/features/game/entities/CharacterAnimator.ts
 import * as THREE from "three";
 
 export class CharacterAnimator {
@@ -28,8 +27,6 @@ export class CharacterAnimator {
         const armedKey = `rifle-${name}`;
         let key = armed && this.animations.has(armedKey) ? armedKey : name;
 
-        // A name the model does not carry would otherwise freeze the character
-        // on whatever was playing before.
         if (!this.animations.has(key)) {
             const base = name.replace(/-firing$/, "");
             const armedBase = `rifle-${base}`;
@@ -72,8 +69,6 @@ export class CharacterAnimator {
         return (action.time % duration) / duration;
     }
 
-    // Park the current clip at an absolute time instead of advancing it. The scene
-    // director needs this to hold a frame while scrubbing, and to step backwards.
     setPhaseTime(time: number) {
         const action = this.animations.get(this.currentKey);
         if (!action) return;

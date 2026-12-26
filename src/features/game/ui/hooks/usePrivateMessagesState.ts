@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/usePrivateMessagesState.ts
 import { useCallback, useState } from "react";
 
 export interface DmMessage {

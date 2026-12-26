@@ -1,0 +1,44 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {randomUUID} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import jwt from 'jsonwebtoken';
+import {NextRequest} from 'next/server.js';
+import {getBetaConfig,betaCookieName,issueBetaToken} from '../src/features/tanjo-rpg/server/beta-access.mjs';
+import {resolveGameRequest} from '../src/features/tanjo-rpg/server/guest-guard.mjs';
+import {createIdentityService,guestCookies} from '../src/features/tanjo-rpg/server/identity.mjs';
+import {createRpgService} from '../src/features/tanjo-rpg/server/game-service.mjs';
+const {PGlite}=await import(process.env.TANJO_RPG_QA_PGLITE??'@electric-sql/pglite');
+const host='https://theadvenjo.online',path='/api/the-last-summoners',headers={origin:host,'sec-fetch-site':'same-origin','x-vercel-forwarded-for':'203.0.113.17'};
+test('real guest guard: beta cookie, persistent anonymous account, scoped mutation, wallet login, cross-device and conflict',async()=>{
+ const db=new PGlite(),redis=createServer(async(req,res)=>{let raw='';for await(const chunk of req)raw+=chunk;try{const p=JSON.parse(raw),reply=a=>{assert.equal(String(a[0]).toLowerCase(),'eval');const lua=String(a[1]);return {result:lua.includes("auth:session")||lua.includes("s.sid")?[1,1,1]:1};};res.setHeader('Content-Type','application/json');res.end(JSON.stringify(Array.isArray(p[0])?p.map(reply):reply(p)));}catch{res.statusCode=500;res.end('{}');}});
+ await new Promise(resolve=>redis.listen(0,'127.0.0.1',resolve));
+ const fixture={NODE_ENV:'production',LAST_SUMMONERS_ENABLED:'1',LAST_SUMMONERS_BETA_PASSWORD:'qa-only-password',LAST_SUMMONERS_BETA_SECRET:'a'.repeat(64),JWT_SECRET:'b'.repeat(64),UPSTASH_REDIS_REST_URL:'http://127.0.0.1:'+redis.address().port,UPSTASH_REDIS_REST_TOKEN:'fixture'},old=Object.fromEntries(Object.keys(fixture).map(k=>[k,process.env[k]]));Object.assign(process.env,fixture);
+ try{
+ await db.exec('CREATE TABLE users(id uuid PRIMARY KEY,wallet text NOT NULL UNIQUE,is_banned boolean NOT NULL DEFAULT false)');
+ for(const f of ['0052_tanjo_pets_manual.sql','0053_tanjo_rpg_manual.sql','0054_tanjo_rpg_mail_read_manual.sql','0055_tanjo_rpg_identities_manual.sql','0056_last_summoners_guest_provenance_manual.sql'])await db.exec(await readFile(new URL('../src/core/database/drizzle/'+f,import.meta.url),'utf8'));
+ const tx=fn=>db.transaction(t=>fn(async(sql,params=[])=>(await t.query(sql,params)).rows)),adapter={read:tx,write:tx},service=createIdentityService(adapter),rpg=createRpgService(adapter);
+ const cfg=getBetaConfig(),beta=betaCookieName(cfg)+'='+issueBetaToken(cfg),names=guestCookies(cfg),request=(cookie,mutation=false,extra={})=>new NextRequest(host+path,{method:mutation?'POST':'GET',headers:{...headers,cookie,...extra}});
+ await assert.rejects(resolveGameRequest(request(''),false,service),/beta_required/);
+ const a=await resolveGameRequest(request(beta),false,service);assert.equal(a.identity.kind,'guest');assert.equal(a.cookies.length,2);assert.ok(a.cookies[0].includes('HttpOnly'));assert.equal(a.profile.kind,'guest');
+ const cookieA=beta+'; '+a.cookies.map(c=>c.split(';')[0]).join('; '),csrfA=a.cookies.find(c=>c.startsWith(names.csrf+'=')).split(';')[0].split('=')[1];
+ const a2=await resolveGameRequest(request(cookieA),false,service);assert.equal(a2.identity.userId,a.identity.userId);assert.equal(a2.profile.scope,a.profile.scope);assert.equal(a2.cookies.length,0);
+ const b=await resolveGameRequest(request(beta),false,service);assert.notEqual(a.identity.userId,b.identity.userId);
+ await assert.rejects(resolveGameRequest(request(cookieA,true,{'x-last-summoners-profile':a.profile.scope}),true,service),/csrf/);
+ await assert.rejects(resolveGameRequest(request(cookieA,true,{'x-last-summoners-csrf':csrfA,'x-last-summoners-profile':b.profile.scope}),true,service),/identity_changed/);
+ const m=await resolveGameRequest(request(cookieA,true,{'x-last-summoners-csrf':csrfA,'x-last-summoners-profile':a.profile.scope}),true,service);const advanced=await rpg.mutate(m.identity,{revision:0,operationId:randomUUID(),action:{type:'intro',choice:'accept'}});assert.equal(advanced.revision,1);
+ const site={userId:randomUUID(),wallet:'A'.repeat(44)};await db.query('INSERT INTO users(id,wallet) VALUES($1,$2)',[site.userId,site.wallet]);
+ const opts={issuer:'tanjo-store',audience:'tanjo-users',algorithm:'HS256'};
+ const access=jwt.sign({...site,type:'access'},fixture.JWT_SECRET,{...opts,expiresIn:900}),refresh=jwt.sign({...site,type:'refresh',sid:'1'.repeat(32),jti:'2'.repeat(32)},fixture.JWT_SECRET,{...opts,expiresIn:604800}),csrfSite='c'.repeat(64),walletCookie='token='+access+'; refresh_token='+refresh+'; csrf_token='+csrfSite;
+ const loginCookie=cookieA+'; '+walletCookie;
+ await assert.rejects(resolveGameRequest(request(loginCookie,true,{'x-csrf-token':csrfSite,'x-last-summoners-profile':a.profile.scope}),true,service),/identity_changed/);
+ const linked=await resolveGameRequest(request(loginCookie),false,service);assert.equal(linked.identity.userId,a.identity.userId);assert.equal(linked.profile.kind,'wallet');assert.notEqual(linked.profile.scope,a.profile.scope);assert.equal(linked.cookies.length,2);assert.ok(linked.cookies.every(c=>c.includes('Max-Age=0')));
+ assert.equal((await rpg.state(linked.identity)).revision,1);
+ const secondDevice=await resolveGameRequest(request(beta+'; '+walletCookie),false,service);assert.equal(secondDevice.identity.userId,linked.identity.userId);
+ const bCookies=beta+'; '+b.cookies.map(c=>c.split(';')[0]).join('; '),conflict=await resolveGameRequest(request(bCookies+'; '+walletCookie),false,service);assert.equal(conflict.profile.guestConflict,true);assert.equal(conflict.identity.userId,linked.identity.userId);assert.equal(conflict.cookies.length,0);
+ const restored=await resolveGameRequest(request(bCookies),false,service);assert.equal(restored.identity.userId,b.identity.userId);
+ await assert.rejects(resolveGameRequest(request(loginCookie,true,{'x-csrf-token':csrfSite,'x-last-summoners-profile':a.profile.scope}),true,service),/identity_changed/);
+ await assert.rejects(rpg.state(a.identity),/unauthorized/);
+ }finally{for(const [k,v] of Object.entries(old))if(v===undefined)delete process.env[k];else process.env[k]=v;await db.close();await new Promise(resolve=>redis.close(resolve));}
+});

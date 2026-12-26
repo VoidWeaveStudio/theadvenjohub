@@ -1,4 +1,3 @@
-// scripts/prepare-nature-pack.mjs
 import { NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
 import { dedup, flatten, prune } from "@gltf-transform/functions";
@@ -9,7 +8,6 @@ import { execFileSync } from "child_process";
 const INSPECT_ONLY = process.argv.includes("--inspect");
 const SOURCE_DIR = process.argv[2];
 const OUT_DIR = path.join(process.cwd(), "public", "models", "nature");
-
 
 const PROPS = [
     { file: "stylized_tree_1.glb", name: "tree-a", height: 8.5 },

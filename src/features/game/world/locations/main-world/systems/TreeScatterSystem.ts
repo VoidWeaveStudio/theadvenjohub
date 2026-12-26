@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/systems/TreeScatterSystem.ts
 import * as THREE from "three";
 import { createRandom, fbm, smoothstep } from "../utils/worldNoise";
 import { createTree, TREE_LODS, TREE_SPECIES, TreeSpecies } from "../utils/proceduralTree";

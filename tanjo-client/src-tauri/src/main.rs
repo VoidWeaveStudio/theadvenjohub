@@ -1,9 +1,8 @@
-//tanjo-client\src-tauri\src\main.rs
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use tauri_plugin_deep_link::DeepLinkExt;
 use tauri::Emitter;
-use tauri::Manager; 
+use tauri::Manager;
 
 mod commands;
 
@@ -12,10 +11,10 @@ fn main() {
         .plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
             #[cfg(debug_assertions)]
             println!("Second instance started, focusing first instance");
-            
+
             if let Some(window) = app.get_webview_window("main") {
                 let _ = window.set_focus();
-                
+
                 if !argv.is_empty() {
                     if let Some(url) = argv.iter().find(|arg| arg.starts_with("tanjo://")) {
                         let _ = window.emit("deep-link-received", url);
@@ -48,23 +47,23 @@ fn main() {
             #[cfg(desktop)]
             {
                 app.deep_link().register("tanjo")?;
-                
+
                 let handle = app.handle().clone();
-                
+
                 app.deep_link().on_open_url(move |event| {
     for url in event.urls() {
         let url_string = url.to_string();
-        
+
         let _safe_url = url_string.split('?').next().unwrap_or(&url_string);
-        
+
         #[cfg(debug_assertions)]
         println!("🚀 Deep link received: {}", _safe_url);
-        
+
         let _ = handle.emit("deep-link-received", url_string);
     }
 });
             }
-            
+
             Ok(())
         })
         .run(tauri::generate_context!())

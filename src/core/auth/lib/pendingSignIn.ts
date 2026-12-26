@@ -1,4 +1,3 @@
-// src/core/auth/lib/pendingSignIn.ts
 const STORAGE_KEY = "tanjo_pending_signin";
 const PENDING_TTL_MS = 10 * 60 * 1000;
 

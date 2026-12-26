@@ -1,4 +1,3 @@
-// src/features/admin/ui/AdminOverview.tsx
 "use client";
 
 import { useEffect, useState } from "react";

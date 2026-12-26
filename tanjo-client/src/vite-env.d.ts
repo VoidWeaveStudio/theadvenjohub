@@ -1,5 +1,3 @@
-/// <reference types="vite/client" />
-// src/vite-env.d.ts
 interface Window {
   __TAURI__?: {
     event?: {
@@ -7,4 +5,4 @@ interface Window {
     };
     invoke: (cmd: string, args?: Record<string, unknown>) => Promise<unknown>;
   };
-} 
+}

@@ -1,4 +1,3 @@
-// src/core/lib/factionPermissions.ts
 export const FACTION_PERM_TREASURY = 1;
 export const FACTION_PERM_TASKS = 2;
 export const FACTION_PERM_WAR = 4;

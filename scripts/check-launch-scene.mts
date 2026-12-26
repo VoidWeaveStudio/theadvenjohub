@@ -1,7 +1,3 @@
-// scripts/check-launch-scene.mts
-// Offline checks for the two halves of the moon trip: the pad layout must not overlap
-// itself, and both timelines must rebuild any frame identically no matter which way
-// they are scrubbed. Run with: npx tsx scripts/check-launch-scene.mts
 import * as THREE from "three";
 import { SceneTimeline } from "../src/features/game/world/locations/showcase/scene/SceneTimeline";
 import {
@@ -12,7 +8,7 @@ import {
     CAGE_X,
     CONTROL_SPOT,
     CREW_IDLE_A,
-    CREW_IDLE_B, 
+    CREW_IDLE_B,
     ENGINEER_SPOT,
     FENCE_RADIUS,
     GATEHOUSE,
@@ -264,7 +260,6 @@ const moon = runScene({
     mounts: { commander: "mount.commander", walter: "mount.walter" },
 });
 
-// --- launch: the transfer to the moon fires once, fifteen seconds after liftoff ---
 let transferAt = -1;
 for (let frame = 0; frame <= launch.frames; frame++) {
     if ((launch.stateTrack[frame].get("transfer") ?? 0) > 0.5) {
@@ -278,7 +273,6 @@ else if (Math.abs(transferAt - (LIFTOFF_TIME + TRANSFER_DELAY)) > FRAME * 2) {
     problems.push(`launch: transfer fires at ${transferAt.toFixed(2)}s, expected ${(LIFTOFF_TIME + TRANSFER_DELAY).toFixed(2)}s`);
 }
 
-// --- launch: the crew must be inside before the hatch shuts and the arm swings out ---
 for (let frame = 0; frame <= launch.frames; frame++) {
     const mount = launch.stateTrack[frame].get("mount.commander") ?? 0;
     const hatch = launch.stateTrack[frame].get("hatch") ?? 0;
@@ -296,7 +290,6 @@ for (let frame = 0; frame <= launch.frames; frame++) {
     }
 }
 
-// --- launch: the board must show what ground control is counting ---
 const launchLines = launch.timeline.lines();
 const words = ["TEN", "NINE", "EIGHT", "SEVEN", "SIX", "FIVE", "FOUR", "THREE", "TWO", "ONE"];
 for (let i = 0; i < words.length; i++) {
@@ -310,7 +303,6 @@ for (let i = 0; i < words.length; i++) {
     if (shown !== 10 - i) problems.push(`launch: board shows ${shown} while control says ${words[i]}`);
 }
 
-// --- moon: the ship is down before anyone opens the hatch ---
 for (let frame = 0; frame <= moon.frames; frame++) {
     const hatch = moon.stateTrack[frame].get("hatch") ?? 0;
     const lift = moon.stateTrack[frame].get("rocket.lift") ?? 0;
@@ -337,7 +329,6 @@ let galaxyMax = 0;
 for (let frame = 0; frame <= moon.frames; frame++) galaxyMax = Math.max(galaxyMax, moon.stateTrack[frame].get("galaxy") ?? 0);
 if (galaxyMax < 0.99) problems.push(`moon: the galaxy never reaches full glow (max ${galaxyMax.toFixed(2)})`);
 
-// --- pad layout: nothing sits inside anything else ---
 interface Disc {
     label: string;
     x: number;
@@ -370,8 +361,6 @@ if (Math.abs(groundHeightAt(0, 0) - PAD_DECK_Y) > 1e-6) problems.push("launch: t
 if (Math.abs(groundHeightAt(0, -APRON_RADIUS - 30)) > 1.4) problems.push("launch: the ground beyond the apron is not level enough to stand on");
 if (Math.abs(groundHeightAt(0, 120)) > 0.35) problems.push("launch: the outer yards are not flat enough to set buildings on");
 
-// The crew walks the arm at deck height: the tower deck, the arm and the hatch all
-// have to sit on the same level or they step through the air.
 const deck = towerDeck();
 const hatch = hatchSpot();
 if (Math.abs(deck.y - ARM_Y) > 1e-6 || Math.abs(hatch.y - ARM_Y) > 1e-6) problems.push("launch: the tower deck and the hatch are not on the arm level");
@@ -383,7 +372,6 @@ if (Math.abs(seatPoint("commander").x - seatPoint("walter").x) < 1) problems.pus
 if (Math.hypot(TOWER_X, 0) - TOWER_SPAN < 2.8) problems.push("launch: the service tower stands inside the rocket");
 if (CAGE_X > TOWER_X) problems.push("launch: the cage hangs on the rocket side of the tower");
 
-// --- the perimeter: buildings ring the site from outside the fence, nothing pokes in ---
 for (const building of PERIMETER_BUILDINGS) {
     const reach = Math.hypot(building.x, building.z) - Math.hypot(building.width, building.depth) / 2;
     if (reach < SITE_RADIUS) {
@@ -402,8 +390,6 @@ for (let i = 0; i < PERIMETER_BUILDINGS.length; i++) {
     }
 }
 
-// The site is closed all the way round: with no gap wider than this the eye reads a
-// built-up perimeter instead of open ground running to the horizon.
 const bearings = PERIMETER_BUILDINGS
     .map((building) => ({
         angle: Math.atan2(building.z, building.x),
@@ -425,8 +411,6 @@ if (widestGap > Math.PI * 0.62) {
     problems.push(`launch: the perimeter leaves a ${((widestGap * 180) / Math.PI).toFixed(0)} deg stretch with nothing built on it`);
 }
 
-// Everything the story touches has to stay inside the fence, because the fence is the
-// wall the player actually runs into.
 const inside: Array<[string, { x: number; z: number }]> = [
     ["spawn", SPAWN],
     ["exit gate", { x: -26, z: -74 }],
@@ -450,7 +434,6 @@ for (const [label, spot] of inside) {
     if (reach > FENCE_RADIUS - 1) problems.push(`launch: ${label} sits outside the fence (${reach.toFixed(1)} > ${FENCE_RADIUS - 1})`);
 }
 
-// --- moon field: the pads have to clear each other, the base and the walkable rim ---
 const moonDiscs: Disc[] = [
     { label: "landing pad", x: LANDING_PAD.x, z: LANDING_PAD.z, radius: 14 },
     ...FIELD_PADS.map((pad) => ({ label: `${pad.ticker} pad`, x: pad.x, z: pad.z, radius: 13 })),

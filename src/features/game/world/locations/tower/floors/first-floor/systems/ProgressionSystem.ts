@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/first-floor/systems/ProgressionSystem.ts
 import * as THREE from "three";
 import { CANYON_START_Z, SEAL_TRIGGER_MARGIN, segmentStartZ } from "../utils/canyonMath";
 import { biomeFromKey } from "../utils/canyonBiomes";

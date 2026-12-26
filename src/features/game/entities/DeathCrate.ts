@@ -1,4 +1,3 @@
-// src/features/game/entities/DeathCrate.ts
 import * as THREE from "three";
 
 const CRATE_WIDTH = 0.9;

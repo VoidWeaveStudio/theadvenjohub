@@ -1,4 +1,3 @@
-// src/features/game/utils/TokenTextureCache.ts
 import * as THREE from "three";
 
 const MAX_TEXTURE_SIZE = 128;

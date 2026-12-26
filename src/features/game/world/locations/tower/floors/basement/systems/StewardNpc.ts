@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/basement/systems/StewardNpc.ts
 import * as THREE from "three";
 import { ResourceManager } from "../../../../../../core/ResourceManager";
 import { createNpcModel, NpcHandle } from "../../../../../../entities/npcModel";

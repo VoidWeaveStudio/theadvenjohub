@@ -1,4 +1,3 @@
-// src/core/lib/factionLeveling.ts
 const MAX_LEVEL = 20;
 
 export function xpForLevel(level: number): number {

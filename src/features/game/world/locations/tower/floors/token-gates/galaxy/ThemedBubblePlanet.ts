@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/token-gates/galaxy/ThemedBubblePlanet.ts
 import * as THREE from "three";
 import type { ShowcaseId } from "../../../../showcase/config";
 
@@ -146,7 +145,7 @@ function getSurfaceTexture(themeKey: string, theme: BubbleTheme): THREE.Texture 
     return texture;
 }
 
-const planetVertex = /* glsl */ `
+const planetVertex =   `
 uniform vec2 uvScale;
 varying vec2 vUv;
 varying vec3 vNormalView;
@@ -160,7 +159,7 @@ void main() {
 }
 `;
 
-const planetFragment = /* glsl */ `
+const planetFragment =   `
 uniform float time;
 uniform vec3 rimColor;
 uniform sampler2D texture1;
@@ -219,9 +218,6 @@ export function updateThemedPlanet(mesh: THREE.Mesh, delta: number) {
     material.uniforms.time.value += delta * TIME_SCALE;
 }
 
-// One entry per showcase set that already has its faction bubble moved in —
-// see themedFactions.ts. Undefined themes fall back to the generic hashed-color
-// planet, so this fills in one location at a time as each one graduates.
 export const BUBBLE_THEMES: Partial<Record<ShowcaseId, BubbleTheme>> = {
     "show-war": {
         stops: [

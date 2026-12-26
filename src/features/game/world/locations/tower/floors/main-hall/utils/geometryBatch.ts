@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/main-hall/utils/geometryBatch.ts
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 

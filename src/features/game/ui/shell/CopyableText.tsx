@@ -1,4 +1,3 @@
-// src/features/game/ui/shell/CopyableText.tsx
 "use client";
 
 import { useState } from "react";

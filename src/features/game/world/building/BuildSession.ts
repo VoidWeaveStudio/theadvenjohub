@@ -1,4 +1,3 @@
-// src/features/game/world/building/BuildSession.ts
 import type { NetworkManager, RoomBuildOp } from "../../network/NetworkManager";
 import { BuildEditor, type EditorTool } from "./BuildEditor";
 import type { BuildPlot } from "./BuildPlot";

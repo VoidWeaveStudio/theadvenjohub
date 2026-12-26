@@ -1,4 +1,3 @@
-// src/features/game/world/locations/events/rooms/CandleArena.ts
 import * as THREE from "three";
 import { EventRoom } from "../EventRoom";
 import { ResourceManager } from "../../../../core/ResourceManager";
@@ -44,7 +43,6 @@ export class CandleArena extends EventRoom {
     private candleHealthRatio = 1;
     private candleWave = 0;
     private candleFlash = 0;
-
 
     constructor() {
         super(EVENT_ROOM_THEMES_BY_ID.get("arena")!, 0x5ad39b);

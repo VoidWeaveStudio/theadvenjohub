@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/systems/FeatureSystem.ts
 import * as THREE from "three";
 import { MainWorld } from "../MainWorld";
 import { buildTowerExterior } from "./TowerExteriorBuilder";

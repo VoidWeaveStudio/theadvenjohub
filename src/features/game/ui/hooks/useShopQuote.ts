@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useShopQuote.ts
 "use client";
 
 import { useEffect, useState } from "react";

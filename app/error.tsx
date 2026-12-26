@@ -3,16 +3,12 @@
 import { useEffect } from "react";
 import { useLanguage } from "@/core/i18n/LanguageContext";
 
-// Without this, a single render-time exception anywhere under the root layout
-// leaves the player on a blank page with nothing to do but guess. `reset()`
-// re-renders the segment, which recovers from a transient failure without
-// throwing away the session.
 export default function Error({
     error,
     reset,
 }: {
     error: Error & { digest?: string };
-    reset: () => void; 
+    reset: () => void;
 }) {
     const { t } = useLanguage();
 

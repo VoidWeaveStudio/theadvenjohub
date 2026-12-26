@@ -1,4 +1,3 @@
-// src/core/database/schema.ts
 import {
   pgTable,
   uuid,
@@ -15,10 +14,10 @@ import {
   numeric,
   date,
   primaryKey,
+  check,
 } from "drizzle-orm/pg-core";
 import { relations, sql } from "drizzle-orm";
 import type { GameStoreLinks } from "@/core/lib/gamePlatforms";
-
 
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -44,12 +43,9 @@ export const games = pgTable("games", {
   backgroundImage: varchar("background_image", { length: 512 }),
   publisher: varchar("publisher", { length: 255 }),
   developer: varchar("developer", { length: 255 }),
-  // Fixed TNJ price, used when priceCurrency is "tnj". Kept as the storefront's
-  // headline number so nothing that already reads `price` had to change.
+
   price: bigint("price", { mode: "number" }).default(0).notNull(),
-  // "tnj" — sell for the fixed amount above. "usdt" — the admin sets the price in
-  // USDT and the TNJ the buyer sends is worked out from the live rate at purchase
-  // time, exactly like the in-game shop already does for its items.
+
   priceCurrency: varchar("price_currency", { length: 8 }).default("tnj").notNull(),
   priceUsdCents: integer("price_usd_cents").default(0).notNull(),
   releaseDate: timestamp("release_date"),
@@ -263,7 +259,6 @@ export const forumComments = pgTable("forum_comments", {
   index("idx_forum_comments_created").on(table.createdAt),
   index("idx_comments_post_created").on(table.postId, table.createdAt),
 ]);
-
 
 export const gameProgress = pgTable("game_progress", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -586,8 +581,6 @@ export const basementColumns = pgTable("basement_columns", {
   uniqueIndex("idx_basement_columns_game_slot").on(table.gameId, table.slot),
 ]);
 
-// Per-event settings behind each door in the Events Hall. A missing row means
-// the event runs on the defaults shipped in the client catalog and stays sealed.
 export const eventConfigs = pgTable("event_configs", {
   id: uuid("id").primaryKey().defaultRandom(),
   gameId: uuid("game_id").notNull().references(() => games.id),
@@ -598,8 +591,7 @@ export const eventConfigs = pgTable("event_configs", {
   description: text("description"),
   rewardText: varchar("reward_text", { length: 240 }),
   scheduleNote: varchar("schedule_note", { length: 120 }),
-  // Null start/end means the door follows `enabled` alone. With a window set,
-  // repeatDays > 0 makes it recur every N days from the first occurrence.
+
   startsAt: timestamp("starts_at"),
   endsAt: timestamp("ends_at"),
   repeatDays: integer("repeat_days").default(0).notNull(),
@@ -615,8 +607,6 @@ export const eventConfigs = pgTable("event_configs", {
   uniqueIndex("idx_event_configs_game_event").on(table.gameId, table.eventId),
 ]);
 
-// One row per finished event run, per participant. The door leaderboard reads
-// the best row per player, so history is kept rather than overwritten.
 export const eventRuns = pgTable("event_runs", {
   id: uuid("id").primaryKey().defaultRandom(),
   gameId: uuid("game_id").notNull().references(() => games.id),
@@ -711,9 +701,6 @@ export const placedFurniture = pgTable("placed_furniture", {
   index("idx_placed_furniture_user").on(table.userId),
 ]);
 
-// One row per buildable lot. The whole layout is a single JSON document
-// instead of a row per piece: a multi-storey house is thousands of walls and
-// floor tiles, and the editor always saves and loads the lot as a whole.
 export const roomLayouts = pgTable("room_layouts", {
   id: uuid("id").primaryKey().defaultRandom(),
   gameId: uuid("game_id").notNull().references(() => games.id),
@@ -727,10 +714,6 @@ export const roomLayouts = pgTable("room_layouts", {
   uniqueIndex("idx_room_layouts_owner").on(table.gameId, table.ownerType, table.ownerId),
 ]);
 
-// P2P item trades between players. A row only ever exists for a resolved
-// payment attempt (completed or failed) — in-progress negotiation (offer,
-// ready checkboxes) lives only in game-server memory and never reaches here
-// if no payment was ever submitted.
 export const trades = pgTable("trades", {
   id: uuid("id").primaryKey().defaultRandom(),
   gameId: uuid("game_id").notNull().references(() => games.id),
@@ -861,9 +844,6 @@ export const supportTickets = pgTable("support_tickets", {
   index("idx_support_tickets_user").on(table.userId),
 ]);
 
-// Paid-prize contests advertised on the main hall billboard. `status` is what the
-// admin controls (draft hides it from the game); the phase a player sees is derived
-// from startsAt/endsAt instead, so a published board never needs a second write.
 export const tournaments = pgTable("tournaments", {
   id: uuid("id").primaryKey().defaultRandom(),
   gameId: uuid("game_id").notNull().references(() => games.id),
@@ -879,11 +859,10 @@ export const tournaments = pgTable("tournaments", {
   startsAt: timestamp("starts_at").notNull(),
   endsAt: timestamp("ends_at").notNull(),
   status: varchar("status", { length: 12 }).default("draft").notNull(),
-  // Filled once the window closes: the entry with the most likes (most XP for
-  // xp24h). Kept on the row so finished contests stay stable in the history list.
+
   winnerEntryId: uuid("winner_entry_id"),
   winnerDecidedAt: timestamp("winner_decided_at"),
-  // The prize is paid off-chain by hand; these only record that it happened.
+
   paidAt: timestamp("paid_at"),
   payoutRef: varchar("payout_ref", { length: 200 }),
   createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -893,8 +872,6 @@ export const tournaments = pgTable("tournaments", {
   index("idx_tournaments_game_ends").on(table.gameId, table.endsAt),
 ]);
 
-// One row per participant. Joining creates the row; the submission (skin snapshot
-// or build screenshot) lands later, which is why the media columns are nullable.
 export const tournamentEntries = pgTable("tournament_entries", {
   id: uuid("id").primaryKey().defaultRandom(),
   tournamentId: uuid("tournament_id").notNull().references(() => tournaments.id, { onDelete: "cascade" }),
@@ -902,8 +879,7 @@ export const tournamentEntries = pgTable("tournament_entries", {
   gameId: uuid("game_id").notNull().references(() => games.id),
   wallet: varchar("wallet", { length: 44 }).notNull(),
   nickname: varchar("nickname", { length: 30 }),
-  // Costume contests copy the painted texture here so a later repaint (which
-  // prunes the player's own skin folder) cannot break a submitted entry.
+
   skinUrl: varchar("skin_url", { length: 512 }),
   shotUrl: varchar("shot_url", { length: 512 }),
   xPostUrl: varchar("x_post_url", { length: 512 }),
@@ -920,8 +896,6 @@ export const tournamentEntries = pgTable("tournament_entries", {
   index("idx_tournament_entries_user").on(table.userId),
 ]);
 
-// One vote per account per tournament, enforced by the unique index rather than
-// by application code, so a double-click or a reconnect cannot double-count.
 export const tournamentLikes = pgTable("tournament_likes", {
   id: uuid("id").primaryKey().defaultRandom(),
   tournamentId: uuid("tournament_id").notNull().references(() => tournaments.id, { onDelete: "cascade" }),
@@ -932,7 +906,6 @@ export const tournamentLikes = pgTable("tournament_likes", {
   uniqueIndex("idx_tournament_likes_tournament_user").on(table.tournamentId, table.userId),
   index("idx_tournament_likes_entry").on(table.entryId),
 ]);
-
 
 export const factionLedger = pgTable("faction_ledger", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -949,7 +922,6 @@ export const factionLedger = pgTable("faction_ledger", {
   index("idx_faction_ledger_faction_created").on(table.factionId, table.createdAt),
   index("idx_faction_ledger_user").on(table.userId),
 ]);
-
 
 export const factionWars = pgTable("faction_wars", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -972,7 +944,6 @@ export const factionWars = pgTable("faction_wars", {
   index("idx_faction_wars_game_status").on(table.gameId, table.status),
 ]);
 
-
 export const factionWarSides = pgTable("faction_war_sides", {
   id: uuid("id").primaryKey().defaultRandom(),
   warId: uuid("war_id").notNull().references(() => factionWars.id, { onDelete: "cascade" }),
@@ -984,7 +955,6 @@ export const factionWarSides = pgTable("faction_war_sides", {
   uniqueIndex("idx_faction_war_sides_war_user").on(table.warId, table.userId),
   index("idx_faction_war_sides_user").on(table.userId),
 ]);
-
 
 export const factionBoosts = pgTable("faction_boosts", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -998,7 +968,6 @@ export const factionBoosts = pgTable("faction_boosts", {
   uniqueIndex("idx_faction_boosts_faction_boost").on(table.factionId, table.boostId),
   index("idx_faction_boosts_expires").on(table.expiresAt),
 ]);
-
 
 export const influenceEntries = pgTable("influence_entries", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -1018,7 +987,6 @@ export const influenceEntries = pgTable("influence_entries", {
   index("idx_influence_entries_user").on(table.userId),
   uniqueIndex("idx_influence_entries_tx").on(table.tx),
 ]);
-
 
 export const usersRelations = relations(users, ({ many }) => ({
   licenses: many(gameLicenses),
@@ -1306,7 +1274,6 @@ export const supportTicketsRelations = relations(supportTickets, ({ one }) => ({
   game: one(games, { fields: [supportTickets.gameId], references: [games.id] }),
 }));
 
-
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
 
@@ -1414,3 +1381,108 @@ export type NewInfluenceEntry = typeof influenceEntries.$inferInsert;
 
 export type FactionLedgerEntry = typeof factionLedger.$inferSelect;
 export type NewFactionLedgerEntry = typeof factionLedger.$inferInsert;
+
+export const tanjoPetPlayers = pgTable("tanjo_pet_players", {
+  userId: uuid("user_id").primaryKey().references(() => users.id),
+  revision: bigint("revision", { mode: "number" }).default(0).notNull(),
+  activeCompanionId: uuid("active_companion_id"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+export const tanjoPetCompanions = pgTable("tanjo_pet_companions", {
+  id: uuid("id").primaryKey(),
+  userId: uuid("user_id").references(() => tanjoPetPlayers.userId).notNull(),
+  species: integer("species").notNull(),
+  selection: jsonb("selection").notNull(),
+  name: varchar("name", { length: 96 }),
+  nameMode: varchar("name_mode", { length: 12 }),
+  progress: jsonb("progress").notNull(),
+  level100At: timestamp("level100_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+}, (t) => [
+  uniqueIndex("tanjo_pet_companion_owner").on(t.userId,t.id),
+  index("tanjo_pet_companions_owner_time").on(t.userId,t.createdAt,t.id),
+]);
+export const tanjoPetMail = pgTable("tanjo_pet_mail", {
+  id: uuid("id").primaryKey(),
+  userId: uuid("user_id").notNull(),
+  companionId: uuid("companion_id").notNull(),
+  internalId: varchar("internal_id", { length: 90 }).notNull(),
+  message: jsonb("message").notNull(),
+  read: boolean("read").default(false).notNull(),
+  claimed: boolean("claimed").default(false).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (t) => [
+  uniqueIndex("tanjo_pet_mail_once").on(t.companionId,t.internalId),
+  index("tanjo_pet_mail_order").on(t.userId,t.companionId,t.createdAt.desc(),t.id.desc()),
+]);
+export const tanjoPetSummonCredits = pgTable("tanjo_pet_summon_credits", {
+  companionId: uuid("companion_id").primaryKey(),
+  userId: uuid("user_id").notNull(),
+  earnedAt: timestamp("earned_at", { withTimezone: true }).defaultNow().notNull(),
+  consumedAt: timestamp("consumed_at", { withTimezone: true }),
+  usedForCompanionId: uuid("used_for_companion_id").unique(),
+}, (t) => [index("tanjo_pet_credits_open").on(t.userId,t.earnedAt).where(sql`consumed_at IS NULL`)]);
+export const tanjoPetOperations = pgTable("tanjo_pet_operations", {
+  userId: uuid("user_id").notNull().references(() => tanjoPetPlayers.userId),
+  operationId: uuid("operation_id").notNull(),
+  requestHash: varchar("request_hash", { length: 64 }).notNull(),
+  appliedRevision: bigint("applied_revision", { mode: "number" }).notNull(),
+  actionType: varchar("action_type", { length: 24 }).notNull(),
+  event: jsonb("event").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (t) => [primaryKey({columns:[t.userId,t.operationId]}), index("tanjo_pet_operations_action").on(t.userId,t.actionType,t.createdAt.desc())]);
+export const tanjoPetPaymentIntents = pgTable("tanjo_pet_payment_intents", {
+  id: uuid("id").primaryKey(),
+  userId: uuid("user_id").references(() => tanjoPetPlayers.userId).notNull(),
+  payer: varchar("payer", {length:44}).notNull(),
+  mint: varchar("mint", {length:44}).notNull(),
+  recipient: varchar("recipient", {length:44}).notNull(),
+  amountAtomic: numeric("amount_atomic", {precision:20,scale:0}).notNull(),
+  decimals: integer("decimals").notNull(),
+  usdCents: integer("usd_cents").notNull(),
+  priceUsd: text("price_usd").notNull(),
+  priceObservedMs: bigint("price_observed_ms", {mode:"number"}).notNull(),
+  issuedMs: bigint("issued_ms", {mode:"number"}).notNull(),
+  expiresMs: bigint("expires_ms", {mode:"number"}).notNull(),
+  selection: jsonb("selection").notNull(),
+  memo: varchar("memo", {length:100}).unique().notNull(),
+  state: varchar("state", {length:12}).default("open").notNull(),
+  usedForCompanionId: uuid("used_for_companion_id").unique(),
+  createdAt: timestamp("created_at", {withTimezone:true}).defaultNow().notNull(),
+}, (t) => [
+  uniqueIndex("tanjo_pet_payment_owner").on(t.userId,t.id),
+  index("tanjo_pet_payments_owner_state").on(t.userId,t.state,t.createdAt.desc()),
+]);
+export const tanjoPetPaymentReceipts = pgTable("tanjo_pet_payment_receipts", {
+  signature: varchar("signature", {length:88}).primaryKey(),
+  userId: uuid("user_id").notNull(),
+  intentId: uuid("intent_id").unique().notNull(),
+  amountAtomic: numeric("amount_atomic", {precision:20,scale:0}).notNull(),
+  blockTime: bigint("block_time", {mode:"number"}).notNull(),
+  verifiedAt: timestamp("verified_at", {withTimezone:true}).defaultNow().notNull(),
+});
+
+export const tanjoRpgIdentities=pgTable("tanjo_rpg_identities",{
+ id:uuid("id").primaryKey(),siteUserId:uuid("site_user_id").unique().references(()=>users.id),createdAt:timestamp("created_at",{withTimezone:true}).notNull().defaultNow(),linkedAt:timestamp("linked_at",{withTimezone:true}),createdAsGuest:boolean("created_as_guest").notNull().default(false),
+},t=>[check("tanjo_rpg_identity_link_check",sql`(${t.siteUserId} IS NULL)=(${t.linkedAt} IS NULL)`)]);
+export const tanjoRpgGuestSessions=pgTable("tanjo_rpg_guest_sessions",{
+ tokenHash:varchar("token_hash",{length:64}).primaryKey(),identityId:uuid("identity_id").notNull().unique().references(()=>tanjoRpgIdentities.id),createdAt:timestamp("created_at",{withTimezone:true}).notNull().defaultNow(),expiresAt:timestamp("expires_at",{withTimezone:true}).notNull(),
+},t=>[check("tanjo_rpg_guest_token_check",sql`${t.tokenHash} ~ '^[a-f0-9]{64}$'`),check("tanjo_rpg_guest_expiry_check",sql`${t.expiresAt}>${t.createdAt}`)]);
+export const tanjoRpgPlayers=pgTable("tanjo_rpg_players",{
+  userId:uuid("user_id").primaryKey().references(()=>tanjoRpgIdentities.id),
+  revision:bigint("revision",{mode:"number"}).notNull().default(0),
+  state:jsonb("state").notNull(),
+  createdAt:timestamp("created_at",{withTimezone:true}).notNull().defaultNow(),
+  updatedAt:timestamp("updated_at",{withTimezone:true}).notNull().defaultNow(),
+},t=>[check("tanjo_rpg_players_revision_check",sql`${t.revision} BETWEEN 0 AND 9007199254740991`),check("tanjo_rpg_players_state_check",sql`jsonb_typeof(${t.state})='object' AND ${t.state} ? 'schema' AND ${t.state}->'schema'='1'::jsonb`)]);
+export const tanjoRpgOperations=pgTable("tanjo_rpg_operations",{
+  userId:uuid("user_id").notNull().references(()=>tanjoRpgPlayers.userId),operationId:uuid("operation_id").notNull(),requestHash:varchar("request_hash",{length:64}).notNull(),revision:bigint("revision",{mode:"number"}).notNull(),actionType:varchar("action_type",{length:32}).notNull(),createdAt:timestamp("created_at",{withTimezone:true}).notNull().defaultNow(),
+},t=>[primaryKey({columns:[t.userId,t.operationId]}),check("tanjo_rpg_operations_hash_check",sql`${t.requestHash} ~ '^[0-9a-f]{64}$'`),check("tanjo_rpg_operations_revision_check",sql`${t.revision} BETWEEN 1 AND 9007199254740991`)]);
+export const tanjoRpgMail=pgTable("tanjo_rpg_mail",{
+  id:uuid("id").primaryKey(),userId:uuid("user_id").notNull().references(()=>tanjoRpgPlayers.userId),eventKey:varchar("event_key",{length:120}).notNull(),kind:varchar("kind",{length:32}).notNull(),payload:jsonb("payload").notNull(),claimed:boolean("claimed").notNull().default(false),read:boolean("read").notNull().default(false),createdAt:timestamp("created_at",{withTimezone:true}).notNull().defaultNow(),
+},t=>[uniqueIndex("tanjo_rpg_mail_once").on(t.userId,t.eventKey),index("tanjo_rpg_mail_owner").on(t.userId,t.createdAt.desc(),t.id.desc()),check("tanjo_rpg_mail_payload_check",sql`jsonb_typeof(${t.payload})='object'`)]);
+export const tanjoRpgMarket=pgTable("tanjo_rpg_market",{
+  id:uuid("id").primaryKey(),sellerId:uuid("seller_id").notNull().references(()=>tanjoRpgPlayers.userId),buyerId:uuid("buyer_id").references(()=>tanjoRpgPlayers.userId),item:varchar("item",{length:32}).notNull(),qty:integer("qty").notNull(),price:integer("price").notNull(),status:varchar("status",{length:12}).notNull().default("open"),createdAt:timestamp("created_at",{withTimezone:true}).notNull().defaultNow(),settledAt:timestamp("settled_at",{withTimezone:true}),
+},t=>[index("tanjo_rpg_market_open").on(t.createdAt.desc(),t.id).where(sql`${t.status}='open'`),index("tanjo_rpg_market_seller").on(t.sellerId,t.status),check("tanjo_rpg_market_item_check",sql`${t.item} ~ '^(xp_core|core:(fire|water|earth|air|light|shadow|lightning|arcane):[0-3])$'`),check("tanjo_rpg_market_qty_check",sql`${t.qty} BETWEEN 1 AND 100`),check("tanjo_rpg_market_price_check",sql`${t.price} BETWEEN 1 AND 1000000`),check("tanjo_rpg_market_status_check",sql`${t.status} IN ('open','sold','cancelled')`),check("tanjo_rpg_market_owner_check",sql`${t.buyerId} IS DISTINCT FROM ${t.sellerId}`),check("tanjo_rpg_market_sale_check",sql`(${t.status}='sold')=(${t.buyerId} IS NOT NULL)`),check("tanjo_rpg_market_settled_check",sql`(${t.status}='open')=(${t.settledAt} IS NULL)`)]);

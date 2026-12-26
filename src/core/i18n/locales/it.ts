@@ -1,4 +1,3 @@
-// src/core/i18n/locales/it.ts
 import type { PartialTranslations } from "../types";
 
 export const it: PartialTranslations = {

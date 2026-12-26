@@ -1,4 +1,3 @@
-// src/features/game/ui/AlfredoPanel.tsx
 "use client";
 
 import { useEffect, useRef, useState } from "react";

@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useCosmeticCrateState.ts
 import { useCallback, useState } from "react";
 import { CosmeticCrateOpenedData, CosmeticCrateStateData } from "../../network/NetworkManager";
 

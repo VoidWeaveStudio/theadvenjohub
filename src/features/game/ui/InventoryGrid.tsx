@@ -1,4 +1,3 @@
-// src/features/game/ui/InventoryGrid.tsx
 "use client";
 
 export interface InventoryGridItem {

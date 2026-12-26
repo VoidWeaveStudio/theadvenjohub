@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useForcedLandscape.ts
 "use client";
 
 import { useEffect, useState } from "react";

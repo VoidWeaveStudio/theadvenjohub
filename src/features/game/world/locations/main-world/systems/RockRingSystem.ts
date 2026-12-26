@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/systems/RockRingSystem.ts
 import * as THREE from "three";
 import { fbm, smoothstep } from "../utils/worldNoise";
 import type { TerrainSystem } from "./TerrainSystem";

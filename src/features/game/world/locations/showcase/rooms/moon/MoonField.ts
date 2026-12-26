@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/moon/MoonField.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import { CollisionGrid } from "../../../../CollisionGrid";

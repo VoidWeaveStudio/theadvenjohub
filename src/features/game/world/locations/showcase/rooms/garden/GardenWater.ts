@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/garden/GardenWater.ts
 import * as THREE from "three";
 import { Water } from "three/examples/jsm/objects/Water.js";
 import { AssetBin } from "../../../../AssetBin";

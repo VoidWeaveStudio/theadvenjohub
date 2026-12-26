@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/MainWorld.ts
 import * as THREE from "three";
 import { Location, Portal } from "../../Location";
 import { ResourceManager } from "../../../core/ResourceManager";
@@ -150,7 +149,6 @@ export class MainWorld extends Location {
 
     this.terrain.onChunksChanged = () => this.rebuildCameraColliders();
 
-
     this.rebuildColliders();
     this.rebuildCameraColliders();
 
@@ -271,7 +269,6 @@ export class MainWorld extends Location {
         pillar.height
       );
     }
-
 
     for (const collider of this.harbor.getColliders()) {
       this.collisionGrid.insert(collider);

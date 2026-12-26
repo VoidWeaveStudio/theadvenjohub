@@ -1,4 +1,3 @@
-// src/features/game/systems/SceneDirector.ts
 import * as THREE from "three";
 import { InputManager } from "../core/InputManager";
 import type { BodyAxis, BoneKey, PoseBend } from "../world/locations/showcase/actors/poses";
@@ -59,9 +58,6 @@ function lerpBends(from: PoseBend[], to: PoseBend[], t: number): PoseBend[] {
     return out;
 }
 
-// Frame-accurate control over a room's scripted scene, layered on top of the cinema
-// camera: scrub the timeline, pose bones by hand, and record those poses as keys on the
-// scene clock so an edited move plays back with the scene.
 export class SceneDirector {
     public onState?: (state: SceneDirectorState | null) => void;
     public onNotification?: (text: string, duration: number) => void;
@@ -154,8 +150,7 @@ export class SceneDirector {
 
         if (!active) {
             if (scene.timeline.isPaused()) scene.timeline.setPaused(false);
-            // Leaving the cinema camera with the scene paused would otherwise strand the
-            // crowd frozen mid-frame.
+
             if (this.lastPaused) {
                 this.cast = scene.actors();
                 this.freezeExtras(false);
@@ -181,8 +176,6 @@ export class SceneDirector {
         this.emit(true);
     }
 
-    // Timeline actors freeze themselves through the timeline; the filler crowd has to be
-    // told, otherwise a paused frame still has people breathing and blinking in it.
     private freezeExtras(frozen: boolean) {
         for (const entry of this.cast) entry.actor.setFrozen(frozen);
     }
@@ -428,7 +421,7 @@ export class SceneDirector {
             link.click();
             URL.revokeObjectURL(url);
         } catch {
-            // Console output is the fallback when the download is blocked.
+
         }
 
         this.say(`💾 ${this.clips.size} clip(s) exported`);

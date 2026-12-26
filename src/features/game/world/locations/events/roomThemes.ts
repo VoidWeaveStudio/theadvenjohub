@@ -1,4 +1,3 @@
-// src/features/game/world/locations/events/roomThemes.ts
 export type GroundPattern = "slab" | "cracked" | "terrace" | "sand" | "grid" | "ash" | "ice" | "plate";
 export type PropKind = "monolith" | "rig" | "reef" | "vault" | "pylon" | "ledger" | "cache" | "pyre" | "crystal" | "column";
 export type ParticleKind = "dust" | "ember" | "bubble" | "spark" | "snow" | "rain" | "leaf";

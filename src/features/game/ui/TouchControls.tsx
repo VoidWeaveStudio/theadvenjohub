@@ -1,4 +1,3 @@
-// src/features/game/ui/TouchControls.tsx
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";

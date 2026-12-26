@@ -1,4 +1,3 @@
-// src/features/game/systems/WeaponTuner.ts
 import { InputManager } from "../core/InputManager";
 import type { Player } from "../entities/Player";
 import { weaponPoseSlot, weaponPoseSnippet, type WeaponPose } from "../entities/weaponPoses";

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/LaunchRoom.ts
 import * as THREE from "three";
 import { ShowcaseRoom } from "../ShowcaseRoom";
 import { ResourceManager } from "../../../../core/ResourceManager";

@@ -1,4 +1,3 @@
-// vite.config.ts
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -29,8 +28,8 @@ export default defineConfig((configEnv) => {
       terserOptions: {
         compress: {
           drop_console: configEnv.mode === 'production',
-          pure_funcs: configEnv.mode === 'production' 
-            ? ['console.log', 'console.debug', 'console.info', 'console.warn', 'console.error'] 
+          pure_funcs: configEnv.mode === 'production'
+            ? ['console.log', 'console.debug', 'console.info', 'console.warn', 'console.error']
             : undefined,
           drop_debugger: configEnv.mode === 'production',
         },

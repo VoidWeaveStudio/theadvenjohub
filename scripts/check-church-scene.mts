@@ -1,7 +1,3 @@
-// scripts/check-church-scene.mts
-// Offline checks for the church showcase: the fixed layout must not overlap itself,
-// and the service timeline must rebuild any frame identically no matter which way it
-// is scrubbed. Run with: npx tsx scripts/check-church-scene.mts
 import {
     ALTAR_Z,
     BOOTH_DEPTH,
@@ -35,7 +31,6 @@ import { SceneTimeline } from "../src/features/game/world/locations/showcase/sce
 
 const problems: string[] = [];
 
-
 interface Box {
     label: string;
     minX: number;
@@ -43,7 +38,6 @@ interface Box {
     minZ: number;
     maxZ: number;
 }
-
 
 function box(label: string, cx: number, cz: number, sx: number, sz: number): Box {
     return { label, minX: cx - sx / 2, maxX: cx + sx / 2, minZ: cz - sz / 2, maxZ: cz + sz / 2 };
@@ -56,7 +50,6 @@ function overlap(a: Box, b: Box, slack = 0): number {
     return Math.min(x, z);
 }
 
-// --- static obstacles, mirrored from ChurchRoom ---
 const obstacles: Box[] = [];
 
 for (let z = NAVE_START + 6; z <= ALTAR_Z - 2; z += 7.4) {
@@ -76,7 +69,6 @@ for (const tier of CHOIR_TIERS) obstacles.push(box(`choir deck z=${tier.z}`, CHO
 
 obstacles.push(box("pulpit", PULPIT_X, PULPIT_Z, 3.2, 3.2));
 
-// --- 1. the confessional must not intersect anything ---
 const booth = box("booth", BOOTH_X, BOOTH_Z, BOOTH_DEPTH, BOOTH_WIDTH);
 for (const other of obstacles) {
     const hit = overlap(booth, other);
@@ -85,7 +77,6 @@ for (const other of obstacles) {
 const wallFace = -(HALF_WIDTH - 0.8);
 if (booth.minX < wallFace + 0.05) problems.push(`booth reaches into the wall (minX ${booth.minX.toFixed(2)}, wall face ${wallFace.toFixed(2)})`);
 
-// --- 2. every seat on a bench must be clear of the columns ---
 const shoulder = 0.42;
 for (let row = 0; row < PEW_ROWS; row++) {
     for (const side of [-1, 1] as Array<-1 | 1>) {
@@ -100,7 +91,6 @@ for (let row = 0; row < PEW_ROWS; row++) {
     }
 }
 
-// --- 3. the choir stands on its platform, not through it ---
 for (const tier of CHOIR_TIERS) {
     for (let i = 0; i < 4; i++) {
         const x = CHOIR_X - 2.7 + i * 1.8;
@@ -110,7 +100,6 @@ for (const tier of CHOIR_TIERS) {
     }
 }
 
-// --- 4. the story's walk must stay in the open ---
 const doorSpot = boothDoorPoint("penitent");
 const cellSpot = boothCellPoint("penitent");
 const priestDoor = boothDoorPoint("priest");
@@ -138,14 +127,12 @@ for (const other of obstacles) {
     if (hit > 0) problems.push(`blessing spot is inside ${other.label} by ${hit.toFixed(2)} m`);
 }
 
-// The aisle the penitent walks up: from the gate to z = 7 along x = 0.
 const aisle = box("aisle walk", 0, (NAVE_START + 10 + 7) / 2, shoulder * 2, 7 - (NAVE_START + 10));
 for (const other of obstacles) {
     const hit = overlap(aisle, other);
     if (hit > 0) problems.push(`the central walk crosses ${other.label} by ${hit.toFixed(2)} m`);
 }
 
-// --- 5. reserved seats must be real seats ---
 for (const [name, seat] of Object.entries(STORY_SEATS)) {
     if (seat.row < 0 || seat.row >= PEW_ROWS) problems.push(`story seat ${name} uses row ${seat.row}`);
     if (seat.seat < 0 || seat.seat >= PEW_SEATS) problems.push(`story seat ${name} uses seat ${seat.seat}`);
@@ -210,8 +197,6 @@ const mocks = new Map<string, ReturnType<typeof mockActor>>();
 const timeline = new SceneTimeline();
 const spot = churchSpots();
 
-// Mirrors the rest states ChurchService registers, so the check exercises the same
-// starting conditions as the room does.
 const REST: Record<string, { at: unknown; pose?: string; face?: unknown; facing?: number }> = {
     sinner: { at: spot.gateSpot, facing: 0 },
     father: { at: spot.priestSeat, pose: "sit", face: spot.grille },
@@ -271,7 +256,6 @@ function same(a: Map<string, Snapshot>, b: Map<string, Snapshot>): string | null
     return null;
 }
 
-// 1. forward pass: record every frame, and check nobody teleports between frames.
 const forward: Array<Map<string, Snapshot>> = [];
 const stateTrack: Array<Map<string, number>> = [];
 const frames = Math.round(duration / FRAME);
@@ -300,7 +284,6 @@ for (let frame = 0; frame <= frames; frame++) {
     previous = shot;
 }
 
-// 2. backward pass: the same frame must rebuild identically from the other direction.
 for (let frame = frames; frame >= 0; frame--) {
     const time = Math.min(duration, frame * FRAME);
     timeline.seek(time);
@@ -311,7 +294,6 @@ for (let frame = frames; frame >= 0; frame--) {
     }
 }
 
-// 3. repeat seeks land on the same state.
 for (const time of [0, 12.5, 31.2, 77.4, 121.9, 160.3, duration - 0.1]) {
     timeline.seek(time);
     const first = snapshot();
@@ -321,7 +303,6 @@ for (const time of [0, 12.5, 31.2, 77.4, 121.9, 160.3, duration - 0.1]) {
     if (diff) problems.push(`seek(${time.toFixed(2)}) is not repeatable: ${diff}`);
 }
 
-// 4. captions must not overlap each other.
 const lines = timeline.lines();
 const spans = (timeline as unknown as { cues: Array<{ kind: string; start: number; end: number; speaker?: string; text?: string }> }).cues
     .filter((cue) => cue.kind === "line")
@@ -336,7 +317,6 @@ for (let i = 1; i < spans.length; i++) {
     }
 }
 
-// 5. the door has to be open while the penitent is in the doorway.
 const doorX = spot.penitentDoor.x;
 const cellX = spot.penitentSeat.x;
 for (let frame = 0; frame <= frames; frame++) {
@@ -350,7 +330,6 @@ for (let frame = 0; frame <= frames; frame++) {
     }
 }
 
-// 6. the window blazes only after the bags go up, and settles back by the loop point.
 let roseMax = 0;
 let roseAtBags = 0;
 for (let frame = 0; frame <= frames; frame++) {
@@ -367,7 +346,6 @@ for (const key of ["door.penitent", "door.priest", "congregation.stand", "bags.u
 }
 if ((last.get("rose") ?? 0) > 0.05) problems.push(`rose is still lit at the end of the loop (${(last.get("rose") ?? 0).toFixed(2)})`);
 
-// 7. everyone is back on their mark for the loop.
 const first = forward[0];
 const final = forward[frames];
 for (const id of CAST) {

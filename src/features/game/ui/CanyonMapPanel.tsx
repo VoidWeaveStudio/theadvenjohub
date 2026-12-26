@@ -1,4 +1,3 @@
-// src/features/game/ui/CanyonMapPanel.tsx
 "use client";
 
 import { MapPinned, CheckCircle2, Lock, MapPin } from "lucide-react";

@@ -1,4 +1,3 @@
-// src/features/game/core/proceduralSfx.ts
 type Recipe = (context: OfflineAudioContext) => void;
 
 interface SoundSpec {

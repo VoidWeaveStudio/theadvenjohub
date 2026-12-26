@@ -1,4 +1,3 @@
-// src/core/lib/factionWar.ts
 export const WAR_MIN_LEVEL = 5;
 export const WAR_STAKE_ASH = 25_000;
 export const WAR_INDEMNITY_ASH = 40_000;

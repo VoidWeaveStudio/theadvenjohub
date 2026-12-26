@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/moon/moonLayout.ts
 import * as THREE from "three";
 import { CABIN_FLOOR_Y, CAGE_FLOOR, CAGE_SPOTS, TOWER_SPAN, seatPoint } from "../launch/launchLayout";
 

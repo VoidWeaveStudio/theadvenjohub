@@ -1,4 +1,3 @@
-// app/api/internal/game/load-progress/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { db } from "@/core/database";
@@ -38,9 +37,6 @@ export async function POST(req: NextRequest) {
             );
         }
 
-        // Anything an admin queued while this player was between sessions has to
-        // land in the row before it is handed over, otherwise the session would
-        // load stale values and save them straight back over the change.
         await flushPendingForUser(userId).catch((error) => {
             console.error("[internal/load-progress] pending admin flush failed:", error);
         });

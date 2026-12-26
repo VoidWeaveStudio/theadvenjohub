@@ -1,4 +1,3 @@
-// src/features/game/ui/Hotbar.tsx
 "use client";
 
 import { Sword, Axe, Pickaxe, Flame, Apple, Box, Backpack, Lock, Smile, Sparkles, Wrench } from "lucide-react";

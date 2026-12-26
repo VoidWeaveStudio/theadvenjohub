@@ -1,4 +1,3 @@
-// src/features/game/ui/FactionUpgradesPanel.tsx
 "use client";
 
 import { Globe, Sparkles, Ticket } from "lucide-react";

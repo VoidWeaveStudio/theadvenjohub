@@ -1,4 +1,3 @@
-// src/features/game/data/companions.ts
 export type CompanionRarity = "common" | "uncommon" | "rare" | "epic" | "legendary";
 
 export type CompanionId =

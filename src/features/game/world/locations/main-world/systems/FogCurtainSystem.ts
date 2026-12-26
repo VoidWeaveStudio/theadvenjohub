@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/systems/FogCurtainSystem.ts
 import * as THREE from "three";
 import type { TerrainSystem } from "./TerrainSystem";
 
@@ -7,7 +6,7 @@ const CURTAIN_SINK = 14;
 const CURTAIN_SEGMENTS = 96;
 const SAMPLE_STEPS = 48;
 
-const curtainVertexShader = /* glsl */`
+const curtainVertexShader =  `
     varying vec2 vCurtainUv;
     varying vec3 vCurtainWorld;
 
@@ -19,7 +18,7 @@ const curtainVertexShader = /* glsl */`
     }
 `;
 
-const curtainFragmentShader = /* glsl */`
+const curtainFragmentShader =  `
     uniform vec3 uColor;
     uniform float uTime;
     uniform float uBottom;

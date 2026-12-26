@@ -1,5 +1,3 @@
-// src/core/admin/adminActionMessage.ts
-
 export const ADMIN_SIGNATURE_FIELDS = ["wallet", "signature", "timestamp", "nonce"];
 
 function normalizeValue(value: unknown): unknown {

@@ -1,4 +1,3 @@
-// src/core/lib/adminGameCommands.ts
 import { randomUUID } from "crypto";
 import { db } from "@/core/database";
 import { appSettings } from "@/core/database/schema";
@@ -146,10 +145,6 @@ async function writeAdminGameCommands(commands: AdminGameCommand[]) {
         });
 }
 
-/**
- * Appends in a single statement so two admin actions racing each other cannot
- * lose one another's commands the way a read-modify-write would.
- */
 export async function queueAdminGameCommands(userId: string, ops: LiveOp[]): Promise<AdminGameCommand[]> {
     const queued: AdminGameCommand[] = [];
     const now = Date.now();

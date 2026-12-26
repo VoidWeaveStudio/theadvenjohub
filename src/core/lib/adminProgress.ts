@@ -1,4 +1,3 @@
-// src/core/lib/adminProgress.ts
 import { db } from "@/core/database";
 import { gameProgress } from "@/core/database/schema";
 import { eq } from "drizzle-orm";

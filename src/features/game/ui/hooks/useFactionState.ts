@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useFactionState.ts
 import { useCallback, useState } from "react";
 import { FactionSummary, FactionDetail, FactionTaskDefinition, FactionTreasuryData } from "../../network/NetworkManager";
 
@@ -51,7 +50,6 @@ export function useFactionState() {
     const handleFactionListResult = useCallback((data: { results: FactionSummary[]; page: number }) => {
         setBrowseResults(data.results);
     }, []);
-
 
     const mergeFactionUpdate = useCallback((faction: FactionSummary) => {
         setMyFactions((prev) => prev.map((f) => (f.id === faction.id ? { ...f, ...faction } : f)));

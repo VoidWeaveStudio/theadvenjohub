@@ -1,4 +1,3 @@
-// src/features/game/systems/InteractionSystem.ts
 import * as THREE from "three";
 import { System } from "./System";
 import { Player } from "../entities/Player";

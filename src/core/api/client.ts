@@ -1,4 +1,3 @@
-// src/core/api/client.ts
 import { getCsrfToken } from "@/core/lib/clientUtils";
 import { refreshSession } from "@/core/api/session";
 
@@ -10,12 +9,12 @@ export interface FetchOptions extends Omit<RequestInit, "headers"> {
 function buildHeaders(customHeaders?: Record<string, string>): Headers {
   const headers = new Headers(customHeaders || {});
   headers.set("Content-Type", "application/json");
-  
+
   const csrf = getCsrfToken();
   if (csrf) {
     headers.set("x-csrf-token", csrf);
   }
-  
+
   return headers;
 }
 
@@ -53,7 +52,6 @@ async function parseJsonResponse(res: Response): Promise<unknown> {
     throw new Error("api.invalidJsonResponse");
   }
 }
-
 
 function sanitizeError(raw: unknown): ApiErrorResponse {
   const safe: ApiErrorResponse = { error: "api.requestFailed" };
@@ -94,10 +92,6 @@ function sanitizeError(raw: unknown): ApiErrorResponse {
 
 type TranslateFn = (key: string, params?: Record<string, unknown>) => string;
 
-// Deliberately the same refresh as session.ts rather than a second copy: the
-// server rotates the refresh token, so two concurrent refreshes would have the
-// loser present a spent token and get the whole session cleared. Sharing the
-// in-flight promise collapses the burst a phone wake-up produces into one call.
 async function attemptTokenRefresh(): Promise<boolean> {
   return refreshSession();
 }
@@ -113,14 +107,14 @@ export async function apiGet<T = unknown>(
 
   if (res.status === 401 && !options?.skipAuthRetry) {
     const refreshed = await attemptTokenRefresh();
-    
+
     if (refreshed) {
-      const retryRes = await fetchWithAuth(url, { 
-        method: "GET", 
-        ...options, 
-        skipAuthRetry: true 
+      const retryRes = await fetchWithAuth(url, {
+        method: "GET",
+        ...options,
+        skipAuthRetry: true
       });
-      
+
       if (!retryRes.ok) {
         const raw = await parseJsonResponse(retryRes).catch(() => ({}));
         const errorData = sanitizeError(raw);
@@ -129,7 +123,7 @@ export async function apiGet<T = unknown>(
           : _t("api.requestFailed", { status: retryRes.status });
         throw new Error(errorMessage);
       }
-      
+
       return await parseJsonResponse(retryRes) as T;
     }
   }
@@ -164,15 +158,15 @@ export async function apiPost<T = unknown>(
 
   if (res.status === 401 && !options?.skipAuthRetry) {
     const refreshed = await attemptTokenRefresh();
-    
+
     if (refreshed) {
-      const retryRes = await fetchWithAuth(url, { 
+      const retryRes = await fetchWithAuth(url, {
         method: "POST",
         body: body ? JSON.stringify(body) : undefined,
-        ...options, 
-        skipAuthRetry: true 
+        ...options,
+        skipAuthRetry: true
       });
-      
+
       if (!retryRes.ok) {
         const raw = await parseJsonResponse(retryRes).catch(() => ({}));
         const errorData = sanitizeError(raw);
@@ -181,7 +175,7 @@ export async function apiPost<T = unknown>(
           : _t("api.requestFailed", { status: retryRes.status });
         throw new Error(errorMessage);
       }
-      
+
       return await parseJsonResponse(retryRes) as T;
     }
   }

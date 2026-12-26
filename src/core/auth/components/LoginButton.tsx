@@ -1,4 +1,3 @@
-// src/core/auth/components/LoginButton.tsx
 "use client";
 
 import { useState, useCallback, useEffect, useId, useRef } from "react";
@@ -12,6 +11,7 @@ import { clearPendingSignIn, readPendingSignIn, savePendingSignIn } from "@/core
 import { MOBILE_WALLET_ADAPTER_NAME } from "@/core/wallets/mobileDeeplinks";
 
 type LoadingState = boolean | "connecting" | "signing";
+type WalletErrorKey = "auth.connectTimeout" | "auth.walletNotSupported" | "auth.signatureCancelled" | "auth.sessionExpired" | "auth.connectionError" | "auth.noWalletsHint";
 
 const RESUME_TIMEOUT_MS = 30_000;
 const CONNECT_TIMEOUT_MS = 25_000;
@@ -25,7 +25,7 @@ export function LoginButton({ className = "" }: { className?: string }) {
   const { login, isAuthorized, walletMismatch } = useAuth();
 
   const [loading, setLoading] = useState<LoadingState>(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<WalletErrorKey | null>(null);
   const [showWalletSelector, setShowWalletSelector] = useState(false);
   const [signTrigger, setSignTrigger] = useState(0);
 
@@ -72,7 +72,7 @@ export function LoginButton({ className = "" }: { className?: string }) {
       pendingWalletName.current = null;
       clearPendingSignIn();
       setLoading(false);
-      setError(t("auth.connectTimeout"));
+      setError("auth.connectTimeout");
     }, CONNECT_TIMEOUT_MS);
 
     return () => clearTimeout(timer);
@@ -81,13 +81,14 @@ export function LoginButton({ className = "" }: { className?: string }) {
   useEffect(() => {
     if (pendingConnectRef.current && wallet && !connected && !connecting) {
       pendingConnectRef.current = false;
-      
+
       connect()
         .then(() => {
           setSignTrigger(prev => prev + 1);
         })
         .catch((err: any) => {
           console.error("[TANJO Wallet Connection Error]", err);
+          setError("auth.connectionError");
           clearPendingSignIn();
           setLoading(false);
           pendingWalletName.current = null;
@@ -180,17 +181,17 @@ export function LoginButton({ className = "" }: { className?: string }) {
 
       } catch (err: any) {
         console.error("[TANJO Auth Error]", err);
-        
+
         if (err.message === "SIGN_METHOD_NOT_SUPPORTED") {
-          setError(t("auth.walletNotSupported") || "This wallet doesn't support message signing.");
+          setError("auth.walletNotSupported");
         } else if (err.code === 4001 || err.message?.includes("rejected") || err.message?.includes("User rejected")) {
-          setError(t("auth.signatureCancelled"));
+          setError("auth.signatureCancelled");
         } else if (err.message?.includes("does not support")) {
-          setError(t("auth.walletNotSupported") || err.message);
+          setError("auth.walletNotSupported");
         } else if (err.message?.includes("CSRF") || err.message?.includes("403")) {
-          setError(t("auth.sessionExpired"));
+          setError("auth.sessionExpired");
         } else {
-          setError(err.message || t("auth.connectionError"));
+          setError("auth.connectionError");
         }
 
         clearPendingSignIn();
@@ -234,11 +235,11 @@ export function LoginButton({ className = "" }: { className?: string }) {
     } catch (err: any) {
       console.error("[TANJO Wallet Selection Error]", err);
       pendingConnectRef.current = false;
-      
+
       if (err.name === "WalletNotReadyError") {
-        setError(`${walletName} is not installed. Please install it first.`);
+        setError("auth.noWalletsHint");
       } else {
-        setError(err.message || t("auth.connectionError"));
+        setError("auth.connectionError");
       }
 
       clearPendingSignIn();
@@ -288,7 +289,7 @@ export function LoginButton({ className = "" }: { className?: string }) {
       );
     }
     if (walletMismatch) {
-      return t("auth.switchAccount") || "Sign in with the connected account";
+      return t("auth.switchAccount");
     }
     return t("auth.connect");
   };
@@ -306,7 +307,7 @@ export function LoginButton({ className = "" }: { className?: string }) {
 
       {error && (
         <p className="text-xs text-red-400 text-center mt-2" role="alert">
-          {error}
+          {t(error)}
         </p>
       )}
 

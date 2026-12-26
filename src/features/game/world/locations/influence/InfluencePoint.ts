@@ -1,4 +1,3 @@
-// src/features/game/world/locations/influence/InfluencePoint.ts
 import * as THREE from "three";
 import { Location } from "../../Location";
 import { ResourceManager } from "../../../core/ResourceManager";
@@ -24,7 +23,7 @@ const ASH_RADIUS = 42;
 const ASH_COLUMN = 26;
 const FOG_COLOUR = 0x0c0f15;
 
-const ashVertexShader = /* glsl */`
+const ashVertexShader =  `
     attribute float aSize;
     varying float vAlpha;
 
@@ -36,7 +35,7 @@ const ashVertexShader = /* glsl */`
     }
 `;
 
-const ashFragmentShader = /* glsl */`
+const ashFragmentShader =  `
     uniform vec3 uColor;
     varying float vAlpha;
 

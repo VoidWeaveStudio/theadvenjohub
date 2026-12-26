@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/basement/systems/BreachSystem.ts
 import * as THREE from "three";
 import { PORTAL_NOISE_GLSL, getPortalNoiseTexture } from "../../../../../portalNoise";
 import type { InfluenceStateData } from "../../../../../../network/NetworkManager";
@@ -13,7 +12,7 @@ const BEAM_RADIUS = 3.4;
 const MARKER_NEAR = 60;
 const MARKER_FAR = 1400;
 
-const breachVertexShader = /* glsl */`
+const breachVertexShader =  `
     varying vec2 vBreachUv;
 
     void main() {
@@ -22,7 +21,7 @@ const breachVertexShader = /* glsl */`
     }
 `;
 
-const breachFragmentShader = /* glsl */`
+const breachFragmentShader =  `
     uniform float uTime;
     uniform vec3 uCore;
     uniform vec3 uEdge;

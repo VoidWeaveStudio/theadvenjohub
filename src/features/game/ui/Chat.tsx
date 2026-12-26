@@ -1,4 +1,3 @@
-// src/features/game/ui/Chat.tsx
 "use client";
 
 import { useState, useEffect, useRef } from "react";

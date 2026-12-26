@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useQuestState.ts
 import { useCallback, useMemo, useState } from "react";
 import { QuestInfoData, QuestUpdateData } from "../../network/NetworkManager";
 
@@ -6,8 +5,6 @@ export const SOLA_NPC_ID = "sola";
 
 const MAX_TRACKED_QUESTS = 3;
 
-// The server addresses quests by short npc key; the world addresses the same
-// characters by interaction id. Panels look their quest up by the npc key.
 export const QUEST_NPC_BY_INTERACTION: Record<string, string> = {
   "quest-giver-sola": SOLA_NPC_ID,
   "token-vendor": "tony",
@@ -60,10 +57,6 @@ export function useQuestState() {
 
   const questForNpc = useCallback((npc: string) => questsByNpc[npc] ?? null, [questsByNpc]);
 
-  // Only quests the player actually took are tracked on the HUD — an offered
-  // quest is advertised by the marker over its giver, not by a card. Ones that
-  // are ready to hand in come first, and the rail is capped so a full board
-  // cannot bury a phone screen under cards.
   const trackedQuests = useMemo(
     () =>
       Object.values(questsByNpc)

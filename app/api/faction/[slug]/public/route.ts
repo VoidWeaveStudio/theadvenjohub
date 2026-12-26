@@ -1,4 +1,3 @@
-// app/api/faction/[slug]/public/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { getPublicFaction } from "@/core/lib/factionPublic";
 

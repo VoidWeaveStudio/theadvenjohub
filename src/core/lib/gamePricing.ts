@@ -1,4 +1,3 @@
-// src/core/lib/gamePricing.ts
 import { TNJ_QUOTE_TOLERANCE, quoteUsdCentsInTnj } from "@/core/lib/tnjPricing";
 
 export const GAME_PRICE_CURRENCIES = ["tnj", "usdt"] as const;
@@ -18,19 +17,13 @@ export interface GamePriceRow {
 
 export interface ResolvedGamePrice {
     currency: GamePriceCurrency;
-    // What the buyer actually sends. Null when the game is priced in USDT and
-    // the rate feed is unavailable — callers must refuse the sale rather than
-    // guess an amount.
+
     payableTnj: number | null;
     priceUsdCents: number;
-    // True while the TNJ figure is derived from a live rate, so the storefront
-    // must not treat a drifted quote as tampering.
+
     dynamic: boolean;
 }
 
-// USDT is treated as 1:1 with the USD price feed that already backs the in-game
-// shop (dexscreener's priceUsd for the TNJ mint). There is no separate USDT
-// oracle in the project, and the pair TNJ trades against is USDT anyway.
 export async function resolveGamePrice(game: GamePriceRow): Promise<ResolvedGamePrice> {
     if (game.priceCurrency !== "usdt") {
         return {
@@ -51,9 +44,6 @@ export async function resolveGamePrice(game: GamePriceRow): Promise<ResolvedGame
     };
 }
 
-// The amount the on-chain payment is checked against. A fixed TNJ price is
-// exact, as it has always been; a USDT price gets the same slack the shop uses,
-// because the rate can move between the quote and the signed transaction.
 export function expectedAmountFor(resolved: ResolvedGamePrice): number | null {
     if (resolved.payableTnj === null || resolved.payableTnj <= 0) return null;
     if (!resolved.dynamic) return resolved.payableTnj;

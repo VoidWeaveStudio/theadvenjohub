@@ -1,4 +1,3 @@
-// src/features/game/entities/emoteSprites.ts
 import * as THREE from "three";
 import { EmoteKey, EMOTES_BY_KEY } from "../data/emotes";
 

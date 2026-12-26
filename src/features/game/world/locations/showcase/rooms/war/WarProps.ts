@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/war/WarProps.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import { CollisionGrid } from "../../../../CollisionGrid";
@@ -20,15 +19,10 @@ interface Flag {
     snapTimer: number;
 }
 
-// The war never settles on one ticker — every banner keeps swapping to a
-// different memecoin on its own random clock, forever, so the two sides
-// visibly never stop finding a new reason to fight.
 const FLAG_CYCLE_MIN = 4;
 const FLAG_CYCLE_MAX = 9;
 const FLAG_SNAP_DURATION = 0.22;
 
-// Communication gaps through the sandbag line. Both sides use the same x positions so a
-// runner crossing from the rear always has an opening straight ahead of it.
 export const TRENCH_GAPS = [-64, -32, 0, 32, 64];
 const TRENCH_GAP_HALF = 3.6;
 
@@ -246,9 +240,6 @@ export class WarProps {
         crossRoad.castShadow = false;
         this.add(crossRoad);
 
-        // A soft alpha-blended scorch decal instead of a hard disc + a bright raised rim —
-        // the rim was catching firelight and reading as a glowing ring rather than a burn
-        // mark in the ground.
         const scorchMap = scorchTexture(this.bin, this.random);
         const craterFloor = this.bin.geometry(new THREE.CircleGeometry(1, 24));
         const craterMaterial = this.bin.material(new THREE.MeshBasicMaterial({
@@ -365,10 +356,6 @@ export class WarProps {
         bags.instanceMatrix.needsUpdate = true;
         this.add(bags);
 
-        // One box across the whole field walled the two halves off from each other, so
-        // anyone spawning behind the line could never reach cover in front of it and just
-        // pressed into the bags forever. The line is collided per solid span instead, with
-        // the same openings the bags leave.
         for (const [from, to] of trenchSolidSpans(halfWidth)) {
             grid.insertOrientedBox((from + to) / 2, z + facing * 1.9, to - from, 1.6, 0, 0, 1.3);
         }
@@ -444,9 +431,6 @@ export class WarProps {
             const pole = this.mesh(new THREE.CylinderGeometry(0.1, 0.13, 8.4, 8), this.metal, x, 4.2, z - facing * 2.4);
             this.add(pole);
 
-            // A single double-sided plane shows the SAME texture mirrored from behind —
-            // two single-sided layers, the back one spun 180°, read correctly from both
-            // sides instead.
             const material = this.bin.material(new THREE.MeshStandardMaterial({
                 map: this.getBannerTexture(MEMECOIN_BANNERS[bannerIndex]),
                 color: 0xffffff,
@@ -579,10 +563,6 @@ export class WarProps {
         }
     }
 
-    // The row-based ruins in buildRuins() only cover the front/back of the field, leaving
-    // the flanks open past halfWidth — enough to see clear sky/neighboring sets past the
-    // edge of the room. A ring of plainer silhouettes beyond the player's max radius closes
-    // the horizon on every side without needing the same interior/floor detail up close.
     public buildPerimeterRing(grid: CollisionGrid) {
         const ringRadius = 140;
         const count = 30;
@@ -675,8 +655,6 @@ export class WarProps {
             wreck.position.set(x, 0, z);
             wreck.rotation.set(0.08, rotation, 0.14);
 
-            // Burnt-out truck: chassis rails, a gutted cab and a cargo bed whose ribs are
-            // all that is left of the canopy.
             for (const side of [-1, 1]) {
                 const rail = this.mesh(new THREE.BoxGeometry(5.2, 0.18, 0.18), this.rust, 0, 0.62, side * 0.7);
                 wreck.add(rail);
@@ -729,7 +707,7 @@ export class WarProps {
 
             for (const [dx, dz, burnt] of [[1.5, -1, false], [1.5, 1, true], [-1.5, -1, true], [-1.5, 1, false]] as Array<[number, number, boolean]>) {
                 if (burnt) {
-                    // Burnt off the rim: just the hub is left.
+
                     const hub = this.mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.26, 8), this.rust, dx, 0.5, dz);
                     hub.rotation.x = Math.PI / 2;
                     wreck.add(hub);

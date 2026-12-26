@@ -1,4 +1,3 @@
-// app/api/admin/players/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/core/admin/requireAdmin";
 import { db } from "@/core/database";
@@ -92,9 +91,6 @@ export async function GET(req: NextRequest) {
 
         const where = and(...filters);
 
-        // Outer columns are spelled out rather than interpolated: drizzle renders
-        // an interpolated column as a bare name, which a subquery resolves against
-        // its own table first and then silently matches nothing.
         const ashExpr = sql<string | null>`(
             select case when p.data ~ '^\\s*\\{' then (p.data::jsonb ->> 'ash') end
             from game_progress p where p.user_id = users.id limit 1

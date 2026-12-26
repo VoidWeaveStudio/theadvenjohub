@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/basement/utils/proceduralColumn.ts
 import * as THREE from "three";
 
 export const COLUMN_HEIGHT = 9.6;
@@ -22,7 +21,7 @@ const TICKER_STOP = 0.66;
 
 const R = COLUMN_TOP_RADIUS;
 
-const instanceApply = /* glsl */ `
+const instanceApply =   `
 mat4 columnInstance() {
 #ifdef USE_INSTANCING
     return instanceMatrix;
@@ -32,7 +31,7 @@ mat4 columnInstance() {
 }
 `;
 
-const auraVertex = /* glsl */ `
+const auraVertex =   `
 ${instanceApply}
 varying vec3 vNormalView;
 varying vec3 vViewDir;
@@ -47,7 +46,7 @@ void main() {
 }
 `;
 
-const auraFragment = /* glsl */ `
+const auraFragment =   `
 uniform vec3 uColor;
 uniform float uOpacity;
 varying vec3 vNormalView;
@@ -61,7 +60,7 @@ void main() {
 }
 `;
 
-const holoVertex = /* glsl */ `
+const holoVertex =   `
 ${instanceApply}
 varying vec2 vUv;
 varying vec3 vNormalView;
@@ -76,7 +75,7 @@ void main() {
 }
 `;
 
-const holoFragment = /* glsl */ `
+const holoFragment =   `
 uniform vec3 uColor;
 uniform float uOpacity;
 uniform float uTime;

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/war/warTextures.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 
@@ -44,8 +43,6 @@ function cracks(ctx: CanvasRenderingContext2D, size: number, random: () => numbe
     }
 }
 
-// Vertical staining (rust runs, water/soot damp) as soft gradient streaks dropping from
-// a random top point — one flat noise pass reads as dirty paint, this reads as weathering.
 function streaks(ctx: CanvasRenderingContext2D, size: number, random: () => number, count: number, color: number, alpha: number) {
     for (let i = 0; i < count; i++) {
         const x = random() * size;
@@ -104,8 +101,6 @@ export function concreteTexture(bin: AssetBin, random: () => number, repeat: num
     ctx.fillStyle = hex(0x59544c);
     ctx.fillRect(0, 0, size, size);
 
-    // Large soft patches read as different pours/repair sections before the fine grain
-    // goes on top, so the wall doesn't look like one uniform slab.
     for (let i = 0; i < 8; i++) {
         ctx.fillStyle = rgba(random() < 0.5 ? 0x413d36 : 0x6b655a, 0.12 + random() * 0.1);
         const x = random() * size;
@@ -174,7 +169,6 @@ export function sandbagTexture(bin: AssetBin, random: () => number, repeat: numb
     noise(ctx, size, random, 130, 0x7e7355, 0.4, 3, 10);
     noise(ctx, size, random, 260, 0x38321f, 0.28, 1, 4);
 
-    // Burlap crosshatch weave instead of one parallel-line pass.
     ctx.strokeStyle = rgba(0x413a29, 0.45);
     ctx.lineWidth = 1.6;
     for (let i = -size; i < size * 2; i += 11) {
@@ -191,7 +185,6 @@ export function sandbagTexture(bin: AssetBin, random: () => number, repeat: numb
         ctx.stroke();
     }
 
-    // A few bag seams sagging across the tile.
     ctx.strokeStyle = rgba(0x2e2818, 0.4);
     ctx.lineWidth = 3;
     for (let i = 0; i < 3; i++) {
@@ -205,9 +198,6 @@ export function sandbagTexture(bin: AssetBin, random: () => number, repeat: numb
     return finish(bin, canvas, repeat);
 }
 
-// A soft radial scorch mark — used as an alpha decal over the ground so a crater reads
-// as burnt earth blending into the terrain, instead of a hard-edged disc with a bright
-// rim sitting visibly on top of it.
 export function scorchTexture(bin: AssetBin, random: () => number): THREE.CanvasTexture {
     const size = 256;
     const { canvas, ctx } = makeCanvas(size);
@@ -331,11 +321,6 @@ function rampAt(stops: SurfaceStop[], t: number): [number, number, number] {
     return [lr + (ur - lr) * k, lg + (ug - lg) * k, lb + (ub - lb) * k];
 }
 
-// Surfaces built by splatting translucent circles read as blotches no matter how many
-// passes go on top. This builds an actual height field instead — domain-warped fbm,
-// which is what gives stone and dirt their broken-up structure — then colours it through
-// a ramp and derives a matching normal map from the same field, so the relief and the
-// shading agree and the material catches the firelight.
 export function proceduralSurface(bin: AssetBin, spec: SurfaceSpec): { map: THREE.CanvasTexture; normalMap: THREE.CanvasTexture } {
     const size = spec.size ?? 512;
     const warp = spec.warp ?? 0.35;
@@ -405,8 +390,6 @@ export function proceduralSurface(bin: AssetBin, spec: SurfaceSpec): { map: THRE
     };
 }
 
-// Seamless turbulence for the flame shader to scroll through. Two independent octave
-// stacks in R and G so one sheet can drive both the slow body and the fast tips.
 export function fireNoiseTexture(bin: AssetBin): THREE.CanvasTexture {
     const size = 256;
     const { canvas, ctx } = makeCanvas(size);
@@ -417,8 +400,7 @@ export function fireNoiseTexture(bin: AssetBin): THREE.CanvasTexture {
             const u = x / size;
             const v = y / size;
             const i = (y * size + x) * 4;
-            // Low base frequencies with more octaves: fine grain at this scale showed up
-            // as boiling static rather than moving flame.
+
             image.data[i] = tileableFbm(u, v, 3, 5, 17) * 255;
             image.data[i + 1] = tileableFbm(u, v, 5, 4, 613) * 255;
             image.data[i + 2] = tileableFbm(u, v, 2, 5, 1289) * 255;
@@ -434,9 +416,6 @@ export function fireNoiseTexture(bin: AssetBin): THREE.CanvasTexture {
     return texture;
 }
 
-// Overlapping tapering tongues instead of a round blob — a smooth radial gradient reads
-// as a glowing disc, not fire; the tongue shape plus a hot-core-to-cool-tip gradient
-// along each one reads as an actual flame silhouette.
 export function flameTexture(bin: AssetBin): THREE.CanvasTexture {
     const size = 128;
     const { canvas, ctx } = makeCanvas(size);
@@ -485,8 +464,6 @@ export function flameTexture(bin: AssetBin): THREE.CanvasTexture {
     return texture;
 }
 
-// A tight, spiky burst for muzzle flashes / shell flashes — the flame tongue texture
-// above reads wrong for these (an instant pop, not a licking flame).
 export function flashBurstTexture(bin: AssetBin): THREE.CanvasTexture {
     const size = 128;
     const { canvas, ctx } = makeCanvas(size);
@@ -537,8 +514,6 @@ export function smokeTexture(bin: AssetBin, random: () => number): THREE.CanvasT
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, size, size);
 
-    // A perfectly smooth gradient reads as a flat glowing disc rather than a billowing
-    // puff — a handful of overlapping soft blotches inside it break up the silhouette.
     ctx.globalCompositeOperation = "source-atop";
     for (let i = 0; i < 6; i++) {
         const angle = random() * Math.PI * 2;

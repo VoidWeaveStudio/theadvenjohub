@@ -1,4 +1,3 @@
-// src/features/game/ui/SettingsWindow.tsx
 "use client";
 
 import { useEffect, useState } from "react";

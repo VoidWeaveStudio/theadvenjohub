@@ -1,4 +1,3 @@
-// src/features/game/ui/FactionHeader.tsx
 "use client";
 
 import { Users, Trophy } from "lucide-react";

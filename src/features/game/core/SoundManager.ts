@@ -1,4 +1,3 @@
-// src/features/game/core/SoundManager.ts
 import { renderProceduralSfx } from "./proceduralSfx";
 
 const OCEAN_WAVE_NAMES = ["ambient-ocean-1", "ambient-ocean-2", "ambient-ocean-3", "ambient-ocean-4"];
@@ -192,7 +191,7 @@ export class SoundManager {
             gain.gain.setValueAtTime(Math.max(0.0001, gain.gain.value), now);
             gain.gain.linearRampToValueAtTime(target, now + Math.max(0.01, fadeSeconds));
           } catch {
-            /* node already released */
+
           }
         },
         stop: (fadeSeconds = 0.08) => {
@@ -203,7 +202,7 @@ export class SoundManager {
             gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.01, fadeSeconds));
             source.stop(now + Math.max(0.02, fadeSeconds) + 0.02);
           } catch {
-            /* already stopped */
+
           }
         },
       };
@@ -217,8 +216,6 @@ export class SoundManager {
     return this.buffers.has(key);
   }
 
-  // Voice lines are generated ahead of time and live outside the sfx bank's own
-  // folder, so they are fetched by url and parked in the same bank under their own key.
   async loadClipInto(key: string, url: string): Promise<boolean> {
     if (this.buffers.has(key)) return true;
 
@@ -235,15 +232,10 @@ export class SoundManager {
     }
   }
 
-  // Starts a loaded clip part-way in, which is what a scene being scrubbed needs: the
-  // line has to come in at the same point the timeline is sitting at.
   playClipFrom(key: string, offset: number, opts?: PlayOptions): SoundHandle | null {
     return this.start(key, { ...opts, offset }, this.masterVolume * (opts?.volume ?? 1), 0, false);
   }
 
-  // The news anchor's voice is synthesised per bulletin instead of living in the
-  // preloaded bank, so it is decoded on arrival. The clip's real length goes back to
-  // the caller, which is what keeps the caption and the mouth in step with it.
   async playClip(bytes: ArrayBuffer, opts?: PlayOptions): Promise<number> {
     const ctx = this.ensureContext();
     if (!ctx) return 0;

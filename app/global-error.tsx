@@ -2,9 +2,6 @@
 
 import { useEffect } from "react";
 
-// Last resort: this replaces the root layout, so the language provider and the
-// stylesheet are both gone by the time it renders. English and inline styles
-// only — anything else would risk failing for the same reason the layout did.
 export default function GlobalError({
     error,
     reset,
@@ -12,7 +9,7 @@ export default function GlobalError({
     error: Error & { digest?: string };
     reset: () => void;
 }) {
-    useEffect(() => { 
+    useEffect(() => {
         console.error("[global error boundary]", error);
     }, [error]);
 

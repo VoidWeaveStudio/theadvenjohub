@@ -1,4 +1,3 @@
-// src/features/game/entities/npcNameTag.ts
 import * as THREE from "three";
 import { t, onLanguageChange } from "@/core/i18n";
 

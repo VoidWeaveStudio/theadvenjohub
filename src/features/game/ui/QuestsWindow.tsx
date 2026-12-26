@@ -1,4 +1,3 @@
-// src/features/game/ui/QuestsWindow.tsx
 "use client";
 
 import { useEffect, useMemo, useState } from "react";

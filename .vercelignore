@@ -1,7 +1,5 @@
-# Tauri client (собирается отдельно)
 tanjo-client/
 
-# Release binaries
 releases/
 *.exe
 *.msi
@@ -9,28 +7,29 @@ releases/
 *.AppImage
 *.sig
 
-# Build artifacts
 .next/
 dist/
 out/
 
-# Dependencies
 node_modules/
 
-# Keys and secrets
 *.key
 *.key.pub
 .env
 .env.*
 
-# IDE
 .vscode/
 .idea/
 
-# Logs
 *.log
 npm-debug.log*
 
-# OS
 .DS_Store
 Thumbs.db
+*.pem
+*.db
+*.p12
+*.dump
+docs/
+app/digital-preview/
+app/portal-preview/

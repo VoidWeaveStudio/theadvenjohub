@@ -1,7 +1,3 @@
--- 0038_tournaments_manual.sql
--- Idempotent — safe to paste into the Neon SQL editor or psql, and safe to
--- re-run. Adds the three billboard-tournament tables; nothing existing changes.
-
 CREATE TABLE IF NOT EXISTS "tournaments" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"game_id" uuid NOT NULL REFERENCES "public"."games"("id"),
@@ -55,13 +51,9 @@ CREATE TABLE IF NOT EXISTS "tournament_likes" (
 CREATE INDEX IF NOT EXISTS "idx_tournaments_game_status" ON "tournaments" USING btree ("game_id","status");
 CREATE INDEX IF NOT EXISTS "idx_tournaments_game_ends" ON "tournaments" USING btree ("game_id","ends_at");
 
--- One entry per player per tournament; the join route relies on this instead of
--- a read-then-write check.
 CREATE UNIQUE INDEX IF NOT EXISTS "idx_tournament_entries_tournament_user" ON "tournament_entries" USING btree ("tournament_id","user_id");
 CREATE INDEX IF NOT EXISTS "idx_tournament_entries_board" ON "tournament_entries" USING btree ("tournament_id","like_count");
 CREATE INDEX IF NOT EXISTS "idx_tournament_entries_user" ON "tournament_entries" USING btree ("user_id");
 
--- The whole "strictly one like per account" rule. A vote is moved by deleting
--- and re-inserting inside one transaction, never by trusting the client.
 CREATE UNIQUE INDEX IF NOT EXISTS "idx_tournament_likes_tournament_user" ON "tournament_likes" USING btree ("tournament_id","user_id");
 CREATE INDEX IF NOT EXISTS "idx_tournament_likes_entry" ON "tournament_likes" USING btree ("entry_id");

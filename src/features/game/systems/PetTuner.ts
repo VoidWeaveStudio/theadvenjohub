@@ -1,4 +1,3 @@
-// src/features/game/systems/PetTuner.ts
 import { InputManager } from "../core/InputManager";
 import type { PetSystem, PetTuning } from "./PetSystem";
 

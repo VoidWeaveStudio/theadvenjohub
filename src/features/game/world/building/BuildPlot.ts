@@ -1,4 +1,3 @@
-// src/features/game/world/building/BuildPlot.ts
 import * as THREE from "three";
 import { CollisionGrid } from "../CollisionGrid";
 import { getSurfaceMaterial, getSurfaceUvScale } from "./buildTextures";

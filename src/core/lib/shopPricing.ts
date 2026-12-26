@@ -1,4 +1,3 @@
-// src/core/lib/shopPricing.ts
 import { db } from "@/core/database";
 import { shopItemPrices, games } from "@/core/database/schema";
 import { asc, eq } from "drizzle-orm";

@@ -1,4 +1,3 @@
-// src/core/ui/Spinner.tsx
 "use client";
 
 import React from "react";
@@ -14,12 +13,12 @@ export function Spinner({ size = "md", className = "" }: SpinnerProps) {
 
   const sizeClasses = {
     sm: "w-8 h-8",
-    md: "w-12 h-12", 
+    md: "w-12 h-12",
     lg: "w-16 h-16",
   };
 
   return (
-    <div 
+    <div
       className={`${sizeClasses[size]} animate-spin animate-pulse ${className}`}
       role="status"
       aria-label={t("common.loading")}

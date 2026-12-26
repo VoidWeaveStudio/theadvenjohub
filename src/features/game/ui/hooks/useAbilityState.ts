@@ -1,11 +1,9 @@
-// src/features/game/ui/hooks/useAbilityState.ts
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AbilityMeterData, AbilityResultData, ProgressionStateData } from "../../network/NetworkManager";
 import { SoundManager } from "../../core/SoundManager";
 
 const ENERGY_TICK_MS = 120;
 
-// Returns a key, like the other error mappers — the caller runs it through t().
 const REJECTION_MESSAGES: Record<string, string> = {
     cooldown: "g.ability.reject.cooldown",
     energy: "g.ability.reject.energy",

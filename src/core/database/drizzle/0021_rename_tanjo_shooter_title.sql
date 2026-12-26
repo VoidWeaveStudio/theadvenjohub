@@ -1,5 +1,3 @@
--- Custom SQL migration file, put your code below! --
-
 DO $$
 DECLARE
   affected_rows integer;

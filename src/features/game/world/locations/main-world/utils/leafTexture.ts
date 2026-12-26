@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/utils/leafTexture.ts
 import * as THREE from "three";
 import { createRandom } from "./worldNoise";
 

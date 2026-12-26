@@ -1,4 +1,3 @@
-// src/features/game/systems/ViewModelTuner.ts
 import * as THREE from "three";
 import { InputManager } from "../core/InputManager";
 import { DefusalViewModel, makeTransform, type TunedTransform } from "../entities/DefusalViewModel";
@@ -11,7 +10,7 @@ const TARGETS: Target[] = ["weapon", "hands", "handL", "handR", "remote"];
 const MODES: Mode[] = ["move", "rotate", "scale"];
 
 const STEPS = [0.001, 0.005, 0.02, 0.1];
- 
+
 const AXES: Array<{ code: string; axis: "x" | "y" | "z"; sign: number }> = [
     { code: "Numpad4", axis: "x", sign: -1 },
     { code: "Numpad6", axis: "x", sign: 1 },
@@ -21,16 +20,10 @@ const AXES: Array<{ code: string; axis: "x" | "y" | "z"; sign: number }> = [
     { code: "Numpad9", axis: "z", sign: 1 },
 ];
 
-// One editor for every rig we can move by hand: pick a target, pick whether you
-// are moving, turning or resizing it, and nudge with the same six keys. The step
-// is adjustable so the same binding does both rough placement and fine work.
 export class ViewModelTuner {
     public onReadout?: (text: string | null) => void;
     public onRemoteChange?: () => void;
 
-    // Supplied by the game so the editor can hold a remote character on one clip
-    // and dial the weapon against it, instead of chasing a pose that only shows
-    // up mid-sprint.
     public onPreviewClip?: (clip: string | null) => void;
     public getClips?: () => string[];
     public getCurrentClip?: () => string;
@@ -81,8 +74,6 @@ export class ViewModelTuner {
         return MODES[this.modeIndex];
     }
 
-    // The clip the remote weapon is being judged against: the held one while
-    // previewing, otherwise whatever is playing right now.
     private clip(): string {
         const clips = this.getClips?.() ?? [];
         if (this.clipIndex >= 0 && this.clipIndex < clips.length) return clips[this.clipIndex];
@@ -175,8 +166,7 @@ export class ViewModelTuner {
     }
 
     private reset() {
-        // A per-clip weapon pose resets to the shared one, since zero is never a
-        // pose anybody wants to start from.
+
         if (this.target === "remote" && this.clip()) {
             delete REMOTE_WEAPON_CLIP_TRANSFORMS[this.clip()];
             this.commit();

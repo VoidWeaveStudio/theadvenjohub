@@ -1,4 +1,3 @@
-// src/features/game/entities/characterSkinTexture.ts
 import * as THREE from "three";
 import { BODY_REGIONS, RegionPalette } from "./characterRegions";
 
@@ -8,14 +7,6 @@ const SHADE_STEPS = 24;
 const SHADE_LOW = 0.72;
 const SHADE_HIGH = 1.12;
 
-// A flat color per body region reads as clothing only where two regions happen to land
-// on different colors — otherwise it's an arbitrary blotch (e.g. a torso and legs that
-// happen to share a palette color look like a single unbroken void). These bands paint a
-// thin, sharply darkened "seam" — collar and hem on the torso, a cuff on the legs — using
-// the same height-normalized value already computed for shading, so a jacket/shirt and
-// pants silhouette reads even when neighboring regions are close in color. Vertical
-// position doesn't separate "shoulder" from "hand" on a T-pose arm (the arm runs mostly
-// along X, not Y, in the bind pose this bakes from), so sleeves are left untrimmed.
 const TORSO_COLLAR_BAND: [number, number] = [0.8, 0.845];
 const TORSO_HEM_BAND: [number, number] = [0.455, 0.5];
 const LEGS_CUFF_BAND: [number, number] = [0.06, 0.1];
@@ -122,9 +113,6 @@ function bakeRegionSkinTexture(
         ctx.fill();
     }
 
-    // A flat fill per region reads as painted plastic — a fine deterministic weave/grain
-    // pass on top gives it a fabric feel without touching the region color logic above.
-    // Deterministic (hashed from pixel position, no RNG) so the bake stays pure.
     ctx.globalCompositeOperation = "source-atop";
     for (let y = 0; y < TEXTURE_SIZE; y += 2) {
         for (let x = 0; x < TEXTURE_SIZE; x += 2) {

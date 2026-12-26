@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/news/newsTextures.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import { hex, rgba } from "../../textures";
@@ -21,8 +20,6 @@ function finish(bin: AssetBin, element: HTMLCanvasElement): THREE.CanvasTexture 
     return texture;
 }
 
-// One tile holds every ticker once, so scrolling `offset.x` forever reads as a
-// continuous crawl instead of a loop the eye can catch.
 export function tickerTexture(bin: AssetBin, random: () => number): THREE.CanvasTexture {
     const { canvas: element, ctx } = canvas(2048, 128);
 
@@ -55,8 +52,6 @@ export function tickerTexture(bin: AssetBin, random: () => number): THREE.Canvas
     return texture;
 }
 
-// The walk ends on the level it started from, so the tile can be scrolled forever and
-// the wrap point does not show up as a step in the chart.
 export function chartTexture(bin: AssetBin, random: () => number, bullish: boolean): THREE.CanvasTexture {
     const width = 1024;
     const height = 512;
@@ -95,7 +90,7 @@ export function chartTexture(bin: AssetBin, random: () => number, bullish: boole
         const drift = (random() - bias) * height * 0.06;
         levels.push(Math.max(height * 0.1, Math.min(height * 0.9, levels[i - 1] + drift)));
     }
-    // Ease the tail back to the opening level so the tile wraps cleanly.
+
     for (let i = 0; i < candles; i++) {
         const t = Math.max(0, (i - candles * 0.7) / (candles * 0.3));
         levels[i] = levels[i] * (1 - t) + start * t;
@@ -126,8 +121,6 @@ export function chartTexture(bin: AssetBin, random: () => number, bullish: boole
     return texture;
 }
 
-// Order-book style rows. Also scrolls, vertically, which is what sells a live feed on a
-// side monitor without redrawing a canvas every frame.
 export function bookTexture(bin: AssetBin, random: () => number): THREE.CanvasTexture {
     const width = 512;
     const height = 1024;
@@ -181,8 +174,6 @@ export function plateTexture(bin: AssetBin, label: string, background: number, c
     return finish(bin, element);
 }
 
-// The broadcast nameplate. Transparent outside the bars so it can sit over the set as a
-// graphic rather than as a lit box.
 export function lowerThirdTexture(bin: AssetBin, name: string, role: string, accent: number): THREE.CanvasTexture {
     const width = 1024;
     const height = 256;
@@ -237,8 +228,6 @@ export function prompterTexture(bin: AssetBin, accent: number): THREE.CanvasText
     return texture;
 }
 
-// Warm interior seen through the control-room glass: banks of small screens and the
-// glow of a desk lamp, so the studio reads as part of a bigger building.
 export function controlRoomTexture(bin: AssetBin, random: () => number): THREE.CanvasTexture {
     const width = 1024;
     const height = 512;

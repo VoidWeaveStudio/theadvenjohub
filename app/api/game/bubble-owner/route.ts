@@ -1,4 +1,3 @@
-// app/api/game/bubble-owner/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/core/database";
 import { users, gameNicknames, factionMembers, factions, personalRooms, roomInvites } from "@/core/database/schema";

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/garden/GardenGrass.ts
 import * as THREE from "three";
 import {
     GARDEN_BLADE_PALETTE_GLSL,
@@ -29,7 +28,7 @@ const LAYERS: LayerConfig[] = [
 const CLUMP_FIELD_RESOLUTION = 256;
 const CLUMP_FIELD_SIZE = 180;
 
-const vertexShader = /* glsl */`
+const vertexShader =  `
     precision highp float;
 
     ${GARDEN_LIGHT_UNIFORMS_GLSL}
@@ -188,7 +187,7 @@ const vertexShader = /* glsl */`
     }
 `;
 
-const fragmentShader = /* glsl */`
+const fragmentShader =  `
     precision highp float;
 
     ${GARDEN_LIGHT_UNIFORMS_GLSL}

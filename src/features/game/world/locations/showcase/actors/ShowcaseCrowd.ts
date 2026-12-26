@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/actors/ShowcaseCrowd.ts
 import * as THREE from "three";
 import { ResourceManager } from "../../../../core/ResourceManager";
 import { CollisionGrid } from "../../../CollisionGrid";

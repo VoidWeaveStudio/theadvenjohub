@@ -1,4 +1,3 @@
-// app/api/faction/[slug]/view/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { createHash } from "node:crypto";
 import { checkRateLimit, formatRateLimitHeaders, getClientIp } from "@/core/lib/rateLimit";

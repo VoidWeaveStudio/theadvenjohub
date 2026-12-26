@@ -1,4 +1,3 @@
-// src/features/game/entities/companionModels.ts
 import * as THREE from "three";
 import { CompanionId } from "../data/companions";
 import { createProceduralDog, animateDog, disposeDog } from "./proceduralDog";

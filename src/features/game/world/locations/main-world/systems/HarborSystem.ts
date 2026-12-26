@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/systems/HarborSystem.ts
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { createRandom } from "../utils/worldNoise";

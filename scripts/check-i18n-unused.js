@@ -1,13 +1,3 @@
-// scripts/check-i18n-unused.js
-// Reports translation keys that no longer appear anywhere in the code.
-//
-// The search is a plain substring scan over one concatenated corpus rather than a
-// regex over quoted strings: a one-character literal ("R") or an apostrophe
-// ("Sola's") throws quote pairing out of alignment and makes live keys look dead,
-// which is exactly the way a key-pruning pass breaks the UI.
-//
-// Keys built at runtime never appear in full, so their namespaces are listed in
-// DYNAMIC_PREFIXES below. Add to it when you introduce a new `t(`ns.${x}`)`.
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";

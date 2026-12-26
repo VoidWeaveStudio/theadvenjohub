@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/actors/face.ts
 import * as THREE from "three";
 import type { ActorVariant } from "./variants";
 import { HEAD_CENTRE_Y, HEAD_TOP_Y } from "./variants";
@@ -14,18 +13,10 @@ const BLINK_THRESHOLD = 0.985;
 const BLINK_SQUASH = 0.08;
 const BLINK_PHASE_SCALE = 3.1;
 
-// The mouth flaps shut->open->shut on its own clock rather than marching through the
-// text once — that keeps it looking natural regardless of hold duration.
 const FLAP_CYCLE_MIN = 0.14;
 const FLAP_CYCLE_MAX = 0.24;
 const RESTING_SHAPE: MouthShapeKind = "bmp";
 
-// A caption bubble's on-screen duration is chosen for scene pacing, not reading/speaking
-// time (e.g. a 3-letter "WHY" can be held for a dramatic 3 seconds) — so the mouth can't
-// just flap for as long as the bubble is visible, or it "talks" for way longer than the
-// line takes to say. Instead estimate how long the LINE ITSELF takes to speak and stop
-// there, independent of how long the bubble lingers afterwards. ~150 words/min average
-// conversational speech, ~5.7 chars/word (incl. space) -> ~14 letters/sec.
 const SPEECH_LETTERS_PER_SECOND = 14;
 const MIN_SPEECH_DURATION = 0.35;
 
@@ -35,9 +26,6 @@ function estimateSpeechDuration(letterCount: number): number {
 
 type Bin = <T extends THREE.Material>(material: T) => T;
 
-// Rough mouth-shape groups, same idea as the classic 9-pose cartoon lip-sync chart
-// (AE / CDGKN-STXYZ / R / BMP / TH / O / QW / L / FV) — not phonetically exact, just
-// enough variety that a line's own letters flavor which shapes it flaps through.
 const LETTER_MOUTH_SHAPES: Record<string, MouthShapeKind> = {
     a: "ae", e: "ae", i: "ae",
     c: "teeth", d: "teeth", g: "teeth", k: "teeth", n: "teeth",
@@ -51,7 +39,6 @@ const LETTER_MOUTH_SHAPES: Record<string, MouthShapeKind> = {
     f: "fv", v: "fv",
 };
 
-// Spaces/punctuation are skipped — they aren't sounds, so they shouldn't get a mouth shape.
 function buildShapePool(text: string): MouthShapeKind[] {
     const pool: MouthShapeKind[] = [];
     for (const ch of text) {

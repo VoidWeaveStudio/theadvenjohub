@@ -1,4 +1,3 @@
-// src/features/game/ui/AbilityBar.tsx
 "use client";
 
 import { Sparkles } from "lucide-react";

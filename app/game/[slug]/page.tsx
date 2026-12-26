@@ -1,6 +1,4 @@
-// app/game/[slug]/page.tsx
 import { GameClient } from "@/features/game/GameClient";
-
 
 interface GamePageProps {
   params: {

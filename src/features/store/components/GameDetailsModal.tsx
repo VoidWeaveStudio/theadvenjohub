@@ -1,4 +1,3 @@
-// src/features/store/components/GameDetailsModal.tsx
 "use client";
 
 import { useState, useEffect, useCallback } from "react";

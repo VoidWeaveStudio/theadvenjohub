@@ -1,4 +1,3 @@
-// src/features/game/ui/TopMenu.tsx
 "use client";
 
 import Image from "next/image";

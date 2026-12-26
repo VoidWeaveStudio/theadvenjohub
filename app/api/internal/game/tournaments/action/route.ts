@@ -1,4 +1,3 @@
-// app/api/internal/game/tournaments/action/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { isTournamentKind } from "@/core/lib/tournaments";
@@ -12,9 +11,6 @@ import {
     type TournamentActionResult,
 } from "@/core/lib/tournamentStore";
 
-// One endpoint for the four player-driven mutations. Each of them ends the same
-// way — the caller wants the refreshed board back — so splitting them into four
-// routes would only duplicate that tail.
 export async function POST(req: NextRequest) {
     if (!verifyInternalRequest(req)) {
         return unauthorizedResponse();

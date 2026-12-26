@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/scene/SceneVoice.ts
 import { SoundManager, type SoundHandle } from "../../../../core/SoundManager";
 import type { SceneLineState } from "./SceneTimeline";
 
@@ -7,19 +6,14 @@ interface ManifestEntry {
     actor?: string;
     text: string;
     file: string;
-} 
+}
 
-// A jump larger than this is a scrub rather than the clock ticking on, so the line is
-// restarted at the new point instead of left playing from where it was.
 const SEEK_TOLERANCE = 0.3;
 
 export function voiceLineKey(line: { speaker: string; actor?: string; text: string }): string {
     return `${line.actor ?? line.speaker}|${line.text}`;
 }
 
-// Voice for an authored scene. The clips are generated offline by
-// `scripts/gen-voice-lines.mjs` and shipped as assets, so nothing is synthesised at
-// runtime and a looping scene costs nothing to keep talking.
 export class SceneVoice {
     private readonly keyByLine = new Map<string, string>();
     private handle: SoundHandle | null = null;
@@ -56,8 +50,6 @@ export class SceneVoice {
     public update(line: SceneLineState | null, into: number, paused: boolean): void {
         if (!this.ready) return;
 
-        // A held frame is silent: the scene director pauses to compose a shot, and a
-        // voice running on under a frozen picture would be worse than nothing.
         if (line === null || paused) {
             this.stop();
             return;
@@ -74,8 +66,6 @@ export class SceneVoice {
 
         if (key === this.currentKey && !jumped) return;
 
-        // One voice channel on purpose: starting the next line cuts the previous one, so
-        // a clip that outruns its beat can never bleed into the line after it.
         this.stop();
         this.currentKey = key;
         this.handle = SoundManager.getInstance().playClipFrom(key, into, {

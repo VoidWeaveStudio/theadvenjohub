@@ -1,4 +1,3 @@
-// src/core/lib/factionSlug.ts
 import { db } from "@/core/database";
 import { factions } from "@/core/database/schema";
 import { and, eq, inArray } from "drizzle-orm";

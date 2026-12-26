@@ -1,4 +1,3 @@
-// src/features/faction-page/FounderDashboard.tsx
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/actors/ShowcaseActor.ts
 import * as THREE from "three";
 import { ResourceManager } from "../../../../core/ResourceManager";
 import { CharacterAnimator } from "../../../../entities/CharacterAnimator";
@@ -29,10 +28,6 @@ const COLLIDER_HEIGHT = 1.8;
 const _colliderSize = new THREE.Vector3(COLLIDER_WIDTH, COLLIDER_HEIGHT, COLLIDER_WIDTH);
 const _colliderProbe = new THREE.Vector3();
 
-// A straight-line walker has no pathfinding, so a destination on the far side of an
-// obstacle (a sandbag mound, a wreck) otherwise just presses into it forever. After a
-// short stuck window, sidestep perpendicular to the blocked direction instead — clears
-// most cover-sized obstacles without needing a real navmesh.
 const STUCK_THRESHOLD = 0.3;
 const DODGE_COMMIT = 0.9;
 const STUCK_GIVE_UP = 6;
@@ -108,9 +103,6 @@ const OVERLAY_BENDS: Array<{ bone: BoneKey; axis: BodyAxis; kind: OverlayKind; f
     { bone: "lowerLegR", axis: "right", kind: "crouch", factor: 1.35 },
 ];
 
-// Taking a round: the torso snaps back and the arms fly up and out. Kept apart from the
-// recoil overlay so a shooter's kick never turns into this, and applied whether or not
-// the actor is holding a weapon.
 const FLINCH_BENDS: Array<{ bone: BoneKey; axis: BodyAxis; factor: number }> = [
     { bone: "spineUpper", axis: "right", factor: -0.5 },
     { bone: "spineLower", axis: "right", factor: -0.22 },
@@ -430,8 +422,6 @@ export class ShowcaseActor {
         mount.add(rig.group);
         rig.group.position.copy(rig.rearGrip.position).multiplyScalar(-1);
 
-        // Same seating as OtherPlayer: the mount starts under the unscaled outer group so
-        // reparentPreservingWorldScale carries the bone's world scale into it.
         this.group.add(mount);
         reparentPreservingWorldScale(mount, gripBone);
 
@@ -454,11 +444,6 @@ export class ShowcaseActor {
         this.weaponMount.rotation.copy(transform.euler);
         this.weaponMount.scale.setScalar(this.weaponBaseScale * transform.scale);
 
-        // The shared seating is tuned against the plain rifle clips; the firing ones carry
-        // the hand 26° further back, which points the barrel up across the face. Corrected
-        // here rather than in REMOTE_WEAPON_CLIP_TRANSFORMS so the player and Dust 2 keep
-        // the seating they already have. The hip-fire pose already rotates the arm by the
-        // same amount, so applying both would tip the barrel into the ground.
         if (this.clip.includes("firing") && this.spec.pose !== "hipFire") {
             this.weaponMount.rotation.x += FIRING_CLIP_WEAPON_PITCH;
         }
@@ -487,9 +472,6 @@ export class ShowcaseActor {
         this.compilePose();
     }
 
-    // Instant pose change. A scrubbable timeline has to rebuild any frame from the cue
-    // list alone, and a blended transition would make the same frame look different
-    // depending on which direction the scrub arrived from.
     public snapPose(pose: PoseId | undefined) {
         if (this.dead) return;
         this.poseBlend = 1;
@@ -502,8 +484,6 @@ export class ShowcaseActor {
         return this.spec.pose;
     }
 
-    // Bends layered on top of the pose, driven by the bone editor and by recorded
-    // clips. They are unblended so a nudge shows up on the frame it was made.
     public setBendOverrides(bends: PoseBend[]) {
         this.overrides = bends;
         this.compilePose();
@@ -525,9 +505,6 @@ export class ShowcaseActor {
         this.animator.setPhaseTime(time);
     }
 
-    // Under a timeline the actor's own idle/walk bookkeeping fights the cues: it would
-    // reset motion to idle every frame and blend poses over time. Scripted actors take
-    // position, facing, motion and pose from the timeline alone.
     public setScripted(value: boolean) {
         this.scripted = value;
         if (value) {
@@ -541,7 +518,6 @@ export class ShowcaseActor {
         return this.scripted;
     }
 
-    // Holds the animation clip still so a paused frame stays the same frame.
     public setFrozen(value: boolean) {
         this.frozen = value;
     }
@@ -558,8 +534,6 @@ export class ShowcaseActor {
         this.face?.scream(active);
     }
 
-    // For an actor spawned already dead/dying (e.g. the cradle scene) — closing the eyes
-    // without going through die() leaves its pose bends intact instead of wiping them.
     public setEyesClosed(closed: boolean) {
         if (closed) this.face?.close();
         else this.face?.open();
@@ -848,18 +822,11 @@ export class ShowcaseActor {
         return { x: fromX, z: fromZ, moved: false };
     }
 
-    // Shared by advanceWalk/advanceDestination: walks straight at the target normally,
-    // but once resolveStep has failed to make progress for STUCK_THRESHOLD seconds, steps
-    // perpendicular to the blocked direction instead (flipping sides every DODGE_SWITCH
-    // seconds if that's blocked too) until it clears whatever it was pressed against.
     private stepToward(dx: number, dz: number, distance: number, step: number, delta: number): boolean {
         const dodging = this.dodgeHold > 0;
         let dirX = dx / distance;
         let dirZ = dz / distance;
 
-        // Committing to the sidestep for a while matters: a one-frame nudge just
-        // oscillates against the wall, holding it long enough actually travels along
-        // the wall until a gap opens up.
         if (dodging) {
             dirX = (-dz / distance) * this.dodgeSign;
             dirZ = (dx / distance) * this.dodgeSign;
@@ -953,8 +920,6 @@ export class ShowcaseActor {
         const moved = this.stepToward(dx, dz, distance, step, delta);
         this.turnTowards(Math.atan2(dx, dz), delta);
 
-        // Nothing here can path around a large obstacle. Rather than press into it
-        // forever, give the destination up and let the caller pick a new one.
         if (this.stuckTimer > STUCK_GIVE_UP) {
             this.destination = null;
             this.stuckTimer = 0;
@@ -965,8 +930,7 @@ export class ShowcaseActor {
     }
 
     public update(delta: number) {
-        // A frozen actor advances nothing: same clip frame, same sway phase, same step
-        // along a walk. That is what makes a paused scene hold still.
+
         if (this.frozen) delta = 0;
         this.clock += delta;
 

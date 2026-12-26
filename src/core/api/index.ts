@@ -1,2 +1,1 @@
-// src/core/api/index.ts
-export { apiGet, apiPost, type FetchOptions } from "./client"; 
+export { apiGet, apiPost, type FetchOptions } from "./client";

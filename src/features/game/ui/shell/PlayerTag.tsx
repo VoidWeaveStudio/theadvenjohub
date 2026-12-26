@@ -1,4 +1,3 @@
-// src/features/game/ui/shell/PlayerTag.tsx
 "use client";
 
 import { Crown, Gem, Users } from "lucide-react";

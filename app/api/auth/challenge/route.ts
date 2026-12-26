@@ -1,4 +1,3 @@
-// app/api/auth/challenge/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { randomBytes } from "crypto";
 import { Redis } from "@upstash/redis";
@@ -17,7 +16,7 @@ const NONCE_TTL_SECONDS = 300;
 export async function GET(req: NextRequest) {
   try {
     const ip = getClientIp(req);
-    
+
     const rl = await checkRateLimit(`auth:challenge:${ip}`, {
       maxAttempts: 20,
       windowMs: 60_000,
@@ -33,7 +32,7 @@ export async function GET(req: NextRequest) {
 
     const { searchParams } = new URL(req.url);
     const wallet = searchParams.get("wallet");
-    
+
     if (!wallet || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(wallet)) {
       return NextResponse.json(
         { error: "invalid_wallet" },

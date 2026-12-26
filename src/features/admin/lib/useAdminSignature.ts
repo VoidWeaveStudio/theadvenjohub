@@ -1,4 +1,3 @@
-// src/features/admin/lib/useAdminSignature.ts
 "use client";
 
 import { useWallet } from "@solana/wallet-adapter-react";

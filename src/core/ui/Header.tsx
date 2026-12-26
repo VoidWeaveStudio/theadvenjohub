@@ -1,4 +1,3 @@
-// src/core/ui/Header.tsx
 "use client";
 
 import Link from "next/link";

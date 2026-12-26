@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/garden/GardenSky.ts
 import * as THREE from "three";
 import { Sky } from "three/examples/jsm/objects/Sky.js";
 import { AssetBin } from "../../../../AssetBin";

@@ -1,4 +1,3 @@
-// src/features/game/core/PerfProfiler.ts
 import * as THREE from "three";
 import { PORTAL_EXTRA_LAYER } from "../world/portalNoise";
 import { basePixelRatio } from "./GameRenderer";
@@ -46,10 +45,7 @@ const LONG_FRAME_MS = 25;
 const STORAGE_KEY = "tanjo_perf";
 const SWEEP_WARMUP_FRAMES = 12;
 const SWEEP_SAMPLE_FRAMES = 24;
-// Flipping a toggle changes material defines, and three.js then relinks every
-// affected program inside the next render call — that showed up as single frames
-// of several seconds. Any frame this long during warm-up restarts the warm-up so
-// the recompile never lands in the sample window.
+
 const SWEEP_STALL_MS = 60;
 
 function median(values: number[]): number {
@@ -662,9 +658,6 @@ class PerfProfiler {
             },
         ];
 
-        // A/B/A: baseline, experiment, baseline, experiment... Program count and
-        // driver state drift over a sweep, and scoring everything against one
-        // early baseline is what produced "turning things off made it slower".
         this.sweepSteps = this.sweepSteps.flatMap((step, index) =>
             index === 0 ? [step] : [{ name: "baseline", apply: () => { }, restore: () => { } }, step]
         );
@@ -684,10 +677,6 @@ class PerfProfiler {
     private advanceSweep(frameMs: number) {
         if (this.sweepIndex < 0) return;
 
-        // Hiding a light changes NUM_*_LIGHTS, which relinks every affected
-        // program inside the next render call — frames of several seconds. Any
-        // stall, in warm-up or mid-sample, restarts the whole experiment so the
-        // recompile can never end up in the numbers.
         if (frameMs > SWEEP_STALL_MS) {
             this.sweepFrames = 0;
             this.sweepSamples = [];
@@ -723,16 +712,9 @@ class PerfProfiler {
         this.sweepIndex = -1;
         this.sweepSteps = [];
 
-        // CPU frame time only measures command submission. A scene that is
-        // fragment-bound submits in 2 ms and then waits 12 ms on the GPU, so
-        // hiding geometry barely moves the CPU number — read the GPU column
-        // whenever the timer query is available.
         const useGpu = this.sweepResults.every((result) => result.gpu > 0);
         const valueOf = (result: { cpu: number; gpu: number }) => (useGpu ? result.gpu : result.cpu);
 
-        // Results alternate baseline, experiment, baseline, experiment...
-        // Each experiment is scored against the mean of the two baselines that
-        // bracket it.
         const baselines = this.sweepResults.filter((result) => result.name === "baseline");
         const baselineValues = baselines.map(valueOf);
         const baseline = baselineValues.length > 0

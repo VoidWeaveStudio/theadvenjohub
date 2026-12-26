@@ -1,4 +1,3 @@
-// src/core/lib/playerBadges.ts
 import { db } from "@/core/database";
 import { factions } from "@/core/database/schema";
 import { eq, and, inArray } from "drizzle-orm";

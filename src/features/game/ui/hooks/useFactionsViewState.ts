@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useFactionsViewState.ts
 import { useEffect, useRef, useState } from "react";
 import { FactionDetail, FactionSummary } from "../../network/NetworkManager";
 

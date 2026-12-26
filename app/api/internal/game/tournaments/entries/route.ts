@@ -1,4 +1,3 @@
-// app/api/internal/game/tournaments/entries/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { listEntries } from "@/core/lib/tournamentStore";

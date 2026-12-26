@@ -1,4 +1,3 @@
-// src/core/lib/paymentLock.ts
 import { Redis } from "@upstash/redis";
 
 const CLAIM_TTL_SECONDS = 120;
@@ -22,7 +21,7 @@ function claimKey(signature: string): string {
 
 export async function claimSignature(signature: string, owner: string): Promise<boolean> {
   const client = getRedis();
-  if (!client) return true;
+  if (!client) return false;
 
   try {
     const key = claimKey(signature);
@@ -32,7 +31,6 @@ export async function claimSignature(signature: string, owner: string): Promise<
     const current = await client.get<string>(key);
     return current === owner;
   } catch (error) {
-    console.error("[paymentLock] Claim failed:", error);
-    return true;
+    return false;
   }
 }

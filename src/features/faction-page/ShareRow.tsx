@@ -1,4 +1,3 @@
-// src/features/faction-page/ShareRow.tsx
 "use client";
 
 import { useCallback, useEffect, useState } from "react";

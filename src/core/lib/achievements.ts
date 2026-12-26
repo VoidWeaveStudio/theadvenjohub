@@ -1,5 +1,3 @@
-// src/core/lib/achievements.ts
-
 export type AchievementMetric = "kills" | "shotsFired" | "buildingsPlaced" | "playtimeSeconds" | "deaths" | "factionTasksContributed";
 
 export interface AchievementDefinition {

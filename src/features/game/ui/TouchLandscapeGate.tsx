@@ -1,4 +1,3 @@
-// src/features/game/ui/TouchLandscapeGate.tsx
 "use client";
 
 import { useEffect, useState } from "react";

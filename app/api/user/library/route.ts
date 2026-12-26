@@ -1,4 +1,3 @@
-// app/api/user/library/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/core/auth/lib/auth";
 import { db } from "@/core/database";
@@ -51,7 +50,7 @@ export async function GET(req: NextRequest) {
         .leftJoin(marketplaceLots, eq(marketplacePurchases.lotId, marketplaceLots.id))
         .where(
           and(
-            eq(marketplacePurchases.userId, user.userId),
+            eq(marketplacePurchases.userId, user.userId),eq(marketplacePurchases.status,"confirmed"),
             eq(marketplaceLots.gameId, gameId)
           )
         )

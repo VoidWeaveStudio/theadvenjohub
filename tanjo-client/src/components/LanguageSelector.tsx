@@ -1,4 +1,3 @@
-// src/components/LanguageSelector.tsx
 import { useI18n, type Language } from '../i18n';
 
 export function LanguageSelector() {

@@ -1,4 +1,3 @@
-// src/features/game/utils/uiScale.ts
 const STORAGE_KEY = "tanjo_ui_scale";
 
 export const UI_SCALE_MIN = 0.5;

@@ -1,4 +1,3 @@
-// app/api/faction/gate/lookup/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/core/database";
 import { factions, factionGates } from "@/core/database/schema";

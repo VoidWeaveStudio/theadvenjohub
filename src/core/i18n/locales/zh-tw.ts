@@ -1,4 +1,3 @@
-// src/core/i18n/locales/zh-tw.ts
 import type { Translations } from "../types";
 
 export const zhTw: Translations = {

@@ -1,4 +1,3 @@
-// src/features/game/ui/shell/ColorPalette.tsx
 "use client";
 
 import { useLanguage } from "@/core/i18n/LanguageContext";

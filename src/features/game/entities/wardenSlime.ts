@@ -1,4 +1,3 @@
-// src/features/game/entities/wardenSlime.ts
 import * as THREE from "three";
 import type { CompanionInstance, CompanionMood } from "./companionModels";
 
@@ -16,7 +15,7 @@ const GOLD_DEEP = 0xb47714;
 const DARK = 0x120d1a;
 const EYE_CALM = 0x9effc4;
 
-const GEL_UNIFORMS = /* glsl */`
+const GEL_UNIFORMS =  `
     uniform float uTime;
     uniform float uSquash;
     uniform float uSpread;
@@ -25,7 +24,7 @@ const GEL_UNIFORMS = /* glsl */`
     uniform vec3 uLean;
 `;
 
-const GEL_BODY = /* glsl */`
+const GEL_BODY =  `
     float ripple =
         sin(transformed.y * 6.4 + uTime * 5.4) * 0.5 +
         sin(transformed.x * 8.1 - uTime * 4.3) * 0.3 +
@@ -46,7 +45,7 @@ const GEL_BODY = /* glsl */`
     transformed += uLean * (transformed.y + 0.38);
 `;
 
-const SHELL_VERTEX = /* glsl */`
+const SHELL_VERTEX =  `
     ${GEL_UNIFORMS}
 
     varying vec3 vNormalView;
@@ -63,7 +62,7 @@ const SHELL_VERTEX = /* glsl */`
     }
 `;
 
-const SHELL_FRAGMENT = /* glsl */`
+const SHELL_FRAGMENT =  `
     uniform vec3 uColor;
     uniform float uIntensity;
     uniform float uOpacity;

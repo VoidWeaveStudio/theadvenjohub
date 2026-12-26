@@ -1,4 +1,3 @@
-// src/core/wallets/mobileDeeplinks.ts
 import type { WalletBrowser } from "@/core/lib/device";
 
 export const MOBILE_WALLET_ADAPTER_NAME = "Mobile Wallet Adapter";

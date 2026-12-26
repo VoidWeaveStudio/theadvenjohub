@@ -1,4 +1,3 @@
-// src/core/i18n/index.ts
 import type { Language, AllTranslations } from "./types";
 import { languageFromCookieHeader, normaliseTag, resolveLanguage } from "./detect";
 import { en } from "./locales/en";
@@ -10,7 +9,7 @@ import { ja } from "./locales/ja";
 import { es } from "./locales/es";
 import { it } from "./locales/it";
 import { vi } from "./locales/vi";
-import { id } from "./locales/id"; 
+import { id } from "./locales/id";
 import { fil } from "./locales/fil";
 import { be } from "./locales/be";
 
@@ -83,15 +82,8 @@ export function getTranslation(key: string, lang: Language): string {
   return translations[lang]?.[key] || translations.en[key] || key;
 }
 
-
 export const LANGUAGE_STORAGE_KEY = "language";
 
-/**
- * Only what the user actually chose — the query override or the cookie. The
- * browser preference is deliberately not a fallback here: the server already
- * applies it when there is no cookie, and repeating it on the client let a tab
- * quietly overwrite another tab's choice.
- */
 export function readStoredLanguage(): Language | null {
   if (typeof window !== "undefined") {
     const override = new URLSearchParams(window.location.search).get("lang");
@@ -113,20 +105,18 @@ export function setLanguageCookie(lang: Language): void {
   }
 }
 
-/** Writing the choice is what other tabs listen for through the storage event. */
 export function broadcastLanguage(lang: Language): void {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
   } catch {
-    // Private mode or blocked storage: the cookie still carries the choice.
+
   }
 }
 
 export function getLanguageFromHeaders(cookieHeader?: string | null, acceptLanguage?: string | null): Language {
   return resolveLanguage({ cookie: cookieHeader, acceptLanguage });
 }
-
 
 let activeLanguage: Language = "en";
 const listeners = new Set<(lang: Language) => void>();

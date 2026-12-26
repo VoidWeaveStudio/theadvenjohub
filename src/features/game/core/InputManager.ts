@@ -1,4 +1,3 @@
-// src/features/game/core/InputManager.ts
 import * as THREE from "three";
 import { SoundManager } from "./SoundManager";
 

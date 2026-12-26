@@ -1,4 +1,3 @@
-// src/features/forum/components/PostModal.tsx
 "use client";
 
 import { useState, useEffect, FormEvent } from "react";

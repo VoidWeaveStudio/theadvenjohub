@@ -1,5 +1,3 @@
-// src/features/game/world/locations/tower/floors/first-floor/utils/canyonNoise.ts
-
 export function hash2(x: number, z: number, seed: number): number {
     let h = Math.imul(x | 0, 374761393) ^ Math.imul(z | 0, 668265263) ^ Math.imul(seed | 0, 362437);
     h = Math.imul(h ^ (h >>> 13), 1274126177);

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/launch/LaunchSky.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import { starSprite } from "../moon/moonTextures";
@@ -9,7 +8,7 @@ const STAR_COUNT = 900;
 const MOON_DISTANCE = 520;
 const MOON_RADIUS = 34;
 
-const cloudVertex = /* glsl */`
+const cloudVertex =  `
     varying vec2 vCloudUv;
 
     void main() {
@@ -18,7 +17,7 @@ const cloudVertex = /* glsl */`
     }
 `;
 
-const cloudFragment = /* glsl */`
+const cloudFragment =  `
     precision highp float;
 
     uniform sampler2D uMap;

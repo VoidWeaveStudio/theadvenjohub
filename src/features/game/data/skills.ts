@@ -1,4 +1,3 @@
-// src/features/game/data/skills.ts
 import catalog from "./skills.catalog.json";
 import { BranchId } from "./progression";
 

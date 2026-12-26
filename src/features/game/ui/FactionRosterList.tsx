@@ -1,4 +1,3 @@
-// src/features/game/ui/FactionRosterList.tsx
 "use client";
 
 import { Star } from "lucide-react";

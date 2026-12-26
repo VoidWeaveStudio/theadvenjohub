@@ -1,4 +1,3 @@
-// src/features/game/ui/preview/PreviewScene.ts
 import * as THREE from "three";
 import { ResourceManager } from "../../core/ResourceManager";
 import { applyRestPoseCorrection, scaleAndCenterModel } from "../../entities/characterModel";
@@ -19,8 +18,7 @@ export type PreviewSubject =
         kind: "character";
         skinId: CosmeticId | null;
         accessoryId: CosmeticId | null;
-        // A painted texture from the Alfredo editor, used by tournament entries.
-        // Cosmetic pieces still layer on top of it.
+
         skinTextureUrl?: string | null;
     };
 
@@ -29,13 +27,8 @@ const DRAG_SENSITIVITY = 0.008;
 const MIN_PITCH = -0.5;
 const MAX_PITCH = 0.9;
 
-// Every preview on screen shares one WebGL context. A browser only grants a
-// handful of them, and a shop page can easily show a dozen previews at once, so
-// per-canvas renderers are not an option — the pool draws each tile into the
-// shared buffer and copies the result into the tile's own 2D canvas.
 const SHARED_BUFFER = 512;
-// How many tiles get redrawn per animation frame. Twelve visible tiles at three
-// per frame still spin at ~15fps each, which reads as smooth for a slow turn.
+
 const TILES_PER_FRAME = 3;
 
 class PreviewRendererPool {
@@ -89,8 +82,6 @@ class PreviewRendererPool {
 
         const delta = Math.min(this.clock.getDelta(), 0.05);
 
-        // Time advances for every tile so a spin never jumps when a tile's turn
-        // comes back around; only the draw is rationed.
         for (const tile of this.tiles) tile.advance(delta);
 
         let drawn = 0;
@@ -178,9 +169,7 @@ export class PreviewTile {
 
         const data = ResourceManager.getInstance().getModel("player");
         if (!data) {
-            // The character glb may still be loading when a shop tab mounts.
-            // Wait for the load event rather than polling: getModel clones the
-            // whole rig, so probing it once a frame would be expensive.
+
             this.pendingSubject = subject;
             if (!this.awaitingModel) {
                 this.awaitingModel = true;
@@ -283,9 +272,6 @@ export class PreviewTile {
         this.camera.aspect = width / height;
         this.camera.updateProjectionMatrix();
 
-        // Render into the bottom-left of the shared buffer: the GL viewport
-        // origin is bottom-left, so that region maps to the bottom of the image
-        // the 2D copy reads back from.
         renderer.setViewport(0, 0, width, height);
         renderer.setScissor(0, 0, width, height);
         renderer.clear();

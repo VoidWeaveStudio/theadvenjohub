@@ -1,4 +1,3 @@
-// app/api/client/download/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit, formatRateLimitHeaders, getClientIp } from "@/core/lib/rateLimit";
 
@@ -6,7 +5,7 @@ const LATEST_RELEASE_URL = "https://github.com/VoidWeaveStudio/theadvenjohub/rel
 
 export async function GET(req: NextRequest) {
   try {
-    const ip = getClientIp(req); 
+    const ip = getClientIp(req);
 
     const rl = await checkRateLimit(`download:${ip}`, {
       maxAttempts: 100,
@@ -22,7 +21,7 @@ export async function GET(req: NextRequest) {
     }
 
     console.log("[Download] Redirecting to GitHub release");
-    
+
     return NextResponse.redirect(LATEST_RELEASE_URL, 302);
 
   } catch (error) {

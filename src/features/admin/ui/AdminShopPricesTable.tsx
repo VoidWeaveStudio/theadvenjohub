@@ -1,4 +1,3 @@
-// src/features/admin/ui/AdminShopPricesTable.tsx
 "use client";
 
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from "react";
@@ -196,7 +195,7 @@ export const AdminShopPricesTable = forwardRef<AdminTableRef>(function AdminShop
                                 <select
                                     value={draft.currency}
                                     onChange={(e) => update({ currency: e.target.value as "ash" | "tnj" | "usd" })}
-                                    
+
                                 >
                                     <option value="ash">Ash</option>
                                     <option value="tnj">TNJ (fixed)</option>

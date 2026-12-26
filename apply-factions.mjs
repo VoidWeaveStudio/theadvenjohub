@@ -1,4 +1,3 @@
-// apply-factions.mjs
 import "dotenv/config";
 import { readFileSync } from "node:fs";
 import { Pool } from "@neondatabase/serverless";

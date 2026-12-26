@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/basement/systems/DragonSystem.ts
 import * as THREE from "three";
 import { PointsDragon } from "../../../../../../entities/PointsDragon";
 

@@ -1,4 +1,3 @@
-// src/features/game/world/building/environmentPresets.ts
 import * as THREE from "three";
 import { EditorSky } from "./EditorSky";
 

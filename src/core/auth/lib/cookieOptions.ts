@@ -1,4 +1,3 @@
-// src/core/auth/lib/cookieOptions.ts
 import type { NextRequest } from "next/server";
 
 const LEGACY_COOKIE_DOMAIN = ".theadvenjo.online";

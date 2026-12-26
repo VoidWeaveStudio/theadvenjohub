@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/church/ChurchLight.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import { beamNoiseTexture, goboTexture } from "./churchTextures";
@@ -16,12 +15,9 @@ export interface ShaftSpec {
 const SPREAD = 2.05;
 const SECTION_SEGMENTS = 32;
 
-// A near-rectangular cross-section (the old 0.32) gives the shaft four flat faces and
-// four hard creases, and those creases read as drawn edges on the light. A plain
-// ellipse has no creases, so the body fades out evenly all the way around.
 const SECTION_SHAPE = 1;
 
-const beamVertex = /* glsl */`
+const beamVertex =  `
     precision highp float;
 
     attribute float aAlong;
@@ -41,7 +37,7 @@ const beamVertex = /* glsl */`
     }
 `;
 
-const beamFragment = /* glsl */`
+const beamFragment =  `
     precision highp float;
 
     uniform sampler2D uNoise;
@@ -61,8 +57,6 @@ const beamFragment = /* glsl */`
         float body = pow(facing, 1.8);
         if (body <= 0.002) discard;
 
-        // Fade out well before the tube actually ends, otherwise the cut-off ring of
-        // geometry shows up as a straight edge drawn across the nave.
         float ends = smoothstep(0.0, 0.16, vAlong) * (1.0 - smoothstep(0.2, 0.92, vAlong));
 
         vec2 uvA = vWorld.xz * 0.055 + vec2(uTime * 0.011, uTime * 0.007);

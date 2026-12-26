@@ -1,4 +1,3 @@
-// src/features/game/data/eventClient.ts
 import { EVENT_DOORS, EventBoardEntry, ResolvedEvent, resolveAllEvents, resolveEvent } from "./eventDoors";
 
 export interface EventDetail {

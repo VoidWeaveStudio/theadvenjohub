@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/actors/mouthTextures.ts
 import * as THREE from "three";
 
 export type MouthShapeKind = "ae" | "teeth" | "r" | "bmp" | "th" | "o" | "qw" | "l" | "fv";

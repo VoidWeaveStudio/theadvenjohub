@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/first-floor/systems/GateAnimationSystem.ts
 import * as THREE from "three";
 import type { GateWall, SegmentContent } from "./SegmentBuilderSystem";
 import type { FirstFloor } from "../FirstFloor";

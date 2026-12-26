@@ -1,4 +1,3 @@
-// app/api/marketplace/config/route.ts
 import { NextResponse } from "next/server";
 import { checkRateLimit, formatRateLimitHeaders, getClientIp } from "@/core/lib/rateLimit";
 
@@ -9,7 +8,7 @@ export async function GET(req: Request) {
     windowMs: 60_000,
     prefix: "api:marketplace:config",
   });
- 
+
   if (!rl.allowed) {
     return NextResponse.json(
       { error: "too_many_attempts" },

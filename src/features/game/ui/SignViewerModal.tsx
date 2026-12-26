@@ -1,4 +1,3 @@
-// src/features/game/ui/SignViewerModal.tsx
 "use client";
 
 import { useEffect, useRef } from "react";

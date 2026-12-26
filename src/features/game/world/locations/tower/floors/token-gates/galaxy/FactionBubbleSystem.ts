@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/token-gates/galaxy/FactionBubbleSystem.ts
 import * as THREE from "three";
 import { tokenTextureCache } from "../../../../../../utils/TokenTextureCache";
 import type { FactionGateData } from "../../../../../../network/NetworkManager";

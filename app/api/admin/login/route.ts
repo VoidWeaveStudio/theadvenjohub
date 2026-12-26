@@ -1,4 +1,3 @@
-// app/api/admin/login/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { Redis } from "@upstash/redis";
 import { verifyCSRF } from "@/core/auth/lib/csrf";
@@ -88,7 +87,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await redis.del(`auth:nonce:${wallet}`);
+    const consumed = await redis.eval(
+      "local raw=redis.call('GET',KEYS[1]);if not raw then return 0 end;local v=cjson.decode(raw);if v.nonce~=ARGV[1] or v.domain~=ARGV[2] then return 0 end;return redis.call('DEL',KEYS[1])",
+      ["auth:nonce:"+wallet],[nonce,storedDomain]);
+    if (consumed!==1) return NextResponse.json({error:"invalid_or_expired_nonce"},{status:401});
 
     const [inserted] = await db
       .insert(users)

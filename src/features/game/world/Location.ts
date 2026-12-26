@@ -1,4 +1,3 @@
-// src/features/game/world/Location.ts
 import * as THREE from "three";
 import { ResourceManager } from "../core/ResourceManager";
 import { CollisionGrid } from "./CollisionGrid";
@@ -13,7 +12,7 @@ export interface Portal {
 }
 
 export interface HeightProvider {
-    getHeightAt(x: number, z: number, referenceY?: number): number; 
+    getHeightAt(x: number, z: number, referenceY?: number): number;
 }
 
 export type CoverProbe = (x: number, y: number, z: number) => number;

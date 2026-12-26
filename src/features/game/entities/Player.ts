@@ -1,4 +1,3 @@
-// src/features/game/entities/Player.ts
 import * as THREE from "three";
 import { Entity } from "./Entity";
 import { InputManager } from "../core/InputManager";
@@ -21,8 +20,7 @@ export type PlayerState = 'idle' | 'walk' | 'sprint' | 'jump';
 const HEAD_MAX_YAW = Math.PI * 0.5;
 const HEAD_MAX_PITCH = Math.PI * 0.4;
 const HEAD_RELEASE_FROM = Math.PI * 0.6;
-// Radians-per-second style damping: the head reaches ~95% of the target in
-// about a quarter second, and the rate no longer depends on the frame rate.
+
 const HEAD_TRACK_SPEED = 12;
 const NECK_PITCH_SHARE = 0.6;
 
@@ -244,8 +242,6 @@ export class Player extends Entity {
         return this.flightMode;
     }
 
-    // First person keeps the mesh around because it drives movement and the
-    // camera rig, but the body must not fill the view.
     public setSelfHidden(hidden: boolean) {
         this.selfHidden = hidden;
         if (this.characterModel) this.characterModel.visible = !hidden && !this.flightMode;
@@ -740,9 +736,6 @@ export class Player extends Entity {
 
         this.animator.update(delta);
 
-        // Same reason as the head below: written before the mixer this was a
-        // no-op. (On the current rig it stays inert anyway — the skeleton root
-        // is named Spine, so findBoneFirst never matches a hips bone.)
         if (this.hips) {
             this.hips.rotation.x = 0;
             this.hips.rotation.z = 0;
@@ -750,9 +743,6 @@ export class Player extends Entity {
             this.hips.position.z = 0;
         }
 
-        // After the mixer, never before: the clips animate Head/Neck themselves,
-        // so anything written earlier in the frame is overwritten before it ever
-        // renders. That is why the look used to have no effect at all.
         this.updateHeadRotation(delta);
     }
 
@@ -907,11 +897,6 @@ export class Player extends Entity {
         while (headYaw > Math.PI) headYaw -= Math.PI * 2;
         while (headYaw < -Math.PI) headYaw += Math.PI * 2;
 
-        // Past the tracking limit the camera has swung round towards the face,
-        // so pinning the head at the clamp would leave it craning over its own
-        // shoulder at a camera that is now in front of it. Instead the target
-        // eases back to neutral, which is where the face meets a camera looking
-        // straight at it; nudge the camera off the front and tracking resumes.
         const offAxis = Math.abs(headYaw);
         const release = offAxis <= HEAD_RELEASE_FROM
             ? 0
@@ -920,10 +905,6 @@ export class Player extends Entity {
         const clampedYaw = Math.max(-HEAD_MAX_YAW, Math.min(HEAD_MAX_YAW, headYaw)) * (1 - release);
         const clampedPitch = Math.max(-HEAD_MAX_PITCH, Math.min(HEAD_MAX_PITCH, -this.camera.getPitch())) * (1 - 2 * release);
 
-        // Smoothing lives in these two fields, not in the bone. Reading the angle
-        // back off the bone would read the pose the mixer just wrote, and an
-        // Euler read-back can flip quadrants near the gimbal limit, which shows
-        // up as a single-frame snap.
         const follow = 1 - Math.exp(-delta * HEAD_TRACK_SPEED);
         this.headYaw += (clampedYaw - this.headYaw) * follow;
         this.headPitch += (clampedPitch - this.headPitch) * follow;

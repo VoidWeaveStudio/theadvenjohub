@@ -1,4 +1,3 @@
-// src/features/game/ui/PlaceableMenu.tsx
 "use client";
 
 import { PLACEABLE_ITEMS } from "../data/placeableItems";

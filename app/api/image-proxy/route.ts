@@ -1,4 +1,3 @@
-// app/api/image-proxy/route.ts
 import { NextResponse } from "next/server";
 import http, { type IncomingMessage } from "node:http";
 import https from "node:https";
@@ -8,9 +7,7 @@ import zlib from "node:zlib";
 import { checkRateLimit, formatRateLimitHeaders, getClientIp } from "@/core/lib/rateLimit";
 
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
-// node:http has no default timeout, so a host that accepts the connection and
-// then goes quiet would hold a request open indefinitely — 120 of those per
-// minute per IP is enough to tie the server in knots.
+
 const UPSTREAM_TIMEOUT_MS = 15_000;
 const ALLOWED_CONTENT_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp", "image/avif"];
 
@@ -51,13 +48,6 @@ type LookupCallback = (
     family?: number
 ) => void;
 
-// Node's net/http internals call this with `options.all: true` when Happy
-// Eyeballs (dual-stack `autoSelectFamily`, default since Node 18.13/20) is
-// racing connections — in that mode they expect the array-form callback
-// `(err, addresses[])`, not the single-result `(err, address, family)` form.
-// Always replying in the single-result shape made Node read `.address`/
-// `.family` off a bare string, producing `ERR_INVALID_IP_ADDRESS: undefined`
-// and turning every image-proxy request into a 500.
 function pinnedPublicLookup(
     hostname: string,
     options: LookupOneOptions | LookupAllOptions,
@@ -100,16 +90,12 @@ function fetchViaPinnedLookup(url: URL): Promise<IncomingMessage> {
             },
             (res) => resolve(res)
         );
-        // `timeout` only fires the event; the socket has to be torn down here or
-        // it stays open and the promise never settles.
+
         req.on("timeout", () => req.destroy(new Error("upstream_timeout")));
         req.on("error", reject);
     });
 }
 
-// Node's raw http/https client never auto-decompresses (unlike fetch/undici),
-// so a gzip/br/deflate-encoded upstream response must be inflated here or the
-// bytes we hand back are garbage for whatever Content-Type we claim.
 function decompressBody(res: IncomingMessage): NodeJS.ReadableStream {
     const encoding = (res.headers["content-encoding"] || "").toLowerCase();
     switch (encoding) {

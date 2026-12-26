@@ -1,4 +1,3 @@
-// src/features/game/ui/useVendorCart.ts
 "use client";
 
 import { useEffect, useRef, useState } from "react";

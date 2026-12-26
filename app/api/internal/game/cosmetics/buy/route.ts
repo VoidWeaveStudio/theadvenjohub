@@ -1,4 +1,3 @@
-// app/api/internal/game/cosmetics/buy/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { db } from "@/core/database";

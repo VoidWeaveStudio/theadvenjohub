@@ -1,4 +1,3 @@
-// src/features/game/ui/useMarketCaps.ts
 "use client";
 
 import { useEffect, useMemo, useState } from "react";

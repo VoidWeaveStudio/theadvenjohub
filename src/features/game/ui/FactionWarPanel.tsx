@@ -1,4 +1,3 @@
-// src/features/game/ui/FactionWarPanel.tsx
 "use client";
 
 import { useEffect, useState } from "react";

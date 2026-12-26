@@ -1,4 +1,5 @@
-// app/api/auth/exchange/route.ts
+import { readSession } from "@/core/auth/lib/sessionRegistry";
+
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { db } from "@/core/database";
@@ -43,7 +44,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const redeemed = await redeemDesktopCode(code, codeVerifier);
-    if (!redeemed) {
+    if (!redeemed || !await readSession(redeemed.userId,redeemed.sid)) {
       return NextResponse.json(
         { error: "invalid_or_expired_code" },
         { status: 401, headers: formatRateLimitHeaders(rl) }
@@ -79,7 +80,7 @@ export async function POST(req: NextRequest) {
       {
         userId: user.id,
         wallet: user.wallet,
-        type: "access",
+        type: "access", sid:redeemed.sid,
         iat: issuedAt,
       },
       jwtSecret,

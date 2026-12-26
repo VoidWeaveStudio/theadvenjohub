@@ -1,4 +1,3 @@
-// app/auth/desktop/page.tsx
 import { Suspense } from "react";
 import DesktopAuthPage from "@/features/auth/desktop/page";
 
@@ -12,6 +11,6 @@ export default function Page() {
       </div>
     }>
       <DesktopAuthPage />
-    </Suspense> 
+    </Suspense>
   );
 }

@@ -1,4 +1,3 @@
-// src/lib/pkce.ts
 const VERIFIER_BYTES = 32;
 
 function base64Url(bytes: Uint8Array): string {

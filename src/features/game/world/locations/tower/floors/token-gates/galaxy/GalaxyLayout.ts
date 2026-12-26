@@ -1,5 +1,3 @@
-// src/features/game/world/locations/tower/floors/token-gates/galaxy/GalaxyLayout.ts
-
 export const GALAXY = {
     coreBubbleRadius: 110,
     factionRingRadius: 340,

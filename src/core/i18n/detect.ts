@@ -1,17 +1,14 @@
-// src/core/i18n/detect.ts
 import { LANGUAGES, type Language } from "./types";
 
 const SUPPORTED = new Set<string>(LANGUAGES);
 
- 
 export function normaliseTag(tag: string): Language | null {
     const lower = tag.trim().toLowerCase();
     if (!lower) return null;
-    if (lower.startsWith("fil") || lower.startsWith("tl")) return "fil";
-    if (lower.startsWith("zh")) return /hant|-tw|-hk|-mo/.test(lower) ? "zh-tw" : "zh";
-    if (lower.startsWith("in")) return "id";
-
     const base = lower.split("-")[0];
+    if (base === "fil" || base === "tl") return "fil";
+    if (base === "zh") return /hant|-tw|-hk|-mo/.test(lower) ? "zh-tw" : "zh";
+    if (base === "in") return "id";
     return SUPPORTED.has(base) ? (base as Language) : null;
 }
 
@@ -19,8 +16,12 @@ export function languageFromCookieHeader(cookieHeader: string | null | undefined
     if (!cookieHeader) return null;
     const match = cookieHeader.match(/(?:^|;\s*)language=([^;]+)/);
     if (!match) return null;
-    const stored = decodeURIComponent(match[1]);
-    return SUPPORTED.has(stored) ? (stored as Language) : null;
+    try {
+        const stored = decodeURIComponent(match[1]);
+        return SUPPORTED.has(stored) ? (stored as Language) : null;
+    } catch {
+        return null;
+    }
 }
 
 export function languageFromAcceptHeader(acceptLanguage: string | null | undefined): Language | null {
@@ -42,7 +43,6 @@ export function languageFromAcceptHeader(acceptLanguage: string | null | undefin
     }
     return null;
 }
-
 
 export function resolveLanguage(sources: {
     override?: string | null;

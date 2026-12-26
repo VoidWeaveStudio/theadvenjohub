@@ -1,4 +1,3 @@
-// src/features/support/page.tsx
 "use client";
 
 import { useLanguage } from "@/core/i18n/LanguageContext";

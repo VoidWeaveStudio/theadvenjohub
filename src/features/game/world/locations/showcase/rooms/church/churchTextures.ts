@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/church/churchTextures.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 
@@ -81,9 +80,6 @@ export function surfaceSet(
     return { map, normal };
 }
 
-// The cut-out nun from the faction sticker, used as the figure of the apse window.
-// onReady reports the image's aspect ratio, so the plane is sized from the file rather
-// than from a number copied into the room.
 export function loadPepeIcon(
     bin: AssetBin,
     anisotropy: number,
@@ -101,8 +97,6 @@ export function loadPepeIcon(
     return texture;
 }
 
-// Leaded glass for the rose window: concentric rings of quarries around an empty
-// medallion, since the figure is a separate plane laid over the middle.
 export function roseTexture(bin: AssetBin, seed: () => number): THREE.CanvasTexture {
     const lead = "#1b1409";
     const rings: Array<{ from: number; to: number; cells: number; tints: number[] }> = [
@@ -144,7 +138,6 @@ export function roseTexture(bin: AssetBin, seed: () => number): THREE.CanvasText
             }
         }
 
-        // Petals pointing out of the medallion, the shape a real rose window reads as.
         for (let i = 0; i < 8; i++) {
             const angle = (i / 8) * Math.PI * 2;
             ctx.save();
@@ -183,9 +176,6 @@ export function roseTexture(bin: AssetBin, seed: () => number): THREE.CanvasText
             ctx.stroke();
         }
 
-        // The medallion is pale glass rather than a hole: the figure plane sits in front
-        // of it, and punching through would show the brick of the end wall instead of
-        // daylight behind the window.
         const medallion = ctx.createRadialGradient(half, half * 0.94, half * 0.05, half, half, half * 0.46);
         medallion.addColorStop(0, "rgb(255,248,226)");
         medallion.addColorStop(0.55, "rgb(250,232,188)");
@@ -204,8 +194,6 @@ export function roseTexture(bin: AssetBin, seed: () => number): THREE.CanvasText
     });
 }
 
-// The confessional screen: dark lattice with the squares between it left clear, used as
-// both map and alphaMap so you can see through it into the next cell.
 export function grilleTexture(bin: AssetBin): THREE.CanvasTexture {
     return sprite(bin, 256, (ctx, size) => {
         ctx.clearRect(0, 0, size, size);

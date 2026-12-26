@@ -1,0 +1,70 @@
+import {versionedAssetUrl} from './asset-release-version';
+import * as T from 'three';
+import {GLTFLoader,type GLTF} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {clone} from 'three/addons/utils/SkeletonUtils.js';
+
+type Options={cloneMaterials?:boolean;retain?:boolean};
+type ResourceSet={geometries:Set<T.BufferGeometry>;materials:Set<T.Material>;textures:Set<T.Texture>;skeletons:Set<T.Skeleton>;instances:Set<T.InstancedMesh>;bitmaps:Set<ImageBitmap>;bytes:number};
+type Entry={url:string;refs:number;used:number;retain:boolean;promise:Promise<GLTF>;source?:GLTF;resources?:ResourceSet};
+export type AssetLease={scene:T.Group;animations:T.AnimationClip[];node:(index:number)=>Promise<T.Object3D>;release:()=>void};
+type Config={maxEntries?:number;maxTextureMiB?:number;load?:(url:string)=>Promise<GLTF>};
+
+function meshLike(o:T.Object3D):o is T.Mesh{const m=o as T.Mesh;return !!m.geometry&&!!m.material}
+function collect(roots:T.Object3D[],clips:T.AnimationClip[]=[]):ResourceSet{
+ const geometries=new Set<T.BufferGeometry>(),materials=new Set<T.Material>(),textures=new Set<T.Texture>(),skeletons=new Set<T.Skeleton>(),instances=new Set<T.InstancedMesh>(),bitmaps=new Set<ImageBitmap>(),imageSources=new Set<unknown>(),buffers=new Set<ArrayBufferLike>();let bytes=0;
+ for(const root of roots)root.traverse(o=>{if(meshLike(o)){geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material])materials.add(m)}if(o instanceof T.SkinnedMesh)skeletons.add(o.skeleton);if(o instanceof T.InstancedMesh)instances.add(o)});
+ for(const mat of materials)for(const v of Object.values(mat))if(v instanceof T.Texture)textures.add(v);
+ for(const t of textures){const image=t.source?.data;if(typeof ImageBitmap!=='undefined'&&image instanceof ImageBitmap)bitmaps.add(image);if(!image||imageSources.has(image))continue;imageSources.add(image);const size=(image as {width?:number,height?:number});if(size.width&&size.height)bytes+=size.width*size.height*4*(t.generateMipmaps?4/3:1)}
+ const add=(a:unknown)=>{const x=a as {buffer?:ArrayBufferLike};if(x?.buffer&&!buffers.has(x.buffer)){buffers.add(x.buffer);bytes+=x.buffer.byteLength}};
+ for(const g of geometries){for(const a of Object.values(g.attributes))add(a.array);if(g.index)add(g.index.array);for(const a of Object.values(g.morphAttributes))for(const b of a??[])add(b.array)}
+ for(const c of clips)for(const tr of c.tracks){add(tr.times);add(tr.values)}
+ return {geometries,materials,textures,skeletons,instances,bitmaps,bytes}
+}
+export class AssetSession{
+ private readonly entries=new Map<string,Entry>();
+ private readonly documents=new Map<string,Promise<unknown>>();
+ private readonly owners=new Map<object,number>();
+ private readonly draco?:DRACOLoader;
+ private readonly load:(url:string)=>Promise<GLTF>;
+ private readonly maxEntries:number;
+ private readonly maxBytes:number;
+ private pending=0;
+ private hits=0;
+ private misses=0;
+ private loads=0;
+ private evictions=0;
+ private order=0;
+ private closed=false;
+ private decoderClosed=false;
+ constructor(options:Config={}){
+  this.maxEntries=Math.max(1,options.maxEntries??18);this.maxBytes=Math.max(32,options.maxTextureMiB??640)*1024**2;
+  if(options.load)this.load=options.load;else{const loader=new GLTFLoader(),draco=new DRACOLoader();draco.setDecoderPath('/tanjo-pets-assets/glb/draco/');draco.setWorkerLimit(2);loader.setDRACOLoader(draco);this.draco=draco;this.load=url=>loader.loadAsync(versionedAssetUrl(url))}
+ }
+ stats(){let bytes=0,leases=0;for(const e of this.entries.values()){bytes+=e.resources?.bytes??0;leases+=e.refs}return {entries:this.entries.size,pending:this.pending,leases,hits:this.hits,misses:this.misses,loads:this.loads,evictions:this.evictions,estimatedMiB:Math.round(bytes/1024**2),closed:this.closed}}
+ private assertOpen(){if(this.closed)throw new Error('Asset session closed')}
+ json<TData>(url:string):Promise<TData>{this.assertOpen();let p=this.documents.get(url);if(!p){p=fetch(versionedAssetUrl(url)).then(r=>{if(!r.ok)throw new Error('Asset manifest '+r.status);return r.json()}).catch(error=>{if(this.documents.get(url)===p)this.documents.delete(url);throw error});this.documents.set(url,p)}return p as Promise<TData>}
+ private own(r:ResourceSet){for(const set of [r.geometries,r.materials,r.textures,r.skeletons,r.instances,r.bitmaps])for(const object of set)this.owners.set(object,(this.owners.get(object)??0)+1)}
+ private disown(r:ResourceSet){const groups:[Iterable<object>,(o:any)=>void][]=[[r.instances,o=>o.dispose()],[r.skeletons,o=>o.dispose()],[r.geometries,o=>o.dispose()],[r.materials,o=>o.dispose()],[r.textures,o=>o.dispose()],[r.bitmaps,o=>o.close()]];for(const [set,dispose] of groups)for(const o of set){const refs=this.owners.get(o)??0;if(refs>1)this.owners.set(o,refs-1);else if(refs===1){this.owners.delete(o);dispose(o)}}}
+ private evict(e:Entry){if(e.refs||!e.source||this.entries.get(e.url)!==e)return;this.entries.delete(e.url);this.evictions++;if(e.resources)this.disown(e.resources);for(const scene of e.source.scenes)scene.removeFromParent();e.source=undefined;e.resources=undefined}
+ private trim(){let bytes=0;for(const e of this.entries.values())bytes+=e.resources?.bytes??0;for(const e of [...this.entries.values()].filter(e=>!e.refs&&!!e.source).sort((a,b)=>a.used-b.used)){if(!this.closed&&this.entries.size<=this.maxEntries&&bytes<=this.maxBytes&&e.retain)continue;bytes-=e.resources?.bytes??0;this.evict(e)}}
+ private decoderCheck(){if(this.closed&&!this.pending&&!this.decoderClosed){this.decoderClosed=true;this.draco?.dispose()}}
+ private unref(e:Entry){e.refs=Math.max(0,e.refs-1);e.used=++this.order;this.trim();this.decoderCheck()}
+ async acquireGLTF(url:string,options:Options={}):Promise<AssetLease>{
+  this.assertOpen();let entry=this.entries.get(url);
+  if(!entry){this.misses++;const e:Entry={url,refs:0,used:++this.order,retain:options.retain!==false,promise:Promise.resolve(null as unknown as GLTF)};entry=e;this.entries.set(url,e);this.pending++;
+   e.promise=Promise.resolve().then(()=>{this.loads++;return this.load(url)}).then(gltf=>{e.source=gltf;e.resources=collect(gltf.scenes.length?gltf.scenes:[gltf.scene],gltf.animations);this.own(e.resources);return gltf}).catch(error=>{if(this.entries.get(url)===e)this.entries.delete(url);throw error}).finally(()=>{this.pending--;this.trim();this.decoderCheck()})
+  }else{this.hits++;if(options.retain!==false)entry.retain=true}
+  const e=entry;e.refs++;e.used=++this.order;
+  let scene:T.Group|undefined,ownedMaterials=new Map<T.Material,T.Material>(),ownedSkeletons=new Set<T.Skeleton>(),ownedInstances=new Set<T.InstancedMesh>();
+  try{
+   const source=await e.promise;this.assertOpen();scene=clone(source.scene) as T.Group;
+   const originals:T.Object3D[]=[],clones:T.Object3D[]=[];source.scene.traverse(v=>originals.push(v));scene.traverse(v=>clones.push(v));if(originals.length!==clones.length)throw new Error('Asset clone hierarchy mismatch');
+   const map=new Map<T.Object3D,T.Object3D>(originals.map((v,i)=>[v,clones[i]]));
+   scene.traverse(o=>{if(o instanceof T.SkinnedMesh)ownedSkeletons.add(o.skeleton);if(o instanceof T.InstancedMesh)ownedInstances.add(o);if(options.cloneMaterials&&meshLike(o)){const copy=(m:T.Material)=>{let c=ownedMaterials.get(m);if(!c){c=m.clone();ownedMaterials.set(m,c)}return c};o.material=Array.isArray(o.material)?o.material.map(copy):copy(o.material)}});
+   let released=false;const local=scene;const release=()=>{if(released)return;released=true;local.removeFromParent();for(const item of ownedInstances)item.dispose();for(const sk of ownedSkeletons)sk.dispose();for(const mat of ownedMaterials.values())mat.dispose();this.unref(e)};
+   return {scene:local,animations:source.animations,node:async(index:number)=>{if(released)throw new Error('Asset lease released');const src=await source.parser.getDependency('node',index) as T.Object3D;const node=map.get(src);if(!node)throw new Error('Asset node outside active scene: '+index);return node},release}
+  }catch(error){scene?.removeFromParent();for(const item of ownedInstances)item.dispose();for(const sk of ownedSkeletons)sk.dispose();for(const mat of ownedMaterials.values())mat.dispose();this.unref(e);throw error}
+ }
+ dispose(){if(this.closed)return;this.closed=true;this.documents.clear();this.trim();this.decoderCheck()}
+}

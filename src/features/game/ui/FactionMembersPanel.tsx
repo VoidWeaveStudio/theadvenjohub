@@ -1,4 +1,3 @@
-// src/features/game/ui/FactionMembersPanel.tsx
 "use client";
 
 import { Gem, LogOut } from "lucide-react";

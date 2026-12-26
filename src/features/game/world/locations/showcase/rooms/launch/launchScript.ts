@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/launch/launchScript.ts
 import * as THREE from "three";
 import type { SceneTimeline } from "../../scene/SceneTimeline";
 import {

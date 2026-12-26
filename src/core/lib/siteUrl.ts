@@ -1,4 +1,3 @@
-// src/core/lib/siteUrl.ts
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || "https://theadvenjo.online";
 

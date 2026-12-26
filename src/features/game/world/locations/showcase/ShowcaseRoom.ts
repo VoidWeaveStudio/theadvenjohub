@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/ShowcaseRoom.ts
 import * as THREE from "three";
 import { TowerFloor } from "../tower/TowerFloor";
 import { ResourceManager } from "../../../core/ResourceManager";
@@ -40,9 +39,6 @@ export abstract class ShowcaseRoom extends TowerFloor {
     protected exitPosition = new THREE.Vector3(0, 0, 0);
     protected exitFacing = 0;
 
-    // Where the exit gate leads. A set reached from the Second World hub sends the
-    // player back there; the same set standing in for a faction's bubble has to return
-    // to the galaxy instead, like every other room entered from Basement.
     public exitTarget: string = SECOND_WORLD_ID;
     protected spawnPosition = new THREE.Vector3(0, 0, 6);
     protected spawnFacing = 0;
@@ -241,9 +237,6 @@ export abstract class ShowcaseRoom extends TowerFloor {
 
     protected tick(_delta: number): void { }
 
-    // A room can stop its own clock — the church returns 0 while the scene director
-    // holds a frame, so candles, dust and crowd all freeze with the mise-en-scene
-    // instead of drifting under a paused shot.
     protected timeScale(): number {
         return 1;
     }

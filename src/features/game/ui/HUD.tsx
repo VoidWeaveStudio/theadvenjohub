@@ -1,4 +1,3 @@
-// src/features/game/ui/HUD.tsx
 import type { ReactNode } from "react";
 import { HUDState } from "../core/Game";
 import { Crosshair } from "./Crosshair";
@@ -9,7 +8,6 @@ import { ShardSwitcher } from "./ShardSwitcher";
 import { XpBar } from "./XpBar";
 import type { ShardStateData, ProgressionStateData, PartyMemberData } from "../network/NetworkManager";
 import type { XpPopup } from "./hooks/useProgressionState";
-
 
 interface HUDProps {
     state: HUDState;

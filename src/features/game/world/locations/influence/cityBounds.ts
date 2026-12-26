@@ -1,4 +1,3 @@
-// src/features/game/world/locations/influence/cityBounds.ts
 import { CITY_BOUNDARY, CITY_BUILDINGS, CITY_EDGE_RUINS, CityBuilding } from "./cityLayout";
 
 const RADII = CITY_BOUNDARY.map((point) => Math.hypot(point.x, point.z));

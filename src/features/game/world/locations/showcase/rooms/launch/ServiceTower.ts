@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/launch/ServiceTower.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import { ShowcaseTextures, surfaceMaterial } from "../../textures";

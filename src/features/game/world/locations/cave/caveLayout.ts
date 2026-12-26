@@ -1,5 +1,3 @@
-// src/features/game/world/locations/cave/caveLayout.ts
-
 export interface CaveChamber {
     x: number;
     z: number;

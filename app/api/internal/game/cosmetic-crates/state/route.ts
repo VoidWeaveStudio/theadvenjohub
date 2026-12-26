@@ -1,4 +1,3 @@
-// app/api/internal/game/cosmetic-crates/state/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { readCosmeticCrateState } from "@/core/lib/cosmeticCrates";

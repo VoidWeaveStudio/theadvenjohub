@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/textures.ts
 import * as THREE from "three";
 import { AssetBin } from "../../AssetBin";
 

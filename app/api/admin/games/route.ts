@@ -1,4 +1,3 @@
-// app/api/admin/games/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/core/admin/requireAdmin";
 import { verifyAdminAction } from "@/core/admin/verifyAdminAction";
@@ -35,8 +34,7 @@ export async function GET(req: NextRequest) {
             tnjUsdPrice: tnjUsd,
             games: rows.map((row) => ({
                 ...row,
-                // What a buyer would send right now, so the admin can sanity-check
-                // a USDT price against the TNJ it actually costs.
+
                 tnjEstimate: row.priceCurrency === "usdt" && tnjUsd
                     ? Math.ceil(row.priceUsdCents / 100 / tnjUsd)
                     : null,

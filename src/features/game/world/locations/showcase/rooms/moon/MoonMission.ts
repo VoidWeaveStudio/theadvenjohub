@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/moon/MoonMission.ts
 import * as THREE from "three";
 import { ResourceManager } from "../../../../../core/ResourceManager";
 import { CollisionGrid } from "../../../../CollisionGrid";
@@ -31,7 +30,6 @@ export interface MoonStage {
     cageObject(): THREE.Object3D;
     cabinObject(): THREE.Object3D;
 }
-
 
 export class MoonMission {
     private readonly timeline = new SceneTimeline();

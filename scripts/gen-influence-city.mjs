@@ -1,4 +1,3 @@
-// scripts/gen-influence-city.mjs
 import { writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -561,7 +560,6 @@ function reachabilityMap() {
     };
 }
 
-
 const CATHEDRAL_LOOT = [
     { id: "cath-a", x: round(cathedral.x - 15), z: round(cathedral.minZ + 24), tier: 2, building: "cathedral" },
     { id: "cath-b", x: round(cathedral.x + 15), z: round(cathedral.minZ + 24), tier: 2, building: "cathedral" },
@@ -742,7 +740,6 @@ function serialise(list, perLine = 1) {
     }
     return "[\n" + rows.join(",\n") + ",\n]";
 }
-
 
 const output = `// src/features/game/world/locations/influence/cityLayout.ts
 

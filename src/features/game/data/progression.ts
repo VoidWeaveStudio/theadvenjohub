@@ -1,4 +1,3 @@
-// src/features/game/data/progression.ts
 import catalog from "./progression.catalog.json";
 
 export type BranchId = "gunslinger" | "arcanist";

@@ -1,4 +1,3 @@
-// src/features/game/utils/mcFrame.ts
 import * as THREE from "three";
 
 export { mcFrameTier, MC_FRAME_THRESHOLDS } from "@/core/lib/mcTier";

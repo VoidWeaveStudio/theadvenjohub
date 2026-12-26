@@ -1,0 +1,3 @@
+BEGIN;
+ALTER TABLE tanjo_rpg_mail ADD COLUMN IF NOT EXISTS "read" boolean NOT NULL DEFAULT false;
+COMMIT;

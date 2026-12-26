@@ -1,4 +1,3 @@
-// app/api/user/inventory/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/core/auth/lib/auth";
 import { db } from "@/core/database";
@@ -22,8 +21,8 @@ export async function GET(req: NextRequest) {
     const limit = Math.min(parseInt(searchParams.get("limit") || String(DEFAULT_LIMIT)), 100);
     const offset = (page - 1) * limit;
 
-    const conditions = [eq(marketplacePurchases.userId, user.userId)];
-    
+    const conditions = [eq(marketplacePurchases.userId, user.userId),eq(marketplacePurchases.status,"confirmed")];
+
     if (gameId && gameId !== "all") {
       conditions.push(eq(marketplaceLots.gameId, gameId));
     }
@@ -77,7 +76,7 @@ export async function GET(req: NextRequest) {
   } catch (error) {
     return NextResponse.json(
       { error: "Failed to load inventory" },
-      { 
+      {
         status: 500,
         headers: { "Content-Type": "application/json" }
       }

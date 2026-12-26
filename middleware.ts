@@ -1,4 +1,3 @@
-// middleware.ts
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { resolveLanguage } from '@/core/i18n/detect';
@@ -14,7 +13,7 @@ const DEV_CONNECT_SOURCES = [
 ];
 
 function buildConnectSrc(sbs = false): string {
-  const sources = [ 
+  const sources = [
     "'self'",
     'blob:',
     'data:',
@@ -42,7 +41,7 @@ function buildConnectSrc(sbs = false): string {
   return `connect-src ${sources.join(' ')}`;
 }
 
-function buildCsp(nonce: string, sbs = false): string {
+function buildCsp(nonce: string, sbs = false, tanjo = false): string {
   const directives = [
     "default-src 'self'",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
@@ -58,7 +57,7 @@ function buildCsp(nonce: string, sbs = false): string {
     "frame-ancestors 'none'",
     isDev
       ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'unsafe-eval'`
-      : `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
+      : `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${tanjo ? " 'wasm-unsafe-eval'" : ""}`,
   ];
 
   return directives.join('; ');
@@ -134,7 +133,7 @@ export function middleware(request: NextRequest) {
   }
 
   const nonce = crypto.randomUUID().replace(/-/g, '');
-  const csp = buildCsp(nonce, pathname === '/sbs' || pathname === '/sbs/');
+  const csp = buildCsp(nonce, pathname === '/sbs' || pathname === '/sbs/', ['/the-last-summoners','/the-last-summoners/'].includes(pathname));
 
   const language = resolveLanguage({
     override: request.nextUrl.searchParams.get('lang'),

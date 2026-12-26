@@ -1,4 +1,3 @@
-// src/features/game/entities/characterModel.ts
 import * as THREE from "three";
 
 export function scaleAndCenterModel(
@@ -126,9 +125,6 @@ export function findHandBone(root: THREE.Object3D, side: "right" | "left"): THRE
     return null;
 }
 
-// A weapon parented to a bone follows every clip for free; one parented to the
-// mesh because no bone matched looks right in the rest pose and drifts in every
-// animation. Reported once so that difference is visible instead of guessed at.
 const reportedHands = new Set<string>();
 
 function reportHandBone(side: string, name: string | null) {

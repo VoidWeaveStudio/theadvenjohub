@@ -1,4 +1,3 @@
-// src/features/game/ui/PartyPanel.tsx
 "use client";
 
 import { Crown, LogOut, ShieldOff, UserMinus, Users } from "lucide-react";
@@ -22,8 +21,6 @@ const LOCATION_LABELS: Record<string, string> = {
     cave: "g.place.cave",
 };
 
-// Event rooms keep their own proper names, so they are looked up separately
-// from the translated location labels.
 const EVENT_ROOM_NAMES: Record<string, string> = {
     ...Object.fromEntries(EVENT_DOORS.map((event) => [event.locationId, event.name])),
 };

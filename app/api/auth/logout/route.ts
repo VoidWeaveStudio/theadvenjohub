@@ -1,7 +1,6 @@
-// app/api/auth/logout/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
-import { revokeSessions } from "@/core/auth/lib/revocation";
+
 import { clearSessionCookies } from "@/core/auth/lib/cookieOptions";
 import { revokeSession } from "@/core/auth/lib/sessionRegistry";
 import { checkRateLimit, formatRateLimitHeaders, getClientIp } from "@/core/lib/rateLimit";
@@ -37,16 +36,9 @@ export async function POST(req: NextRequest) {
     readSessionClaims(req.cookies.get("refresh_token")?.value, jwtSecret) ||
     readSessionClaims(req.cookies.get("token")?.value, jwtSecret);
 
-  if (claims) {
-    if (claims.sid) {
-      await revokeSession(claims.userId, claims.sid).catch((error) => {
-        console.error("[logout] Failed to revoke session record:", error);
-      });
-    }
-
-    await revokeSessions(claims.userId).catch((error) => {
-      console.error("[logout] Failed to revoke sessions:", error);
-    });
+  if (claims?.sid) {
+    try { await revokeSession(claims.userId,claims.sid); }
+    catch { return NextResponse.json({error:"session_unavailable"},{status:503}); }
   }
 
   const response = NextResponse.json({ success: true }, {

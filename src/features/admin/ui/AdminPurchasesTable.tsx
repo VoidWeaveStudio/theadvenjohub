@@ -1,4 +1,3 @@
-// src/features/admin/ui/AdminPurchasesTable.tsx
 "use client";
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from "react";

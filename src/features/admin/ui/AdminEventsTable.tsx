@@ -1,4 +1,3 @@
-// src/features/admin/ui/AdminEventsTable.tsx
 "use client";
 
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from "react";
@@ -73,8 +72,6 @@ function defaultTextsFor(eventId: string) {
         rewardText: door?.rewardText ?? "",
     };
 }
-
-
 
 function overrideOnly(value: string, defaultKey: string): string {
     return value === defaultKey ? "" : value;

@@ -1,4 +1,3 @@
-// src/features/game/core/CameraController.ts
 import * as THREE from "three";
 import { InputManager } from "./InputManager";
 import { CollisionGrid } from "../world/CollisionGrid";
@@ -227,7 +226,6 @@ export class CameraController {
         return this.firstPerson;
     }
 
-    // Scoped weapons override the aim FOV with fixed magnification steps.
     setScopeSteps(steps: number[] | null) {
         this.scopeSteps = steps;
         this.scopeStep = 0;

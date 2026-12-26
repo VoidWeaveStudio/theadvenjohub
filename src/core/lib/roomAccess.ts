@@ -1,5 +1,3 @@
-// src/core/lib/roomAccess.ts
-
 export const ROOM_ACCESS_VALUES = ["public", "members", "invite", "closed"] as const;
 
 export type RoomAccess = (typeof ROOM_ACCESS_VALUES)[number];

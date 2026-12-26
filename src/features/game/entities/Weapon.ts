@@ -1,4 +1,3 @@
-// src/features/game/entities/Weapon.ts
 import * as THREE from "three";
 import { ResourceManager } from "../core/ResourceManager";
 import { buildStaff, disposeStaff, STAFF_FOREGRIP_OFFSET, STAFF_GRIP_POINT_OFFSET, STAFF_MUZZLE_OFFSET } from "./Staff";

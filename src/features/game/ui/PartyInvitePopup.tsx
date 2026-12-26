@@ -1,4 +1,3 @@
-// src/features/game/ui/PartyInvitePopup.tsx
 "use client";
 
 import { Users, X } from "lucide-react";

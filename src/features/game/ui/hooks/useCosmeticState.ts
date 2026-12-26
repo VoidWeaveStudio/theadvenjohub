@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useCosmeticState.ts
 import { useCallback, useState } from "react";
 import { CosmeticStateData } from "../../network/NetworkManager";
 

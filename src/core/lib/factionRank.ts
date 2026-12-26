@@ -1,4 +1,3 @@
-// src/core/lib/factionRank.ts
 import { db } from "@/core/database";
 import { factions, factionMembers } from "@/core/database/schema";
 import { eq, desc, count } from "drizzle-orm";

@@ -1,5 +1,3 @@
-// src/features/game/world/locations/main-world/utils/worldNoise.ts
-
 export function hashInt(x: number, z: number, seed: number): number {
     let h = Math.imul(x | 0, 374761393) ^ Math.imul(z | 0, 668265263) ^ Math.imul(seed | 0, 362437);
     h = Math.imul(h ^ (h >>> 13), 1274126177);

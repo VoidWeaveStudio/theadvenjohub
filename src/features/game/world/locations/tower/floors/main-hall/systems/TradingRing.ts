@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/main-hall/systems/TradingRing.ts
 import * as THREE from "three";
 import { CollisionGrid } from "../../../../../CollisionGrid";
 import { AssetBin } from "../utils/assetBin";

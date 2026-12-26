@@ -1,4 +1,3 @@
-// src/features/game/data/emotes.ts
 export type EmoteKey = "laugh" | "fuck_you" | "angry" | "to_the_moon" | "green_candle";
 
 export interface EmoteDefinition {

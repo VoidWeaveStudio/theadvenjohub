@@ -1,4 +1,3 @@
-// src/features/game/entities/CosmeticRig.ts
 import * as THREE from "three";
 import { CosmeticId, cosmeticSlotOf } from "../data/cosmetics";
 import { buildCosmetic, disposeCosmetic, CosmeticTick } from "./cosmeticModels";

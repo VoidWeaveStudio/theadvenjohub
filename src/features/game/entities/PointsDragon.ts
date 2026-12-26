@@ -1,4 +1,3 @@
-// src/features/game/entities/PointsDragon.ts
 import * as THREE from "three";
 
 export interface PointsDragonOptions {
@@ -8,7 +7,7 @@ export interface PointsDragonOptions {
     density?: number;
 }
 
-const VERTEX_SHADER = /* glsl */ `
+const VERTEX_SHADER =   `
     uniform sampler2D uSpine;
     uniform float uSegments;
     uniform float uTime;
@@ -55,7 +54,7 @@ const VERTEX_SHADER = /* glsl */ `
     }
 `;
 
-const FRAGMENT_SHADER = /* glsl */ `
+const FRAGMENT_SHADER =   `
     varying vec3 vColor;
     varying float vAlpha;
 

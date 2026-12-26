@@ -1,4 +1,3 @@
-// src/core/lib/roomLayoutGrid.ts
 export const CELL_SIZE = 2;
 export const LEVEL_HEIGHT = 3;
 

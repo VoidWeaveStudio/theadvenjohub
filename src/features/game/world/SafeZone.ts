@@ -1,4 +1,3 @@
-// src/features/game/world/SafeZone.ts
 import * as THREE from "three";
 import { HeightProvider } from "./Location";
 

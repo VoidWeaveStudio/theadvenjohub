@@ -1,4 +1,3 @@
-// app/api/admin/factions/[factionId]/promo-code/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/core/admin/requireAdmin";
 import { verifyAdminAction } from "@/core/admin/verifyAdminAction";

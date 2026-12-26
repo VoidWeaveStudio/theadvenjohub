@@ -1,4 +1,3 @@
-// src/features/game/core/GameRenderer.ts
 import * as THREE from "three";
 
 const PROGRAM_INFO_LOG = "Program Info Log:";
@@ -63,11 +62,6 @@ export function createGameRenderer(canvas: HTMLCanvasElement, width: number, hei
     renderer.shadowMap.enabled = !mobile;
     renderer.shadowMap.type = THREE.PCFShadowMap;
 
-    // Anything still using MeshPhysicalMaterial.transmission (events lobby
-    // glass, canyon segment shells) makes three.js re-render the opaque scene
-    // into a full-viewport, >=4x MSAA target every frame it is on screen. Half
-    // resolution cuts that to a quarter, and since the result is only used as a
-    // blurred refraction lookup the difference does not show in motion.
     renderer.transmissionResolutionScale = TRANSMISSION_RESOLUTION_SCALE;
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;

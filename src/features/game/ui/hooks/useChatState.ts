@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useChatState.ts
 import { useCallback, useState } from "react";
 import { ChatMessage } from "../Chat";
 

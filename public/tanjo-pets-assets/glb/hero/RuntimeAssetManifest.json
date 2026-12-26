@@ -1,0 +1,296 @@
+{
+  "source_master_sha256": "fc815f9a57da2d3f2beb82b4752cf12a710b67adea01397f752416e80a9221b4",
+  "character": {
+    "file": "TANJO-Summoner-V41.glb",
+    "bytes": 17574044,
+    "sha256": "4a86062dc8aee2f4148369a1638a33f2b23ded482d4890cbd3d1d5a4b0f03c20",
+    "mesh_nodes": 34,
+    "draw_primitives": 96,
+    "triangles": 163998,
+    "primitive_vertex_sum": 309510,
+    "skin_objects": 1,
+    "materials": 29,
+    "textures": 26,
+    "packed_images": 26,
+    "images_other_formats": [
+      {
+        "name": "Base_emissive",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Base_basecolor",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Bottom_normal",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Bottom_basecolor",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Bottom_orm",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Face_emissive",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Face_basecolor",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Belt_normal",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Belt_basecolor",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Belt_orm",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Boots_basecolor",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Hair_1_basecolor",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Hair_2_basecolor",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Mantle_normal",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Mantle_basecolor",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Mantle_orm",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Skirt_normal",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Skirt_basecolor",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Skirt_orm",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Top_emissive",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Top_normal",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Top_basecolor",
+        "mime_type": "image/webp"
+      },
+      {
+        "name": "Top_orm",
+        "mime_type": "image/webp"
+      }
+    ],
+    "extensions_used": [
+      "KHR_materials_clearcoat",
+      "KHR_materials_emissive_strength",
+      "KHR_materials_specular",
+      "KHR_materials_sheen",
+      "EXT_texture_webp"
+    ],
+    "extensions_required": [
+      "EXT_texture_webp"
+    ],
+    "estimated_RGBA8_full_mips_MiB": 206.06250000000003
+  },
+  "weapon": {
+    "file": "AstralCompass-Weapon.glb",
+    "bytes": 543808,
+    "sha256": "f39ee247908c1893f0e11365d2f5a838ac08afe05f8e26fb023648501f577d86",
+    "mesh_nodes": 4,
+    "draw_primitives": 4,
+    "triangles": 20572,
+    "primitive_vertex_sum": 12980,
+    "skin_objects": 0,
+    "materials": 1,
+    "textures": 3,
+    "packed_images": 3,
+    "estimated_RGBA8_full_mips_MiB_from_PNG": 0.0625,
+    "images_other_formats": [],
+    "extensions_used": [],
+    "extensions_required": []
+  },
+  "alternate_mask": {
+    "file": "IvoryVeil-Mask.glb",
+    "bytes": 143424,
+    "sha256": "00690f8010f73a039471340fade2ea1400741ed4acd773665eae5de25a95525e",
+    "mesh_nodes": 1,
+    "draw_primitives": 3,
+    "triangles": 2498,
+    "primitive_vertex_sum": 4497,
+    "skin_objects": 1,
+    "materials": 3,
+    "textures": 3,
+    "packed_images": 3,
+    "estimated_RGBA8_full_mips_MiB_from_PNG": 0.0625,
+    "images_other_formats": [],
+    "extensions_used": [
+      "KHR_materials_clearcoat"
+    ],
+    "extensions_required": []
+  },
+  "active_dungeon_draw_primitives": 100,
+  "active_dungeon_triangles": 184570,
+  "animation_clips": {
+    "attack": {
+      "duration_s": 2.549999952316284,
+      "channels": 210,
+      "max_samples": 307
+    },
+    "heal": {
+      "duration_s": 2.799999952316284,
+      "channels": 210,
+      "max_samples": 337
+    },
+    "hit": {
+      "duration_s": 1.0,
+      "channels": 210,
+      "max_samples": 121
+    },
+    "idle": {
+      "duration_s": 3.0,
+      "channels": 210,
+      "max_samples": 361
+    },
+    "idle_staff": {
+      "duration_s": 3.0,
+      "channels": 210,
+      "max_samples": 361
+    },
+    "jump": {
+      "duration_s": 1.600000023841858,
+      "channels": 210,
+      "max_samples": 193
+    },
+    "jump_staff": {
+      "duration_s": 1.600000023841858,
+      "channels": 210,
+      "max_samples": 193
+    },
+    "run": {
+      "duration_s": 0.800000011920929,
+      "channels": 210,
+      "max_samples": 97
+    },
+    "run_staff": {
+      "duration_s": 0.800000011920929,
+      "channels": 210,
+      "max_samples": 97
+    },
+    "strike": {
+      "duration_s": 3.0999999046325684,
+      "channels": 210,
+      "max_samples": 373
+    },
+    "ultimate": {
+      "duration_s": 4.199999809265137,
+      "channels": 210,
+      "max_samples": 505
+    },
+    "walk": {
+      "duration_s": 1.1333333253860474,
+      "channels": 210,
+      "max_samples": 137
+    },
+    "walk_staff": {
+      "duration_s": 1.1333333253860474,
+      "channels": 210,
+      "max_samples": 137
+    },
+    "ward": {
+      "duration_s": 2.4000000953674316,
+      "channels": 210,
+      "max_samples": 289
+    }
+  },
+  "verified_reimport": {
+    "max_rest_position_error_m": 9.555351425660774e-07,
+    "max_named_weight_L1_error": 0.0,
+    "max_pose_vertex_m": 1.3402764125203248e-06,
+    "p95_pose_vertex_m": 6.48842501504987e-07,
+    "max_joint_head_error_m": 1.6372301214719262e-06,
+    "max_attached_staff_grip_error_m": 7.748603820800781e-07,
+    "max_attached_staff_emitter_error_m": 1.5277869351848494e-06,
+    "max_head_socket_error_m": 4.934806270284753e-07,
+    "max_duration_error_s": 2.5431315098245477e-07,
+    "alternate_ivory_rebound_to_core": {
+      "joint_names_exact": true,
+      "max_bind_head_difference_m": 0.0,
+      "max_actual_deformed_vertex_difference_m": 6.328280619527504e-07,
+      "mesh_count": 1
+    }
+  },
+  "visual_compare": {
+    "idle_staff": {
+      "foreground_iou": 0.9999865724950989,
+      "mean_rgb_buffer_abs": 0.0002905396977439523,
+      "p95_rgb_buffer_abs": 0.0
+    },
+    "run7": {
+      "foreground_iou": 1.0,
+      "mean_rgb_buffer_abs": 0.0007361793541349471,
+      "p95_rgb_buffer_abs": 0.003921568393707275
+    },
+    "run19": {
+      "foreground_iou": 1.0,
+      "mean_rgb_buffer_abs": 0.0007927035912871361,
+      "p95_rgb_buffer_abs": 0.003921568393707275
+    },
+    "jump27": {
+      "foreground_iou": 1.0,
+      "mean_rgb_buffer_abs": 0.0007953547756187618,
+      "p95_rgb_buffer_abs": 0.003921568393707275
+    },
+    "strike43": {
+      "foreground_iou": 1.0,
+      "mean_rgb_buffer_abs": 0.0009575583972036839,
+      "p95_rgb_buffer_abs": 0.003921568393707275
+    },
+    "ult45": {
+      "foreground_iou": 0.9999603921180314,
+      "mean_rgb_buffer_abs": 0.0004310724325478077,
+      "p95_rgb_buffer_abs": 0.003921568393707275
+    },
+    "torso": {
+      "foreground_iou": 1.0,
+      "mean_rgb_buffer_abs": 0.00039488033507950604,
+      "p95_rgb_buffer_abs": 0.003921568393707275
+    },
+    "hair_back": {
+      "foreground_iou": 1.0,
+      "mean_rgb_buffer_abs": 0.0005346503457985818,
+      "p95_rgb_buffer_abs": 0.003921568393707275
+    },
+    "ivory": {
+      "foreground_iou": 1.0,
+      "mean_rgb_buffer_abs": 0.0006155070732347667,
+      "p95_rgb_buffer_abs": 0.003921568393707275
+    }
+  },
+  "limitations": "Native Blender and structural glTF QA only; project Three.js/browser integration not changed or measured. Default standard GLB works without Draco decoder. No claim assets cannot be inspected in web browser."
+}

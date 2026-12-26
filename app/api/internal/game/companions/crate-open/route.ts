@@ -1,4 +1,3 @@
-// app/api/internal/game/companions/crate-open/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { openCrate } from "@/core/lib/companionInventory";

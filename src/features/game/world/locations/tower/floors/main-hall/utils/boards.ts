@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/main-hall/utils/boards.ts
 import type { LeaderboardEntry, FactionSummary, FactionQuestEntry } from "../../../../../../network/NetworkManager";
 import type { TournamentSummary } from "@/core/lib/tournaments";
 import { formatReward } from "@/core/lib/tournaments";
@@ -405,7 +404,6 @@ export function drawQuestBoard(ctx: CanvasRenderingContext2D, quests: FactionQue
     });
 }
 
-
 export const PRIZE_BOARD_WIDTH = 1024;
 export const PRIZE_BOARD_HEIGHT = 512;
 
@@ -426,8 +424,6 @@ function prizePhaseLabel(tournament: TournamentSummary): string {
     return t("g.tournament.phase.active");
 }
 
-// The billboard is the advertisement, not the panel: one line per contest with
-// the prize, the clock and the entry count, and nothing a player has to read twice.
 export function drawTournamentBoard(
     ctx: CanvasRenderingContext2D,
     tournaments: TournamentSummary[],

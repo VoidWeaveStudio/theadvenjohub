@@ -1,4 +1,3 @@
-// src/features/game/core/GameCallbacks.ts
 import { ChatMessage } from "../ui/Chat";
 import type { BuildSessionState } from "../world/building/BuildSession";
 import type { CinemaState } from "./CinemaCamera";

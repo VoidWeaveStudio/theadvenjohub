@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/roomConsole.ts
 import * as THREE from "three";
 
 export interface RoomConsole {

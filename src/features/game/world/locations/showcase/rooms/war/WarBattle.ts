@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/war/WarBattle.ts
 import * as THREE from "three";
 import { ResourceManager } from "../../../../../core/ResourceManager";
 import { CollisionGrid } from "../../../../CollisionGrid";
@@ -9,7 +8,6 @@ import { WarEffects } from "./WarEffects";
 export const TEAM_RED = 0;
 export const TEAM_BLUE = 1;
 
-// Rambo fights for red, so the man he guns down — and who is later mourned — is blue.
 export const JOHNNY_TEAM = TEAM_BLUE;
 export const JOHNNY_VARIANT = 1;
 
@@ -25,7 +23,7 @@ const HOLD_MIN = 6;
 const HOLD_MAX = 14;
 const DEAD_MIN = 5;
 const DEAD_MAX = 11;
-// How long Johnny stays down before he is back on his mark.
+
 const JOHNNY_DOWN_TIME = 5;
 const HIT_CHANCE = 0.042;
 const SPAWN_GRACE = 2.5;
@@ -39,7 +37,7 @@ export interface BattleSide {
     rearSpawns: THREE.Vector3[];
     variantSet: "soldierRed" | "soldierBlue";
     facing: number;
-    // The sandbag line this side holds, and the x of every opening through it.
+
     wallZ: number;
     gapsX: number[];
 }
@@ -67,9 +65,6 @@ export class WarBattle {
     private johnny: Fighter | null = null;
     private readonly johnnyPost = new THREE.Vector3();
 
-    // Johnny is a tagged member of the ordinary red roster — he lives and dies through
-    // the same ambient combat as everyone else. These only fire the room's reaction
-    // (scream + cradle continuity) at the moments he specifically goes down or comes back.
     public onJohnnyDied: (() => void) | null = null;
     public onJohnnyRevived: (() => void) | null = null;
 
@@ -88,9 +83,6 @@ export class WarBattle {
         private readonly sides: [BattleSide, BattleSide]
     ) { }
 
-    // A cover point that sits inside a sandbag mound or a wreck can never be reached, and
-    // the fighter sent there just grinds against it. They are dropped up front rather
-    // than handled as a special case every time one gets picked.
     private isClear(x: number, z: number): boolean {
         if (!this.grid) return true;
         this.probe.set(x, 0.95, z);
@@ -128,8 +120,7 @@ export class WarBattle {
                     set: side.variantSet,
                     variantIndex: isJohnny ? JOHNNY_VARIANT : undefined,
                     facing: side.facing,
-                    // Johnny is unarmed: he is the one being shot, and empty hands are
-                    // what let him throw his arms up as the rounds land.
+
                     weapon: isJohnny ? undefined : WEAPONS[Math.floor(this.random() * WEAPONS.length)],
                     phase: this.random() * 9,
                     solid: false,
@@ -164,8 +155,6 @@ export class WarBattle {
         }
     }
 
-    // Johnny holds the stretch of line Rambo is firing at, so the duel reads from a single
-    // camera setup: whichever slot starts closest to the spot in front of his nest.
     private pickJohnnyIndex(perSide: number, anchor?: THREE.Vector3): number {
         if (!anchor) return 0;
 
@@ -198,15 +187,11 @@ export class WarBattle {
         return true;
     }
 
-    // Johnny is the man being shot at, not a shooter: he holds his ground and throws his
-    // arms up with each round that reaches him.
     public flinchJohnny(strength: number) {
         if (!this.johnny || this.johnny.state === "dead") return;
         this.johnny.actor.flinch(strength);
     }
 
-    // Nearest living fighter on `team` to `position`, optionally skipping one actor —
-    // used both to pick Rambo's live target and to find who reacts to Johnny going down.
     public nearestLiving(team: number, position: THREE.Vector3, exclude?: ShowcaseActor | null): ShowcaseActor | null {
         let best: Fighter | null = null;
         let bestDist = Infinity;
@@ -279,9 +264,6 @@ export class WarBattle {
         return near[Math.floor(this.random() * near.length)];
     }
 
-    // Nothing here can path-find, and the sandbag line runs the width of the field, so a
-    // cover point on the far side of it has to be reached through an opening. One
-    // waypoint at the nearest gap is enough: from there the destination is a clear run.
     private sendTo(fighter: Fighter, destination: THREE.Vector3) {
         const side = this.sides[fighter.team];
         const from = fighter.actor.position;
@@ -312,8 +294,6 @@ export class WarBattle {
         const points = this.sides[fighter.team].coverPoints;
         const point = points[Math.floor(this.random() * points.length)];
 
-        // The jitter that spreads fighters along the line can just as easily push one
-        // into the scenery, so keep the offset only while it stays clear.
         for (let attempt = 0; attempt < 4; attempt++) {
             const x = point.x + (this.random() - 0.5) * 1.6;
             const z = point.z + (this.random() - 0.5) * 1.3;
@@ -344,8 +324,6 @@ export class WarBattle {
         this.effects.spawnFlash(this.muzzle, 0.75, 0xffd9a0);
         actor.kick(0.55);
 
-        // Johnny only ever goes down on Rambo's count, never to a stray round from the
-        // ambient firefight — otherwise the ten seconds are not the ten seconds.
         const victim = fighter.target;
         if (!air && victim && victim !== this.johnny && victim.graceTimer <= 0 && this.random() < HIT_CHANCE) {
             const thin = this.livingCount(victim.team) <= THIN_TEAM;
@@ -359,8 +337,7 @@ export class WarBattle {
         fighter.state = "dead";
 
         if (fighter === this.johnny) {
-            // Johnny runs to a fixed beat for the camera: down for a set count, then
-            // straight back on his feet.
+
             fighter.deadTimer = JOHNNY_DOWN_TIME;
         } else {
             const thin = this.livingCount(fighter.team) <= THIN_TEAM;
@@ -381,9 +358,6 @@ export class WarBattle {
     private respawn(fighter: Fighter) {
         const side = this.sides[fighter.team];
 
-        // He is back on the same mark, on his feet, with no run-in from the rear: the
-        // shot is of Rambo cutting him down, and waiting for him to jog into frame each
-        // time killed the rhythm.
         if (fighter === this.johnny) {
             fighter.actor.revive(this.johnnyPost, side.facing);
             fighter.state = "hold";
@@ -429,16 +403,13 @@ export class WarBattle {
             if (fighter.state === "advance") {
                 fighter.advanceTimer += delta;
 
-                // Whatever it is caught on, a soldier grinding against scenery for this
-                // long reads as broken. Take the ground it is standing on as the new
-                // position and start shooting from there.
                 if (fighter.advanceTimer > ADVANCE_GIVE_UP) {
                     fighter.waypoint = null;
                     actor.setDestination(null);
                 }
 
                 if (!actor.hasDestination()) {
-                    // Reached the gap — carry on to the cover it was heading for.
+
                     if (fighter.waypoint) {
                         const destination = fighter.waypoint;
                         fighter.waypoint = null;
@@ -456,8 +427,6 @@ export class WarBattle {
                 continue;
             }
 
-            // Johnny never advances and never fires — he stands in Rambo's line and takes
-            // it, which is the whole point of the shot.
             if (fighter === this.johnny) {
                 actor.setFiring(false);
                 actor.setCrouch(0);

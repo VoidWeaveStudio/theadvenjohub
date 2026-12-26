@@ -1,4 +1,3 @@
-// src/features/game/entities/confessorModel.ts
 import * as THREE from "three";
 
 export type ConfessorPhase = "litany" | "procession" | "toll" | "rapture";

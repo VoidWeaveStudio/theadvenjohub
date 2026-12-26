@@ -1,4 +1,3 @@
-// src/features/game/ui/LevelUpToast.tsx
 "use client";
 
 import { useEffect } from "react";

@@ -1,4 +1,3 @@
-// src/features/game/ui/BlockedTab.tsx
 "use client";
 
 import { useEffect } from "react";

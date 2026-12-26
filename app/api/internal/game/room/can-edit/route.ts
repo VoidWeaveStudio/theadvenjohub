@@ -1,4 +1,3 @@
-// app/api/internal/game/room/can-edit/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { canEditLot } from "@/core/lib/roomLayoutAccess";

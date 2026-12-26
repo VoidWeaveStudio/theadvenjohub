@@ -1,4 +1,3 @@
-// Shared, browser-safe versioned transport for the strictly public SBS DTO.
 import { MAX_PUBLIC, strictPublicArena } from './public-dto.mjs';
 export const LIVE_PATH='/v2/live', SOCKET_PATH='/api/arena/live';
 export const LIVE_MS=10_000, CHECKPOINT_MS=120_000, LIVE_OFFLINE_MS=45_000;
@@ -24,7 +23,7 @@ export function changed(prior,next){
 export function fullFrame(snapshot,checkpoint=false){return {kind:'full',checkpoint,snapshot};}
 function makeArrayPatch(a,b){
  if(!Array.isArray(a)||!Array.isArray(b)||!a.length||!b.length)return b;
- // Largest preserved contiguous range. Limit the scan: the public chart is <=240 points.
+
  let bestStart=0,bestAt=0,best=0;
  const index=new Map();
  a.forEach((item,i)=>{const k=fingerprint(item),p=index.get(k)??[];p.push(i);index.set(k,p)});

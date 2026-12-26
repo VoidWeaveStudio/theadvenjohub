@@ -1,4 +1,4 @@
-// app/api/internal/game/verify-token/route.ts
+import {readSession} from "@/core/auth/lib/sessionRegistry";
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
@@ -32,9 +32,10 @@ export async function POST(req: NextRequest) {
         }
 
         const decoded = jwt.verify(token, gameTokenSecret, {
-            issuer: "tanjo-game",
+            issuer: "tanjo-game", algorithms:["HS256"],
             audience: "tanjo-game-server",
         }) as {
+            sid: string;
             userId: string;
             wallet: string;
             gameId: string;
@@ -42,6 +43,10 @@ export async function POST(req: NextRequest) {
             licenseId: string;
         };
 
+        if(!decoded.sid || !decoded.userId)return NextResponse.json({valid:false},{status:401});
+        const current=await readSession(decoded.userId,decoded.sid).catch(()=>undefined);
+        if(current===undefined)return NextResponse.json({error:"session_unavailable"},{status:503});
+        if(!current)return NextResponse.json({valid:false},{status:401});
         const license = await db.query.gameLicenses.findFirst({
             where: and(
                 eq(gameLicenses.id, decoded.licenseId),
@@ -66,7 +71,7 @@ export async function POST(req: NextRequest) {
         }
 
         const user = await db.query.users.findFirst({ where: eq(users.id, decoded.userId) });
-        if (user?.isBanned) {
+        if (!user||user.isBanned||user.wallet!==decoded.wallet) {
             return NextResponse.json({
                 valid: false,
                 error: "banned",

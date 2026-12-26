@@ -1,4 +1,3 @@
-// src/features/game/systems/EmoteSystem.ts
 import * as THREE from "three";
 import { EmoteKey } from "../data/emotes";
 import { getEmoteSheet, getMoonTexture, EmoteSheet } from "../entities/emoteSprites";

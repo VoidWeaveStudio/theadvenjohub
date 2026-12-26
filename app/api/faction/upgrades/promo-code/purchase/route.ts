@@ -1,4 +1,3 @@
-// app/api/faction/upgrades/promo-code/purchase/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/core/database";
@@ -70,7 +69,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "faction_not_found" }, { status: 404, headers: formatRateLimitHeaders(rl) });
     }
 
-    // Same rule as accepting a faction task: founder or verified creator only.
     if (!canManageFaction(faction, user.userId)) {
       return NextResponse.json({ error: "not_authorized" }, { status: 403, headers: formatRateLimitHeaders(rl) });
     }
@@ -117,7 +115,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Narrow the race window — re-check right before writing, same pattern as purchase/verify.
     const raceCheck = await findExistingSignatureUse(signature);
     if (raceCheck) {
       return NextResponse.json({ error: "signature_already_used" }, { status: 409, headers: formatRateLimitHeaders(rl) });
@@ -137,10 +134,6 @@ export async function POST(req: NextRequest) {
           break;
         }
 
-        // 0 rows updated — someone else claimed this upgrade concurrently.
-        // Payment already went through (TNJ is spent); there's no
-        // refund_pending ledger for this purchase type (unlike marketplace
-        // lots), so this needs manual reconciliation.
         console.error("[faction/upgrades/promo-code/purchase] Paid tx but faction already had a promo code (race):", {
           factionId, signature, userId: user.userId,
         });
@@ -152,7 +145,7 @@ export async function POST(req: NextRequest) {
           { status: 409, headers: formatRateLimitHeaders(rl) }
         );
       } catch (err: any) {
-        if (err?.code === "23505") continue; // promo_code collision, try another random code
+        if (err?.code === "23505") continue;
         throw err;
       }
     }

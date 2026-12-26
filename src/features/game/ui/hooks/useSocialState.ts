@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useSocialState.ts
 import { useCallback, useState } from "react";
 import { FriendEntry, FriendRequestEntry, MailEntry, BlockedEntry } from "../../network/NetworkManager";
 

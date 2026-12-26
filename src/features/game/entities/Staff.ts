@@ -1,4 +1,3 @@
-// src/features/game/entities/Staff.ts
 import * as THREE from "three";
 
 export const STAFF_MUZZLE_OFFSET = new THREE.Vector3(0, -0.62, 0);

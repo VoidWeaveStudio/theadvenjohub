@@ -1,4 +1,3 @@
-// src/features/game/systems/CrowdDirector.ts
 import * as THREE from "three";
 import { InputManager } from "../core/InputManager";
 import { ResourceManager } from "../core/ResourceManager";

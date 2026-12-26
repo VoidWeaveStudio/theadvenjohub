@@ -1,4 +1,3 @@
-// app/api/internal/game/companions/state/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { readCompanionState, seedLegacyDog } from "@/core/lib/companionInventory";

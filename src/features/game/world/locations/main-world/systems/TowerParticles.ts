@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/systems/TowerParticles.ts
 import * as THREE from "three";
 import { createProceduralTexture } from "./TowerExteriorBuilder";
 

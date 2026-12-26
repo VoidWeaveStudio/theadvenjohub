@@ -1,4 +1,3 @@
-// src/features/marketplace/types.ts
 export interface LotWithGame {
   id: string;
   name: string;

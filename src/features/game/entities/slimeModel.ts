@@ -1,7 +1,6 @@
-// src/features/game/entities/slimeModel.ts
 import * as THREE from "three";
 
-const DEFORM_UNIFORMS = /* glsl */`
+const DEFORM_UNIFORMS =  `
     uniform float uTime;
     uniform float uSquash;
     uniform float uSpread;
@@ -9,7 +8,7 @@ const DEFORM_UNIFORMS = /* glsl */`
     uniform vec3 uLean;
 `;
 
-const DEFORM_BODY = /* glsl */`
+const DEFORM_BODY =  `
     float ripple =
         sin(transformed.y * 3.4 + uTime * 6.2) * 0.5 +
         sin(transformed.x * 4.6 - uTime * 4.9) * 0.3 +
@@ -29,7 +28,7 @@ const DEFORM_BODY = /* glsl */`
     transformed += uLean * (transformed.y + 0.55);
 `;
 
-const SHELL_VERTEX = /* glsl */`
+const SHELL_VERTEX =  `
     ${DEFORM_UNIFORMS}
 
     varying vec3 vNormalView;
@@ -46,7 +45,7 @@ const SHELL_VERTEX = /* glsl */`
     }
 `;
 
-const SHELL_FRAGMENT = /* glsl */`
+const SHELL_FRAGMENT =  `
     uniform vec3 uColor;
     uniform float uIntensity;
     uniform float uOpacity;

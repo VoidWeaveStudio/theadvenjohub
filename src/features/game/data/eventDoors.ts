@@ -1,4 +1,3 @@
-// src/features/game/data/eventDoors.ts
 export interface EventDoor {
     id: string;
     locationId: string;
@@ -317,7 +316,6 @@ function toEpoch(value: Date | string | number | null | undefined): number | nul
     const time = value instanceof Date ? value.getTime() : new Date(value).getTime();
     return Number.isFinite(time) ? time : null;
 }
-
 
 export function eventWindow(event: ResolvedEvent, now: number = Date.now()): EventWindow {
     const { startsAt, endsAt } = event;

@@ -1,4 +1,3 @@
-// app/api/faction/[slug]/dashboard/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/core/database";
 import { factions } from "@/core/database/schema";

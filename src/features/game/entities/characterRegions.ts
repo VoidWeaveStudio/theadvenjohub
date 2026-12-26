@@ -1,4 +1,3 @@
-// src/features/game/entities/characterRegions.ts
 import * as THREE from "three";
 
 export type BodyRegion = "head" | "torso" | "arms" | "hands" | "legs" | "feet";

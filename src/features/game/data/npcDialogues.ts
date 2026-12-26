@@ -1,4 +1,3 @@
-// src/features/game/data/npcDialogues.ts
 export type NpcId =
     | "quest-giver-sola"
     | "token-vendor"

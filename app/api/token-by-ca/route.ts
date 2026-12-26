@@ -1,4 +1,3 @@
-// app/api/token-by-ca/route.ts
 import { NextResponse } from "next/server";
 import { getTokenByCa } from "@/core/lib/dexscreener";
 

@@ -1,4 +1,3 @@
-// src/features/game/ui/FactionDetailView.tsx
 "use client";
 
 import { ArrowLeft, LogOut, UserPlus } from "lucide-react";

@@ -1,4 +1,3 @@
-// src/features/game/core/Game.ts
 import * as THREE from "three";
 import { InputManager } from "./InputManager";
 import { CameraController, FP_EYE_HEIGHT } from "./CameraController";
@@ -379,7 +378,6 @@ export class Game {
         });
     }
 
-
     private closeTunersExcept(keep: { isEnabled(): boolean; toggle(): void } | null) {
         for (const tuner of [this.weaponTuner, this.viewModelTuner, this.petTuner, this.cosmeticTuner, this.canyonTuner]) {
             if (tuner === keep) continue;
@@ -437,7 +435,7 @@ export class Game {
 
         this.closeTunersExcept(null);
         this.closeBuildEditor();
-        // The crowd director reads several of the same keys the scene director does.
+
         this.crowdDirector.close();
 
         const origin = this.cameraController.camera.getWorldPosition(new THREE.Vector3());
@@ -541,8 +539,6 @@ export class Game {
         return width / Math.max(1, height);
     }
 
-    // Build-contest screenshots only count from inside the player's own bubble,
-    // so the UI asks here before letting them press the shutter.
     public isInOwnPersonalRoom(): boolean {
         return this.locationManager.getCurrentLocation()?.id === `player-room-${this.session.userId}`;
     }
@@ -700,8 +696,6 @@ export class Game {
         });
     }
 
-    // Fed to the minimap every frame. Only teammates are exposed: an FFA match
-    // has none, so the radar never gives away an enemy position.
     public minimapMates: { x: number; z: number; alive: boolean }[] = [];
     public dust2MateIds = new Set<string>();
     public minimapBomb: { x: number; z: number } | null = null;
@@ -789,7 +783,6 @@ export class Game {
             this.viewportObserver.observe(container);
         }
     }
-
 
     async init() {
         this.setLoadingStage("Initializing core assets...", 0);
@@ -1210,9 +1203,7 @@ export class Game {
     ) {
         if (this.isChangingLocation) return;
         this.isChangingLocation = true;
-        // A shoot moves through many locations without dropping out of cinema mode —
-        // only exit for real when cinema wasn't running; otherwise carry it through
-        // and reposition it once the new location's spawn point is known (below).
+
         const cinemaContinuing = this.cinema.isActive();
         if (!cinemaContinuing) this.exitCinema();
         this.closeBuildEditor();
@@ -1252,7 +1243,6 @@ export class Game {
             previousLocation.scene.remove(this.cameraController.yawObject);
             newLocation.scene.add(this.cameraController.yawObject);
 
-     
             this.emoteSystem.clear();
             this.candleSystem.clear();
             this.abilitySystem.clear();
@@ -1455,10 +1445,6 @@ export class Game {
                     return;
                 }
 
-                // A program released between two polls (a material recompiling, or
-                // the previous location tearing down) leaves a stale entry whose
-                // GL handle is gone; isReady() then logs GL_INVALID_VALUE. Treat
-                // anything that throws as ready rather than spamming the console.
                 const ready = programs.every((program) => {
                     try {
                         return program.isReady();
@@ -1715,10 +1701,6 @@ export class Game {
         return container?.clientHeight || window.innerHeight;
     }
 
-    // Grabs whatever the player is looking at right now, downscaled so the PNG
-    // stays well under the upload limit. The renderer runs without
-    // preserveDrawingBuffer, so the frame has to be drawn and copied inside the
-    // same synchronous block — a toBlob on a later tick would come back blank.
     public captureScreenshot(maxWidth = TOURNAMENT_SHOT_MAX_WIDTH): Promise<Blob | null> {
         this.locationManager.render();
 
@@ -2059,8 +2041,6 @@ export class Game {
         this.networkManager.sendNewsSpeak(text);
     }
 
-    // The bulletin only lands if the player is still standing in the news set — the
-    // clip's decoded length is what the room uses to time the caption and the mouth.
     async playNewsBulletin(text: string, audioBase64: string) {
         const room = this.locationManager.getCurrentLocation();
         if (!(room instanceof NewsRoom)) return;
@@ -2478,7 +2458,6 @@ export class Game {
     private defusalViewModel: DefusalViewModel | null = null;
     private throwCooldown = 0;
 
-
     public applyDefusalHeld(itemId: string | null, holdingGrenade: boolean, holdingMelee = false) {
         this.defusalHoldingGrenade = holdingGrenade;
         this.defusalHoldingMelee = holdingMelee;
@@ -2494,8 +2473,6 @@ export class Game {
                 this.otherPlayers.forEach((op) => op.applyRemoteWeaponTransform());
             };
 
-            // The editor needs one character to judge against; any of them will
-            // do, since they all share the same rig and the same clip list.
             const sample = (): OtherPlayer | undefined => {
                 let first: OtherPlayer | undefined;
                 this.otherPlayers.forEach((op) => { first = first ?? op; });

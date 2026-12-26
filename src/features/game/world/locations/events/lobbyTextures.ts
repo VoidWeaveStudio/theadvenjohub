@@ -1,4 +1,3 @@
-// src/features/game/world/locations/events/lobbyTextures.ts
 import * as THREE from "three";
 import { t } from "@/core/i18n";
 import { AssetBin } from "../../AssetBin";

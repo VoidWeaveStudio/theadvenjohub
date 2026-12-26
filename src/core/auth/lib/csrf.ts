@@ -1,4 +1,3 @@
-// src/core/auth/lib/csrf.ts
 import { randomBytes, timingSafeEqual } from "crypto";
 
 export function generateCSRFToken(): string {

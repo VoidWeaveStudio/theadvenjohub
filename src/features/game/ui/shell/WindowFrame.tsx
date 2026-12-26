@@ -1,4 +1,3 @@
-// src/features/game/ui/shell/WindowFrame.tsx
 "use client";
 
 import { useEffect, useRef } from "react";

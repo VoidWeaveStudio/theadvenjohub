@@ -1,4 +1,3 @@
-// src/core/auth/components/WalletSelectorModal.tsx
 "use client";
 
 import { useState, useEffect, useMemo } from "react";

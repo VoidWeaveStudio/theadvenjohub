@@ -1,4 +1,3 @@
-// src/features/game/entities/OtherPlayer.ts
 import * as THREE from "three";
 import { Entity } from "./Entity";
 import { ResourceManager } from "../core/ResourceManager";
@@ -23,7 +22,6 @@ import { getFactionImage, loadFactionImage } from "../world/locations/tower/floo
 
 const TIERS_BY_ID = new Map(TIERS.map((t) => [t.id, t]));
 
-// Matches the local player's head tracking rate.
 const HEAD_TRACK_SPEED = 12;
 const COMPANION_FOLLOW_DISTANCE = 2.2;
 const COMPANION_FOLLOW_SIDE = 0.8;
@@ -332,7 +330,6 @@ export class OtherPlayer extends Entity {
         this.mountWeapon();
     }
 
-    // Inside a defusal match the arsenal replaces the progression weapon entirely.
     public setDefusalWeapon(itemId: string | null) {
         if (this.defusalWeaponId === itemId) return;
         this.defusalWeaponId = itemId;
@@ -357,8 +354,6 @@ export class OtherPlayer extends Entity {
             this.mesh.add(mount);
             if (this.rightHand) reparentPreservingWorldScale(mount, this.rightHand);
 
-            // Reparenting leaves the factor that cancels the bone's world scale.
-            // The tuner multiplies that, it must not replace it.
             this.remoteWeaponBaseScale = mount.scale.x || 1;
             this.weaponMesh = mount;
             this.applyRemoteWeaponTransform();
@@ -784,12 +779,6 @@ export class OtherPlayer extends Entity {
             this.hipsBone.position.z = 0;
         }
 
-        // After the mixer: the clips animate Head themselves, so the pitch used
-        // to be overwritten in the same frame and never reached the screen.
-        // The smoothing is kept in a field rather than slerped off the bone,
-        // because the bone is reset by the mixer on every frame — slerping from
-        // it would stall at a fixed fraction of the way to the target instead of
-        // converging on it.
         if (this.headBone) {
             const follow = 1 - Math.exp(-delta * HEAD_TRACK_SPEED);
             this.pitch += (this.targetPitch - this.pitch) * follow;
@@ -816,8 +805,7 @@ export class OtherPlayer extends Entity {
         }
 
         this.targetRotation = data.rotation;
-        // headPitch is the sender's own blended head angle; data.pitch is the
-        // raw camera, kept as the fallback for a client that omits the field.
+
         const headPitch = typeof data.headPitch === "number" ? data.headPitch : -(data.pitch || 0);
         this.targetPitch = Math.max(-HEAD_MAX_PITCH, Math.min(HEAD_MAX_PITCH, headPitch));
         this.targetHeadYaw = Math.max(-HEAD_MAX_YAW, Math.min(HEAD_MAX_YAW, data.headYaw || 0));

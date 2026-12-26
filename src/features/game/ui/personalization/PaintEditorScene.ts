@@ -1,4 +1,3 @@
-// src/features/game/ui/personalization/PaintEditorScene.ts
 import * as THREE from "three";
 import { ResourceManager } from "../../core/ResourceManager";
 import { screenDeltaToGameSpace, screenPointToGameSpace, screenRectToGameSpace } from "../../utils/rotatedViewport";

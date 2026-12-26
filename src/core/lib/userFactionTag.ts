@@ -1,4 +1,3 @@
-// src/core/lib/userFactionTag.ts
 import { db } from "@/core/database";
 import { factionMembers, factions } from "@/core/database/schema";
 import { eq, and } from "drizzle-orm";

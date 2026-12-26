@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/token-gates/galaxy/AdminCoreBubble.ts
 import * as THREE from "three";
 
 const CLOUD_TEXTURE_SIZE = 128;
@@ -139,7 +138,7 @@ function getLavaTexture(): THREE.Texture {
     return sharedLavaTexture;
 }
 
-const lavaVertex = /* glsl */ `
+const lavaVertex =   `
 uniform vec2 uvScale;
 varying vec2 vUv;
 varying vec3 vNormalView;
@@ -153,7 +152,7 @@ void main() {
 }
 `;
 
-const lavaFragment = /* glsl */ `
+const lavaFragment =   `
 uniform float time;
 uniform float fogDensity;
 uniform vec3 fogColor;
@@ -199,7 +198,7 @@ void main( void ) {
 }
 `;
 
-const coronaVertex = /* glsl */ `
+const coronaVertex =   `
 varying vec3 vNormalView;
 varying vec3 vViewDir;
 void main() {
@@ -210,7 +209,7 @@ void main() {
 }
 `;
 
-const coronaFragment = /* glsl */ `
+const coronaFragment =   `
 uniform float uTime;
 uniform vec3 uColor;
 varying vec3 vNormalView;
@@ -223,7 +222,7 @@ void main() {
 }
 `;
 
-const ringVertex = /* glsl */ `
+const ringVertex =   `
 varying vec2 vUv;
 varying vec3 vLocal;
 void main() {
@@ -233,7 +232,7 @@ void main() {
 }
 `;
 
-const ringFragment = /* glsl */ `
+const ringFragment =   `
 uniform float uTime;
 uniform vec3 uTint;
 uniform float uInnerRadius;

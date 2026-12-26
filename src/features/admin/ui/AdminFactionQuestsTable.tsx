@@ -1,4 +1,3 @@
-// src/features/admin/ui/AdminFactionQuestsTable.tsx
 "use client";
 
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from "react";

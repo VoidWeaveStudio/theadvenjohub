@@ -1,4 +1,3 @@
-/* SBS tournament terminal. No external fonts, sprites, charting binaries or WebGL. */
 .sbs-body,body[data-sbs-standalone]{--terminal-bg:#0a1015;--terminal-panel:#101922;--terminal-lift:#14202a;--terminal-line:#293843;--terminal-copy:#e0ebef;--terminal-muted:#a5b8c1;--terminal-accent:#7ce3c0;--terminal-amber:#f2c684;--terminal-bad:#ff9c9d;background:radial-gradient(ellipse at 12% 0%,#17313a 0,transparent 43%),radial-gradient(ellipse at 100% 20%,#242234 0,transparent 37%),#0a1015;color:var(--terminal-copy)}
 body[data-page=arena] .hero,.sbs-body[data-page=arena] .hero{display:none}
 body[data-page=arena] #main,.sbs-body[data-page=arena] #main{padding-top:12px}

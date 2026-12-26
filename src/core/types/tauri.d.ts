@@ -1,4 +1,3 @@
-// src/core/types/tauri.d.ts
 declare global {
   interface Window {
     __TAURI__?: {

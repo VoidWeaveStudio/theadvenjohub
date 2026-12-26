@@ -38,7 +38,8 @@
     "gen:voice": "tsx scripts/gen-voice-lines.mts",
     "check:zh-tw": "node scripts/gen-zh-tw.js --check",
     "xp:curve": "node scripts/xp-curve.js",
-    "balance:report": "node scripts/balance-report.js"
+    "balance:report": "node scripts/balance-report.js",
+    "test": "node scripts/test-site.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^0.10.4",
@@ -84,9 +85,11 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.3.14",
     "@gltf-transform/cli": "^4.4.2",
     "glob": "^13.0.6",
     "kokoro-js": "^1.2.1",
-    "opencc-js": "^1.4.2"
+    "opencc-js": "^1.4.2",
+    "tsx": "4.23.12"
   }
 }

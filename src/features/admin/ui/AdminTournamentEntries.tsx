@@ -1,4 +1,3 @@
-// src/features/admin/ui/AdminTournamentEntries.tsx
 "use client";
 
 import { useEffect, useState } from "react";
@@ -147,8 +146,8 @@ export function AdminTournamentEntries({ tournament, busy, onSavePayout, onError
                                         rel="noopener noreferrer"
                                         className="h-20 w-20 flex-shrink-0 overflow-hidden rounded border border-white/10 bg-black/40"
                                     >
-                                        {/* The raw submitted asset: a painted UV texture for costume
-                                            contests, a framed screenshot for build ones. */}
+                                        {
+}
                                         <img src={media} alt="" className="h-full w-full object-cover" />
                                     </a>
                                 ) : (

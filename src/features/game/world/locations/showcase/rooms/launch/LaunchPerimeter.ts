@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/launch/LaunchPerimeter.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import { CollisionGrid } from "../../../../CollisionGrid";

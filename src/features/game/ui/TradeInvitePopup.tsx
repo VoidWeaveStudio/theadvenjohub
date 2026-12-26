@@ -1,4 +1,3 @@
-// src/features/game/ui/TradeInvitePopup.tsx
 "use client";
 
 import { ArrowLeftRight, X } from "lucide-react";

@@ -1,4 +1,3 @@
-// src/core/lib/factionPromo.ts
 import { db } from "@/core/database";
 import { factions } from "@/core/database/schema";
 import { and, eq, lt, sql } from "drizzle-orm";

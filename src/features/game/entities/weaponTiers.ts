@@ -1,4 +1,3 @@
-// src/features/game/entities/weaponTiers.ts
 import * as THREE from "three";
 import { WEAPON_TIERS } from "../data/progression";
 

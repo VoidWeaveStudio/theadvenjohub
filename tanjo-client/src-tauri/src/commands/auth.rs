@@ -1,4 +1,3 @@
-//tanjo-client\src-tauri\src\commands\auth.rs
 use tauri::{command, Window, Emitter};
 use serde::{Serialize, Deserialize};
 

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/basement/utils/proceduralPortal.ts
 import * as THREE from "three";
 import { PORTAL_EXTRA_LAYER, PORTAL_NOISE_GLSL, getPortalNoiseTexture } from "../../../../../portalNoise";
 
@@ -7,7 +6,7 @@ const STRUT_COUNT = 6;
 const SHARD_COUNT = 14;
 const MOTE_COUNT = 260;
 
-const vortexVertex = /* glsl */ `
+const vortexVertex =   `
 varying vec2 vLocal;
 void main() {
     vLocal = position.xy;
@@ -15,7 +14,7 @@ void main() {
 }
 `;
 
-const vortexFragment = /* glsl */ `
+const vortexFragment =   `
 uniform float uTime;
 uniform float uRadius;
 uniform vec3 uInner;
@@ -53,7 +52,7 @@ void main() {
 }
 `;
 
-const lensVertex = /* glsl */ `
+const lensVertex =   `
 varying vec3 vNormalView;
 varying vec3 vViewDir;
 varying vec3 vLocal;
@@ -66,7 +65,7 @@ void main() {
 }
 `;
 
-const lensFragment = /* glsl */ `
+const lensFragment =   `
 uniform float uTime;
 uniform vec3 uTint;
 varying vec3 vNormalView;
@@ -80,7 +79,7 @@ void main() {
 }
 `;
 
-const runeVertex = /* glsl */ `
+const runeVertex =   `
 varying vec2 vLocal;
 void main() {
     vLocal = position.xy;
@@ -88,7 +87,7 @@ void main() {
 }
 `;
 
-const runeFragment = /* glsl */ `
+const runeFragment =   `
 uniform float uTime;
 uniform float uInnerRadius;
 uniform float uOuterRadius;
@@ -115,7 +114,7 @@ void main() {
 }
 `;
 
-const beamVertex = /* glsl */ `
+const beamVertex =   `
 varying vec2 vUv;
 varying vec3 vNormalView;
 varying vec3 vViewDir;
@@ -128,7 +127,7 @@ void main() {
 }
 `;
 
-const beamFragment = /* glsl */ `
+const beamFragment =   `
 uniform float uTime;
 uniform vec3 uTint;
 uniform float uEmitAtTop;
@@ -145,7 +144,7 @@ void main() {
 }
 `;
 
-const moteVertex = /* glsl */ `
+const moteVertex =   `
 uniform float uTime;
 uniform float uRadius;
 attribute float aAngle;
@@ -169,7 +168,7 @@ void main() {
 }
 `;
 
-const moteFragment = /* glsl */ `
+const moteFragment =   `
 uniform vec3 uTint;
 varying float vFade;
 void main() {

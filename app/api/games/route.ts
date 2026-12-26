@@ -1,4 +1,3 @@
-// app/api/games/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/core/database";
 import { games, gameDescriptions } from "@/core/database/schema";
@@ -69,9 +68,6 @@ export async function GET(req: NextRequest) {
       return row?.shortDescription ?? null;
     };
 
-    // `price` stays the TNJ number the storefront has always rendered; for a
-    // USDT-priced game it is the live conversion. The USDT source is sent along
-    // so the card can label it instead of implying a fixed TNJ tag.
     const priced = await Promise.all(
       gamesList.map(async (game) => {
         const resolved = await resolveGamePrice(game);

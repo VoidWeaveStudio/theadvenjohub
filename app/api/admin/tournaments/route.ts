@@ -1,4 +1,3 @@
-// app/api/admin/tournaments/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/core/admin/requireAdmin";
 import { verifyAdminAction } from "@/core/admin/verifyAdminAction";
@@ -193,8 +192,6 @@ export async function PATCH(req: NextRequest) {
         const existing = await db.query.tournaments.findFirst({ where: eq(tournaments.id, id) });
         if (!existing) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
-        // The payout half of the form saves on its own — it is the only thing an
-        // admin can still change after a contest has ended.
         if (body.mode === "payout") {
             const winnerEntryId = typeof body.winnerEntryId === "string" && UUID_RE.test(body.winnerEntryId)
                 ? body.winnerEntryId
@@ -224,8 +221,6 @@ export async function PATCH(req: NextRequest) {
         const parsed = readSettings(body);
         if ("error" in parsed) return NextResponse.json({ error: parsed.error }, { status: 400 });
 
-        // Changing the kind after people have entered would orphan their
-        // submissions, so it is locked once the first entry lands.
         if (parsed.values.kind !== existing.kind) {
             const [count] = await db
                 .select({ total: sql<number>`count(*)::int` })

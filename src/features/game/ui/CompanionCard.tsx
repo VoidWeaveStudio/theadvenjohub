@@ -1,4 +1,3 @@
-// src/features/game/ui/CompanionCard.tsx
 "use client";
 
 import { CompanionDefinition, RARITY_META, dropChanceOf, dustValueOf } from "../data/companions";
@@ -40,8 +39,8 @@ export function CompanionCard({
             }}
         >
             <div className="flex items-start gap-2.5">
-                {/* Live model instead of an emoji chip: the pet is what the card is
-                    selling, so it is on screen without a click. */}
+                {
+}
                 <div className={`group relative flex-shrink-0 ${locked ? "opacity-70" : ""}`}>
                     <InlinePreview subject={{ kind: "companion", companionId: companion.id }} accent={rarity.color} size="sm" />
                     {onPreview && (

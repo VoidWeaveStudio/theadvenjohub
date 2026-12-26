@@ -1,4 +1,3 @@
-// src/features/game/core/GameLocationOrchestration.ts
 import * as THREE from "three";
 import type { Game } from "./Game";
 

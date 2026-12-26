@@ -1,4 +1,3 @@
-// src/features/game/ui/WeaponIcon.tsx
 "use client";
 
 interface WeaponIconProps {

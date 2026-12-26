@@ -1,4 +1,3 @@
-// app/admin/layout.tsx
 import "@/features/admin/ui/admin.css";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

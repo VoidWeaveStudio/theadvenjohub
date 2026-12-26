@@ -1,4 +1,3 @@
-// src/features/game/core/FactionWarState.ts
 import { FactionWarSummary } from "../network/NetworkManager";
 import { Hostility, OtherPlayer } from "../entities/OtherPlayer";
 

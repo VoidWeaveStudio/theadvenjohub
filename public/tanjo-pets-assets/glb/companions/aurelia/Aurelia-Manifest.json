@@ -1,0 +1,703 @@
+{
+  "asset": "Aurelia",
+  "id": "aurelia",
+  "form": 1,
+  "format": "glTF 2.0 binary",
+  "source_master_sha256": "6f6d49d754894c6f274428649fe3f24ecb00371ff6c8e8328b128a24c71edd57",
+  "source_webprep_sha256": "ee27a69bfecdc6a41c5e810e5a085c299863abe4788d135b42eae42a5d02bc89",
+  "profiles": {
+    "HD": {
+      "file": "Aurelia-Form01.glb",
+      "bytes": 23954068,
+      "sha256": "60ea7a58938446e6023a2026d82d7f76036b6cce8dc7f9f708d9c5887ffeb4d9",
+      "meshes": 20,
+      "triangles": 163902,
+      "vertex_count": 104828,
+      "texture_images": [
+        {
+          "name": "Aurelia | feather barb normal atlas 512x1024",
+          "width": 512,
+          "height": 1024,
+          "bytes": 111426,
+          "mime_type": "image/webp"
+        },
+        {
+          "name": "Aurelia_VaneTangentNormal",
+          "width": 512,
+          "height": 1024,
+          "bytes": 223446,
+          "mime_type": "image/webp"
+        },
+        {
+          "name": "Aurelia_VaneMicrofibres",
+          "width": 512,
+          "height": 1024,
+          "bytes": 112668,
+          "mime_type": "image/webp"
+        }
+      ],
+      "estimated_rgba8_mip_memory_bytes": 8388608
+    },
+    "Mobile": {
+      "file": "Aurelia-Form01.glb",
+      "bytes": 23954068,
+      "sha256": "60ea7a58938446e6023a2026d82d7f76036b6cce8dc7f9f708d9c5887ffeb4d9",
+      "meshes": 20,
+      "triangles": 163902,
+      "vertex_count": 104828,
+      "texture_images": [
+        {
+          "name": "Aurelia | feather barb normal atlas 512x1024",
+          "width": 512,
+          "height": 1024,
+          "bytes": 111426,
+          "mime_type": "image/webp"
+        },
+        {
+          "name": "Aurelia_VaneTangentNormal",
+          "width": 512,
+          "height": 1024,
+          "bytes": 223446,
+          "mime_type": "image/webp"
+        },
+        {
+          "name": "Aurelia_VaneMicrofibres",
+          "width": 512,
+          "height": 1024,
+          "bytes": 112668,
+          "mime_type": "image/webp"
+        }
+      ],
+      "estimated_rgba8_mip_memory_bytes": 8388608,
+      "shared_with": "HD",
+      "note": "Same verified web LOD; a separate reduced mobile LOD has not been produced."
+    }
+  },
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "units": "meters",
+    "root_position": "ground projection at origin; vertical root motion authored in listed clips"
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "auto_duration_ms": 3250.0,
+      "manual_duration_ms": 3250.0,
+      "duration_s": 3.25,
+      "loop": true,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0,
+      "vertical_root_motion": false,
+      "visual_markers": {}
+    },
+    {
+      "name": "walk",
+      "auto_duration_ms": 1067.0,
+      "manual_duration_ms": 1067.0,
+      "duration_s": 1.067,
+      "loop": true,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0.366,
+      "vertical_root_motion": false,
+      "visual_markers": {
+        "FootContact.L": {
+          "auto_ms": 0.0,
+          "manual_ms": 0.0,
+          "kind": "artistic_sync_only"
+        },
+        "ToeOff.R": {
+          "auto_ms": 149.38000000000002,
+          "manual_ms": 149.38000000000002,
+          "kind": "artistic_sync_only"
+        },
+        "FootContact.R": {
+          "auto_ms": 533.5,
+          "manual_ms": 533.5,
+          "kind": "artistic_sync_only"
+        },
+        "ToeOff.L": {
+          "auto_ms": 682.8799999999999,
+          "manual_ms": 682.8799999999999,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "run",
+      "auto_duration_ms": 733.333333,
+      "manual_duration_ms": 733.333333,
+      "duration_s": 0.733333333,
+      "loop": true,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 1.054,
+      "vertical_root_motion": false,
+      "visual_markers": {
+        "FootContact.L": {
+          "auto_ms": 0.0,
+          "manual_ms": 0.0,
+          "kind": "artistic_sync_only"
+        },
+        "ToeOff.L": {
+          "auto_ms": 329.99999985,
+          "manual_ms": 329.99999985,
+          "kind": "artistic_sync_only"
+        },
+        "FootContact.R": {
+          "auto_ms": 366.6666665,
+          "manual_ms": 366.6666665,
+          "kind": "artistic_sync_only"
+        },
+        "ToeOff.R": {
+          "auto_ms": 696.66666635,
+          "manual_ms": 696.66666635,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "jump",
+      "auto_duration_ms": 1367.0,
+      "manual_duration_ms": 1367.0,
+      "duration_s": 1.367,
+      "loop": false,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0,
+      "vertical_root_motion": true,
+      "visual_markers": {
+        "Crouch": {
+          "auto_ms": 314.41,
+          "manual_ms": 314.41,
+          "kind": "artistic_sync_only"
+        },
+        "LiftOff": {
+          "auto_ms": 423.77,
+          "manual_ms": 423.77,
+          "kind": "artistic_sync_only"
+        },
+        "Apex": {
+          "auto_ms": 683.5,
+          "manual_ms": 683.5,
+          "kind": "artistic_sync_only"
+        },
+        "TouchDown": {
+          "auto_ms": 1038.92,
+          "manual_ms": 1038.92,
+          "kind": "artistic_sync_only"
+        },
+        "Recovered": {
+          "auto_ms": 1367.0,
+          "manual_ms": 1367.0,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "takeoff",
+      "auto_duration_ms": 1700.0,
+      "manual_duration_ms": 1700.0,
+      "duration_s": 1.7,
+      "loop": false,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0,
+      "vertical_root_motion": true,
+      "visual_markers": {
+        "Crouch": {
+          "auto_ms": 323.0,
+          "manual_ms": 323.0,
+          "kind": "artistic_sync_only"
+        },
+        "Launch": {
+          "auto_ms": 527.0,
+          "manual_ms": 527.0,
+          "kind": "artistic_sync_only"
+        },
+        "AirState": {
+          "auto_ms": 1700.0,
+          "manual_ms": 1700.0,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "flight",
+      "auto_duration_ms": 967.0,
+      "manual_duration_ms": 967.0,
+      "duration_s": 0.967,
+      "loop": true,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0,
+      "vertical_root_motion": true,
+      "visual_markers": {
+        "HighWings": {
+          "auto_ms": 0.0,
+          "manual_ms": 0.0,
+          "kind": "artistic_sync_only"
+        },
+        "Downstroke": {
+          "auto_ms": 406.13999999999993,
+          "manual_ms": 406.13999999999993,
+          "kind": "artistic_sync_only"
+        },
+        "HighWings2": {
+          "auto_ms": 967.0,
+          "manual_ms": 967.0,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "glide",
+      "auto_duration_ms": 2000.0,
+      "manual_duration_ms": 2000.0,
+      "duration_s": 2.0,
+      "loop": true,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0,
+      "vertical_root_motion": true,
+      "visual_markers": {}
+    },
+    {
+      "name": "hover",
+      "auto_duration_ms": 733.333333,
+      "manual_duration_ms": 733.333333,
+      "duration_s": 0.733333333,
+      "loop": true,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0,
+      "vertical_root_motion": true,
+      "visual_markers": {
+        "Downstroke": {
+          "auto_ms": 307.99999986,
+          "manual_ms": 307.99999986,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "land",
+      "auto_duration_ms": 1800.0,
+      "manual_duration_ms": 1800.0,
+      "duration_s": 1.8,
+      "loop": false,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0,
+      "vertical_root_motion": true,
+      "visual_markers": {
+        "Brake": {
+          "auto_ms": 684.0,
+          "manual_ms": 684.0,
+          "kind": "artistic_sync_only"
+        },
+        "ExtendFeet": {
+          "auto_ms": 936.0,
+          "manual_ms": 936.0,
+          "kind": "artistic_sync_only"
+        },
+        "TouchDown": {
+          "auto_ms": 1242.0,
+          "manual_ms": 1242.0,
+          "kind": "artistic_sync_only"
+        },
+        "Recover": {
+          "auto_ms": 1800.0,
+          "manual_ms": 1800.0,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "hit",
+      "auto_duration_ms": 1000.0,
+      "manual_duration_ms": 1000.0,
+      "duration_s": 1.0,
+      "loop": false,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0,
+      "vertical_root_motion": false,
+      "visual_markers": {
+        "Impact": {
+          "auto_ms": 100.0,
+          "manual_ms": 100.0,
+          "kind": "artistic_sync_only"
+        },
+        "Recoil": {
+          "auto_ms": 160.0,
+          "manual_ms": 160.0,
+          "kind": "artistic_sync_only"
+        },
+        "Recover": {
+          "auto_ms": 1000.0,
+          "manual_ms": 1000.0,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "sit",
+      "auto_duration_ms": 1600.0,
+      "manual_duration_ms": 1600.0,
+      "duration_s": 1.6,
+      "loop": false,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0,
+      "vertical_root_motion": false,
+      "visual_markers": {
+        "Sit": {
+          "auto_ms": 880.0000000000001,
+          "manual_ms": 880.0000000000001,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "rest",
+      "auto_duration_ms": 3500.0,
+      "manual_duration_ms": 3500.0,
+      "duration_s": 3.5,
+      "loop": true,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0,
+      "vertical_root_motion": false,
+      "visual_markers": {}
+    },
+    {
+      "name": "rise",
+      "auto_duration_ms": 1400.0,
+      "manual_duration_ms": 1400.0,
+      "duration_s": 1.4,
+      "loop": false,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0,
+      "vertical_root_motion": false,
+      "visual_markers": {
+        "Stand": {
+          "auto_ms": 1400.0,
+          "manual_ms": 1400.0,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "perch",
+      "auto_duration_ms": 2700.0,
+      "manual_duration_ms": 2700.0,
+      "duration_s": 2.7,
+      "loop": true,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0,
+      "vertical_root_motion": false,
+      "visual_markers": {
+        "Grip": {
+          "auto_ms": 0.0,
+          "manual_ms": 0.0,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "interact_fireplace",
+      "auto_duration_ms": 3100.0,
+      "manual_duration_ms": 3100.0,
+      "duration_s": 3.1,
+      "loop": false,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0,
+      "vertical_root_motion": false,
+      "visual_markers": {
+        "Inspect": {
+          "auto_ms": 1333.0,
+          "manual_ms": 1333.0,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "interact_window",
+      "auto_duration_ms": 3200.0,
+      "manual_duration_ms": 3200.0,
+      "duration_s": 3.2,
+      "loop": false,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0,
+      "vertical_root_motion": false,
+      "visual_markers": {
+        "Look": {
+          "auto_ms": 1248.0000000000002,
+          "manual_ms": 1248.0000000000002,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "interact_social",
+      "auto_duration_ms": 2550.0,
+      "manual_duration_ms": 2550.0,
+      "duration_s": 2.55,
+      "loop": false,
+      "skill": null,
+      "skill_name": null,
+      "skill_slot": null,
+      "speed_mps": 0,
+      "vertical_root_motion": false,
+      "visual_markers": {
+        "Greeting": {
+          "auto_ms": 1300.5,
+          "manual_ms": 1300.5,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "attack",
+      "auto_duration_ms": 2550.0,
+      "manual_duration_ms": 1734.0000000000002,
+      "duration_s": 2.55,
+      "loop": false,
+      "skill": "attack",
+      "skill_name": "Feather Ember",
+      "skill_slot": 1,
+      "speed_mps": 0,
+      "vertical_root_motion": false,
+      "visual_markers": {
+        "release": {
+          "auto_ms": 966.6666667000001,
+          "manual_ms": 657.3333333560001,
+          "kind": "artistic_sync_only"
+        },
+        "impact": {
+          "auto_ms": 1100.0,
+          "manual_ms": 748.0,
+          "kind": "artistic_sync_only"
+        },
+        "recover": {
+          "auto_ms": 2550.0,
+          "manual_ms": 1734.0000000000002,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "strike",
+      "auto_duration_ms": 3100.0,
+      "manual_duration_ms": 2108.0,
+      "duration_s": 3.1,
+      "loop": false,
+      "skill": "strike",
+      "skill_name": "Sunwheel",
+      "skill_slot": 2,
+      "speed_mps": 0,
+      "vertical_root_motion": true,
+      "visual_markers": {
+        "release": {
+          "auto_ms": 1266.6666667,
+          "manual_ms": 861.333333356,
+          "kind": "artistic_sync_only"
+        },
+        "impact": {
+          "auto_ms": 1400.0,
+          "manual_ms": 952.0000000000001,
+          "kind": "artistic_sync_only"
+        },
+        "touchdown": {
+          "auto_ms": 2418.0,
+          "manual_ms": 1644.24,
+          "kind": "artistic_sync_only"
+        },
+        "recover": {
+          "auto_ms": 3100.0,
+          "manual_ms": 2108.0,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "heal",
+      "auto_duration_ms": 2800.0,
+      "manual_duration_ms": 1904.0000000000002,
+      "duration_s": 2.8,
+      "loop": false,
+      "skill": "heal",
+      "skill_name": "Kindling Kiss",
+      "skill_slot": 3,
+      "speed_mps": 0,
+      "vertical_root_motion": true,
+      "visual_markers": {
+        "release": {
+          "auto_ms": 1300.0,
+          "manual_ms": 884.0000000000001,
+          "kind": "artistic_sync_only"
+        },
+        "apply": {
+          "auto_ms": 1533.3333333000003,
+          "manual_ms": 1042.6666666440003,
+          "kind": "artistic_sync_only"
+        },
+        "recover": {
+          "auto_ms": 2800.0,
+          "manual_ms": 1904.0000000000002,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "ward",
+      "auto_duration_ms": 2400.0,
+      "manual_duration_ms": 1632.0000000000002,
+      "duration_s": 2.4,
+      "loop": false,
+      "skill": "ward",
+      "skill_name": "Ash Mantle",
+      "skill_slot": 4,
+      "speed_mps": 0,
+      "vertical_root_motion": false,
+      "visual_markers": {
+        "release": {
+          "auto_ms": 966.6666667000001,
+          "manual_ms": 657.3333333560001,
+          "kind": "artistic_sync_only"
+        },
+        "apply": {
+          "auto_ms": 1166.6666667000002,
+          "manual_ms": 793.3333333560001,
+          "kind": "artistic_sync_only"
+        },
+        "recover": {
+          "auto_ms": 2400.0,
+          "manual_ms": 1632.0000000000002,
+          "kind": "artistic_sync_only"
+        }
+      }
+    },
+    {
+      "name": "ultimate",
+      "auto_duration_ms": 4200.0,
+      "manual_duration_ms": 2856.0,
+      "duration_s": 4.2,
+      "loop": false,
+      "skill": "ultimate",
+      "skill_name": "Daybreak Wings",
+      "skill_slot": 5,
+      "speed_mps": 0,
+      "vertical_root_motion": true,
+      "visual_markers": {
+        "release": {
+          "auto_ms": 2200.0,
+          "manual_ms": 1496.0,
+          "kind": "artistic_sync_only"
+        },
+        "apply": {
+          "auto_ms": 2433.3333332999996,
+          "manual_ms": 1654.6666666439999,
+          "kind": "artistic_sync_only"
+        },
+        "recover": {
+          "auto_ms": 4200.0,
+          "manual_ms": 2856.0,
+          "kind": "artistic_sync_only"
+        }
+      }
+    }
+  ],
+  "anchors": {
+    "FX_Beak": {
+      "node": "FX_Beak",
+      "type": "skeletal_fx_socket"
+    },
+    "FX_Chest": {
+      "node": "FX_Chest",
+      "type": "skeletal_fx_socket"
+    },
+    "FX_WingTip.L": {
+      "node": "FX_WingTip.L",
+      "type": "skeletal_fx_socket"
+    },
+    "FX_WingTip.R": {
+      "node": "FX_WingTip.R",
+      "type": "skeletal_fx_socket"
+    },
+    "FX_Tail": {
+      "node": "FX_Tail",
+      "type": "skeletal_fx_socket"
+    }
+  },
+  "support": {
+    "perch_cylinder_axis": "+X",
+    "radius_m": 0.09056094321148336,
+    "center_local_xyz": [
+      0,
+      0.009000000000000001,
+      0.06407692307692307
+    ],
+    "separate_runtime_geometry": true
+  },
+  "morphs": {
+    "wing_mesh_count": 8,
+    "corrective_targets_per_mesh": 12,
+    "all_96_baked": true,
+    "playback": "Use AnimationMixer on whole glTF scene so skeletal TRS and all eight weight channels play in sync. Do not strip weight channels. Render flight/feather effects separately; no runtime drivers required."
+  },
+  "gameplay": {
+    "authoritative": "server only; events in manifest are visual synchronization only",
+    "moving_root": "horizontal walk/run in-place; apply gameplay translation once. Do not apply authored vertical root displacement twice.",
+    "manual_playback_factor": 0.68,
+    "skill_targets": {
+      "attack": "enemy",
+      "strike": "enemy",
+      "heal": "ally",
+      "ward": "ally",
+      "ultimate": "ally"
+    }
+  },
+  "qa": {
+    "native_import": "PASS",
+    "native_import_qa_poses": 217,
+    "native_max_vertex_delta_m": 0.0002749623963609338,
+    "independent_gpu_equivalent_qa_poses": 217,
+    "independent_geometry_max_delta_m": 0.0002806955385786955,
+    "independent_foot_max_delta_m": 0.00015164152087125682,
+    "dense_native_poses": 2057,
+    "dense_native_min_floor_m": -0.0019366720225661993,
+    "dense_bvh_pose_count": 217,
+    "dense_critical_bvh_poses": 0,
+    "visual_pair_count": 6,
+    "visual_silhouette_iou": 1.0,
+    "web_engine_integration_tested_here": false,
+    "known_lod_residual": {
+      "detail": "One authored LOD toe seam edge may show local ratio ~2.59× in perch; pre-export report compared source surface within ~1 mm; native source-matched appearance and perch contacts preserved. Not a newly introduced GLB defect. Exact dense edge ratio is in audit.",
+      "dense_max_visible_edge_ratio": 2.5943689346313477
+    }
+  }
+}

@@ -1,4 +1,3 @@
-// app/api/game/session/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { requireAuth, verifyCSRF } from "@/core/auth/lib/auth";
@@ -111,6 +110,7 @@ export async function POST(req: NextRequest) {
 
         const gameToken = jwt.sign(
             {
+                sid:user.sid,
                 userId: user.userId,
                 wallet: user.wallet,
                 gameId: game.id,

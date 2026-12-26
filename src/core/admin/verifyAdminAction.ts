@@ -1,4 +1,3 @@
-// src/core/admin/verifyAdminAction.ts
 import { NextRequest, NextResponse } from "next/server";
 import { Redis } from "@upstash/redis";
 import { verifyCSRF } from "@/core/auth/lib/csrf";

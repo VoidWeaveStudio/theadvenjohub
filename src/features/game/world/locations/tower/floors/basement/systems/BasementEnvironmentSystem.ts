@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/basement/systems/BasementEnvironmentSystem.ts
 import * as THREE from "three";
 import { ResourceManager } from "../../../../../../core/ResourceManager";
 import { createGlowTexture } from "../utils/meshFactory";

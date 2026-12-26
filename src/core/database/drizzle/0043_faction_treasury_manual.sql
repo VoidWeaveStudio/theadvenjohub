@@ -1,11 +1,3 @@
--- 0043_faction_treasury_manual.sql
--- Idempotent — safe to paste into the Neon SQL editor or psql, and safe to
--- re-run. Adds the faction treasury, the ledger that every movement of it is
--- written to, and the per-member permission mask.
---
--- Nothing existing is dropped here: room_access stays until the public-bubble
--- step, and the old faction_task_log keeps its history.
-
 ALTER TABLE "factions" ADD COLUMN IF NOT EXISTS "treasury_ash" integer DEFAULT 0 NOT NULL;
 ALTER TABLE "factions" ADD COLUMN IF NOT EXISTS "treasury_companion_fragments" integer DEFAULT 0 NOT NULL;
 ALTER TABLE "factions" ADD COLUMN IF NOT EXISTS "treasury_cosmetic_fragments" integer DEFAULT 0 NOT NULL;
@@ -26,7 +18,5 @@ CREATE TABLE IF NOT EXISTS "faction_ledger" (
 	"created_at" timestamp DEFAULT now() NOT NULL
 );
 
--- The treasury tab reads the newest rows for one faction, so the index is on
--- that pair rather than on created_at alone.
 CREATE INDEX IF NOT EXISTS "idx_faction_ledger_faction_created" ON "faction_ledger" USING btree ("faction_id","created_at");
 CREATE INDEX IF NOT EXISTS "idx_faction_ledger_user" ON "faction_ledger" USING btree ("user_id");

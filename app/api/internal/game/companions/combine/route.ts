@@ -1,4 +1,3 @@
-// app/api/internal/game/companions/combine/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { combineFragments } from "@/core/lib/companionInventory";

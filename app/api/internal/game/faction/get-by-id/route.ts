@@ -1,4 +1,3 @@
-// app/api/internal/game/faction/get-by-id/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { db } from "@/core/database";
@@ -50,8 +49,6 @@ export async function POST(req: NextRequest) {
         const rank = await getFactionRank(gameId, factionId);
         const taskExtras = await buildFactionTaskExtras(faction, gameId);
 
-        // promoCode must only be visible to members — this route also serves
-        // Search/leaderboard lookups of factions the caller isn't in.
         let promoCode = taskExtras.promoCode;
         if (viewerUserId) {
             const viewerMembership = await db.query.factionMembers.findFirst({

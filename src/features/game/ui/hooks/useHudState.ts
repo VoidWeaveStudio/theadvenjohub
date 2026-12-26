@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useHudState.ts
 import { useCallback, useEffect, useRef, useState } from "react";
 import { HUDState, DamageEvent } from "../../core/Game";
 import type { DeathLootInfo, RespawnOptions } from "../../network/NetworkManager";

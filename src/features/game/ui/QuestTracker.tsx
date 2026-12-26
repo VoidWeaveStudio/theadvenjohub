@@ -1,4 +1,3 @@
-// src/features/game/ui/QuestTracker.tsx
 import { Swords } from "lucide-react";
 import { QuestInfoData } from "../network/NetworkManager";
 import { useLanguage } from "@/core/i18n/LanguageContext";

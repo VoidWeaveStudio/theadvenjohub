@@ -1,4 +1,3 @@
-// src/features/game/ui/BuildShotPrompt.tsx
 "use client";
 
 import { useState } from "react";
@@ -11,9 +10,6 @@ interface BuildShotPromptProps {
     onCancel: () => void;
 }
 
-// Shown after the player is sent to their own bubble to submit a build. The
-// panel cannot frame the shot for them, so the shutter stays under their control
-// and the rest of the HUD is left alone.
 export function BuildShotPrompt({ tournamentTitle, onCapture, onCancel }: BuildShotPromptProps) {
     const { t } = useLanguage();
     const [busy, setBusy] = useState(false);

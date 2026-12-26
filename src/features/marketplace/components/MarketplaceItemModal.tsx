@@ -1,4 +1,3 @@
-// src/features/marketplace/components/MarketplaceItemModal.tsx
 "use client";
 
 import { Modal } from "@/core/ui/Modal";

@@ -1,4 +1,3 @@
-// src/features/game/ui/FactionRow.tsx
 "use client";
 
 import { Users } from "lucide-react";

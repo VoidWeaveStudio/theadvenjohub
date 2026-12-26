@@ -1,4 +1,3 @@
-// src/core/lib/factionAuth.ts
 export function canManageFaction(
   faction: { founderUserId: string; verifiedCreatorUserId: string | null },
   userId: string

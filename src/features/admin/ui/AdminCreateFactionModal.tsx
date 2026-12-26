@@ -1,4 +1,3 @@
-// src/features/admin/ui/AdminCreateFactionModal.tsx
 "use client";
 
 import { useEffect, useRef, useState } from "react";

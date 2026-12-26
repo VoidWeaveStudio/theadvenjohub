@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useShopPrices.ts
 "use client";
 
 import { useEffect, useState } from "react";

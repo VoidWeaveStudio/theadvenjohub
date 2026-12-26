@@ -1,4 +1,3 @@
-// src/features/game/core/graphicsSettings.ts
 import { perf } from "./PerfProfiler";
 
 export interface GraphicsSettings {

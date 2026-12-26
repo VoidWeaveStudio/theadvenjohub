@@ -1,4 +1,3 @@
-// src/core/auth/AuthProvider.tsx
 "use client";
 
 import { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode } from "react";
@@ -73,10 +72,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     try {
-      await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
-    } catch (error) {
-      console.error("Logout error:", error);
-    } finally {
+      const response = await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
+      if (!response.ok) throw new Error("logout_unavailable");
+    } catch {
+      window.alert(document.documentElement.lang === "ru" ? "Выход не подтверждён. Повторите попытку." : "Sign-out was not confirmed. Please retry.");
+      return;
+    }
+    {
       await disconnect();
       setUserWallet(null);
       setIsAuthorized(false);

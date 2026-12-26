@@ -1,4 +1,3 @@
-// src/features/game/utils/shopQuote.ts
 export interface ShopQuote {
     itemId: string;
     currency: "ash" | "tnj" | "usd";

@@ -1,4 +1,3 @@
-// src/features/admin/ui/AdminWorldPanel.tsx
 "use client";
 
 import { forwardRef, useEffect, useImperativeHandle, useState } from "react";

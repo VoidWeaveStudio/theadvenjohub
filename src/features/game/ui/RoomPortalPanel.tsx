@@ -1,4 +1,3 @@
-// src/features/game/ui/RoomPortalPanel.tsx
 "use client";
 
 import { useEffect } from "react";

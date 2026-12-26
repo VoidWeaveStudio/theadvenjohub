@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/systems/WaterAmbienceSystem.ts
 import * as THREE from "three";
 import { SoundManager, type SoundHandle } from "../../../../core/SoundManager";
 import type { TerrainSystem } from "./TerrainSystem";

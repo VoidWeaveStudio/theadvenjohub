@@ -1,4 +1,3 @@
-// src/features/game/ui/FactionPermissionsPanel.tsx
 "use client";
 
 import { useState } from "react";

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/first-floor/utils/canyonRockMaterial.ts
 import * as THREE from "three";
 import { CanyonBiome } from "./canyonBiomes";
 
@@ -59,7 +58,7 @@ export function releaseCanyonTextures() {
     shared = null;
 }
 
-const canyonCommon = /* glsl */`
+const canyonCommon =  `
     uniform sampler2D uRockMap;
     uniform sampler2D uRockRough;
     uniform sampler2D uRockNormal;
@@ -100,7 +99,7 @@ const canyonCommon = /* glsl */`
     }
 `;
 
-const canyonWeights = /* glsl */`
+const canyonWeights =  `
     vec3 canyonPos = vCanyonPos;
     vec3 canyonNormal = normalize(vCanyonNormal);
 
@@ -135,14 +134,14 @@ const canyonWeights = /* glsl */`
     float cavity = mix(0.72, 1.0, smoothstep(0.25, 0.75, canyonNoise(canyonPos.xz * 0.05 + canyonPos.y * 0.03)));
 `;
 
-const canyonAlbedoHQ = /* glsl */`
+const canyonAlbedoHQ =  `
     vec3 rockAlbedo =
         texture2D(uRockMap, rockUvX).rgb * axisBlend.x +
         texture2D(uRockMap, rockUvY).rgb * axisBlend.y +
         texture2D(uRockMap, rockUvZ).rgb * axisBlend.z;
 `;
 
-const canyonAlbedoLQ = /* glsl */`
+const canyonAlbedoLQ =  `
     vec2 rockUvSide = mix(rockUvZ, rockUvX, step(axisBlend.z, axisBlend.x));
     float sideWeight = 1.0 - axisBlend.y;
     vec3 rockAlbedo = mix(texture2D(uRockMap, rockUvY).rgb, texture2D(uRockMap, rockUvSide).rgb, sideWeight);

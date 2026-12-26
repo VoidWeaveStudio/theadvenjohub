@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useProgressionState.ts
 import { useCallback, useRef, useState } from "react";
 import { ProgressionStateData, XpGainData, LevelUpData, PlayerLevelUpdateData, MemeResultData } from "../../network/NetworkManager";
 

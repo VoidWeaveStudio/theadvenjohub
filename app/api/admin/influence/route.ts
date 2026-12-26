@@ -1,4 +1,3 @@
-// app/api/admin/influence/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { requireAdmin } from "@/core/admin/requireAdmin";

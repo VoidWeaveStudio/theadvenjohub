@@ -1,4 +1,3 @@
-// src/features/game/ui/ShopBuyButton.tsx
 "use client";
 
 import { useCallback, useRef, useState } from "react";

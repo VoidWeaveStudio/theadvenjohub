@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/WarRoom.ts
 import * as THREE from "three";
 import { ShowcaseRoom } from "../ShowcaseRoom";
 import { ResourceManager } from "../../../../core/ResourceManager";
@@ -25,10 +24,10 @@ const EMBER_COUNT = 340;
 const STAR_COUNT = 900;
 const FIGHTERS_PER_SIDE = 13;
 const RAMBO_SHOT_INTERVAL = 0.14;
-// How long Johnny stays on his feet under fire before he goes down.
+
 const JOHNNY_LIFETIME = 10;
 const JOHNNY_SCREAM_DURATION = 2.4;
-// Straight down Rambo's line of fire, on the blue side of the wire.
+
 const JOHNNY_ANCHOR = new THREE.Vector3(RAMBO_SPOT.x + 1, 0, BLUE_LINE);
 
 export class WarRoom extends ShowcaseRoom {
@@ -67,9 +66,6 @@ export class WarRoom extends ShowcaseRoom {
         this.scene.background = new THREE.Color(0x07090f);
         this.scene.fog = new THREE.FogExp2(0x241a15, 0.0086);
 
-        // Night reads as night only if the fill light stays out of the way: almost all
-        // of the modelling comes from the moon and from the fires, and the flat ambient
-        // that used to sit at 0.62 was washing both of them out.
         this.scene.add(new THREE.AmbientLight(0x2a2740, 0.16));
         this.scene.add(new THREE.HemisphereLight(0x3c4670, 0x2a1408, 0.34));
 
@@ -92,8 +88,6 @@ export class WarRoom extends ShowcaseRoom {
         this.scene.add(moon);
         this.scene.add(moon.target);
 
-        // The city burning past the ruins rims everything from one side; the second,
-        // dimmer one keeps the opposite flank from going to pure black.
         const horizon = new THREE.DirectionalLight(0xff6a33, 0.8);
         horizon.position.set(60, 12, 80);
         this.scene.add(horizon);
@@ -219,13 +213,10 @@ export class WarRoom extends ShowcaseRoom {
             this.effects.addFire(point, 1 + this.random() * 1.3, lit++ < 7);
         }
 
-        // Roof and barrel plumes sit on something already, so they get no debris ring.
         for (const point of this.props.smokePoints) {
             this.effects.addFire(point, 1.6 + this.random() * 1.6, false, false);
         }
 
-        // The two big ones burn on the wrecks in no man's land rather than on open
-        // tarmac — an unexplained fire in the middle of a road reads as a bug.
         this.effects.addFire(new THREE.Vector3(-18, 0.35, 6), 2.4, true, false);
         this.effects.addFire(new THREE.Vector3(24, 0.35, -4), 2.1, true, false);
     }
@@ -290,8 +281,7 @@ export class WarRoom extends ShowcaseRoom {
         this.battle = new WarBattle(this.crowd, this.effects, this.random, [
             {
                 coverPoints: this.props.redCover,
-                // Lined up with the gaps in the sandbag line and clear of the ruin rows,
-                // so a runner always has an unobstructed lane to the front.
+
                 rearSpawns: [
                     new THREE.Vector3(TRENCH_GAPS[0], 0, RED_LINE - 14),
                     new THREE.Vector3(TRENCH_GAPS[2], 0, RED_LINE - 16),
@@ -369,13 +359,9 @@ export class WarRoom extends ShowcaseRoom {
             this.scene.add(bag);
         }
 
-        // The mattress Johnny is laid out on. Its own basis is reused below to place both
-        // the body and the friend sitting beside it.
         const mattressForward = new THREE.Vector3(Math.sin(MATTRESS_FACING), 0, Math.cos(MATTRESS_FACING));
         const mattressAcross = new THREE.Vector3(-mattressForward.z, 0, mattressForward.x);
 
-        // The death clip lays a body out along the actor's left, so the mattress runs the
-        // same way — `across` is its length and `forward` its width.
         const mattressAngle = MATTRESS_FACING + Math.PI;
 
         const mattress = this.mesh(
@@ -424,9 +410,6 @@ export class WarRoom extends ShowcaseRoom {
         lampLight.position.set(MEDIC_SPOT.x - 2.3, 1.7, MEDIC_SPOT.z + 1.9);
         this.scene.add(lampLight);
 
-        // Johnny's own side carries him off the line, so the pair wears blue — the same
-        // man Rambo is cutting down out front, seen a beat later. The friend sits on the
-        // ground beside the mattress rather than holding him.
         const medic = this.crowd.createActor(rm, {
             position: MATTRESS_SPOT.clone()
                 .addScaledVector(mattressForward, -1.55)
@@ -441,14 +424,10 @@ export class WarRoom extends ShowcaseRoom {
             solid: false,
         }, this.collisionGrid);
 
-        // Anchored half a body back down the mattress so the clip lays his head onto the
-        // pillow end, resting on the mattress surface rather than sinking through it.
         const johnnyPosition = MATTRESS_SPOT.clone()
             .addScaledVector(mattressAcross, -0.3)
             .setY(0.54);
 
-        // He plays the death clip and holds its last frame, so the body stays still
-        // instead of breathing and swaying through a living pose.
         const johnny = this.crowd.createActor(rm, {
             position: johnnyPosition,
             set: "soldierBlue",
@@ -564,8 +543,6 @@ export class WarRoom extends ShowcaseRoom {
         const rambo = this.rambo;
         if (!rambo) return;
 
-        // Counted in real time rather than per shot, so Johnny always takes the same ten
-        // seconds to go down no matter how fast Rambo is firing.
         const johnnyAlive = this.battle.isJohnnyAlive();
         if (johnnyAlive) {
             this.johnnyTimer -= delta;
@@ -581,8 +558,6 @@ export class WarRoom extends ShowcaseRoom {
 
         rambo.muzzleWorld(this.ramboMuzzle);
 
-        // Johnny is the man in his sights whenever he is up; anyone else only stands in
-        // while Johnny is down and waiting to come back.
         const target = johnnyAlive
             ? this.battle.getJohnnyActor()
             : this.battle.nearestLiving(TEAM_BLUE, RAMBO_SPOT);

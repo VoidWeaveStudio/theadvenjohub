@@ -1,4 +1,3 @@
-// src/features/admin/lib/useAdminLabel.ts
 "use client";
 
 import { useLanguage } from "@/core/i18n/LanguageContext";

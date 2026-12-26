@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/systems/RippleSimulation.ts
 import * as THREE from "three";
 import type { DepthMap } from "../utils/waterDepthMap";
 
@@ -15,7 +14,7 @@ interface Drop {
     dz: number;
 }
 
-const simulationVertexShader = /* glsl */`
+const simulationVertexShader =  `
     varying vec2 vUv;
 
     void main() {
@@ -24,7 +23,7 @@ const simulationVertexShader = /* glsl */`
     }
 `;
 
-const simulationFragmentShader = /* glsl */`
+const simulationFragmentShader =  `
     precision highp float;
 
     varying vec2 vUv;
@@ -89,7 +88,7 @@ const simulationFragmentShader = /* glsl */`
     }
 `;
 
-const scrollFragmentShader = /* glsl */`
+const scrollFragmentShader =  `
     precision highp float;
 
     varying vec2 vUv;

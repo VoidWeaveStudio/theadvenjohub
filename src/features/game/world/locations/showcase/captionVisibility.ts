@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/captionVisibility.ts
 let hidden = false;
 
 export function setCaptionsHidden(value: boolean): void {

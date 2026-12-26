@@ -1,4 +1,3 @@
-// src/features/game/utils/touchSettings.ts
 const STORAGE_KEY = "tanjo_touch_sensitivity";
 
 export const TOUCH_SENSITIVITY_MIN = 0.6;

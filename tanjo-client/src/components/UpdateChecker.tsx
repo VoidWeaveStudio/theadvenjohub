@@ -1,4 +1,3 @@
-// src/components/UpdateChecker.tsx
 import { useState, useEffect } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { Spinner } from '../ui/Spinner';
@@ -32,10 +31,10 @@ export function UpdateChecker({ onCheckComplete }: UpdateCheckerProps) {
     try {
       setChecking(true);
       setError(null);
-      
+
       const info = await invoke<UpdateInfo>('check_app_update');
       setUpdateInfo(info);
-      
+
       if (!info.available) {
         setTimeout(() => onCheckComplete?.(), 500);
       }
@@ -52,7 +51,7 @@ export function UpdateChecker({ onCheckComplete }: UpdateCheckerProps) {
     try {
       setInstalling(true);
       setError(null);
-      
+
       await invoke('install_app_update');
     } catch (err: any) {
       logger.error('Update installation failed:', err);
@@ -88,7 +87,7 @@ export function UpdateChecker({ onCheckComplete }: UpdateCheckerProps) {
             <span className="arrow">→</span>
             <span className="new-version">v{updateInfo.version}</span>
           </div>
-          
+
           {updateInfo.body && (
             <div className="update-changelog">
               <h3>{t.updateChecker.whatsNew}</h3>

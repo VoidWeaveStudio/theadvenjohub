@@ -1,4 +1,3 @@
-// src/core/wallets/OKXWalletAdapter.ts
 import {
   BaseWalletAdapter,
   WalletConnectionError,

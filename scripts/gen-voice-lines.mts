@@ -1,7 +1,3 @@
-// scripts/gen-voice-lines.mts
-// Generates the church's voice clips from the scene script itself, so the text spoken is
-// byte-identical to the text the client looks a clip up by. Runs a local model — no
-// account, no key, no quota. Run with: npm run gen:voice
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
@@ -16,9 +12,6 @@ const OUT_DIR = path.join(here, "..", "public/audio/voice/church");
 const MODEL = "onnx-community/Kokoro-82M-ONNX";
 const DTYPE = "q8";
 
-// One voice per role. Two holders and two churchgoers share a speaker label in the
-// script but are different actors, so they get different voices rather than sounding
-// like one person. Anything the model does not list falls back and is reported.
 const VOICES: Record<string, string> = {
     father: "am_onyx",
     sinner: "am_adam",
@@ -32,9 +25,6 @@ const VOICES: Record<string, string> = {
 
 const FALLBACK = "am_adam";
 
-// The captions are written in comic-book caps and the asterisks are stage directions.
-// Read literally both come out wrong, so the spoken copy is normalised while the
-// on-screen text keeps exactly what the author wrote.
 function spoken(text: string): string {
     const cleaned = text.replace(/\*/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
     return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
@@ -54,7 +44,6 @@ function readLines(): SceneLine[] {
 
     const seen = new Set<string>();
 
-    // A repeated crowd shout is one clip, not several.
     return timeline.lines().filter((line) => {
         const key = `${roleOf(line)}|${line.text}`;
         if (seen.has(key)) return false;
@@ -96,9 +85,6 @@ for (const line of lines) {
 
     manifest.push({ speaker: line.speaker, actor: line.actor, text: line.text, file });
 
-    // Roughly what natural English delivery fits in a second. A line well over its
-    // authored beat gets cut off by the next one, so it is worth flagging here rather
-    // than discovering it in the room.
     if (line.text.length / 15 > line.duration + 0.4) tight.push(line);
 
     if (!force && fs.existsSync(target)) {

@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useInventoryState.ts
 import { useCallback, useState } from "react";
 import { InventoryEntry } from "../Inventory";
 

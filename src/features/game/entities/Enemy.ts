@@ -1,4 +1,3 @@
-// src/features/game/entities/Enemy.ts
 import * as THREE from "three";
 import { SlimeModel } from "./slimeModel";
 import { ZombieModel, ZombieKind } from "./zombieModel";

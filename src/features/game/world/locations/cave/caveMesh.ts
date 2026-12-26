@@ -1,4 +1,3 @@
-// src/features/game/world/locations/cave/caveMesh.ts
 import * as THREE from "three";
 import { fbm, valueNoise3 } from "../main-world/utils/worldNoise";
 import { CAVE_FLOOR_Y, sampleCave } from "./caveLayout";

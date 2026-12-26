@@ -1,6 +1,3 @@
-// src/features/game/data/defusalArsenal.ts
-
-
 export type ArsenalSlot = "melee" | "pistol" | "primary" | "armor" | "grenade" | "kit";
 export type ArsenalSide = "t" | "ct" | "both";
 

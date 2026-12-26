@@ -1,4 +1,3 @@
-// src/features/game/ui/TradeWindow.tsx
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";

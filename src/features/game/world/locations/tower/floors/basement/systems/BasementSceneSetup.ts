@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/basement/systems/BasementSceneSetup.ts
 import * as THREE from "three";
 import { EquirectangularReflectionMapping } from "three";
 import { ResourceManager } from "../../../../../../core/ResourceManager";

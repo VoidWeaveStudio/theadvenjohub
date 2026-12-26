@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/utils/radialFog.ts
 import * as THREE from "three";
 
 export interface RadialFogUniforms {
@@ -6,7 +5,7 @@ export interface RadialFogUniforms {
     uRadialFogStrength: { value: number };
 }
 
-const VERTEX_INJECTION = /* glsl */`
+const VERTEX_INJECTION =  `
     #include <project_vertex>
 
     vec4 radialFogLocal = vec4(transformed, 1.0);
@@ -22,7 +21,7 @@ const VERTEX_INJECTION = /* glsl */`
     vRadialFogPos = (modelMatrix * radialFogLocal).xz;
 `;
 
-const FRAGMENT_INJECTION = /* glsl */`
+const FRAGMENT_INJECTION =  `
     #include <fog_fragment>
 
     #ifdef USE_FOG

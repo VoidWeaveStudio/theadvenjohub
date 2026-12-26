@@ -1,4 +1,3 @@
-// src/features/admin/ui/AdminBasementTable.tsx
 "use client";
 
 import { forwardRef, useEffect, useImperativeHandle, useState } from "react";

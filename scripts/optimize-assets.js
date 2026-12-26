@@ -1,4 +1,3 @@
-// scripts/optimize-assets.js
 import { NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS, EXTTextureWebP } from "@gltf-transform/extensions";
 import sharp from "sharp";
@@ -14,7 +13,7 @@ async function convertGlb(file) {
     const doc = await io.read(file);
     doc.createExtension(EXTTextureWebP);
     let changed = false;
-    for (const tex of doc.getRoot().listTextures()) { 
+    for (const tex of doc.getRoot().listTextures()) {
         if (tex.getMimeType() === "image/webp") continue;
         const image = tex.getImage();
         if (!image) continue;

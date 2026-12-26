@@ -1,4 +1,3 @@
-// src/core/lib/shopCatalog.ts
 export type ShopCurrency = "ash" | "tnj" | "usd";
 
 export type ShopItemKind = "placeable" | "cosmetic" | "faction" | "consumable" | "companion" | "lootbox" | "weapon" | "emote";

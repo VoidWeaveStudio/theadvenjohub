@@ -1,4 +1,3 @@
-// src/features/games/components/GamePageContent.tsx
 "use client";
 
 import { useState, useEffect } from "react";
@@ -18,7 +17,7 @@ import { Spinner } from "@/core/ui/Spinner";
 interface GameData {
     id: string;
     slug: string;
-    title: string; 
+    title: string;
     developer: string | null;
     publisher: string | null;
     coverImage: string | null;
@@ -92,9 +91,7 @@ export default function GamePageContent() {
         if (slug) {
             loadGame();
         }
-        // isOwned is derived from the session cookie, so a login that happens
-        // without a navigation has to re-ask — otherwise the page keeps showing
-        // the purchase button to someone who already owns the game.
+
     }, [slug, language, isAuthorized, userWallet]);
 
     if (loading) {
@@ -113,8 +110,6 @@ export default function GamePageContent() {
         );
     }
 
-    // Converted from USDT at read time when the game is priced that way, so the
-    // figure is an approximation the checkout quote re-derives.
     const inUsdt = game.priceCurrency === "usdt";
 
     const formatPrice = (price: number) => {
@@ -497,4 +492,4 @@ export default function GamePageContent() {
             </div>
         </div>
     );
-} 
+}

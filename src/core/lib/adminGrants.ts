@@ -1,4 +1,3 @@
-// src/core/lib/adminGrants.ts
 import { db } from "@/core/database";
 import {
     gameCosmetics,

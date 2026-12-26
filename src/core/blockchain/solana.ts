@@ -1,4 +1,3 @@
-// src/core/blockchain/solana.ts
 import { Connection, PublicKey } from "@solana/web3.js";
 
 const getRpcUrl = () => {
@@ -60,7 +59,6 @@ export async function getTokenCreatorWallet(mint: string): Promise<string | null
     return null;
   }
 }
-
 
 export async function getTokenBalance(wallet: string, mint: string): Promise<number> {
   const connection = new Connection(getRpcUrl(), "confirmed");

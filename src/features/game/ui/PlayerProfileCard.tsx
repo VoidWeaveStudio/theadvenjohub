@@ -1,4 +1,3 @@
-// src/features/game/ui/PlayerProfileCard.tsx
 "use client";
 
 import { User, Users, UserPlus, Trophy } from "lucide-react";

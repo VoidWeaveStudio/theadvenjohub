@@ -1,4 +1,3 @@
-// src/features/game/ui/Minimap.tsx
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -37,9 +36,6 @@ const COLORS = {
     me: "#ffffff",
 };
 
-// The map never moves or rotates: both sites stay on screen, so the map answers
-// "where do I go" rather than only "what is around me". One scale for both axes,
-// or a navigation aid would be lying about distances.
 const SCALE = (SIZE - PAD * 2) / Math.max(MAP_HALF_X, MAP_HALF_Z) / 2;
 const ORIGIN_X = SIZE / 2;
 const ORIGIN_Y = SIZE / 2;

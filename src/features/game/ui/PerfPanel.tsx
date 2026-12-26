@@ -1,4 +1,3 @@
-// src/features/game/ui/PerfPanel.tsx
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -29,7 +28,6 @@ const SWITCHES: SwitchRow[] = [
     { name: "instanced", label: "Instanced meshes", hint: "off = hides grass, undergrowth, props" },
     { name: "toneMapping", label: "Tone mapping", hint: "off = NoToneMapping, recompiles shaders" },
 ];
-
 
 export function PerfPanel({ isOpen, onClose }: PerfPanelProps) {
     const [fps, setFps] = useState(0);

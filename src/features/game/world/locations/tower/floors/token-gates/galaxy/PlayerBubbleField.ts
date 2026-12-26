@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/token-gates/galaxy/PlayerBubbleField.ts
 import * as THREE from "three";
 import { GALAXY, ORBIT_OMEGA, playerBubbleOrbit, orbitPosition, findNearbyPlayerBubbles } from "./GalaxyLayout";
 
@@ -8,7 +7,7 @@ const NEAR_RANGE = 58;
 const FADE_START = 22;
 const FADE_END = 55;
 
-const vertexShader = /* glsl */ `
+const vertexShader =   `
 uniform float uTime;
 uniform float uOmega;
 uniform float uViewportHeight;
@@ -57,7 +56,7 @@ void main() {
 }
 `;
 
-const fragmentShader = /* glsl */ `
+const fragmentShader =   `
 varying vec3 vTint;
 varying float vHighlight;
 varying float vWaypoint;
@@ -82,7 +81,7 @@ void main() {
 }
 `;
 
-const nearVertexShader = /* glsl */ `
+const nearVertexShader =   `
 varying vec3 vNormalView;
 varying vec3 vViewDir;
 void main() {
@@ -93,7 +92,7 @@ void main() {
 }
 `;
 
-const nearFragmentShader = /* glsl */ `
+const nearFragmentShader =   `
 uniform vec3 uTint;
 uniform float uOpacity;
 uniform float uTime;

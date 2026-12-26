@@ -1,4 +1,3 @@
-// src/features/game/network/NetworkManager.ts
 import { t } from "@/core/i18n";
 import { EmoteKey, isEmoteKey } from "../data/emotes";
 import { CosmeticId, normalizeLoadout } from "../data/cosmetics";
@@ -8,8 +7,6 @@ import type { TournamentEntryView, TournamentSummary } from "@/core/lib/tourname
 
 export type { TournamentEntryView, TournamentSummary } from "@/core/lib/tournaments";
 
-// One shape for every player-driven tournament mutation. The extra fields are
-// per-action, and the server ignores the ones the action does not use.
 export type TournamentActionPayload =
   | { action: "join"; tournamentId: string }
   | { action: "submitSkin"; tournamentId: string; kind: string }
@@ -938,7 +935,6 @@ export type MailEntry = {
   createdAt: string;
 };
 
-
 export type InfluenceStatus = "closed" | "open" | "collapsing";
 export type InfluencePhase = "sealed" | "claimable" | "owned" | "siege" | "collapse";
 export type InfluenceFeeCurrency = "none" | "ash" | "tnj" | "faction";
@@ -1405,7 +1401,6 @@ export class NetworkManager {
     } catch (e) {
     }
   }
-
 
   public setFactionPermissions(factionId: string, targetUserId: string, permissions: number, roleTitle: string | null) {
     this.send({ type: "factionSetPermissions", factionId, targetUserId, permissions, roleTitle });
@@ -3298,11 +3293,6 @@ export class NetworkManager {
     this.authenticated = false;
   }
 
-  // A phone that sleeps takes the socket with it and freezes the timers that
-  // would notice, so the backoff can burn through every attempt against a
-  // network that is not back yet and then give up for good. Coming back to the
-  // foreground is a fresh signal, not another failure: the counter resets and
-  // one attempt goes out immediately.
   public resumeFromBackground() {
     if (!this.session) return;
     if (this.authenticated && this.ws?.readyState === WebSocket.OPEN) return;
@@ -3318,7 +3308,7 @@ export class NetworkManager {
       try {
         this.ws.close(4000, "Resuming from background");
       } catch {
-        // A socket the OS already tore down throws here; nothing to salvage.
+
       }
       this.ws = null;
     }

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/events/eventLocations.ts
 import { Location } from "../../Location";
 import { GRINDER_LOCATION_ID, GRINDER_NAME } from "../../../data/eventDoors";
 import { EVENT_ROOM_THEMES, EVENT_ROOM_THEMES_BY_LOCATION } from "./roomThemes";

@@ -1,4 +1,3 @@
-// app/sitemap.ts
 import type { MetadataRoute } from "next";
 import { listIndexableFactions } from "@/core/lib/factionPublic";
 import { absoluteUrl } from "@/core/lib/siteUrl";

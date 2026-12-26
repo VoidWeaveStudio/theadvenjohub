@@ -1,4 +1,3 @@
-// src/features/forum/components/ForumContent.tsx
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";

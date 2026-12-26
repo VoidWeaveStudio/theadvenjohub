@@ -1,4 +1,3 @@
-// app/f/[slug]/opengraph-image.tsx
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import { accentHue, getPublicFaction } from "@/core/lib/factionPublic";

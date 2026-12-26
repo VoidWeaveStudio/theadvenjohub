@@ -1,4 +1,3 @@
-// src/features/game/entities/EnergyWisp.ts
 import * as THREE from "three";
 
 export const WISP_ANCHOR_Y = 0.55;
@@ -21,7 +20,7 @@ const EMBER_RATE_IDLE = 14;
 const EMBER_RATE_BOOST = 130;
 const FORWARD = new THREE.Vector3(0, 0, 1);
 
-const nearFadeChunk = /* glsl */ `
+const nearFadeChunk =   `
 uniform float uFadeNear;
 uniform float uFadeFar;
 float nearFade(float depth) {
@@ -29,7 +28,7 @@ float nearFade(float depth) {
 }
 `;
 
-const plasmaVertex = /* glsl */ `
+const plasmaVertex =   `
 uniform float uTime;
 uniform float uWobble;
 varying vec3 vLocal;
@@ -50,7 +49,7 @@ void main() {
 }
 `;
 
-const plasmaFragment = /* glsl */ `
+const plasmaFragment =   `
 uniform float uTime;
 uniform float uPower;
 uniform vec3 uCold;
@@ -91,7 +90,7 @@ void main() {
 }
 `;
 
-const orbVertex = /* glsl */ `
+const orbVertex =   `
 varying vec3 vNormalView;
 varying vec3 vViewDir;
 void main() {
@@ -102,7 +101,7 @@ void main() {
 }
 `;
 
-const orbFragment = /* glsl */ `
+const orbFragment =   `
 uniform vec3 uColorInner;
 uniform vec3 uColorOuter;
 uniform float uOpacity;
@@ -118,7 +117,7 @@ void main() {
 }
 `;
 
-const sparkVertex = /* glsl */ `
+const sparkVertex =   `
 ${nearFadeChunk}
 uniform float uTime;
 uniform float uPower;
@@ -140,7 +139,7 @@ void main() {
 }
 `;
 
-const sparkFragment = /* glsl */ `
+const sparkFragment =   `
 varying float vAlpha;
 void main() {
     float d = length(gl_PointCoord - vec2(0.5));
@@ -150,7 +149,7 @@ void main() {
 }
 `;
 
-const tailVertex = /* glsl */ `
+const tailVertex =   `
 ${nearFadeChunk}
 uniform float uSag;
 uniform float uWidthScale;
@@ -183,7 +182,7 @@ void main() {
 }
 `;
 
-const tailFragment = /* glsl */ `
+const tailFragment =   `
 uniform float uOpacity;
 uniform float uSoftness;
 uniform vec3 uHot;
@@ -205,7 +204,7 @@ void main() {
 }
 `;
 
-const emberVertex = /* glsl */ `
+const emberVertex =   `
 ${nearFadeChunk}
 attribute float aLife;
 attribute float aSeed;
@@ -223,7 +222,7 @@ void main() {
 }
 `;
 
-const emberFragment = /* glsl */ `
+const emberFragment =   `
 varying float vAlpha;
 varying float vLife;
 void main() {

@@ -1,26 +1,8 @@
-// app/api/auth/sessions/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import jwt from "jsonwebtoken";
+
 import { requireAuth, verifyCSRF } from "@/core/auth/lib/auth";
 import { listSessions, revokeSession } from "@/core/auth/lib/sessionRegistry";
 import { checkRateLimit, formatRateLimitHeaders, getClientIp } from "@/core/lib/rateLimit";
-
-function currentSessionId(req: NextRequest): string | null {
-  const token = req.cookies.get("refresh_token")?.value;
-  const jwtSecret = process.env.JWT_SECRET;
-  if (!token || !jwtSecret) return null;
-
-  try {
-    const decoded = jwt.verify(token, jwtSecret, {
-      issuer: "tanjo-store",
-      audience: "tanjo-users",
-    }) as { sid?: string };
-
-    return decoded.sid ?? null;
-  } catch {
-    return null;
-  }
-}
 
 export async function GET(req: NextRequest) {
   const rl = await checkRateLimit(`auth:sessions:${getClientIp(req)}`, {
@@ -40,8 +22,9 @@ export async function GET(req: NextRequest) {
   if (authResult instanceof NextResponse) return authResult;
 
   const { user } = authResult;
-  const active = currentSessionId(req);
-  const sessions = await listSessions(user.userId);
+  const active = user.sid;
+  const sessions = await listSessions(user.userId).catch(()=>null);
+  if(!sessions)return NextResponse.json({error:"session_unavailable"},{status:503});
 
   return NextResponse.json(
     {
@@ -92,7 +75,7 @@ export async function DELETE(req: NextRequest) {
     );
   }
 
-  await revokeSession(user.userId, sid);
+  try{await revokeSession(user.userId,sid)}catch{return NextResponse.json({error:"session_unavailable"},{status:503})}
 
   return NextResponse.json({ success: true }, { headers: formatRateLimitHeaders(rl) });
 }

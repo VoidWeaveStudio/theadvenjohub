@@ -1,4 +1,3 @@
-// src/features/game/entities/zombieModel.ts
 import * as THREE from "three";
 
 export type ZombieKind = "walker" | "runner" | "brute" | "herald";

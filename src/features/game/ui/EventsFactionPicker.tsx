@@ -1,4 +1,3 @@
-// src/features/game/ui/EventsFactionPicker.tsx
 "use client";
 
 import { Flag } from "lucide-react";

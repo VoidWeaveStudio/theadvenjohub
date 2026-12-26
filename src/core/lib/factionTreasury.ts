@@ -1,4 +1,3 @@
-// src/core/lib/factionTreasury.ts
 import { db } from "@/core/database";
 import { factions, factionLedger, gameNicknames } from "@/core/database/schema";
 import { and, desc, eq, sql } from "drizzle-orm";

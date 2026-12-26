@@ -1,4 +1,3 @@
-// src/features/game/ui/FactionInvitePicker.tsx
 "use client";
 
 import { X, UserPlus } from "lucide-react";

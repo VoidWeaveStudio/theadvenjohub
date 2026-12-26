@@ -1,4 +1,7 @@
-// app/api/purchase/quote/route.ts
+import { createOrder } from "@/core/lib/checkout.mjs";
+import { store } from "@/core/lib/store";
+import { verifyCSRF } from "@/core/auth/lib/auth";
+
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/core/database";
 import { gameLicenses, marketplaceLots, games } from "@/core/database/schema";
@@ -45,7 +48,7 @@ export async function GET(req: NextRequest) {
     if (lotId && !UUID_PATTERN.test(lotId)) {
       return NextResponse.json({ error: "invalid_lot_id" }, { status: 400, headers: formatRateLimitHeaders(rl) });
     }
-    if (!gameId && !lotId) {
+    if (!!gameId === !!lotId) {
       return NextResponse.json({ error: "missing_target" }, { status: 400, headers: formatRateLimitHeaders(rl) });
     }
 
@@ -79,8 +82,7 @@ export async function GET(req: NextRequest) {
         {
           price: resolved.payableTnj,
           currency: "TNJ",
-          // A USDT-priced game reprices on every quote, so the client must not
-          // compare this against the number it rendered from the cached list.
+
           dynamic: resolved.dynamic,
           priceUsdCents: resolved.priceUsdCents,
         },
@@ -102,7 +104,25 @@ export async function GET(req: NextRequest) {
     );
 
   } catch (error) {
-    console.error("[purchase/quote] Error:", error);
+
     return NextResponse.json({ error: "quote_failed" }, { status: 500 });
   }
+}
+
+export async function POST(req:NextRequest){
+ if(!verifyCSRF(req))return NextResponse.json({error:"csrf_failed"},{status:403});
+ const auth=await requireAuth(req);
+ if(auth instanceof NextResponse)return auth;
+ const quote=await GET(req);
+ if(!quote.ok)return quote;
+ const {price,priceUsdCents,dynamic}=await quote.json();
+ const params=req.nextUrl.searchParams, game=params.get("gameId");
+ const mint=process.env.TNJ_TOKEN_MINT_ADDRESS?.trim(),recipient=process.env.TREASURY_WALLET_ADDRESS?.trim();
+ const decimals=Number(process.env.TNJ_DECIMALS?.trim()||process.env.NEXT_PUBLIC_TNJ_DECIMALS?.trim()||6);
+ if(!mint||!recipient||!Number.isSafeInteger(price)||price<=0||!Number.isInteger(decimals)||decimals<0||decimals>12)return NextResponse.json({error:"price_unavailable"},{status:503});
+ try{
+  const data=await store.write(q=>createOrder(q,auth.user,game?"game":"item",game||params.get("lotId"),price,priceUsdCents,{mint,recipient,decimals}));
+  if(!data)return NextResponse.json({error:"unavailable"},{status:409});
+  return NextResponse.json({...data,price,dynamic},{headers:{"Cache-Control":"private, no-store"}});
+ }catch{return NextResponse.json({error:"order_unavailable"},{status:503});}
 }

@@ -1,4 +1,3 @@
-// src/features/game/ui/CosmeticCard.tsx
 "use client";
 
 import { Check, Gem, Lock, Maximize2 } from "lucide-react";
@@ -14,8 +13,7 @@ interface CosmeticCardProps {
     blockedReason?: string;
     actionLabel: string;
     priceLabel?: React.ReactNode;
-    // The shop buys through its own TNJ flow, so it hands in a ready control
-    // instead of the plain action button used by the wardrobe.
+
     actionSlot?: React.ReactNode;
     onAction: () => void;
     onPreview?: () => void;
@@ -42,9 +40,8 @@ export function CosmeticCard({
                 : "bg-[rgba(255,255,255,0.04)] border-white/10"
                 }`}
         >
-            {/* The preview is the card's identity, so it renders straight away
-                rather than hiding behind a "try on" button. Clicking it still
-                opens the full-size view. */}
+            {
+}
             <div className="group relative flex-shrink-0">
                 <InlinePreview
                     subject={{

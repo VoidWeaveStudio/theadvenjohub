@@ -1,4 +1,3 @@
-// src/core/lib/worldState.ts
 import { db } from "@/core/database";
 import { appSettings } from "@/core/database/schema";
 import { eq } from "drizzle-orm";

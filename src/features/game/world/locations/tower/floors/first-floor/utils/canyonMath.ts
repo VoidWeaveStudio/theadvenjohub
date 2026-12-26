@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/first-floor/utils/canyonMath.ts
 export const CANYON_HALF_WIDTH = 50;
 export const CANYON_HUB_LENGTH = 100;
 export const CANYON_START_Z = CANYON_HUB_LENGTH;

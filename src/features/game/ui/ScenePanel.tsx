@@ -1,4 +1,3 @@
-// src/features/game/ui/ScenePanel.tsx
 "use client";
 
 import type { SceneDirectorState } from "../systems/SceneDirector";

@@ -1,4 +1,3 @@
-// src/features/game/ui/NpcQuestCard.tsx
 "use client";
 
 import { Check, Circle, ScrollText, Sparkles, Swords } from "lucide-react";
@@ -18,8 +17,6 @@ interface NpcQuestCardProps {
 export function NpcQuestCard({ quest, accent, onAccept, onTurnIn, emptyLabel }: NpcQuestCardProps) {
     const { t } = useLanguage();
 
-    // The server sends English name/role for the orientation targets, but the
-    // ids match our own catalogue, so prefer the translated entry.
     const npcLabel = (id: string, field: "name" | "role", fallback: string) => {
         const entry = NPC_DIALOGUES_BY_ID.get(id as NpcId);
         return entry ? t(entry[field]) : fallback;
@@ -126,8 +123,6 @@ interface NpcQuestSectionProps {
     onTurnIn: (questId: string) => void;
 }
 
-// Quest block for the NPCs whose panel is built around something else (a shop,
-// a map, a wardrobe). Collapses to nothing when that NPC has nothing to offer.
 export function NpcQuestSection({ quest, accent, onAccept, onTurnIn }: NpcQuestSectionProps) {
     const { t } = useLanguage();
     if (!quest || quest.status === "completed") return null;

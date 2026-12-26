@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/war/WarVehicles.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import { CollisionGrid } from "../../../../CollisionGrid";
@@ -112,7 +111,6 @@ export class WarVehicles {
         glacis.castShadow = true;
         group.add(glacis);
 
-        // Rear plate and engine deck louvres.
         const rearPlate = new THREE.Mesh(this.bin.geometry(new THREE.BoxGeometry(1.1, 1.3, 3.5)), body);
         rearPlate.position.set(-3.7, 1.5, 0);
         rearPlate.rotation.z = 0.24;
@@ -131,7 +129,6 @@ export class WarVehicles {
         exhaust.castShadow = true;
         group.add(exhaust);
 
-        // Fenders with stowage boxes and spare track links on the hull side.
         for (const side of [-1, 1]) {
             const fender = this.box(7.6, 0.14, 0.7, this.metal, 0, 2.02, side * 2.2);
             group.add(fender);
@@ -155,7 +152,6 @@ export class WarVehicles {
             const belt = this.box(8, 1.25, 1.05, this.track, 0, 0.65, side * 1.75);
             group.add(belt);
 
-            // Track links around the belt, so the running gear is not one smooth slab.
             for (let l = 0; l < 14; l++) {
                 const top = this.box(0.46, 0.16, 1.12, this.track, -3.6 + l * 0.56, 1.2, side * 1.75);
                 top.castShadow = false;
@@ -274,7 +270,6 @@ export class WarVehicles {
         hatchRim.position.set(-0.7, 0.74, 0.35);
         turret.add(hatchRim);
 
-        // Bustle rack at the back of the turret with a tarp roll on it.
         const bustle = this.box(1.3, 0.7, 2.2, body, -1.85, 0.1, 0);
         turret.add(bustle);
 

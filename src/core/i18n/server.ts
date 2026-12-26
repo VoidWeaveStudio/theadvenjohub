@@ -1,4 +1,3 @@
-// src/core/i18n/server.ts
 import { headers } from "next/headers";
 import { getTranslation } from "@/core/i18n";
 import { resolveLanguage } from "@/core/i18n/detect";

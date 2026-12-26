@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/usePartyState.ts
 import { useCallback, useState } from "react";
 import type { PartyInviteData, PartyStateData, PartyVitalsData } from "../../network/NetworkManager";
 

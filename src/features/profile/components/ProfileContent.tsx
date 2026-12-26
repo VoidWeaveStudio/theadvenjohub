@@ -1,10 +1,10 @@
-// src/features/profile/components/ProfileContent.tsx
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
 import { ActiveSessions } from "./ActiveSessions";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import OrderHistory from "./OrderHistory";
 import { useLanguage } from "@/core/i18n/LanguageContext";
 import { apiGet } from "@/core/api/client";
 import { useAuth } from "@/core/auth/AuthProvider";
@@ -151,6 +151,7 @@ export default function ProfileContent() {
         </button>
       </div>
 
+      {userWallet && <OrderHistory key={userWallet} wallet={userWallet} />}
       {userWallet && (
         <div className="card p-4 mb-6 bg-surface border-border">
           <div className="flex items-center gap-3">

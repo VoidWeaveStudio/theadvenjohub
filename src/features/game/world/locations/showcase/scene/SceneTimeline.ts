@@ -1,11 +1,6 @@
-// src/features/game/world/locations/showcase/scene/SceneTimeline.ts
 import * as THREE from "three";
 import type { ShowcaseActor } from "../actors/ShowcaseActor";
 import type { PoseId } from "../actors/poses";
-
-// A scene is stored as cues on an absolute clock rather than as a chain of callbacks,
-// so any moment can be rebuilt from the cue list alone. That is what makes stepping
-// backwards frame by frame possible: seek(t) never depends on how we got to t.
 
 export interface CueSpan {
     start: number;
@@ -37,7 +32,7 @@ interface LineCue extends CueSpan {
     actor?: string;
     speaker: string;
     text: string;
-    // A line the whole congregation shouts: every actor's mouth moves, not just one.
+
     chorus?: boolean;
 }
 
@@ -64,9 +59,6 @@ export interface SceneSubtitle {
     text: string;
 }
 
-// What a voice track needs to know about the line currently on screen. Reported every
-// frame rather than on change, because a scrubbed timeline can land mid-line and the
-// audio has to come in at that same point.
 export interface SceneLineState {
     speaker: string;
     text: string;
@@ -114,8 +106,6 @@ export class SceneTimeline {
         });
     }
 
-    // The filler crowd is not on the timeline, but it has to shout along, so the room
-    // hands its extras over once they exist.
     public setChorus(actors: ShowcaseActor[]) {
         this.chorus = actors;
     }
@@ -133,8 +123,6 @@ export class SceneTimeline {
         return Array.from(this.actors.keys());
     }
 
-    // Authoring helpers. `beat` walks the cursor forward; cues take absolute times so a
-    // long walk can overlap several beats of dialogue.
     public beat(duration: number): number {
         const start = this.cursor;
         this.cursor += duration;
@@ -328,10 +316,6 @@ export class SceneTimeline {
         actor.snapPose(cue.pose);
         actor.setMotion("idle");
 
-        // A cue that says nothing about facing falls back to the actor's resting
-        // heading, never to whatever the previous frame happened to leave behind —
-        // otherwise the same frame would look different depending on the scrub
-        // direction.
         const face = cue.face ?? rest?.face;
         const facing = cue.facing ?? rest?.facing;
 

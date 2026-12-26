@@ -1,4 +1,3 @@
-// src/features/game/types/index.ts
 export interface Vector3 {
     x: number;
     y: number;

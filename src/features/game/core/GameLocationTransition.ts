@@ -1,4 +1,3 @@
-// src/features/game/core/GameLocationTransition.ts
 import * as THREE from "three";
 import type { Game } from "./Game";
 import { Location } from "../world/Location";

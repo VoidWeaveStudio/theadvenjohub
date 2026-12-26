@@ -1,4 +1,3 @@
-// app/api/admin/tournaments/entries/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/core/admin/requireAdmin";
 import { verifyAdminAction } from "@/core/admin/verifyAdminAction";
@@ -22,9 +21,6 @@ export async function GET(req: NextRequest) {
         const tournament = await db.query.tournaments.findFirst({ where: eq(tournaments.id, tournamentId) });
         if (!tournament) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
-        // The same ranked list the players see, so a disputed result can be
-        // checked against exactly what the game showed — plus the hidden entries,
-        // which only this view can put back.
         const result = await listEntries(tournamentId, null, true);
 
         return NextResponse.json({
@@ -56,8 +52,6 @@ export async function PATCH(req: NextRequest) {
         });
         if (!entry) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
-        // Removing is a soft delete: the votes cast on the entry stay in place so
-        // the tallies of the other entries are not silently rewritten.
         const status = body.remove === true ? "removed" : "joined";
 
         await db

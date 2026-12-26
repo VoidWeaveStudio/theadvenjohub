@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/utils/waterDepthMap.ts
 import * as THREE from "three";
 
 export interface DepthMap {

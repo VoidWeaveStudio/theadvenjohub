@@ -1,4 +1,3 @@
-// src/features/game/systems/GrenadeSystem.ts
 import * as THREE from "three";
 import { buildGrenadeModel } from "../entities/defusalWeaponModels";
 
@@ -76,7 +75,6 @@ export class GrenadeSystem {
         });
     }
 
-    // The server owns the trajectory; the client just chases the last position.
     track(updates: { id: string; itemId: string; x: number; y: number; z: number }[]) {
         for (const update of updates) {
             const existing = this.flying.get(update.id);
@@ -121,9 +119,6 @@ export class GrenadeSystem {
         });
     }
 
-    // Vision only. Bullets pass straight through — the server never sees this.
-    // Density comes from packing large overlapping billboards, biased toward the
-    // core so the middle is genuinely opaque rather than a haze.
     cloud(x: number, z: number, radius: number, until: number) {
         if (!this.scene) return;
 

@@ -1,4 +1,3 @@
-// src/core/lib/factionBoosts.ts
 export const BOOST_DURATIONS = ["day", "week", "month"] as const;
 export type BoostDuration = (typeof BOOST_DURATIONS)[number];
 

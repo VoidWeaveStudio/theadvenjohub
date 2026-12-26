@@ -1,4 +1,3 @@
-// src/features/faction-page/PromoOffer.tsx
 "use client";
 
 import { useCallback, useEffect, useState } from "react";

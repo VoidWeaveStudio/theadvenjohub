@@ -1,11 +1,9 @@
-// src/features/game/world/locations/showcase/actors/variants.ts
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { RegionPalette } from "../../../../entities/characterRegions";
 
 export const HEAD_TOP_Y = 2.22;
 export const HEAD_CENTRE_Y = 1.08;
-
 
 export type HatKind =
     | "none"

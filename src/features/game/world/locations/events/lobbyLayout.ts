@@ -1,4 +1,3 @@
-// src/features/game/world/locations/events/lobbyLayout.ts
 import * as THREE from "three";
 import { prefersMobileProfile } from "@/features/game/core/graphicsSettings";
 

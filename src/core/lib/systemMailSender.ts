@@ -1,4 +1,3 @@
-// src/core/lib/systemMailSender.ts
 import { db } from "@/core/database";
 import { users } from "@/core/database/schema";
 import { eq } from "drizzle-orm";

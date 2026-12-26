@@ -1,4 +1,3 @@
-// src/features/game/entities/proceduralDog.ts
 import * as THREE from "three";
 
 const FUR = 0x8a6b4f;

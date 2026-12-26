@@ -1,4 +1,3 @@
-// src/features/game/data/placeableItems.ts
 export interface PlaceableItem {
     id: string;
     name: string;

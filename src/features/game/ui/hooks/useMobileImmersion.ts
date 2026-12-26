@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useMobileImmersion.ts
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/launch/LaunchGround.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import { APRON_RADIUS, PAD_RADIUS, groundHeightAt } from "./launchLayout";
@@ -7,7 +6,7 @@ import type { LaunchSurfaceTextures } from "./launchTextures";
 const OUTER_RADIUS = 340;
 const SEGMENTS = 192;
 
-const SPLAT_COMMON = /* glsl */`
+const SPLAT_COMMON =  `
     uniform sampler2D uConcreteMap;
     uniform sampler2D uConcreteNor;
     uniform sampler2D uAsphaltMap;
@@ -160,7 +159,7 @@ export class LaunchGround {
                 .replace("#include <common>", `#include <common>\n${SPLAT_COMMON}`)
                 .replace(
                     "#include <map_fragment>",
-                    /* glsl */`
+                     `
                     vec3 pWeights = padWeights();
                     vec3 pColor = detailSample(uConcreteMap, uTiling.x) * pWeights.x
                                 + detailSample(uAsphaltMap, uTiling.y) * pWeights.y
@@ -174,7 +173,7 @@ export class LaunchGround {
                 )
                 .replace(
                     "#include <normal_fragment_maps>",
-                    /* glsl */`
+                     `
                     vec3 pMapN = detailNormal(uConcreteNor, uTiling.x) * pWeights.x
                                + detailNormal(uAsphaltNor, uTiling.y) * pWeights.y
                                + detailNormal(uGrassNor, uTiling.z) * pWeights.z;

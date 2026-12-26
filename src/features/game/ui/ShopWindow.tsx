@@ -1,4 +1,3 @@
-// src/features/game/ui/ShopWindow.tsx
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -215,8 +214,6 @@ export function ShopWindow({
                     const cosmetic = COSMETICS_BY_ID.get(entry.itemId as CosmeticId);
                     const forTnj = (price.currency === "tnj" || price.currency === "usd") && price.tnj > 0;
 
-                    // Catalog entries without a matching cosmetic model have
-                    // nothing to preview, so they keep the plain row.
                     if (!cosmetic) {
                         return (
                             <div

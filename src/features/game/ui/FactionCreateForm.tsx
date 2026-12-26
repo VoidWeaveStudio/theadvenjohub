@@ -1,4 +1,3 @@
-// src/features/game/ui/FactionCreateForm.tsx
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -10,7 +9,6 @@ import { gameFetch } from "../utils/gameFetch";
 import { payTnj, PayTnjError, type PayStage } from "@/core/blockchain/payTnj";
 import { clearPendingPayment, readPendingPayment, savePendingPayment } from "@/core/blockchain/pendingPayment";
 import { useLanguage } from "@/core/i18n/LanguageContext";
-
 
 type PayState = false | "connecting" | "signing" | "confirming";
 
@@ -35,8 +33,6 @@ export function buildFactionDescriptionPreview(name: string, symbol: string): st
     return symbol ? `Community faction for ${name} ($${symbol}).` : `Community faction for ${name}.`;
 }
 
-// Returns a translation key, or the raw server code when there is no mapping
-// for it — the caller runs it through t(), which falls back to the code itself.
 export function mapCreateError(code: string): string {
     switch (code) {
         case "no_license": return "g.factionCreate.noLicense";

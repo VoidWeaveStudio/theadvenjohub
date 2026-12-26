@@ -1,4 +1,3 @@
-// src/features/game/world/locations/cave/Cave.ts
 import * as THREE from "three";
 import { t } from "@/core/i18n";
 import { Location } from "../../Location";
@@ -264,7 +263,7 @@ export class Cave extends Location {
                 uTime: { value: 0 },
                 uScale: { value: 640 },
             },
-            vertexShader: /* glsl */`
+            vertexShader:  `
                 attribute float aSize;
                 attribute float aPhase;
 
@@ -283,7 +282,7 @@ export class Cave extends Location {
                     gl_PointSize = aSize * uScale * (0.75 + vGlow * 0.4) / max(-viewPosition.z, 0.6);
                 }
             `,
-            fragmentShader: /* glsl */`
+            fragmentShader:  `
                 varying vec3 vColor;
                 varying float vGlow;
 
@@ -501,7 +500,7 @@ export class Cave extends Location {
                 uFogColor: { value: new THREE.Color(0x010204) },
                 uFogDensity: { value: 0.092 },
             },
-            vertexShader: /* glsl */`
+            vertexShader:  `
                 attribute float aSize;
                 attribute float aPhase;
                 attribute float aSpeed;
@@ -530,7 +529,7 @@ export class Cave extends Location {
                     gl_PointSize = aSize * uScale / max(vDepth, 0.7);
                 }
             `,
-            fragmentShader: /* glsl */`
+            fragmentShader:  `
                 uniform vec3 uFogColor;
                 uniform float uFogDensity;
 

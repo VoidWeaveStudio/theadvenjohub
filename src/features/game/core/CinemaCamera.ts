@@ -1,4 +1,3 @@
-// src/features/game/core/CinemaCamera.ts
 import * as THREE from "three";
 import { InputManager } from "./InputManager";
 import { t } from "@/core/i18n";
@@ -258,9 +257,6 @@ export class CinemaCamera {
         this.emit();
     }
 
-    // Same repositioning as enter(), but for a session that stays active across a
-    // location change — the old position/keyframes/rail are meaningless in a new
-    // scene, so drop them, but never drop out of cinema mode itself to do it.
     public relocate(origin: THREE.Vector3, yaw: number, pitch: number) {
         this.mode = "free";
         this.position.copy(origin);

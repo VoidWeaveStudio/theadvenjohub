@@ -1,4 +1,3 @@
-// src/features/game/core/GameNetworkHandlers.ts
 import * as THREE from "three";
 import type { Game, GameSession } from "./Game";
 import { PlayerNetData, type DeathLootInfo, type FactionSummary, type RespawnOptions } from "../network/NetworkManager";
@@ -366,7 +365,7 @@ export function registerNetworkHandlers(game: Game) {
                 game.otherPlayers.set(data.id, hiddenOp);
                 game.syncNearbyPeers();
             }
-   
+
             if (!hiddenOp.isCreated()) {
                 hiddenOp.setPendingJoinData(data);
             }

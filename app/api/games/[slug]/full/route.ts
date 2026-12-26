@@ -1,4 +1,3 @@
-// app/api/games/[slug]/full/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/core/database";
 import {

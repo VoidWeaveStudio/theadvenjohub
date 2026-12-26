@@ -1,4 +1,3 @@
-// app/api/game/sign/upload/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { handlePngUpload } from "@/core/lib/blobUpload";
 

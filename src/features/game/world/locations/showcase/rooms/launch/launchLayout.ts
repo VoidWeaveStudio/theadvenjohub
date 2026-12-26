@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/launch/launchLayout.ts
 import * as THREE from "three";
 
 export const PAD_DECK_Y = 2.4;
@@ -26,7 +25,6 @@ export const ARM_Y = PAD_DECK_Y + 23;
 export const CABIN_FLOOR_Y = 23;
 export const CABIN_RADIUS = 2.45;
 export const HATCH_Y = CABIN_FLOOR_Y;
-
 
 export const BUNKER = new THREE.Vector3(-44, 0, -38);
 export const TANK_FARM = new THREE.Vector3(43, 0, 26);
@@ -56,8 +54,6 @@ export function seatPoint(id: keyof typeof CREW_SEATS): THREE.Vector3 {
     const seat = CREW_SEATS[id];
     return new THREE.Vector3(seat.x, CABIN_FLOOR_Y, seat.z);
 }
-
-
 
 export const CAGE_SPOTS: Record<"commander" | "walter", THREE.Vector3> = {
     commander: new THREE.Vector3(-0.55, 0, 0.1),

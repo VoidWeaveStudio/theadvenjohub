@@ -1,4 +1,3 @@
-// app/api/game/shop-prices/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { SHOP_CATALOG } from "@/core/lib/shopCatalog";
 import { loadPrices, payableTnjFor, resolveGameId } from "@/core/lib/shopPricing";

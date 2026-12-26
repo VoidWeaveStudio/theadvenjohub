@@ -1,4 +1,3 @@
-// src/core/auth/lib/revocation.ts
 import { getCache, setCache, deleteCache } from "@/core/lib/cache";
 
 const REVOCATION_TTL_SECONDS = 7 * 24 * 60 * 60;

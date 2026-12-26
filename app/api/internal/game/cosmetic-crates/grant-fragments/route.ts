@@ -1,4 +1,3 @@
-// app/api/internal/game/cosmetic-crates/grant-fragments/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { adjustCosmeticWallet, readCosmeticCrateState } from "@/core/lib/cosmeticCrates";

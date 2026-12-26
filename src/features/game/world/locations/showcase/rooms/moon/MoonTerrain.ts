@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/moon/MoonTerrain.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import type { MoonSurfaceTextures } from "./moonTextures";
@@ -24,7 +23,7 @@ const RINGS = 74;
 const SEGMENTS = 160;
 const RIDGE_START = 150;
 
-const SPLAT_COMMON = /* glsl */`
+const SPLAT_COMMON =  `
     uniform sampler2D uDustMap;
     uniform sampler2D uDustNor;
     uniform sampler2D uRockMap;
@@ -243,7 +242,7 @@ export class MoonTerrain {
                 .replace("#include <common>", `#include <common>\n${SPLAT_COMMON}`)
                 .replace(
                     "#include <map_fragment>",
-                    /* glsl */`
+                     `
                     vec3 mWeights = moonWeights();
                     vec3 mColor = detailSample(uDustMap, uTiling.x) * mWeights.x
                                 + detailSample(uRockMap, uTiling.y) * mWeights.y
@@ -257,7 +256,7 @@ export class MoonTerrain {
                 )
                 .replace(
                     "#include <normal_fragment_maps>",
-                    /* glsl */`
+                     `
                     vec3 mMapN = detailNormal(uDustNor, uTiling.x) * mWeights.x
                                + detailNormal(uRockNor, uTiling.y) * mWeights.y
                                + detailNormal(uBasaltNor, uTiling.z) * mWeights.z;

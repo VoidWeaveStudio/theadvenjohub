@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/church/churchScript.ts
 import * as THREE from "three";
 import type { SceneTimeline } from "../../scene/SceneTimeline";
 import {
@@ -32,13 +31,9 @@ export interface ChurchSpots {
     naveLook: THREE.Vector3;
 }
 
-// Every place the service uses, derived from the room's layout rather than written out
-// twice: the casting pass and the cue list both read these.
 export function churchSpots(): ChurchSpots {
     const deck = new THREE.Vector3(PULPIT_X, PULPIT_DECK_Y, PULPIT_Z);
 
-    // The pulpit's open side looks back down the nave, so the step-down spot and the
-    // blessing spot are taken off that same heading instead of being guessed at.
     const front = new THREE.Vector3(Math.sin(PULPIT_FACING), 0, Math.cos(PULPIT_FACING));
 
     return {
@@ -71,7 +66,6 @@ export function buildChurchScript(t: SceneTimeline, spot: ChurchSpots): void {
     const say = (speaker: string, actor: string | undefined, text: string, start: number, duration: number) =>
         t.line(speaker, text, start, duration, actor);
 
-    // Congregation lines move every mouth in the room.
     const shout = (text: string, start: number, duration: number) =>
         t.line(SPEAKERS.crowd, text, start, duration, undefined, true);
 
@@ -80,7 +74,6 @@ export function buildChurchScript(t: SceneTimeline, spot: ChurchSpots): void {
     const fatherSeat = pewSeatPoint(STORY_SEATS.father);
     const fatherApproach = pewApproachPoint(STORY_SEATS.father);
 
-    // 1. Up the nave, past the gossip in the back rows.
     t.hold("sinner", spot.gateSpot, 0, 2, { facing: 0 });
     t.move("sinner", spot.gateSpot, spot.aisleSpot, 2, 20);
 
@@ -97,7 +90,6 @@ export function buildChurchScript(t: SceneTimeline, spot: ChurchSpots): void {
     t.hold("sinner", spot.penitentSeat, 29, 78, { pose: "sit", face: spot.grille, held: false });
     t.state("door.penitent", 0, 30.2);
 
-    // 2. The confession itself.
     say(SPEAKERS.father, "father", "HELLO, MY SON. WHAT BRINGS YOU TO ME?", 31, 4);
     say(SPEAKERS.sinner, "sinner", "I DID SOMETHING STUPID, FATHER.", 35.5, 3.2);
     say(SPEAKERS.father, "father", "WHAT DID YOU DO?", 39.2, 2.4);
@@ -120,8 +112,6 @@ export function buildChurchScript(t: SceneTimeline, spot: ChurchSpots): void {
     t.hold("sinner", spot.penitentSeat, 107, 13, { pose: "sit", face: spot.grille, held: false });
     t.hold("father", spot.priestSeat, 0, 120, { pose: "sit", face: spot.grille });
 
-    // 3. Meanwhile, bags are blessed at the pulpit. No captions here — the confession
-    // owns the caption strip, and the mime reads clearly enough on its own.
     const queue: Array<{ id: string; start: number }> = [
         { id: "suppliantA", start: 34 },
         { id: "suppliantB", start: 62 },
@@ -147,8 +137,6 @@ export function buildChurchScript(t: SceneTimeline, spot: ChurchSpots): void {
         t.hold("preacher", spot.deck, start + 13.4, 2, { pose: "preach", facing: PULPIT_FACING });
     }
 
-    // 4. He leaves the booth; the preacher comes down and crosses to the platform;
-    // the father follows him out and takes a bench.
     t.state("door.penitent", 1, 118.6);
     t.move("sinner", spot.penitentSeat, spot.penitentDoor, 120, 2.4);
     t.state("door.penitent", 0, 123.4);
@@ -169,7 +157,6 @@ export function buildChurchScript(t: SceneTimeline, spot: ChurchSpots): void {
     t.move("father", fatherApproach, fatherSeat, 129.6, 1.6);
     t.hold("father", fatherSeat, 131.2, 2, { pose: "sit", facing: 0.02 });
 
-    // 5. Silence, then the sermon.
     const sermon = 138;
     t.hold("preacher", spot.stageTop, 136.4, 2, { pose: "preach", face: spot.naveLook, held: false });
 
@@ -206,7 +193,6 @@ export function buildChurchScript(t: SceneTimeline, spot: ChurchSpots): void {
     say(SPEAKERS.preacher, "preacher", "NOW TAKE OUT YOUR BAGS, AND MAY THE GREAT ONE BLESS THEM.", sermon + 51.4, 5);
     t.hold("preacher", spot.stageTop, sermon + 51.4, 5, { pose: "bless", face: spot.naveLook, held: false });
 
-    // 6. Bags up, and the window answers.
     const lift = sermon + 56.6;
     t.state("bags.up", 1, lift);
     t.hold("preacher", spot.stageTop, lift, 14, { pose: "hail", face: spot.naveLook, held: false });
@@ -224,7 +210,6 @@ export function buildChurchScript(t: SceneTimeline, spot: ChurchSpots): void {
     t.hold("father", fatherSeat, lift + 14.6, 2, { pose: "sit", facing: 0.02 });
     t.hold("preacher", spot.stageTop, lift + 15.2, 2, { pose: "preach", face: spot.naveLook, held: false });
 
-    // Back to the start: everyone resettles and the loop runs again.
     t.setCursor(lift + 22);
     t.beat(2);
 }

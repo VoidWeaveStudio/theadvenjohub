@@ -1,4 +1,3 @@
-// src/features/game/ui/BuildEditorPanel.tsx
 "use client";
 
 import { useMemo, useState } from "react";

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/main-hall/systems/HallSky.ts
 import * as THREE from "three";
 import { EditorSky } from "../../../../../building/EditorSky";
 import { AssetBin } from "../utils/assetBin";
@@ -53,7 +52,6 @@ export class HallSky {
 
         if (!isLowEndDevice()) this.createShafts();
     }
-
 
     private createShafts() {
         const bottom = SHAFT_BOTTOM_Y;

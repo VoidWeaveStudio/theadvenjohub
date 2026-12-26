@@ -1,4 +1,3 @@
-// src/core/lib/useDevice.ts
 "use client";
 
 import { useEffect, useState } from "react";

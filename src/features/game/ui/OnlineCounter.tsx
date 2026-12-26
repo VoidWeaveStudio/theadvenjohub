@@ -1,4 +1,3 @@
-// src/features/game/ui/OnlineCounter.tsx
 "use client";
 
 import { Users } from "lucide-react";

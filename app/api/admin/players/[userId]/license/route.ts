@@ -1,4 +1,3 @@
-// app/api/admin/players/[userId]/license/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/core/admin/requireAdmin";
 import { verifyAdminAction } from "@/core/admin/verifyAdminAction";
@@ -49,9 +48,7 @@ export async function PATCH(
         });
 
         if (body.grant) {
-            // A revoked license is reactivated rather than duplicated: the unique
-            // index only covers active rows, so a second insert would collide the
-            // moment the first one is switched back on.
+
             if (existing) {
                 return NextResponse.json({ success: true, ownsGame: true });
             }

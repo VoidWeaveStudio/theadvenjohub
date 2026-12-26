@@ -1,4 +1,3 @@
-// src/components/AuthFlow.tsx
 import { useState, useCallback } from 'react';
 import { buildAuthUrl, logout } from '../lib/auth';
 import { useI18n } from '../i18n';

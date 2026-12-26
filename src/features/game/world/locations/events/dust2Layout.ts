@@ -1,16 +1,3 @@
-// src/features/game/world/locations/events/dust2Layout.ts
-
-// Dust 2 blocked out at roughly 1 unit = 1 metre, radar orientation: T spawn
-// south-east, CT spawn north, A site north-east, B site north-west, mid down
-// the middle. Walls are axis-aligned rectangles [x1, z1, x2, z2] with a height.
-//
-// WALLS is the solid complement of the walkable areas rather than a hand-placed
-// maze, so every route stays connected and no corridor leaks. The routes it
-// carves are the real ones: T spawn to outside long to long doors to long A to
-// the pit to A site; T spawn to T mid to mid doors to CT mid to catwalk to
-// short to A site; T spawn to upper tunnels to the ramp to lower tunnels to B
-// site; CT spawn to A cross, and CT spawn to B doors.
-
 export interface WallRect {
     x1: number;
     z1: number;
@@ -83,8 +70,6 @@ export const CT_SPAWN_POINTS: [number, number][] = [
     [-3, -33], [-6, -33], [-3, -36], [-3, -30], [0, -33],
 ];
 
-// Outer shell plus the walls that carve the lanes. Kept as long runs so the
-// collision grid stays cheap — the visual detail rides on top of these.
 export const WALLS: WallRect[] = [
     { x1: -48, z1: -44, x2: 48, z2: -38, height: WALL_HEIGHT },
     { x1: -48, z1: -38, x2: -16, z2: -32, height: WALL_HEIGHT },
@@ -176,8 +161,6 @@ export const CRATES: CrateBox[] = [
     { x: 22.6, z: 26.4, width: 3, depth: 3, height: 2.4, style: "barrel" },
 ];
 
-// Raised ground the sites are actually fought over: a platform at the back of
-// each site with a step onto it, and the ledge that reads as the pit.
 export const PLATFORMS: PlatformBox[] = [
     { x1: 27, z1: -26, x2: 34, z2: -21, top: 1.2, style: "site" },
     { x1: 27, z1: -21, x2: 34, z2: -20, top: 0.6, style: "site" },
@@ -189,8 +172,6 @@ export const PLATFORMS: PlatformBox[] = [
     { x1: -24, z1: 4, x2: -18, z2: 7, top: 0.6, style: "ledge" },
 ];
 
-// Purely visual: the openings the walls already leave get a framed arch, and
-// the three that are doors in the real map get painted double doors in them.
 export const DOORWAYS: Doorway[] = [
     { x: 0, z: 4, width: 5.2, height: 3.6, axis: "z", style: "door" },
     { x: 31, z: 9, width: 2.8, height: 3.4, axis: "z", style: "door" },

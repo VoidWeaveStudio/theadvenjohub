@@ -1,10 +1,8 @@
-// src/features/game/world/liftCrystal.ts
 import * as THREE from "three";
 import { PORTAL_NOISE_GLSL, getPortalNoiseTexture } from "./portalNoise";
 
 const ORB_HEIGHT = 1.6;
-// Glass look of the shell, tuned by eye — these three are the knobs if it reads
-// too solid or too faint.
+
 const SHELL_OPACITY = 0.38;
 const SHELL_ROUGHNESS = 0.06;
 const SHELL_ENV_INTENSITY = 1.6;
@@ -12,13 +10,13 @@ const MOTE_COUNT = 70;
 const MOTE_RADIUS = 1.15;
 const MOTE_RISE = 3.1;
 
-const coreVertexShader = /* glsl */` 
+const coreVertexShader =  `
     uniform float uTime;
     uniform float uPulse;
 
     varying vec3 vLocal;
     varying vec3 vNormalW;
-    varying vec3 vViewW; 
+    varying vec3 vViewW;
 
     void main() {
         vec3 dir = normalize(position);
@@ -39,7 +37,7 @@ const coreVertexShader = /* glsl */`
     }
 `;
 
-const coreFragmentShader = /* glsl */`
+const coreFragmentShader =  `
     uniform float uTime;
     uniform float uPulse;
     uniform vec3 uHot;
@@ -114,17 +112,6 @@ export class LiftCrystal {
     constructor() {
         this.group = new THREE.Group();
 
-        // No `transmission` here, deliberately. A transmissive material makes
-        // three.js run renderTransmissionPass() every frame the mesh is in the
-        // frustum: the whole opaque scene is drawn a second time into a
-        // full-viewport render target forced to at least 4x MSAA, resolved, and
-        // mipmapped. That is why turning to face a portal used to cost more than
-        // the rest of the frame put together, on any quality preset. The crystal
-        // sits in every tower floor, the main world, the canyon and the basement,
-        // so the pass was running almost everywhere.
-        //
-        // Opacity replaces the see-through that transmission used to provide;
-        // it is the one value worth eyeballing if the glass reads too thin.
         this.shellMaterial = new THREE.MeshPhysicalMaterial({
             color: 0x9fd8ff,
             roughness: SHELL_ROUGHNESS,

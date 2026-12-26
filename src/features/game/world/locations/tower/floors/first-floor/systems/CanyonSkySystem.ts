@@ -1,10 +1,9 @@
-// src/features/game/world/locations/tower/floors/first-floor/systems/CanyonSkySystem.ts
 import * as THREE from "three";
 import { CanyonBiome, biomeSunDirection } from "../utils/canyonBiomes";
 
 const DOME_RADIUS = 1400;
 
-const skyVertex = /* glsl */`
+const skyVertex =  `
     varying vec3 vSkyDir;
 
     void main() {
@@ -13,7 +12,7 @@ const skyVertex = /* glsl */`
     }
 `;
 
-const skyFragment = /* glsl */`
+const skyFragment =  `
     uniform vec3 uZenith;
     uniform vec3 uHorizon;
     uniform vec3 uHaze;

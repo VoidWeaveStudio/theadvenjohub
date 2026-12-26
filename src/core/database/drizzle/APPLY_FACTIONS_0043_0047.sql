@@ -1,5 +1,3 @@
--- src/core/database/drizzle/APPLY_FACTIONS_0043_0047.sql
-
 BEGIN;
 
 ALTER TABLE "factions" ADD COLUMN IF NOT EXISTS "treasury_ash" integer DEFAULT 0 NOT NULL;

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/first-floor/systems/CanyonAtmosphereSystem.ts
 import * as THREE from "three";
 import { CanyonBiome } from "../utils/canyonBiomes";
 import { canyonHeight, terrainCenterX, wallCrestHeight, wallFootDistance } from "../utils/canyonTerrain";

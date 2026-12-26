@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/main-hall/textures.ts
 import * as THREE from "three";
 import { t } from "@/core/i18n";
 import type { AssetBin } from "./utils/assetBin";
@@ -198,7 +197,7 @@ export function createLightShaftMaterial(bin: AssetBin): THREE.ShaderMaterial {
             uColor: { value: new THREE.Color(0xfff2d2) },
             uIntensity: { value: 0.32 },
         },
-        vertexShader: /* glsl */`
+        vertexShader:  `
             varying vec3 vWorldNormal;
             varying vec3 vWorldView;
             varying float vHeight;
@@ -211,7 +210,7 @@ export function createLightShaftMaterial(bin: AssetBin): THREE.ShaderMaterial {
                 gl_Position = projectionMatrix * viewMatrix * worldPosition;
             }
         `,
-        fragmentShader: /* glsl */`
+        fragmentShader:  `
             uniform vec3 uColor;
             uniform float uIntensity;
 

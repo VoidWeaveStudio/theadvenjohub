@@ -1,4 +1,3 @@
-// src/features/game/utils/exportPng.ts
 export const MAX_UPLOAD_BYTES = 2.8 * 1024 * 1024;
 
 const MIN_EDGE = 256;

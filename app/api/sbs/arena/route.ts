@@ -42,7 +42,7 @@ function presentation(value: Arena, failed = false) {
   if(!value.final && age >= MAX_ARCHIVE_VIEW) return Response.json({ error: "arena_unavailable" }, { status: 503, headers: noStore });
   const offline = !value.final && (failed || age >= OFFLINE_AFTER);
   const seconds = value.final ? 20 : Math.min(20, Math.floor((OFFLINE_AFTER - age) / 1000) - 2);
-  // Do not recache a potentially stale edge result beyond the original observation.
+
   const responseHeaders = !dev && !offline && (value.final || value.market.state !== "offline") && seconds > 0
     ? { ...noStore, "Cache-Control": "public, max-age=0, s-maxage=" + seconds } : noStore;
   return Response.json(offline ? staleArena(value) : value, { headers: responseHeaders });

@@ -1,4 +1,3 @@
-// src/features/game/ui/preview/PreviewModal.tsx
 "use client";
 
 import { X } from "lucide-react";

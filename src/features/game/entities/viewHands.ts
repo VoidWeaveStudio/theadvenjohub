@@ -1,14 +1,4 @@
-// src/features/game/entities/viewHands.ts
 import * as THREE from "three";
-
-// Built to real hand measurements rather than eyeballed blocks, because at
-// forty centimetres from the camera wrong proportions read as a lump rather
-// than a hand: palm 85 mm across the knuckles and 28 mm thick, fingers in three
-// tapering segments, thumb set low on the side and crossing under.
-//
-// Two independent axes: the grip rod runs along local X and the fingers close
-// around it, while the wrist and forearm leave the back of the palm along -Z.
-// Seating a hand on a weapon is then one rotation per axis.
 
 const PALM_WIDTH = 0.085;
 const PALM_THICK = 0.028;

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/main-hall/systems/TournamentBoard.ts
 import * as THREE from "three";
 import { CollisionGrid } from "../../../../../CollisionGrid";
 import type { TournamentSummary } from "@/core/lib/tournaments";
@@ -24,8 +23,7 @@ const MAST_THICKNESS = 1.1;
 const CONSOLE_FORWARD = 3.6;
 const CONSOLE_HEIGHT = 1.15;
 const INTERACTION_RADIUS = 7;
-// The countdown on the panel only ever moves in whole minutes, so redrawing the
-// canvas more often than that buys nothing.
+
 const CLOCK_REPAINT_SECONDS = 30;
 
 export class TournamentBoard {
@@ -141,20 +139,11 @@ export class TournamentBoard {
 
         this.buildConsole(at, rotation, angle, radius);
 
-        // No wash light here on purpose. The hall already carries two
-        // RectAreaLights for the big boards, and rect lights are among the most
-        // expensive per-fragment lights three.js has — this hall measures as
-        // fragment-bound. The panel material is emissive, so it reads as lit
-        // without adding a third one.
-
         this.paint();
 
         this.stopLanguageWatch = onLanguageChange(() => this.paint());
     }
 
-    // A waist-high lectern in front of the panel. It is what the player actually
-    // presses E on, so the prompt fires at a sane distance instead of anywhere
-    // within reach of a 20-unit-wide billboard.
     private buildConsole(
         at: (lx: number, ly: number, lz: number) => [number, number, number],
         rotation: number,
@@ -199,7 +188,6 @@ export class TournamentBoard {
             CONSOLE_HEIGHT
         );
 
-        // Keeps a player from walking into the panel itself from the front.
         insertLocalBox(this.collisionGrid, angle, radius, 0, -0.45, TOURNAMENT_BOARD_WIDTH, 1.2, 0, 1.5);
     }
 

@@ -1,4 +1,3 @@
-// src/core/providers/SolanaProviders.tsx
 "use client";
 
 import { ConnectionProvider, WalletProvider } from "@solana/wallet-adapter-react";

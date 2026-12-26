@@ -1,4 +1,3 @@
-// src/features/game/world/locations/influence/systems/TearWallSystem.ts
 import * as THREE from "three";
 import { PORTAL_NOISE_GLSL, getPortalNoiseTexture } from "../../../portalNoise";
 import { CITY_BOUNDARY } from "../cityLayout";
@@ -7,7 +6,7 @@ import { CITY_TEAR_HEIGHT } from "../cityMesh";
 const BASE_Y = -6;
 const SEGMENTS_PER_EDGE = 2;
 
-const tearVertexShader = /* glsl */`
+const tearVertexShader =  `
     varying vec2 vTearUv;
     varying vec3 vWorld;
 
@@ -19,7 +18,7 @@ const tearVertexShader = /* glsl */`
     }
 `;
 
-const tearFragmentShader = /* glsl */`
+const tearFragmentShader =  `
     uniform float uTime;
     uniform vec3 uVoidColor;
     uniform vec3 uEdgeColor;

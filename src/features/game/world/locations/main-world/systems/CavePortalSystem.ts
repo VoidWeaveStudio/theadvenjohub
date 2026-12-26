@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/systems/CavePortalSystem.ts
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { createRandom } from "../utils/worldNoise";
@@ -14,7 +13,7 @@ const PIER_HEIGHT = 3.4;
 const PIER_BLOCKS = 5;
 const RUNE_COUNT = 7;
 
-const veilVertexShader = /* glsl */`
+const veilVertexShader =  `
     varying vec2 vVeilUv;
 
     void main() {
@@ -23,7 +22,7 @@ const veilVertexShader = /* glsl */`
     }
 `;
 
-const veilFragmentShader = /* glsl */`
+const veilFragmentShader =  `
     uniform float uTime;
     uniform vec3 uInnerColor;
     uniform vec3 uOuterColor;

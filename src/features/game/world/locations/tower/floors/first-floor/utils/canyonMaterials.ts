@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/first-floor/utils/canyonMaterials.ts
 import * as THREE from "three";
 import { CanyonBiome } from "./canyonBiomes";
 

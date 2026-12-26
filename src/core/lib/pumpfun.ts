@@ -1,4 +1,3 @@
-// src/core/lib/pumpfun.ts
 import { getCache, setCache } from "@/core/lib/cache";
 
 const CACHE_TTL_SECONDS = 20;

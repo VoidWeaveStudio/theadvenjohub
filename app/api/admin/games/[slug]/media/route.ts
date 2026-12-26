@@ -1,4 +1,3 @@
-// app/api/admin/games/[slug]/media/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/core/database";
 import { games, gameScreenshots, gameVideos } from "@/core/database/schema";

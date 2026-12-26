@@ -1,4 +1,3 @@
-// src/features/game/world/building/BuildCatalog.ts
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { getSurfaceMaterial, getSurfaceUvScale, type SurfaceId } from "./buildTextures";

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/actors/poses.ts
 export type BoneKey =
     | "pelvis"
     | "spineLower"
@@ -359,8 +358,7 @@ export const POSES: Record<PoseId, PoseBend[]> = {
         { bone: "lowerArmL", axis: "right", angle: -0.55 },
         { bone: "lowerArmR", axis: "right", angle: -0.55 },
     ],
-    // Sitting on the ground beside the mattress with his head in his hands, shoulders
-    // going with the sobbing.
+
     weep: [
         { bone: "upperLegL", axis: "right", angle: -1.45 },
         { bone: "upperLegR", axis: "right", angle: -1.4 },
@@ -382,8 +380,7 @@ export const POSES: Record<PoseId, PoseBend[]> = {
         { bone: "lowerArmL", axis: "up", angle: -0.4 },
         { bone: "lowerArmR", axis: "up", angle: 0.4 },
     ],
-    // The rifle clips carry the weapon up at eye level, which buries the face in hands and
-    // receiver on a close-up. This drops the whole hold to the chest and lifts the chin.
+
     hipFire: [
         { bone: "upperArmR", axis: "right", angle: 0.42 },
         { bone: "upperArmL", axis: "right", angle: 0.38 },

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/main-hall/utils/textureQuality.ts
 import * as THREE from "three";
 
 let maxAnisotropy = 8;

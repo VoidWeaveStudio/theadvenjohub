@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/ChurchRoom.ts
 import * as THREE from "three";
 import { ShowcaseRoom } from "../ShowcaseRoom";
 import { ResourceManager } from "../../../../core/ResourceManager";
@@ -92,8 +91,6 @@ const CHURCH_EXPOSURE = {
     shaftShade: 0.08,
 };
 
-// Every shaft is pulled this far towards candle-warm before it is drawn, so a green
-// or blue window still throws honey-coloured light instead of tinting the aisle.
 const SHAFT_WARMTH = 0xffe0b0;
 
 const BOOTH_DOOR_SWING = 1.35;
@@ -168,8 +165,6 @@ export class ChurchRoom extends ShowcaseRoom {
         this.scene.add(key);
         this.scene.add(key.target);
 
-        // A cold blue bounce is what made the left aisle look sickly next to the warm
-        // key; the shade side gets a dim warm fill instead.
         const fill = new THREE.DirectionalLight(0xffcf9e, CHURCH_EXPOSURE.fill);
         fill.position.set(-40, 26, -30);
         this.scene.add(fill);
@@ -563,9 +558,6 @@ export class ChurchRoom extends ShowcaseRoom {
             this.scene.add(stand);
         }
 
-        // The group's origin is the hook in the vault, not the bowl: rotating it swings
-        // the whole censer on its chain instead of waggling the chain around a bowl that
-        // stays put.
         const censer = new THREE.Group();
         censer.position.set(0, CENSER_ANCHOR_Y, ALTAR_Z - 6);
 
@@ -594,9 +586,6 @@ export class ChurchRoom extends ShowcaseRoom {
         this.censer = censer;
     }
 
-    // The apse window: a stone-and-gold sunburst with a leaded rose in it, and the
-    // praying frog as its figure. Lit from behind so it reads as glass, and the story
-    // drives setRoseGlow when the congregation lifts their bags.
     private buildRose(gold: THREE.Material, goldDark: THREE.Material) {
         const group = new THREE.Group();
         group.position.set(0, ROSE_Y, ROSE_Z);
@@ -635,15 +624,11 @@ export class ChurchRoom extends ShowcaseRoom {
             emissive: 0xffffff,
             emissiveIntensity: ROSE_IDLE_GLOW * 1.4,
         });
-        // No alphaTest: the cut-out's edge is feathered and its lower hem fades out, and
-        // a hard cutoff would bring the straight ribbon cut back.
+
         this.roseFigure.transparent = true;
         this.roseFigure.depthWrite = false;
         this.roseFigure.side = THREE.DoubleSide;
 
-        // Sized to sit inside the medallion (radius 0.46 of the pane) with its corners
-        // to spare, rather than spilling onto the surrounding quarries. The plane is one
-        // unit wide and scaled by the loader's aspect once the file is in.
         const figureWidth = ROSE_RADIUS * 0.74;
         const holder = new THREE.Group();
         holder.position.set(0, 0.12, 0.22);
@@ -683,15 +668,10 @@ export class ChurchRoom extends ShowcaseRoom {
         this.scene.add(this.roseLight);
     }
 
-    // 0 keeps the window at its resting glow, 1 is the full blaze at the end of the
-    // sermon when every bag is held up.
     public setRoseGlow(amount: number) {
         this.roseGlowTarget = THREE.MathUtils.clamp(amount, 0, 1);
     }
 
-    // Rebuilt straight: a true cylinder instead of a tapered one, the open side of the
-    // rail centred on the nave, the crest curved onto the drum instead of floating flat
-    // in front of it, and a closed flight of steps that actually reaches the deck.
     private buildPulpit() {
         const wood = this.pbr(this.surfaces!.wood, 2, 1, { color: 0x6b5238, roughness: 0.74, metalness: 0.05 });
         const stepWood = this.pbr(this.surfaces!.wood, 1, 1, { color: 0x5d4730, roughness: 0.78, metalness: 0.05 });
@@ -713,8 +693,6 @@ export class ChurchRoom extends ShowcaseRoom {
         const deck = this.mesh(new THREE.CylinderGeometry(radius + 0.06, radius + 0.06, 0.16, 16), wood, [0, PULPIT_DECK_Y - 0.08, 0]);
         group.add(deck);
 
-        // Open sector centred on local +Z, so the preacher looks out over the nave
-        // through the gap rather than over the panelling.
         const rail = this.mesh(
             new THREE.CylinderGeometry(radius + 0.06, radius + 0.06, 0.92, 16, 1, true, Math.PI * 0.25, Math.PI * 1.5),
             wood,
@@ -729,8 +707,6 @@ export class ChurchRoom extends ShowcaseRoom {
         const collar = this.mesh(new THREE.TorusGeometry(radius + 0.02, 0.06, 8, 24), gold, [0, drumHeight, 0], [Math.PI / 2, 0, 0]);
         group.add(collar);
 
-        // The crest is a slice of cylinder skinned with the emblem, so it sits on the
-        // curve of the drum with no gap and no lean.
         const crest = this.mesh(
             new THREE.CylinderGeometry(radius + 0.02, radius + 0.02, 0.92, 20, 1, true, -Math.PI / 6, Math.PI / 3),
             this.decal(this.tex.emblem("pulpit", "diamond", 0x3a2c1c, 0xffd489), {
@@ -928,9 +904,6 @@ export class ChurchRoom extends ShowcaseRoom {
         this.collisionGrid.insertOrientedBox(HALF_WIDTH - 3.4, VOTIVE_Z, 1.5, 5.4, 0, 0, 1.2);
     }
 
-    // Two cells side by side against the left wall: each has its own door on the aisle
-    // face, and the wall between them carries a grille at the height of a seated head,
-    // so the pair can talk without seeing each other.
     private buildConfessional() {
         const wood = this.pbr(this.surfaces!.wood, 2, 2, { color: 0x4d3a26, roughness: 0.78, metalness: 0.05 });
         const panel = this.pbr(this.surfaces!.wood, 1, 1, { color: 0x3d2d1d, roughness: 0.8, metalness: 0.05 });
@@ -954,9 +927,6 @@ export class ChurchRoom extends ShowcaseRoom {
             group.add(wall);
         }
 
-        // One dividing wall with a window in it: four slabs of the same panelling around
-        // the opening read as a single wall, and the mesh screen in the opening is see
-        // through, so the two of them can look at each other while they talk.
         const holeWidth = 0.86;
         const holeHeight = 0.66;
         const holeX = 0.12;
@@ -1011,7 +981,6 @@ export class ChurchRoom extends ShowcaseRoom {
         const crossBar = this.mesh(new THREE.BoxGeometry(0.12, 0.12, 0.52), brass, [0, BOOTH_HEIGHT + 0.96, 0]);
         group.add(crossBar);
 
-        // Mullions of the aisle face, with the two door openings left clear.
         for (let i = 0; i < 3; i++) {
             const z = -span + postWidth / 2 + i * (postWidth + doorWidth);
             const post = this.mesh(new THREE.BoxGeometry(0.22, BOOTH_HEIGHT, postWidth), wood, [half, BOOTH_HEIGHT / 2, z]);
@@ -1028,9 +997,6 @@ export class ChurchRoom extends ShowcaseRoom {
         for (const cell of ["penitent", "priest"] as BoothCell[]) {
             const z = boothCellZ(cell) - BOOTH_Z;
 
-            // The cell is a real room you walk into — a solid block used to fill it,
-            // which is why stepping through the door looked like walking into a wall.
-            // Darkness comes from the floor panel and the dim lamp instead.
             const floor = this.mesh(
                 new THREE.BoxGeometry(BOOTH_DEPTH - 0.24, 0.06, doorWidth + 0.14),
                 shadow,
@@ -1038,8 +1004,6 @@ export class ChurchRoom extends ShowcaseRoom {
             );
             group.add(floor);
 
-            // A seat, not a shelf across the whole cell: he sits against the back wall
-            // with room to step in front of it.
             const bench = this.mesh(new THREE.BoxGeometry(0.66, 0.14, doorWidth - 0.16), wood, [BOOTH_BENCH_X, BOOTH_SEAT_TOP - 0.07, z]);
             group.add(bench);
 
@@ -1095,8 +1059,6 @@ export class ChurchRoom extends ShowcaseRoom {
         this.scene.add(group);
         this.booth = group;
 
-        // Only the shell is solid: the two door openings stay clear so an actor (or the
-        // player) can actually step inside.
         this.collisionGrid.insertOrientedBox(BOOTH_X - half, BOOTH_Z, 0.18, BOOTH_WIDTH, 0, 0, BOOTH_HEIGHT);
         for (const side of [-1, 1]) {
             this.collisionGrid.insertOrientedBox(BOOTH_X, BOOTH_Z + side * span, BOOTH_DEPTH, 0.18, 0, 0, BOOTH_HEIGHT);
@@ -1108,8 +1070,6 @@ export class ChurchRoom extends ShowcaseRoom {
         }
     }
 
-    // What the F8 scene director drives: the service timeline plus every actor in the
-    // room, cast first so the scripted ones are the first thing you land on.
     public getDirectedScene(): DirectedScene | null {
         const timeline = this.service?.getTimeline();
         if (!timeline) return null;
@@ -1138,8 +1098,6 @@ export class ChurchRoom extends ShowcaseRoom {
         };
     }
 
-    // The story swings these: a door opens for whoever is stepping in, then shuts
-    // behind them for the confession itself.
     public setBoothDoor(cell: BoothCell, open: boolean) {
         const door = this.boothDoors.get(cell);
         if (door) door.target = open ? -door.sign * BOOTH_DOOR_SWING : 0;
@@ -1213,9 +1171,6 @@ export class ChurchRoom extends ShowcaseRoom {
         }
     }
 
-    // Standing dressing only: everyone here holds a fixed spot. The people who move,
-    // speak or take part in the service are built by ChurchService instead, and the
-    // seats it owns are skipped here so nobody shares a bench with a scripted actor.
     private buildCrowd() {
         const specs: CrowdSpec[] = [];
         const altarLook = new THREE.Vector3(0, 1.6, ALTAR_Z);
@@ -1278,7 +1233,6 @@ export class ChurchRoom extends ShowcaseRoom {
             }
         }
 
-        // Candle table on the right, clear of the column at x = 10.25.
         for (let i = 0; i < 4; i++) {
             specs.push({
                 position: new THREE.Vector3(9.1, 0, VOTIVE_Z - 1.6 + i * 1.1),
@@ -1291,8 +1245,6 @@ export class ChurchRoom extends ShowcaseRoom {
             });
         }
 
-        // Waiting their turn outside the confessional, in the pocket between the booth
-        // and the pews.
         specs.push({
             position: new THREE.Vector3(-10.4, 0, BOOTH_Z + 1.6),
             set: "flock",
@@ -1302,8 +1254,6 @@ export class ChurchRoom extends ShowcaseRoom {
             solid: false,
         });
 
-        // Along the aisles, inside the columns rather than in the wall buttresses,
-        // which is where these used to end up.
         for (let i = 0; i < 5; i++) {
             const side = i % 2 === 0 ? -1 : 1;
             specs.push({
@@ -1354,8 +1304,6 @@ export class ChurchRoom extends ShowcaseRoom {
             light.intensity = (i < 2 ? 26 : 40) * (flicker + Math.sin(this.elapsed * 5 + i) * 0.06);
         }
 
-        // Set, not eased: the story ramps this value itself, and an easing term here
-        // would make the same scene frame look different depending on the scrub.
         this.roseGlow = this.roseGlowTarget;
         const roseBreath = 0.92 + Math.sin(this.elapsed * 0.7) * 0.08;
         const roseLevel = (ROSE_IDLE_GLOW + (ROSE_BLAZE_GLOW - ROSE_IDLE_GLOW) * this.roseGlow) * roseBreath;
@@ -1373,8 +1321,6 @@ export class ChurchRoom extends ShowcaseRoom {
             door.hinge.rotation.y = door.angle;
         }
 
-        // A censer on a chain is a pendulum: T = 2*pi*sqrt(L/g), and two nearly equal
-        // rates on the two axes make it precess the way a swung thurible does.
         if (this.censer) {
             const rate = Math.sqrt(9.81 / CENSER_DROP);
             this.censer.rotation.z = Math.sin(this.elapsed * rate) * 0.085;

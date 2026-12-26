@@ -1,4 +1,3 @@
-// src/core/auth/lib/desktopCode.ts
 import { createHash, randomBytes } from "crypto";
 import { Redis } from "@upstash/redis";
 
@@ -8,12 +7,14 @@ const CODE_CHALLENGE_PATTERN = /^[A-Za-z0-9\-._~]{43,128}$/;
 export interface DesktopCodePayload {
   userId: string;
   wallet: string;
+  sid: string;
   codeChallenge: string;
 }
 
 interface StoredCode {
   userId: string;
   wallet: string;
+  sid: string;
   codeChallenge: string;
 }
 
@@ -50,6 +51,7 @@ export async function issueDesktopCode(payload: DesktopCodePayload): Promise<str
 
   const stored: StoredCode = {
     userId: payload.userId,
+    sid: payload.sid,
     wallet: payload.wallet,
     codeChallenge: payload.codeChallenge,
   };
@@ -61,17 +63,14 @@ export async function issueDesktopCode(payload: DesktopCodePayload): Promise<str
 export async function redeemDesktopCode(
   code: string,
   codeVerifier: string
-): Promise<{ userId: string; wallet: string } | null> {
+): Promise<{ userId: string; wallet: string; sid:string } | null> {
   if (!code || !isValidCodeChallenge(codeVerifier)) return null;
 
   const client = getRedis();
   const key = codeKey(code);
-  const stored = await client.get<StoredCode>(key);
-
-  await client.del(key);
-
-  if (!stored?.userId || !stored?.wallet || !stored?.codeChallenge) return null;
+  const stored = await client.getdel<StoredCode>(key);
+  if (!stored?.sid || !stored?.userId || !stored?.wallet || !stored?.codeChallenge) return null;
   if (deriveChallenge(codeVerifier) !== stored.codeChallenge) return null;
 
-  return { userId: stored.userId, wallet: stored.wallet };
+  return { sid: stored.sid, userId: stored.userId, wallet: stored.wallet };
 }

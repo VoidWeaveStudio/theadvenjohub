@@ -1,4 +1,3 @@
-// src/features/game/ui/UiScaleSetting.tsx
 "use client";
 
 import { useState } from "react";

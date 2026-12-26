@@ -1,19 +1,9 @@
-// app/api/auth/refresh/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { generateCSRFToken } from "@/core/auth/lib/csrf";
 import { isSessionRevoked } from "@/core/auth/lib/revocation";
 import { baseCookieOptions, clearLegacyDomainCookies, clearSessionCookies } from "@/core/auth/lib/cookieOptions";
-import {
-  acceptsTokenId,
-  describeDevice,
-  isBeyondAbsoluteLifetime,
-  newSessionId,
-  newTokenId,
-  readSession,
-  registerSession,
-  rotateSession,
-} from "@/core/auth/lib/sessionRegistry";
+import { rotateSession } from "@/core/auth/lib/sessionRegistry";
 import { checkRateLimit, formatRateLimitHeaders, getClientIp } from "@/core/lib/rateLimit";
 import { db } from "@/core/database";
 import { users } from "@/core/database/schema";
@@ -67,28 +57,11 @@ export async function POST(req: NextRequest) {
       return revoked;
     }
 
-    let sessionId = decoded.sid;
-    let sessionCreatedAt = Date.now();
-    // Set when the caller presented the token a very recent rotation replaced:
-    // it is handed the session's current token instead of starting a second
-    // rotation chain, so a racing tab converges rather than being logged out.
-    let replayJti: string | null = null;
-
-    if (sessionId) {
-      const session = await readSession(decoded.userId, sessionId);
-
-      if (session) {
-        if (!acceptsTokenId(session, decoded.jti) || isBeyondAbsoluteLifetime(session.createdAt)) {
-          const stale = NextResponse.json(
-            { error: "session_expired" },
-            { status: 401, headers: formatRateLimitHeaders(rl) }
-          );
-          clearSessionCookies(stale);
-          return stale;
-        }
-        sessionCreatedAt = session.createdAt;
-        if (session.jti !== decoded.jti) replayJti = session.jti;
-      }
+    const sessionId = decoded.sid;
+    if (!sessionId || !decoded.jti) {
+      const response = NextResponse.json({error:"session_expired"},{status:401});
+      clearSessionCookies(response);
+      return response;
     }
 
     const user = await db.query.users.findFirst({ where: eq(users.id, decoded.userId) });
@@ -111,8 +84,14 @@ export async function POST(req: NextRequest) {
       return banned;
     }
 
+    const nextTokenId = await rotateSession(decoded.userId,sessionId,decoded.jti);
+    if (!nextTokenId) {
+      const response = NextResponse.json({error:"session_expired"},{status:401});
+      clearSessionCookies(response);
+      return response;
+    }
     const newAccessToken = jwt.sign(
-      { userId: decoded.userId, wallet: decoded.wallet, type: "access" },
+      { userId: decoded.userId, wallet: decoded.wallet, type: "access", sid: sessionId },
       jwtSecret,
       {
         expiresIn: "15m",
@@ -120,10 +99,6 @@ export async function POST(req: NextRequest) {
         audience: "tanjo-users",
       }
     );
-
-    const nextTokenId = replayJti ?? newTokenId();
-    const isNewSession = !sessionId;
-    if (!sessionId) sessionId = newSessionId();
 
     const newRefreshToken = jwt.sign(
       { userId: decoded.userId, wallet: decoded.wallet, type: "refresh", sid: sessionId },
@@ -135,17 +110,6 @@ export async function POST(req: NextRequest) {
         jwtid: nextTokenId,
       }
     );
-
-    if (isNewSession) {
-      await registerSession(decoded.userId, {
-        sid: sessionId,
-        jti: nextTokenId,
-        createdAt: sessionCreatedAt,
-        device: describeDevice(req.headers.get("user-agent")),
-      });
-    } else if (!replayJti) {
-      await rotateSession(decoded.userId, sessionId, nextTokenId);
-    }
 
     const newCsrfToken = generateCSRFToken();
     const cookieOptions = baseCookieOptions();
@@ -176,6 +140,7 @@ export async function POST(req: NextRequest) {
     return response;
 
   } catch (error) {
+    if (!(error instanceof jwt.JsonWebTokenError)) return NextResponse.json({error:"session_unavailable"},{status:503});
     const response = NextResponse.json(
       { error: "session_expired" },
       { status: 401 }

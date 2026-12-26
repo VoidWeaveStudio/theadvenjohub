@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/token-gates/galaxy/GalaxyBackdrop.ts
 import * as THREE from "three";
 import { GALAXY, hashInt } from "./GalaxyLayout";
 
@@ -44,7 +43,7 @@ function getNebulaTexture(): THREE.Texture {
     return sharedNebulaTexture;
 }
 
-const starVertex = /* glsl */ `
+const starVertex =   `
 attribute float aSize;
 attribute vec3 aTint;
 varying vec3 vTint;
@@ -56,7 +55,7 @@ void main() {
 }
 `;
 
-const starFragment = /* glsl */ `
+const starFragment =   `
 varying vec3 vTint;
 void main() {
     float d = length(gl_PointCoord - vec2(0.5));
@@ -66,7 +65,7 @@ void main() {
 }
 `;
 
-const dustVertex = /* glsl */ `
+const dustVertex =   `
 uniform float uTime;
 uniform float uOmega;
 attribute float aRadius;
@@ -92,7 +91,7 @@ void main() {
 }
 `;
 
-const dustFragment = /* glsl */ `
+const dustFragment =   `
 varying vec3 vTint;
 varying float vFade;
 void main() {
@@ -103,7 +102,7 @@ void main() {
 }
 `;
 
-const nebulaVertex = /* glsl */ `
+const nebulaVertex =   `
 uniform float uTime;
 uniform float uOmega;
 attribute float aRadius;
@@ -126,7 +125,7 @@ void main() {
 }
 `;
 
-const nebulaFragment = /* glsl */ `
+const nebulaFragment =   `
 uniform sampler2D uMap;
 varying vec3 vTint;
 varying float vFade;

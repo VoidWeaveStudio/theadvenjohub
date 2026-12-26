@@ -1,4 +1,3 @@
-// app/f/[slug]/dashboard/page.tsx
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { resolveFactionRef } from "@/core/lib/factionPublic";

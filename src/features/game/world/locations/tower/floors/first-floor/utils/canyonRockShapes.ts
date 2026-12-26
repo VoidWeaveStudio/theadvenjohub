@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/first-floor/utils/canyonRockShapes.ts
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { CanyonBiome } from "./canyonBiomes";

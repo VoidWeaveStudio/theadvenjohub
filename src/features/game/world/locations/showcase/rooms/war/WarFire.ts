@@ -1,9 +1,6 @@
-// src/features/game/world/locations/showcase/rooms/war/WarFire.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 
-// Two layers is enough for depth once the shader is doing the shaping, and it keeps the
-// draw count per fire close to what the old sprite version cost.
 const SHEETS_PER_FIRE = 2;
 
 export interface Fire {
@@ -16,9 +13,7 @@ export interface Fire {
     smokeTimer: number;
 }
 
-// A camera-facing quad built in the vertex stage: the flame has to keep its silhouette
-// from every angle, and rotating three crossed planes the old way showed their edges.
-const fireVertex = /* glsl */ `
+const fireVertex =   `
 uniform float uWidth;
 uniform float uHeight;
 uniform float uLean;
@@ -33,10 +28,7 @@ void main() {
 }
 `;
 
-// Scrolling turbulence eats away a tapered mask from the tips down, and whatever
-// survives is coloured by how much of it is left — that is what gives licking tongues
-// and a white-hot core instead of a glowing sprite.
-const fireFragment = /* glsl */ `
+const fireFragment =   `
 uniform float uTime;
 uniform float uSeed;
 uniform sampler2D uNoise;
@@ -48,22 +40,16 @@ varying vec2 vUv;
 void main() {
     vec2 uv = vUv;
 
-    // Three layers drifting at rates with no common multiple: a single scrolling sheet
-    // visibly repeats on its own period, this does not settle into a loop.
     float n1 = texture2D(uNoise, vec2(uv.x * 0.9 + uSeed, uv.y * 0.55 - uTime * 0.23)).r;
     float n2 = texture2D(uNoise, vec2(uv.x * 1.7 - uSeed * 0.6, uv.y * 0.95 - uTime * 0.37)).g;
     float n3 = texture2D(uNoise, vec2(uv.x * 3.1 + uSeed * 1.7, uv.y * 1.6 - uTime * 0.61)).b;
     float turbulence = n1 * 0.46 + n2 * 0.34 + n3 * 0.20;
 
-    // Silhouette: a column that narrows with height, nudged sideways by the slowest
-    // layer so the whole flame leans and recovers instead of shimmering in place.
     float taper = max(1.0 - uv.y, 0.0);
     float halfWidth = 0.46 * pow(taper, 0.45);
     float lateral = abs(uv.x - 0.5 + (n1 - 0.5) * 0.3 * uv.y * uv.y);
     float body = 1.0 - smoothstep(halfWidth * 0.25, halfWidth, lateral);
 
-    // Same idea as the reference flame: one field, then separate falloffs for how much
-    // is drawn and how hot it looks, which keeps the edge soft instead of chattering.
     float field = body * (1.1 - uv.y * 0.8) - turbulence * (0.14 + uv.y * 1.5);
     if (field <= 0.0) discard;
 
@@ -73,16 +59,13 @@ void main() {
     vec3 color = mix(uEdge, uMid, smoothstep(0.0, 0.55, heat));
     color = mix(color, uCore, smoothstep(0.55, 1.0, heat));
 
-    // The root always stays hot so the flame sits into whatever is burning.
     color = mix(color, uCore, smoothstep(0.2, 0.0, uv.y) * 0.6);
 
     gl_FragColor = vec4(color, alpha * 0.9);
 }
 `;
 
-// Fireball: the sphere is eaten away by the same turbulence as the flames while it
-// expands, so it churns and breaks up instead of inflating as a clean shell.
-export const blastVertex = /* glsl */ `
+export const blastVertex =   `
 varying vec2 vUv;
 varying vec3 vNormalView;
 varying vec3 vViewDir;
@@ -95,7 +78,7 @@ void main() {
 }
 `;
 
-export const blastFragment = /* glsl */ `
+export const blastFragment =   `
 uniform float uProgress;
 uniform float uSeed;
 uniform sampler2D uNoise;
@@ -203,7 +186,6 @@ export class WarFireSystem {
         glow.renderOrder = 3;
         group.add(glow);
 
-        // Something has to be on fire — bare ground lit up on its own was the tell.
         if (charred) {
             const count = 2 + Math.floor(this.random() * 2);
             for (let i = 0; i < count; i++) {
@@ -244,8 +226,7 @@ export class WarFireSystem {
 
     public update(delta: number, elapsed: number, emitSmoke: (position: THREE.Vector3, scale: number) => void, probe: THREE.Vector3) {
         for (const fire of this.fires) {
-            // Slow, smooth only. Driving the quad's height off a fast sine made the whole
-            // flame pump up and down every frame, which is what read as jerky.
+
             const flicker = 0.9 + Math.sin(elapsed * 2.1 + fire.phase) * 0.06 + Math.sin(elapsed * 3.7 + fire.phase * 1.7) * 0.04;
 
             for (let i = 0; i < fire.sheets.length; i++) {

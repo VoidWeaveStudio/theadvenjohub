@@ -1,4 +1,3 @@
-// src/features/game/world/building/buildTextures.ts
 import * as THREE from "three";
 
 export type SurfaceId =

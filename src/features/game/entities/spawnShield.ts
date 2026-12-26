@@ -1,4 +1,3 @@
-// src/features/game/entities/spawnShield.ts
 import * as THREE from "three";
 
 const DOME_RADIUS = 1.12;
@@ -7,7 +6,7 @@ const DOME_STRETCH_Y = 1.32;
 const RING_INNER = 0.62;
 const RING_OUTER = 1.75;
 
-const domeVertexShader = /* glsl */`
+const domeVertexShader =  `
     varying vec3 vNormalW;
     varying vec3 vViewW;
     varying vec2 vUvW;
@@ -21,7 +20,7 @@ const domeVertexShader = /* glsl */`
     }
 `;
 
-const domeFragmentShader = /* glsl */`
+const domeFragmentShader =  `
     uniform float uTime;
     uniform float uIntensity;
     uniform float uFlash;
@@ -60,7 +59,7 @@ const domeFragmentShader = /* glsl */`
     }
 `;
 
-const ringVertexShader = /* glsl */`
+const ringVertexShader =  `
     varying vec2 vUvW;
 
     void main() {
@@ -69,7 +68,7 @@ const ringVertexShader = /* glsl */`
     }
 `;
 
-const ringFragmentShader = /* glsl */`
+const ringFragmentShader =  `
     uniform float uTime;
     uniform float uIntensity;
     uniform float uFlash;

@@ -1,4 +1,3 @@
-// src/features/game/GameClient.tsx
 "use client";
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
@@ -139,7 +138,6 @@ const HOTBAR_KEYS = ["KeyQ", "KeyF"];
 
 type WheelMode = "tools" | "emotes" | "degen" | "touch" | null;
 
-
 function fireModeLabel(mode: string): string {
   return mode === "single" ? t("g.fireMode.single") : modeById(mode)?.name ?? mode;
 }
@@ -166,9 +164,6 @@ export function GameClient({ slug }: GameClientProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const gameRef = useRef<Game | null>(null);
 
-  // The labels below come from the module level t rather than the context, so a
-  // language change has to force a repaint the same way the three.js systems do.
-  // The first bump catches the language the provider seeds before this runs.
   const [, bumpLanguage] = useReducer((tick: number) => tick + 1, 0);
   useEffect(() => {
     const unsubscribe = onLanguageChange(bumpLanguage);
@@ -527,9 +522,6 @@ export function GameClient({ slug }: GameClientProps) {
     void keepSessionAlive();
     const timer = setInterval(() => { void keepSessionAlive(); }, SESSION_KEEPALIVE_MS);
 
-    // A locked phone freezes this interval, so the tab can come back with an
-    // expired session and a socket the OS dropped without ever firing onclose.
-    // Waking is the moment to redo both, not to wait for the next tick.
     const onWake = () => {
       if (document.visibilityState !== "visible") return;
       void keepSessionAlive();
@@ -1383,8 +1375,6 @@ export function GameClient({ slug }: GameClientProps) {
             return;
           }
 
-          // Wheels, hotbar, tools and the whole skill tree are shelved inside a
-          // match — the arsenal decides everything.
           if (["KeyX", "KeyC", "KeyV", "KeyZ", "KeyQ", "KeyF", "KeyI", "KeyL", "KeyM"].includes(e.code)) return;
           if (ABILITY_KEY_MAP[e.code]) return;
         }
@@ -1493,10 +1483,6 @@ export function GameClient({ slug }: GameClientProps) {
     notifications.addNotification(t("g.notify.lookSaved"), 2500);
   };
 
-  // Build contests submit a screenshot rather than an asset the server already
-  // has, so the client grabs the frame, uploads it, and only then tells the game
-  // server which blob the entry points at. A shot only counts from inside the
-  // player's own bubble, so anywhere else this hands off to the shutter prompt.
   const handleCaptureBuildShot = async (tournamentId: string) => {
     if (!gameRef.current?.isInOwnPersonalRoom()) {
       tournamentState.setPendingBuildShot(tournamentId);
@@ -2232,8 +2218,8 @@ export function GameClient({ slug }: GameClientProps) {
         onBuyItem={(itemId, quantity) => gameRef.current?.buyShopItem(itemId, quantity)}
       />
 
-      {/* Admin flag is fixed at authentication, long before anyone can walk into the
-          news set, so re-reading it on the location-change render is enough. */}
+      {
+}
       <NewsDeskPanel
         visible={currentLocationId === "show-news" && gameRef.current?.isAdmin === true}
         onSpeak={(text) => gameRef.current?.speakNews(text)}

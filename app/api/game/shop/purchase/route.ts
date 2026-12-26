@@ -1,4 +1,3 @@
-// app/api/game/shop/purchase/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/core/database";
@@ -140,11 +139,7 @@ export async function POST(req: NextRequest) {
             });
             owned = cosmetic ? 1 : 0;
         } else {
-            // The blob is only as fresh as the game server's last save, and while
-            // the player is in a session that can be a while. Purchases recorded
-            // since then have not reached it yet, so they are added on top —
-            // otherwise a second purchase made inside the same save window reads
-            // the same `owned` as the first and slips past maxOwned.
+
             const [pending] = await db
                 .select({ count: count() })
                 .from(shopPurchases)
@@ -258,12 +253,7 @@ export async function POST(req: NextRequest) {
                     .values({ userId: user.userId, gameId, itemId, pricePaidAsh: 0 })
                     .onConflictDoNothing();
             } else {
-                // Placeables live in the progress blob the game server owns while
-                // the player is in a session — writing it from here would be
-                // overwritten by the next autosave (losing a paid item) and would
-                // roll back whatever the server had saved since this request read
-                // the row. The delta goes to the session instead, exactly like an
-                // admin grant, and falls through to the database when offline.
+
                 await applyLiveOps(user.userId, [{ kind: "placeableDelta", itemId, delta: 1 }]);
             }
         } catch (grantError: any) {

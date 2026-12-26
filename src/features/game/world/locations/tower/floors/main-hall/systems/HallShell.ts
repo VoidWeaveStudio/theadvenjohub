@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/main-hall/systems/HallShell.ts
 import * as THREE from "three";
 import { CollisionGrid } from "../../../../../CollisionGrid";
 import { AssetBin } from "../utils/assetBin";
@@ -300,7 +299,6 @@ export class HallShell {
         const lanternRing = this.bin.geometry(new THREE.CylinderGeometry(11, 11, 2.4, 48, 1, true));
         brassBatch.add(lanternRing, 0, VAULT_HEIGHT + 0.2, 0);
     }
-
 
     update(delta: number) {
         if (this.tickerTexture) {

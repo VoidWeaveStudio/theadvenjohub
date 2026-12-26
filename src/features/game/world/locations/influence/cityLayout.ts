@@ -1,5 +1,3 @@
-// src/features/game/world/locations/influence/cityLayout.ts
-
 export interface CityPoint {
     x: number;
     z: number;

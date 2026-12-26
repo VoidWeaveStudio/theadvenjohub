@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/systems/UndergrowthSystem.ts
 import * as THREE from "three";
 import { loadPropSet, type PropModel } from "../utils/propModels";
 import { createRandom, fbm, smoothstep } from "../utils/worldNoise";

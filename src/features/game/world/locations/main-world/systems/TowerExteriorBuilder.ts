@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/systems/TowerExteriorBuilder.ts
 import * as THREE from "three";
 import { MainWorld } from "../MainWorld";
 import { TOWER_X, TOWER_Z } from "../worldConfig";
@@ -325,7 +324,6 @@ export function buildTowerExterior(world: MainWorld): TowerExteriorResult {
     const doorZ = TIER_RADII[0] - 0.6;
     const doorBase = 0.12;
     const facadeZ = doorZ + 2.4;
-
 
     const risalitWidth = DOOR_WIDTH + 15;
     const risalitDepth = 6.5;

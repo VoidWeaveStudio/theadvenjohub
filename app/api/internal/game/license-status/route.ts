@@ -1,4 +1,3 @@
-// app/api/internal/game/license-status/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { db } from "@/core/database";
@@ -6,11 +5,6 @@ import { gameLicenses, factionMembers, factions } from "@/core/database/schema";
 import { and, eq, inArray, isNotNull } from "drizzle-orm";
 import { getTokenBalance } from "@/core/blockchain";
 
-// Polled every ~8s by game-server for connected players so a game license
-// granted via a faction promo code is revoked live (mid-session) the moment
-// the player leaves the granting faction or loses its token — mirrors the
-// existing mute-status/skin-status live-refresh pattern. Only ever touches
-// promo-derived licenses; normal purchases are never revoked here.
 export async function POST(req: NextRequest) {
     if (!verifyInternalRequest(req)) {
         return unauthorizedResponse();
@@ -24,8 +18,6 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ revoked: [] });
         }
 
-        // Cheap DB pre-filter: only players with an active promo-granted
-        // license even need the (comparatively expensive) RPC balance check.
         const promoLicenses = await db
             .select({
                 id: gameLicenses.id,
@@ -73,9 +65,7 @@ export async function POST(req: NextRequest) {
         const revokedUserIds: string[] = [];
         for (const result of checks) {
             if (result.status === "rejected") {
-                // RPC failed — fail-open (same as verify-memberships): a transient
-                // provider hiccup shouldn't instantly kick an active session,
-                // it'll be re-checked on the next 8s tick.
+
                 console.warn("[license-status] balance check failed, skipping (fail-open):", result.reason?.message || result.reason);
                 continue;
             }

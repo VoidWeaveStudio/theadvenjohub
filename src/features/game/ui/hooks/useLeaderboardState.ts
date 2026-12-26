@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useLeaderboardState.ts
 import { useCallback, useState } from "react";
 import { LeaderboardEntry, FactionSummary } from "../../network/NetworkManager";
 

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/garden/gardenShading.ts
 import * as THREE from "three";
 
 export const GARDEN_SUN_POSITION = new THREE.Vector3(-64, 78, -42);
@@ -19,7 +18,7 @@ export const GARDEN_EXPOSURE = {
     bounce: 0.22,
 };
 
-export const GARDEN_LIGHT_UNIFORMS_GLSL = /* glsl */`
+export const GARDEN_LIGHT_UNIFORMS_GLSL =  `
     uniform vec3 uSunDir;
     uniform vec3 uSunColor;
     uniform vec3 uSkyColor;
@@ -33,7 +32,7 @@ export const GARDEN_LIGHT_UNIFORMS_GLSL = /* glsl */`
     uniform float uWindStrength;
 `;
 
-export const GARDEN_LIGHT_FUNCTIONS_GLSL = /* glsl */`
+export const GARDEN_LIGHT_FUNCTIONS_GLSL =  `
     vec3 hemiAmbient(vec3 n) {
         float k = n.y * 0.4 + 0.6;
         vec3 sky = mix(uHorizonColor, uSkyColor, smoothstep(0.0, 1.0, k));
@@ -54,7 +53,7 @@ export const GARDEN_LIGHT_FUNCTIONS_GLSL = /* glsl */`
     }
 `;
 
-export const GARDEN_BLADE_PALETTE_GLSL = /* glsl */`
+export const GARDEN_BLADE_PALETTE_GLSL =  `
     const vec3 BLADE_ROOT = vec3(0.019, 0.052, 0.018);
     const vec3 BLADE_MID  = vec3(0.078, 0.205, 0.052);
     const vec3 BLADE_TIP  = vec3(0.235, 0.430, 0.108);

@@ -1,4 +1,3 @@
-// src/components/LibraryView.tsx
 import { useState, useEffect, useRef } from 'react';
 import { syncLibrary, type SyncedGame } from '../lib/library';
 import { GameSidebar } from './GameSidebar';
@@ -16,7 +15,7 @@ export function LibraryView({ onDownloadGame }: LibraryViewProps) {
   const [selectedGame, setSelectedGame] = useState<SyncedGame | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  
+
   const isMountedRef = useRef(true);
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -24,25 +23,25 @@ export function LibraryView({ onDownloadGame }: LibraryViewProps) {
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
     }
-    
+
     abortControllerRef.current = new AbortController();
-    
+
     try {
       if (isMountedRef.current) {
         setLoading(true);
       }
-      
+
       const library = await syncLibrary();
-      
+
       if (!isMountedRef.current) return;
-      
+
       setGames(library);
       if (library.length > 0 && !selectedGame) {
         setSelectedGame(library[0]);
       }
     } catch (err: any) {
       if (err.name === 'AbortError') return;
-      
+
       if (isMountedRef.current) {
         setError(err.message || 'Failed to load library');
       }
@@ -78,7 +77,7 @@ export function LibraryView({ onDownloadGame }: LibraryViewProps) {
       isMountedRef.current = false;
       clearInterval(interval);
       document.removeEventListener('visibilitychange', handleVisibility);
-      
+
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
       }
@@ -112,7 +111,7 @@ export function LibraryView({ onDownloadGame }: LibraryViewProps) {
     const storeUrl = import.meta.env.PROD
       ? 'https://theadvenjo.online'
       : 'http://localhost:3000';
-    
+
     return (
       <div className="empty-state">
         <div className="empty-state-icon">🎮</div>

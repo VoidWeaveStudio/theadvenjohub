@@ -1,10 +1,9 @@
-// src/features/game/world/locations/showcase/rooms/garden/GardenGround.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import type { GardenSurface } from "./GardenSurface";
 import type { GardenSurfaceTextures } from "./gardenTextures";
 
-const SPLAT_COMMON = /* glsl */`
+const SPLAT_COMMON =  `
     uniform sampler2D uMaskMap;
     uniform sampler2D uLawnMap;
     uniform sampler2D uLawnNor;
@@ -140,7 +139,7 @@ export class GardenGround {
                 .replace("#include <common>", `#include <common>\n${SPLAT_COMMON}`)
                 .replace(
                     "#include <map_fragment>",
-                    /* glsl */`
+                     `
                     vec4 gWeights = gardenWeights();
                     vec3 gLawn = detailSample(uLawnMap, uTiling.x) * uLawnTint;
                     vec3 gPath = detailSample(uPathMap, uTiling.y);
@@ -152,13 +151,13 @@ export class GardenGround {
                 )
                 .replace(
                     "#include <roughnessmap_fragment>",
-                    /* glsl */`
+                     `
                     float roughnessFactor = dot(uRoughness, gWeights);
                     `
                 )
                 .replace(
                     "#include <normal_fragment_maps>",
-                    /* glsl */`
+                     `
                     vec3 gMapN = detailNormal(uLawnNor, uTiling.x) * gWeights.x
                                + detailNormal(uPathNor, uTiling.y) * gWeights.y
                                + detailNormal(uBedNor, uTiling.z) * gWeights.z

@@ -1,4 +1,3 @@
-// src/features/game/systems/MemeSystem.ts
 import * as THREE from "three";
 import { SoundManager } from "../core/SoundManager";
 

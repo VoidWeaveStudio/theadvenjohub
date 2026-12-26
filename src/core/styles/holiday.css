@@ -72,7 +72,7 @@ html[data-theme="light"] body:has(> .site-background[data-season="holiday"]) {
 .site-background[data-season="holiday"][data-page="support"] { --holiday-art: url('/store-ui/holiday/support.webp'); --holiday-small: url('/store-ui/holiday/support-mobile.webp'); }
 .site-background[data-season="holiday"][data-page="sbs"] { --holiday-art: url('/store-ui/holiday/sbs.webp'); --holiday-small: url('/store-ui/holiday/sbs-mobile.webp'); }
 html[data-theme="light"] .site-background[data-season="holiday"] {
-  background-image: linear-gradient(180deg, #eaf4ffb0, #dce8f6c7), var(--holiday-art);
+  background-image: linear-gradient(180deg, #eaf4ff42, #dce8f65c), var(--holiday-art);
 }
 .site-background[data-season="holiday"]::after {
   content: "";
@@ -93,7 +93,7 @@ html[data-theme="light"] .site-background[data-season="holiday"]::after { opacit
 }
 @media (max-width: 640px) {
   .site-background[data-season="holiday"] { background-image: linear-gradient(180deg, #07152b35, #07152b60), var(--holiday-small); background-position: 76% center; }
-  html[data-theme="light"] .site-background[data-season="holiday"] { background-image: linear-gradient(180deg, #eaf4ffb8, #dce8f6d1), var(--holiday-small); }
+  html[data-theme="light"] .site-background[data-season="holiday"] { background-image: linear-gradient(180deg, #eaf4ff50, #dce8f668), var(--holiday-small); }
 }
 
 body:has(> .site-background[data-season="holiday"]) .site-page-frame {
@@ -355,7 +355,7 @@ html:not([data-theme=light]) body:has(>.site-background[data-season=holiday]){
 html:not([data-theme=light]) .site-background[data-season=holiday]{
  background-image:radial-gradient(ellipse at 50% 8%,#9856ed50,transparent 46%),radial-gradient(ellipse at 3% 64%,#2ea1eb1c,transparent 38%),linear-gradient(180deg,#07152b02,#07152b18),var(--holiday-art)
 }
-html[data-theme=light] .site-background[data-season=holiday]{filter:saturate(1.12) brightness(1.04)}
+html[data-theme=light] .site-background[data-season=holiday]{filter:saturate(1.23) brightness(1.04)}
 .site-background[data-season=holiday]::after{
  opacity:.65;background-image:radial-gradient(circle at 14% 18%,#e7f6ff 0 1px,transparent 2px),radial-gradient(circle at 64% 69%,#d4eaff 0 1.6px,transparent 2.6px),radial-gradient(circle at 88% 35%,#fff6df 0 1.2px,transparent 2px),radial-gradient(circle at 45% 42%,#e3e7ff 0 .9px,transparent 2px);
  background-size:170px 233px,251px 311px,317px 271px,389px 303px
@@ -394,7 +394,7 @@ body:has(>.site-background[data-season=holiday]) .holiday-store :is(.holiday-sbs
  content:"";position:absolute;top:-8px;pointer-events:none;z-index:8;width:clamp(75px,9vw,132px);height:34px;
  background:url('/store-ui/holiday/snow-corner.svg') left top/100% 100% no-repeat;filter:drop-shadow(0 3px 3px #020e2670)
 }
-body:has(>.site-background[data-season=holiday]) .holiday-store :is(.holiday-sbs-card,.fc-stage,.holiday-game-card)::before{left:-2px}
+body:has(>.site-background[data-season=holiday]) .holiday-store :is(.holiday-sbs-card,.fc-stage,.holiday-game-card)::before{left:-2px;background-size:contain;background-position:left top}
 body:has(>.site-background[data-season=holiday]) .holiday-store :is(.holiday-sbs-card,.fc-stage,.holiday-game-card)::after{right:-2px;transform:scaleX(-1);width:clamp(70px,8vw,116px)}
 body:has(>.site-background[data-season=holiday]) .holiday-store .holiday-game-card::before{top:-7px;width:78px;height:27px}
 body:has(>.site-background[data-season=holiday]) .holiday-store .holiday-game-card::after{top:-6px;width:66px;height:25px}
@@ -425,6 +425,15 @@ body:has(>.site-background[data-season=holiday]) .holiday-toolbar [role=tab]{bor
 body:has(>.site-background[data-season=holiday]) .holiday-toolbar [role=tab][aria-selected=true]{box-shadow:0 0 13px #32e3ff6e,inset 0 1px #e8fbff90;border-color:#a9f0ffc9}
 body:has(>.site-background[data-season=holiday]) .holiday-store .holiday-heading{box-shadow:none;background:none;border:0;border-left:3px solid var(--holiday-accent);border-radius:0}
 body:has(>.site-background[data-season=holiday]) .holiday-store .holiday-heading>div[aria-hidden=true],body:has(>.site-background[data-season=holiday]) .holiday-store .holiday-heading::after{display:none}
+html[data-theme=light] body:has(>.site-background[data-season=holiday]) .holiday-store .holiday-heading{
+ background:linear-gradient(90deg,#f8fbfff0 0%,#eaf3fbd9 50%,#e8f3ff45 77%,transparent 100%);
+ border-radius:12px 0 0 12px
+}
+@media(max-width:1099px){
+ html[data-theme=light] body:has(>.site-background[data-season=holiday]) .holiday-store .holiday-heading{
+  background:linear-gradient(130deg,#f8fbfff2,#e6effbdc);border-radius:12px
+ }
+}
 html:not([data-theme=light]) body:has(>.site-background[data-season=holiday]) .holiday-store .holiday-heading h1{
  background:linear-gradient(95deg,#f9fdff,#d1d1ff 68%,#c6aaff);color:transparent;background-clip:text;-webkit-background-clip:text;text-shadow:0 0 18px #92c1ff32
 }

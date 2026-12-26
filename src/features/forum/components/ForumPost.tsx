@@ -1,4 +1,3 @@
-// src/features/forum/components/ForumPost.tsx
 "use client";
 
 import { sanitizeInput } from "@/core/lib/sanitize";

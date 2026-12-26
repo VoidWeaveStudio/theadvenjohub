@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useProfileState.ts
 import { useCallback, useState } from "react";
 import { PlayerProfileData } from "../../network/NetworkManager";
 

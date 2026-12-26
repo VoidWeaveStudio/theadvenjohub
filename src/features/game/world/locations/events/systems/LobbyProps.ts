@@ -1,4 +1,3 @@
-// src/features/game/world/locations/events/systems/LobbyProps.ts
 import * as THREE from "three";
 import { CollisionGrid } from "../../../CollisionGrid";
 import { AssetBin } from "../../../AssetBin";
@@ -255,8 +254,6 @@ export class LobbyProps {
         velocities[i3 + 2] = Math.sin(angle) * (1 + this.random() * 0.9);
     }
 
-    // The board is a canvas, not a baked sheet: whatever the schedule says on
-    // the next poll gets redrawn in place.
     private directoryRows(events: ResolvedEvent[]): DirectoryRow[] {
         const byId = new Map(events.map((event) => [event.id, event]));
 
@@ -291,8 +288,6 @@ export class LobbyProps {
         const rows = this.directoryRows([]);
         this.directorySignature = rows.map((row) => `${row.label}:${row.value}`).join("|");
 
-        // The board is redrawn from the last schedule we saw, so a language
-        // switch does not have to wait for the next poll.
         this.stopLanguageWatch = onLanguageChange(() => {
             this.directorySignature = "";
             this.applyEvents(this.lastEvents);

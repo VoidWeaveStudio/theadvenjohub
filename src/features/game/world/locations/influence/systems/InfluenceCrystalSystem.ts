@@ -1,4 +1,3 @@
-// src/features/game/world/locations/influence/systems/InfluenceCrystalSystem.ts
 import * as THREE from "three";
 import { CITY_CRYSTAL } from "../cityLayout";
 

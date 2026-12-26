@@ -1,4 +1,3 @@
-// app/api/internal/game/furniture/set-content/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { db } from "@/core/database";
@@ -18,9 +17,6 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: "missing_required_fields" }, { status: 400 });
         }
 
-        // Unlike signs (paint-once, isNull(contentType) guard), furniture is
-        // repaintable — it's the owner's own piece in their own room, not a
-        // one-shot public message board.
         const [item] = await db
             .update(placedFurniture)
             .set({

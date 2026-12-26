@@ -1,4 +1,3 @@
-// src/core/lib/blobUpload.ts
 import { NextRequest, NextResponse } from "next/server";
 import { del, list, put } from "@vercel/blob";
 import { requireAuth, verifyCSRF } from "@/core/auth/lib/auth";

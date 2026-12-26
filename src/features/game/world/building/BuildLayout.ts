@@ -1,4 +1,3 @@
-// src/features/game/world/building/BuildLayout.ts
 import { getBuildEntry, CELL_SIZE, LEVEL_HEIGHT, type BuildLayer } from "./BuildCatalog";
 
 const TILE_LAYERS: BuildLayer[] = ["stairs", "floor", "ground", "ceiling", "roof"];

@@ -1,4 +1,3 @@
-// src/features/game/systems/BoltProjectiles.ts
 import * as THREE from "three";
 
 export interface BoltSpawn {
@@ -10,7 +9,7 @@ export interface BoltSpawn {
     accent: number;
     charged: boolean;
     local: boolean;
-} 
+}
 
 export type BoltStepResult = "continue" | "stop";
 

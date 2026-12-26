@@ -1,4 +1,3 @@
-// src/features/admin/ui/AdminFactionDetailModal.tsx
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -317,7 +316,6 @@ export function AdminFactionDetailModal({ factionId, onClose, onDeleted, onChang
                                         </button>
                                     )}
                                 </section>
-
 
                                 <section>
                                     <span className="a-label">Public page — /f/{faction.slug ?? `F${faction.number}`}</span>

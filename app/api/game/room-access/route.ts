@@ -1,4 +1,3 @@
-// app/api/game/room-access/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/core/database";

@@ -1,4 +1,3 @@
-// src/features/shared/PurchaseButton.tsx
 "use client";
 
 import { useWallet } from "@solana/wallet-adapter-react";
@@ -6,7 +5,7 @@ import { useState, useCallback, useRef, useMemo, useEffect } from "react";
 import { useLanguage } from "@/core/i18n/LanguageContext";
 import { useAuth } from "@/core/auth/AuthProvider";
 import { LoginButton } from "@/core/auth/components/LoginButton";
-import { PayTnjError, payTnj, type PayStage } from "@/core/blockchain/payTnj";
+import { PayTnjError, payTnj, type TnjIntentQuote, type PayStage } from "@/core/blockchain/payTnj";
 import { clearPendingPayment, readPendingPayment, savePendingPayment } from "@/core/blockchain/pendingPayment";
 import { sessionFetch } from "@/core/api/session";
 import { fetchPayableTnj } from "@/features/game/utils/shopQuote";
@@ -27,7 +26,7 @@ interface PurchaseButtonProps {
 type LoadingState = false | "preparing" | "signing" | "confirming" | "verifying";
 
 export function PurchaseButton({ gameId, lotId, factionId, factionUpgrade = "promo-code", quoteItemId, price, isLot = false, onSuccess }: PurchaseButtonProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { publicKey, connected, wallet } = useWallet();
   const { isAuthorized, walletMismatch } = useAuth();
   const [loading, setLoading] = useState<LoadingState>(false);
@@ -38,12 +37,23 @@ export function PurchaseButton({ gameId, lotId, factionId, factionUpgrade = "pro
   const abortControllerRef = useRef<AbortController | null>(null);
   const resumedRef = useRef(false);
 
+  const orderId=useRef<string|undefined>(undefined);
   const paymentKey = useMemo(() => {
-    if (factionId) return `faction:${factionId}:${factionUpgrade}`;
-    if (gameId) return `game:${gameId}`;
-    if (lotId) return `lot:${lotId}`;
+    if(!publicKey)return "";
+    const prefix=["solana",process.env.NEXT_PUBLIC_TNJ_TOKEN_MINT_ADDRESS,publicKey.toBase58(),""].join(":");
+    if (factionId) return prefix+`faction:${factionId}:${factionUpgrade}`;
+    if (gameId) return prefix+`game:${gameId}`;
+    if (lotId) return prefix+`lot:${lotId}`;
     return "";
-  }, [factionId, factionUpgrade, gameId, lotId]);
+  }, [publicKey, factionId, factionUpgrade, gameId, lotId]);
+
+  useEffect(()=>{
+    orderId.current=undefined;
+    resumedRef.current=false;
+    isProcessingRef.current=false;
+    setPendingSignature(null); setLoading(false); setError(null);
+    return ()=>abortControllerRef.current?.abort();
+  },[paymentKey,isAuthorized,walletMismatch]);
 
   const purchaseConfig = useMemo(() => ({
     gameId, lotId, factionId, quoteItemId, price, isLot, onSuccess
@@ -51,7 +61,7 @@ export function PurchaseButton({ gameId, lotId, factionId, factionUpgrade = "pro
 
   const submitVerification = useCallback(async (signature: string, signal: AbortSignal) => {
     const endpoint = factionId ? `/api/faction/upgrades/${factionUpgrade}/purchase` : "/api/purchase/verify";
-    const body = factionId ? { signature, factionId } : { signature, gameId, lotId };
+    const body = factionId ? { signature, factionId } : { signature, orderId:orderId.current };
 
     const verifyRes = await sessionFetch(endpoint, {
       method: "POST",
@@ -62,11 +72,12 @@ export function PurchaseButton({ gameId, lotId, factionId, factionUpgrade = "pro
 
     if (!verifyRes.ok) {
       const errData = await verifyRes.json().catch(() => ({}));
+      if(errData.terminal){clearPendingPayment(paymentKey);setPendingSignature(null);}
       throw new Error(errData.error || `Verification failed: ${verifyRes.status}`);
     }
 
     return verifyRes.json();
-  }, [factionId, factionUpgrade, gameId, lotId]);
+  }, [factionId, factionUpgrade, gameId, lotId,paymentKey]);
 
   const describeError = useCallback((err: unknown): string => {
     if (err instanceof PayTnjError) {
@@ -100,10 +111,16 @@ export function PurchaseButton({ gameId, lotId, factionId, factionUpgrade = "pro
     setLoading("verifying");
     const data = await submitVerification(signature, signal);
 
+    if(signal.aborted)return;
     if (paymentKey) clearPendingPayment(paymentKey);
     setPendingSignature(null);
+    if(!factionId && (!data.success||data.order?.status!=="confirmed"||data.order?.target!==(gameId||lotId))){
+      const refunded=data.order?.status==="refunded";
+      setError(language==="ru"?(refunded?"Возврат выполнен":"Ожидается возврат. Заказ в профиле."):(refunded?"Refund completed":"Refund pending. Check orders in Profile."));
+      return;
+    }
     purchaseConfig.onSuccess?.(data);
-  }, [paymentKey, purchaseConfig, submitVerification]);
+  }, [paymentKey, purchaseConfig, submitVerification,language,gameId,lotId,factionId]);
 
   useEffect(() => {
     if (!paymentKey || resumedRef.current || !isAuthorized || walletMismatch) return;
@@ -111,6 +128,7 @@ export function PurchaseButton({ gameId, lotId, factionId, factionUpgrade = "pro
     const stored = readPendingPayment(paymentKey);
     if (!stored) return;
 
+    orderId.current=stored.orderId;
     resumedRef.current = true;
     setPendingSignature(stored.signature);
 
@@ -120,23 +138,21 @@ export function PurchaseButton({ gameId, lotId, factionId, factionUpgrade = "pro
 
     finishPurchase(stored.signature, abortController.signal)
       .catch((err: any) => {
-        if (err?.name === "AbortError") return;
+        if (abortController.signal.aborted || err?.name === "AbortError") return;
         setError(`${describeError(err)} — ${t("errors.verificationPending")}`);
       })
       .finally(() => {
-        isProcessingRef.current = false;
-        setLoading(false);
+        if(!abortController.signal.aborted){isProcessingRef.current=false;setLoading(false);}
       });
   }, [paymentKey, isAuthorized, walletMismatch, finishPurchase, describeError, t]);
 
-  const resolveAmount = useCallback(async (signal: AbortSignal): Promise<number> => {
+  const resolveAmount = useCallback(async (signal: AbortSignal): Promise<{price:number,order?:TnjIntentQuote & {payer:string},resume?:string}> => {
     const { gameId, lotId, factionId, quoteItemId, price } = purchaseConfig;
 
-    if (quoteItemId) return fetchPayableTnj(quoteItemId);
-    if (factionId) return price;
+    if (factionId) return {price:quoteItemId?await fetchPayableTnj(quoteItemId):price};
 
     const quoteParams = gameId ? `gameId=${encodeURIComponent(gameId)}` : `lotId=${encodeURIComponent(lotId!)}`;
-    const quoteRes = await sessionFetch(`/api/purchase/quote?${quoteParams}`, { signal });
+    const quoteRes = await sessionFetch(`/api/purchase/quote?${quoteParams}`, { signal, method:"POST" });
 
     if (!quoteRes.ok) {
       const err = await quoteRes.json().catch(() => ({}));
@@ -144,6 +160,14 @@ export function PurchaseButton({ gameId, lotId, factionId, factionUpgrade = "pro
     }
 
     const quote = await quoteRes.json();
+    if(quote.pending){
+      if(quote.pending.signature){
+        orderId.current=quote.pending.id;
+        return {price:quote.pending.price,resume:quote.pending.signature};
+      }
+      throw Error((language==="ru"?"Заказ уже открыт до ":"Order already open until ")+new Date(quote.pending.expiresAt).toLocaleTimeString());
+    }
+    if (!quote.order)throw Error("order_required");
     if (typeof quote.price !== "number") throw new Error("price_unavailable");
 
     if (quote.dynamic !== true && quote.price !== price) {
@@ -152,8 +176,8 @@ export function PurchaseButton({ gameId, lotId, factionId, factionUpgrade = "pro
       );
     }
 
-    return quote.price;
-  }, [purchaseConfig, t]);
+    return quote;
+  }, [purchaseConfig, t, language]);
 
   const handlePurchase = useCallback(async (e?: React.MouseEvent) => {
     if (e) { e.preventDefault(); e.stopPropagation(); }
@@ -184,24 +208,30 @@ export function PurchaseButton({ gameId, lotId, factionId, factionUpgrade = "pro
       }
 
       setLoading("preparing");
-      const amountTnj = await resolveAmount(abortController.signal);
+      const {price:amountTnj,order,resume}=await resolveAmount(abortController.signal);
+      if(abortController.signal.aborted)return;
+      if(resume){setPendingSignature(resume);await finishPurchase(resume,abortController.signal);return;}
+      if(!factionId&&!order)throw Error("order_required");
+      orderId.current=order?.id;
 
       const signature = await payTnj({
         adapter: wallet?.adapter,
         payer: publicKey,
-        amountTnj,
+        amountTnj,order,
+        onSubmitted(signature){
+          savePendingPayment({key:paymentKey,signature,amountTnj,orderId:order?.id});
+          if(!abortController.signal.aborted)setPendingSignature(signature);
+          if(order)void sessionFetch("/api/purchase/verify",{method:"PATCH",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({signature,orderId:order.id})}).catch(()=>{});
+        },
         signal: abortController.signal,
         onStage: (stage: PayStage) => setLoading(stage === "preparing" ? "preparing" : stage),
       });
-
-      if (paymentKey) savePendingPayment({ key: paymentKey, signature, amountTnj });
-      setPendingSignature(signature);
 
       if (abortController.signal.aborted) return;
 
       await finishPurchase(signature, abortController.signal);
     } catch (err: any) {
-      if (err?.name === "AbortError" || err?.message === "Aborted") return;
+      if (abortController.signal.aborted || err?.name === "AbortError" || err?.message === "Aborted") return;
 
       const described = describeError(err);
       setError(
@@ -210,8 +240,7 @@ export function PurchaseButton({ gameId, lotId, factionId, factionUpgrade = "pro
           : described
       );
     } finally {
-      isProcessingRef.current = false;
-      setLoading(false);
+      if(!abortController.signal.aborted){isProcessingRef.current=false;setLoading(false);}
     }
   }, [
     purchaseConfig,

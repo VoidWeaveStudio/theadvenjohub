@@ -1,4 +1,3 @@
-// src/features/game/ui/preview/ModelPreview.tsx
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -21,8 +20,6 @@ export function ModelPreview({ subject, className, interactive = true }: ModelPr
         const tile = new PreviewTile(canvas, interactive);
         tileRef.current = tile;
 
-        // Tiles that scrolled out of the list stop costing frames. Without this a
-        // long shop list would keep every preview spinning off-screen.
         const observer = new IntersectionObserver(
             (entries) => tile.setVisible(entries.some((entry) => entry.isIntersecting)),
             { threshold: 0.01 }

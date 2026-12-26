@@ -1,4 +1,3 @@
-// src/features/game/world/locations/second-world/HubPlatform.ts
 import * as THREE from "three";
 import { GALAXY } from "../tower/floors/token-gates/galaxy/GalaxyLayout";
 

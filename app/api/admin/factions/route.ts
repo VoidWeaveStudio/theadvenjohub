@@ -1,4 +1,3 @@
-// app/api/admin/factions/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/core/admin/requireAdmin";
 import { verifyAdminAction } from "@/core/admin/verifyAdminAction";
@@ -121,8 +120,6 @@ export async function POST(req: NextRequest) {
             if (!trimmedSymbol && tokenInfo?.symbol) trimmedSymbol = String(tokenInfo.symbol).trim().slice(0, 20);
             if (!trimmedImage && tokenInfo?.image) trimmedImage = String(tokenInfo.image).trim().slice(0, 512);
 
-            // DexScreener only has data once a trading pair is indexed, which can lag
-            // minutes behind token creation — pump.fun has name/symbol/image immediately.
             if (!trimmedName || !trimmedImage) {
                 const pumpInfo = await getPumpFunTokenInfo(trimmedCa);
                 if (!trimmedName && pumpInfo?.name) trimmedName = String(pumpInfo.name).trim().slice(0, 50);

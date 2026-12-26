@@ -1,4 +1,3 @@
-// src/core/lib/factionQuests.ts
 export const X_POST_URL_PREFIX = "https://x.com/";
 export const QUEST_LISTING_FEE_ASH = 1;
 export const QUEST_MIN_SLOTS = 1;

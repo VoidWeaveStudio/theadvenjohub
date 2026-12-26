@@ -1,4 +1,3 @@
-// src/features/game/world/building/EditorCamera.ts
 import * as THREE from "three";
 
 const MIN_DISTANCE = 6;

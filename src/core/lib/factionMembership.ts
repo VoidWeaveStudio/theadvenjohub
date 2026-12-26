@@ -1,4 +1,3 @@
-// src/core/lib/factionMembership.ts
 import { db } from "@/core/database";
 import { factions, factionMembers } from "@/core/database/schema";
 import { eq, and, sql } from "drizzle-orm";
@@ -8,20 +7,6 @@ export type JoinFactionResult =
   | { ok: true; faction: typeof factions.$inferSelect; alreadyMember: boolean }
   | { ok: false; error: "faction_not_found" | "balance_check_failed" | "insufficient_token_balance"; status: number };
 
-// Extracted from app/api/internal/game/faction/join/route.ts so promo-code
-// redemption (which happens directly from the website, before the player is
-// even in-game — the internal/* routes are meant for server-to-server calls
-// from game-server, gated by X-Internal-Secret) can join a faction without an
-// HTTP self-call. Logic is unchanged, including:
-// - fail-closed on RPC balance-check errors (unlike verify-memberships, which
-//   fail-opens since that path only ever removes access, never grants it).
-// - the two-step insert retry: the first insert's isDisplayed subquery can
-//   race with a concurrent join for the SAME user into a DIFFERENT faction
-//   (both evaluating "no displayed faction yet" before either commits),
-//   tripping the partial unique index on isDisplayed=true rather than the
-//   (userId, factionId) one — retrying with isDisplayed:false resolves that
-//   race safely. Only a 23505 on the retry means "already a member of this
-//   exact faction".
 export async function joinFactionForUser(params: {
   userId: string;
   gameId: string;

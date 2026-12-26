@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useArenaState.ts
 import { useCallback, useState } from "react";
 import type { ArenaEndedData, ArenaReviveState, ArenaStateData } from "../../network/NetworkManager";
 

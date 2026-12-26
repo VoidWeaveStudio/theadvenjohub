@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/first-floor/utils/canyonBiomes.ts
 export type CanyonBiomeKey = "slime_valley" | "ember_wastes" | "frozen_shelf" | "spore_hollow" | "void_rift";
 
 export interface CanyonBiome {

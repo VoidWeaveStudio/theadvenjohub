@@ -1,4 +1,3 @@
-// src/ui/Spinner.tsx
 interface SpinnerProps {
   size?: 'sm' | 'md' | 'lg';
   className?: string;
@@ -12,7 +11,7 @@ export function Spinner({ size = 'md', className = '' }: SpinnerProps) {
   };
 
   return (
-    <div 
+    <div
       className={`${sizeClasses[size]} border-2 border-purple-500 border-t-transparent rounded-full animate-spin ${className}`}
       role="status"
       aria-label="Loading"

@@ -1,4 +1,3 @@
-// src/features/game/ui/XpBar.tsx
 "use client";
 
 import { ProgressionStateData } from "../network/NetworkManager";

@@ -1,4 +1,3 @@
-// app/api/admin/players/[userId]/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/core/admin/requireAdmin";
 import { db } from "@/core/database";
@@ -39,8 +38,6 @@ export async function GET(
     try {
         const { userId } = await params;
 
-        // Keeps the panel honest: anything queued for a session that never picked
-        // it up is written to the row before the numbers below are read.
         await flushStaleCommands(null).catch((error) => {
             console.error("[admin/players/:userId GET] stale flush failed:", error);
         });

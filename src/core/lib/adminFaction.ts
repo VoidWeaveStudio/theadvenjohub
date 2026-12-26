@@ -1,5 +1,3 @@
-// src/core/lib/adminFaction.ts
-
 export const ADMIN_FACTION_TOKEN_CA =
     process.env.ADMIN_FACTION_CA || "BTUu1KQ1rhcmtMVGLm7unFbCR4CU6RCwxhTtK2xUpump";
 

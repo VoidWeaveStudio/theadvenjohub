@@ -1,4 +1,3 @@
-// src/features/game/ui/WarpTransition.tsx
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";

@@ -1,4 +1,3 @@
-// app/api/auth/desktop-code/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth, verifyCSRF } from "@/core/auth/lib/auth";
 import { issueDesktopCode, isValidCodeChallenge } from "@/core/auth/lib/desktopCode";
@@ -46,6 +45,7 @@ export async function POST(req: NextRequest) {
   try {
     const code = await issueDesktopCode({
       userId: user.userId,
+      sid: user.sid,
       wallet: user.wallet,
       codeChallenge,
     });

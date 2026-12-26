@@ -1,4 +1,3 @@
-// app/api/faction/create/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/core/database";
@@ -162,7 +161,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Narrow the race window — re-check right before writing, same pattern as promo-code purchase.
     const raceCheck = await findExistingSignatureUse(signature);
     if (raceCheck) {
       return NextResponse.json({ error: "signature_already_used" }, { status: 409, headers: formatRateLimitHeaders(rl) });

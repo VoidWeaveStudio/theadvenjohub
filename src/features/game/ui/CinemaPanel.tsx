@@ -1,4 +1,3 @@
-// src/features/game/ui/CinemaPanel.tsx
 "use client";
 
 import type { CinemaState } from "../core/CinemaCamera";

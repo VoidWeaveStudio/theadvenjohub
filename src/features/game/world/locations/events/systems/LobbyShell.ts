@@ -1,4 +1,3 @@
-// src/features/game/world/locations/events/systems/LobbyShell.ts
 import * as THREE from "three";
 import { CollisionGrid } from "../../../CollisionGrid";
 import { AssetBin } from "../../../AssetBin";

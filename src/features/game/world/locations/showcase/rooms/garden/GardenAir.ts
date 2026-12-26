@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/garden/GardenAir.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import { GardenLighting } from "./gardenShading";
@@ -10,7 +9,7 @@ const BUTTERFLY_COUNT = 22;
 const DRAGONFLY_COUNT = 10;
 const SHAFT_OPACITY = 0.16;
 
-const petalVertex = /* glsl */`
+const petalVertex =  `
     precision highp float;
 
     attribute vec4 aSeedA;
@@ -71,7 +70,7 @@ const petalVertex = /* glsl */`
     }
 `;
 
-const petalFragment = /* glsl */`
+const petalFragment =  `
     precision highp float;
 
     uniform sampler2D uMap;
@@ -93,7 +92,7 @@ const petalFragment = /* glsl */`
     }
 `;
 
-const moteVertex = /* glsl */`
+const moteVertex =  `
     precision highp float;
 
     attribute vec4 aSeed;
@@ -129,7 +128,7 @@ const moteVertex = /* glsl */`
     }
 `;
 
-const moteFragment = /* glsl */`
+const moteFragment =  `
     precision highp float;
 
     uniform sampler2D uMap;

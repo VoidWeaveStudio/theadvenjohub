@@ -1,4 +1,3 @@
-// app/api/game/my-bubble/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/core/database";
 import { users } from "@/core/database/schema";

@@ -1,10 +1,9 @@
-
 import {dictionaries,langs} from './i18n.js'
 import {extra} from './extra-i18n.js'
 import {arenaLocale,localizedNames,roundLocale,terminalLocale} from './arena-locales.js'
 import {mountArena} from './arena-view.js'
 import {teamColor,playerState} from './arena-geometry.js'
-/** @param {Document|ShadowRoot} root @param {{language?:string,apiPath?:string,pollMs?:number,streamFactory?:(update:(value:any)=>void)=>{active:(yes:boolean)=>void,fresh:()=>boolean,dispose:()=>void}}} options */
+
 export function startSbs(root, options={}){
 const $=id=>root.getElementById(id), nav=$('nav'), panel=$('panel')
 const standalone=root===document
@@ -212,6 +211,5 @@ return {
  dispose(){disposed=true;pending?.abort();clearTimeout(timer);clearInterval(clock);document.removeEventListener('visibilitychange',visibility);stream?.dispose();stage?.dispose()}
 }
 }
-
 
 if(typeof document!=='undefined'&&document.body?.dataset.sbsStandalone==='true')startSbs(document)

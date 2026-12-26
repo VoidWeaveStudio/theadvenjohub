@@ -1,4 +1,3 @@
-// src/features/game/world/locations/events/rooms/ThemedEventRoom.ts
 import * as THREE from "three";
 import { EventRoom } from "../EventRoom";
 import { ResourceManager } from "../../../../core/ResourceManager";
@@ -403,7 +402,6 @@ export class ThemedEventRoom extends EventRoom {
             toneMapped: false,
         }));
 
-        // The plaque is a baked canvas, so a language switch has to repaint it.
         this.stopLanguageWatch?.();
         this.stopLanguageWatch = onLanguageChange(() => {
             plaqueMaterial.map?.dispose();

@@ -1,4 +1,3 @@
-// app/api/internal/game/cosmetic-crates/combine/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
 import { combineCosmeticFragments } from "@/core/lib/cosmeticCrates";

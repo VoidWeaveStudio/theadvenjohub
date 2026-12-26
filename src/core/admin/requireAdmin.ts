@@ -1,4 +1,3 @@
-// src/core/admin/requireAdmin.ts
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdminToken, AdminPayload } from "@/core/admin/auth";
 

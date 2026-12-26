@@ -1,4 +1,3 @@
-// app/api/game/basement-columns/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/core/database";
 import { basementColumns, games } from "@/core/database/schema";

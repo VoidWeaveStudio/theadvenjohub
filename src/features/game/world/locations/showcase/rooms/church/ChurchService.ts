@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/church/ChurchService.ts
 import * as THREE from "three";
 import { ResourceManager } from "../../../../../core/ResourceManager";
 import { CollisionGrid } from "../../../../CollisionGrid";
@@ -16,8 +15,6 @@ export interface ChurchStage {
     setRoseGlow(amount: number): void;
 }
 
-// Filler churchgoers that the sermon stands up. Anyone inside this box is sitting on a
-// bench; the choir, the candle table and the aisles are all outside it.
 const PEW_ZONE = { minX: 1.8, maxX: 10.2, minZ: -23.5, maxZ: 14 };
 
 interface PewMember {
@@ -126,8 +123,6 @@ export class ChurchService {
         this.timeline.onSubtitle = (subtitle) => setSceneSubtitle(subtitle);
         this.timeline.onLine = (line, into, paused) => this.voice.update(line, into, paused);
 
-        // The clips load in the background; until they are decoded the scene plays the
-        // way it always did, on captions alone.
         void this.voice.preload();
 
         this.timeline.register("sinner", sinner, { at: spot.gateSpot, facing: 0 });
@@ -164,9 +159,6 @@ export class ChurchService {
         return actor;
     }
 
-    // buildCrowd fills the benches before this runs, but the actors themselves are not
-    // built until the room finishes creating, so the seated extras are collected on the
-    // first frame instead of during create().
     private collect() {
         this.collected = true;
         const mine = new Set(this.cast.values());
@@ -174,7 +166,6 @@ export class ChurchService {
         for (const actor of this.crowd.actors()) {
             if (mine.has(actor)) continue;
 
-            // Everyone in the room shouts along with the sermon, seated or not.
             this.extras.push(actor);
 
             const position = actor.position;

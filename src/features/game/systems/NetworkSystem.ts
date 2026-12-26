@@ -1,4 +1,3 @@
-// src/features/game/systems/NetworkSystem.ts
 import { System } from "./System";
 import { NetworkManager } from "../network/NetworkManager";
 

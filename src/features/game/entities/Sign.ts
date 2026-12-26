@@ -1,4 +1,3 @@
-// src/features/game/entities/Sign.ts
 import * as THREE from "three";
 
 const BOARD_WIDTH = 1024;

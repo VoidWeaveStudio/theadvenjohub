@@ -1,4 +1,3 @@
-// src/features/game/systems/CanyonTuner.ts
 import { InputManager } from "../core/InputManager";
 import type { FirstFloor } from "../world/locations/tower/floors/first-floor/FirstFloor";
 

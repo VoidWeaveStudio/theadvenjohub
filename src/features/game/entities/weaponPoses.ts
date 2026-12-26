@@ -1,4 +1,3 @@
-// src/features/game/entities/weaponPoses.ts
 import * as THREE from "three";
 import type { WeaponKind } from "./weaponTiers";
 

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/launch/Rocket.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import { ShowcaseTextures, surfaceMaterial } from "../../textures";
@@ -16,7 +15,6 @@ const CABIN_RING_BOTTOM = 22;
 const CABIN_RING_TOP = 26.6;
 const HULL_TOP = 27.6;
 const NOSE_HEIGHT = 7.4;
-
 
 const DOOR_GAP = 0.78;
 const DOOR_CENTER = Math.PI * 1.5;
@@ -459,7 +457,7 @@ export class Rocket {
                 )
                 .replace(
                     "#include <opaque_fragment>",
-                    /* glsl */`
+                     `
                     float pnA = texture2D(uPlume, vec2(vPlumeUv.x * 2.0, vPlumeUv.y * 1.5 - uPlumeTime)).r;
                     float pnB = texture2D(uPlume, vec2(vPlumeUv.x * 3.7 + 0.31, vPlumeUv.y * 2.8 - uPlumeTime * 1.9)).r;
                     float shock = 0.7 + 0.46 * sin(vPlumeUv.y * uPlumeStreaks - uPlumeTime * 7.0);

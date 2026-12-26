@@ -1,4 +1,3 @@
-// src/core/api/session.ts
 import { getCsrfToken } from "@/core/lib/clientUtils";
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
@@ -9,10 +8,9 @@ let lastFailureAt = 0;
 
 const FAILURE_COOLDOWN_MS = 30_000;
 
-
 export async function refreshSession(): Promise<boolean> {
     if (Date.now() - lastFailureAt < FAILURE_COOLDOWN_MS) return false;
- 
+
     if (!refreshInFlight) {
         refreshInFlight = fetch("/api/auth/refresh", {
             method: "POST",
@@ -34,9 +32,7 @@ export async function refreshSession(): Promise<boolean> {
                 return ok;
             })
             .catch(() => {
-                // A thrown fetch is the network being gone, not the session
-                // being bad. Cooling down here would keep a phone that just
-                // reconnected locked out for another half minute.
+
                 return false;
             })
             .finally(() => {

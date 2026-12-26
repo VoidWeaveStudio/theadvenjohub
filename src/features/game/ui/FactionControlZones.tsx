@@ -1,4 +1,3 @@
-// src/features/game/ui/FactionControlZones.tsx
 "use client";
 
 import { Landmark, Timer, Coins, ShieldOff } from "lucide-react";

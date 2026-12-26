@@ -1,4 +1,3 @@
-// src/core/i18n/locales/vi.ts
 import type { PartialTranslations } from "../types";
 
 export const vi: PartialTranslations = {

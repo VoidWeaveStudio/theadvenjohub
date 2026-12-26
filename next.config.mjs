@@ -1,4 +1,3 @@
-// next.config.mjs
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -8,17 +7,19 @@ const __dirname = path.dirname(__filename);
 const isDev = process.env.NODE_ENV !== 'production';
 
 const nextConfig = {
+  compiler: { removeConsole: !isDev },
+  productionBrowserSourceMaps: false,
   reactStrictMode: false,
-  compress: true, 
+  compress: true,
   poweredByHeader: false,
   excludeDefaultMomentLocales: true,
-  
+
   experimental: {
     serverActions: {
       bodySizeLimit: '100mb',
     },
   },
-  
+
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "cdn.tanjo.store" },
@@ -36,7 +37,7 @@ const nextConfig = {
 
   webpack: (config, { isServer }) => {
     config.resolve.alias['@'] = path.join(__dirname, 'src');
-    
+
     if (!isServer) {
       config.resolve.fallback = {
         ...config.resolve.fallback,

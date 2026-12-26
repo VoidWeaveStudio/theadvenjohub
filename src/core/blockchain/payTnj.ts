@@ -1,10 +1,12 @@
-// src/core/blockchain/payTnj.ts
+import { Buffer } from "buffer";
+
 import type { Adapter } from "@solana/wallet-adapter-base";
 import {
   Connection,
   PublicKey,
   Transaction,
   TransactionMessage,
+  TransactionInstruction,
   VersionedTransaction,
 } from "@solana/web3.js";
 import { createTransferInstruction, getAssociatedTokenAddress } from "@solana/spl-token";
@@ -34,6 +36,8 @@ export interface PayTnjParams {
   payer: PublicKey | null | undefined;
   amountTnj: number;
   recipient?: string;
+  order?: TnjIntentQuote & {payer:string};
+  onSubmitted?: (signature:string)=>void;
   onStage?: (stage: PayStage) => void;
   signal?: AbortSignal;
 }
@@ -92,7 +96,8 @@ async function buildTransfer(
   payer: PublicKey,
   config: PaymentConfig,
   amount: bigint,
-  recipient: string
+  recipient: string,
+  memo?: string
 ): Promise<{ transaction: Transaction | VersionedTransaction; lastValidBlockHeight: number }> {
   const mint = new PublicKey(config.tokenMint);
   const destination = new PublicKey(recipient);
@@ -125,17 +130,20 @@ async function buildTransfer(
     TOKEN_2022_PROGRAM_ID
   );
 
+  const instructions = [instruction];
+  if (memo) instructions.push(new TransactionInstruction({ programId: new PublicKey("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"), keys: [], data: Buffer.from(memo, "utf8") }));
+
   if (supportsVersionedTx(adapter)) {
     const message = new TransactionMessage({
       payerKey: payer,
       recentBlockhash: blockhash,
-      instructions: [instruction],
+      instructions,
     }).compileToV0Message();
 
     return { transaction: new VersionedTransaction(message), lastValidBlockHeight };
   }
 
-  const legacy = new Transaction({ feePayer: payer, recentBlockhash: blockhash }).add(instruction);
+  const legacy = new Transaction({ feePayer: payer, recentBlockhash: blockhash }).add(...instructions);
   return { transaction: legacy, lastValidBlockHeight };
 }
 
@@ -143,7 +151,7 @@ export async function payTnj({
   adapter,
   payer,
   amountTnj,
-  recipient,
+  recipient, order, onSubmitted,
   onStage,
   signal,
 }: PayTnjParams): Promise<string> {
@@ -157,14 +165,16 @@ export async function payTnj({
   const connection = createRpcConnection();
   const amount = BigInt(amountTnj) * 10n ** BigInt(config.decimals);
 
+  if (order && (order.memo !== "HUB:"+order.id || order.mint!==config.tokenMint || order.recipient!==config.treasuryWallet || order.decimals!==config.decimals || order.amountAtomic!==amount.toString() || order.payer!==payer.toBase58() || recipient)) throw new PayTnjError("config_failed");
   const { transaction, lastValidBlockHeight } = await buildTransfer(
     adapter,
     connection,
     payer,
     config,
     amount,
-    recipient ?? config.treasuryWallet
+    recipient ?? config.treasuryWallet, order?.memo
   );
+  if(order && Date.now()>=order.expiresAt)throw new PayTnjError("invalid_amount");
 
   onStage?.("signing");
 
@@ -179,6 +189,7 @@ export async function payTnj({
     throw new PayTnjError("send_failed", { cause: error });
   }
 
+  onSubmitted?.(signature);
   onStage?.("confirming");
 
   try {
@@ -186,5 +197,39 @@ export async function payTnj({
   } catch {
   }
 
+  return signature;
+}
+
+export interface TnjIntentQuote {
+  id: string;
+  mint: string;
+  recipient: string;
+  decimals: number;
+  amountAtomic: string;
+  memo: string;
+  expiresAt: number;
+}
+export async function payTnjIntent(
+  adapter: Adapter | null | undefined,
+  payer: PublicKey | null | undefined,
+  quote: TnjIntentQuote,
+  onStage?: (stage: PayStage) => void
+): Promise<string> {
+  if (!adapter || !payer || typeof adapter.sendTransaction !== "function") throw new PayTnjError("wallet_not_connected");
+  if (!/^[0-9a-f-]{36}$/i.test(quote.id) || quote.memo !== "TANJO-PETS:" + quote.id || !/^\d{1,20}$/.test(quote.amountAtomic) || !Number.isInteger(quote.decimals) || Date.now() >= quote.expiresAt) throw new PayTnjError("invalid_amount");
+  const amount = BigInt(quote.amountAtomic);
+  if (amount <= 0n || amount > 18446744073709551615n) throw new PayTnjError("invalid_amount");
+  const config = await loadPaymentConfig();
+  if (config.tokenMint !== quote.mint || config.treasuryWallet !== quote.recipient || config.decimals !== quote.decimals) throw new PayTnjError("config_failed");
+  onStage?.("preparing");
+  const connection = createRpcConnection();
+  const { transaction, lastValidBlockHeight } = await buildTransfer(adapter, connection, payer, config, amount, quote.recipient, quote.memo);
+  if (Date.now() >= quote.expiresAt) throw new PayTnjError("invalid_amount");
+  onStage?.("signing");
+  let signature: string;
+  try { signature = await adapter.sendTransaction(transaction, connection, { skipPreflight: false, preflightCommitment: "confirmed" }); }
+  catch (error) { throw new PayTnjError(isUserRejection(error) ? "user_rejected" : "send_failed", { cause: error }); }
+  onStage?.("confirming");
+  try { await confirmSignature(connection, signature, lastValidBlockHeight); } catch {}
   return signature;
 }

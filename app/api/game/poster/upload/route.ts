@@ -1,4 +1,3 @@
-// app/api/game/poster/upload/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { handlePngUpload } from "@/core/lib/blobUpload";
 

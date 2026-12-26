@@ -1,4 +1,3 @@
-// src/features/game/world/locations/influence/cityMesh.ts
 import * as THREE from "three";
 import {
     CITY_BOUNDARY,
@@ -299,7 +298,6 @@ function pushRubblePile(batch: Batch, x: number, z: number, radius: number, rand
 function buildingHeight(building: CityBuilding): number {
     return building.height;
 }
-
 
 function pushInterior(batch: Batch, building: CityBuilding, random: () => number) {
     const inset = 1.8;

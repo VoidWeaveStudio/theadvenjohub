@@ -1,4 +1,3 @@
-// src/features/game/world/building/BuildEditor.ts
 import * as THREE from "three";
 import { EditorCamera } from "./EditorCamera";
 import { screenDeltaToGameSpace, screenPointToGameSpace, screenRectToGameSpace } from "../../utils/rotatedViewport";

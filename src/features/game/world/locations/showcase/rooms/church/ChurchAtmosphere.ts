@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/church/ChurchAtmosphere.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import { dustTexture, flameTexture, haloTexture, smokeTexture } from "./churchTextures";
@@ -22,7 +21,7 @@ interface Puff {
     active: boolean;
 }
 
-const flameVertex = /* glsl */`
+const flameVertex =  `
     precision highp float;
 
     attribute vec3 aOffset;
@@ -64,7 +63,7 @@ const flameVertex = /* glsl */`
     }
 `;
 
-const flameFragment = /* glsl */`
+const flameFragment =  `
     precision highp float;
 
     uniform sampler2D uMap;
@@ -81,7 +80,7 @@ const flameFragment = /* glsl */`
     }
 `;
 
-const moteVertex = /* glsl */`
+const moteVertex =  `
     precision highp float;
 
     attribute vec4 aSeed;
@@ -114,7 +113,7 @@ const moteVertex = /* glsl */`
     }
 `;
 
-const moteFragment = /* glsl */`
+const moteFragment =  `
     precision highp float;
 
     uniform sampler2D uMap;

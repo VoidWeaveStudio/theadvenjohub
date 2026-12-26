@@ -1,4 +1,3 @@
-// src/features/game/entities/cosmeticModels.ts
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { CosmeticId } from "../data/cosmetics";

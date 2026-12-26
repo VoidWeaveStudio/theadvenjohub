@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/garden/GardenSurface.ts
 import * as THREE from "three";
 
 export const SURFACE_PATH = 0;

@@ -1,4 +1,3 @@
-// app/api/internal/game/trade/settle/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { verifyInternalRequest, unauthorizedResponse } from "@/core/lib/internalAuth";
@@ -6,7 +5,6 @@ import { db } from "@/core/database";
 import { trades } from "@/core/database/schema";
 import { and, eq } from "drizzle-orm";
 import { verifyTnjTransfer, findExistingSignatureUse, TnjPaymentVerifyResult } from "@/core/lib/tnjPayment";
-
 
 const settleSchema = z.object({
     tradeId: z.string().min(1),
@@ -25,10 +23,6 @@ const settleSchema = z.object({
 type Deal = z.infer<typeof settleSchema>;
 type TradeRow = typeof trades.$inferSelect;
 
-// A signature pays for exactly the deal it was recorded against. Every path that
-// answers from an existing row goes through this check first: without it, a buyer
-// could replay the signature of one completed trade in every later trade and be
-// handed the item each time for a single payment.
 function isSameDeal(row: TradeRow, deal: Deal): boolean {
     return (
         row.gameId === deal.gameId &&
@@ -53,11 +47,6 @@ function verifyPayment(deal: Deal): Promise<TnjPaymentVerifyResult> {
     });
 }
 
-// Answers a settle request that found the signature already recorded. A row for
-// another deal is refused; a completed row for this deal is idempotent; a failed
-// row is re-verified, because verification can come back negative on an RPC
-// answer that omits the balances for a payment that did land, and writing that
-// off would leave the buyer paid with no item and no way to retry.
 async function respondForExistingTrade(row: TradeRow, deal: Deal): Promise<NextResponse> {
     if (!isSameDeal(row, deal)) return signatureTaken();
 

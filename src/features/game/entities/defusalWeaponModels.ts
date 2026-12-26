@@ -1,4 +1,3 @@
-// src/features/game/entities/defusalWeaponModels.ts
 import * as THREE from "three";
 import { DEFAULT_MELEE, DEFAULT_PISTOL } from "../data/defusalArsenal";
 
@@ -37,7 +36,6 @@ function tinted(key: string, color: number): THREE.Material {
     return material(key, () => new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.3 }));
 }
 
-// A box with its edges knocked off — reads as machined metal instead of a cube.
 function bevelBox(width: number, height: number, depth: number, bevel = 0.004): THREE.BufferGeometry {
     const shape = new THREE.Shape();
     const w = width / 2 - bevel;
@@ -278,9 +276,6 @@ function buildBlueChip(): WeaponRig {
     };
 }
 
-// Belt-fed support gun — bipod, perforated heat shield, ammo box hanging off the
-// receiver. Sized like the rifles (not the stubby whale-cannon) so it seats correctly
-// in the shared REMOTE_WEAPON_TRANSFORM without needing its own clip override.
 function buildMachineGun(): WeaponRig {
     const group = new THREE.Group();
 
@@ -331,7 +326,6 @@ function buildMachineGun(): WeaponRig {
     };
 }
 
-// The joke is the barrel. It is four metres of chromed pipe and it one-shots.
 function buildMoonLadder(): WeaponRig {
     const group = new THREE.Group();
 
@@ -528,17 +522,12 @@ export const REMOTE_WEAPON_TRANSFORM: RemoteWeaponTransform = {
     scale: 1.365,
 };
 
-// Clips that carry the hand differently need their own seating. Anything absent
-// falls back to the pose above, so only the clips that actually look wrong cost
-// a line here.
 export const REMOTE_WEAPON_CLIP_TRANSFORMS: Record<string, RemoteWeaponTransform> = {};
 
 export function remoteWeaponTransformFor(clip: string): RemoteWeaponTransform {
     return REMOTE_WEAPON_CLIP_TRANSFORMS[clip] ?? REMOTE_WEAPON_TRANSFORM;
 }
 
-// Tuning a clip that has no entry yet starts it from the shared pose rather than
-// from zero, so dialling one clip in never means rebuilding it from nothing.
 export function remoteWeaponTransformSlot(clip: string): RemoteWeaponTransform {
     if (!clip) return REMOTE_WEAPON_TRANSFORM;
 

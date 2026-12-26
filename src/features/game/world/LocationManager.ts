@@ -1,4 +1,3 @@
-// src/features/game/world/LocationManager.ts
 import * as THREE from "three";
 import { Location, Portal } from "./Location";
 import { ResourceManager } from "../core/ResourceManager";
@@ -53,8 +52,7 @@ export class LocationManager {
                         throw new Error(`Themed faction location not found: ${themedId}`);
                     }
                     location = themedFactory();
-                    // Entered from a bubble, so its exit has to lead back to the galaxy
-                    // rather than to the Second World hub the set normally hangs off.
+
                     if (location instanceof ShowcaseRoom) location.exitTarget = BASEMENT_ID;
                 } else {
                     location = new FactionGateRoom(factionId);

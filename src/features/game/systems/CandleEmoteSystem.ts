@@ -1,4 +1,3 @@
-// src/features/game/systems/CandleEmoteSystem.ts
 import * as THREE from "three";
 
 const RISE_DELAY = 0.35;

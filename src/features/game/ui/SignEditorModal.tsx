@@ -1,4 +1,3 @@
-// src/features/game/ui/SignEditorModal.tsx
 "use client";
 
 import { useEffect, useRef, useState } from "react";

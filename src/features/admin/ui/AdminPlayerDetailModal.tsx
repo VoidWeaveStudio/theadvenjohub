@@ -1,4 +1,3 @@
-// src/features/admin/ui/AdminPlayerDetailModal.tsx
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";

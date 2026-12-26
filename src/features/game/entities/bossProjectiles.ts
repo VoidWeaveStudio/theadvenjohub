@@ -1,4 +1,3 @@
-// src/features/game/entities/bossProjectiles.ts
 import * as THREE from "three";
 
 const ACID = 0xa8ff4d;

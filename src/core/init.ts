@@ -1,4 +1,3 @@
-// src/core/init.ts
 import { testConnection } from "@/core/blockchain/solana";
 
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
@@ -18,5 +17,5 @@ if (typeof window === "undefined" && process.env.NODE_ENV === "development" && p
     if (!ok) {
       console.warn("⚠️ Solana RPC connection failed. Check SOLANA_RPC_PRIVATE in .env");
     }
-  });  
+  });
 }

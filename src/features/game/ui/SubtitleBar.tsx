@@ -1,4 +1,3 @@
-// src/features/game/ui/SubtitleBar.tsx
 "use client";
 
 import { useEffect, useState } from "react";
@@ -9,8 +8,6 @@ interface SubtitleBarProps {
     hidden?: boolean;
 }
 
-// Scene dialogue as a caption strip. The scripted rooms write to the subtitle channel
-// and this listens, so a long confession does not have to fit in a speech bubble.
 export function SubtitleBar({ hidden }: SubtitleBarProps) {
     const [subtitle, setSubtitle] = useState<SceneSubtitle | null>(null);
 

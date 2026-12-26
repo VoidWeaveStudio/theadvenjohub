@@ -1,14 +1,10 @@
-// src/core/lib/tournaments.ts
-// Shared between the admin dashboard, the Next API routes and the game client.
-// game-server/tournaments.js mirrors the parts the CommonJS server needs.
-
 export const TOURNAMENT_KINDS = [
     {
         key: "costume",
         labelKey: "g.tournament.kind.costume.label",
         descriptionKey: "g.tournament.kind.costume.description",
         adminLabel: "Best costume (painted at Alfredo)",
-        // A submission is the painted character texture, snapshotted server-side.
+
         submission: "skin",
         rankBy: "likes",
     },
@@ -17,7 +13,7 @@ export const TOURNAMENT_KINDS = [
         labelKey: "g.tournament.kind.build.label",
         descriptionKey: "g.tournament.kind.build.description",
         adminLabel: "Best build in your own bubble",
-        // A submission is a screenshot the player takes inside their own room.
+
         submission: "shot",
         rankBy: "likes",
     },
@@ -26,8 +22,7 @@ export const TOURNAMENT_KINDS = [
         labelKey: "g.tournament.kind.xp24h.label",
         descriptionKey: "g.tournament.kind.xp24h.description",
         adminLabel: "Most XP earned during the window",
-        // Nothing to upload — joining records an XP baseline and the server ranks
-        // by the delta, so there is no "show my entry" step at all.
+
         submission: "none",
         rankBy: "xp",
     },
@@ -64,8 +59,6 @@ export function isTournamentStatus(value: unknown): value is TournamentStatus {
     return typeof value === "string" && (TOURNAMENT_STATUSES as readonly string[]).includes(value);
 }
 
-// What a player sees. Derived from the window every time it is read, so a
-// contest opens and closes on schedule without a cron job touching the row.
 export type TournamentPhase = "upcoming" | "active" | "ended";
 
 export const TOURNAMENT_LIMITS = {
@@ -103,8 +96,6 @@ export function formatReward(amount: string | number, currency: string): string 
 
 export const X_POST_URL_PREFIX = "https://x.com/";
 
-// Deliberately the same rule the faction quests already enforce: only real x.com
-// post links, never a shortener or a look-alike host.
 export function isValidXPostUrl(url: unknown): url is string {
     if (typeof url !== "string") return false;
     const trimmed = url.trim();
@@ -136,8 +127,7 @@ export interface TournamentSummary {
     entryCount: number;
     submission: TournamentSubmissionKind;
     winnerEntryId: string | null;
-    // Viewer-relative state, so the panel can decide which button to show without
-    // pulling the whole entry list first.
+
     joined: boolean;
     submitted: boolean;
     myEntryId: string | null;
@@ -159,7 +149,6 @@ export interface TournamentEntryView {
     isMe: boolean;
     likedByMe: boolean;
     isWinner: boolean;
-    // "joined" or "removed". The game only ever receives joined entries; the
-    // admin view asks for both so a hidden entry can be put back.
+
     status: string;
 }

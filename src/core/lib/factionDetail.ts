@@ -1,4 +1,3 @@
-// src/core/lib/factionDetail.ts
 import { db } from "@/core/database";
 import { gameNicknames, factionTaskLog, factions, factionMembers } from "@/core/database/schema";
 import { eq, and, desc, count, sql } from "drizzle-orm";
@@ -74,12 +73,6 @@ export async function buildFactionTaskExtras(faction: FactionRow, gameId: string
     };
 }
 
-/**
- * Promotes the oldest remaining membership to "displayed" (the one badge shown
- * on the world avatar / chat) only if the player currently has none marked —
- * used after a membership is removed (leave, or auto-kick) so the player isn't
- * left with no displayed faction while they still belong to others.
- */
 export async function reassignDisplayedIfNeeded(userId: string, gameId: string) {
     await db.execute(sql`
         UPDATE faction_members SET is_displayed = true
@@ -94,7 +87,6 @@ export async function reassignDisplayedIfNeeded(userId: string, gameId: string) 
     `);
 }
 
-/** Full list of every faction a player currently belongs to, for the multi-faction "My Factions" view. */
 export async function getMyFactionsList(userId: string, gameId: string) {
     const memberships = await db.query.factionMembers.findMany({
         where: and(eq(factionMembers.userId, userId), eq(factionMembers.gameId, gameId)),
@@ -102,10 +94,6 @@ export async function getMyFactionsList(userId: string, gameId: string) {
 
     if (memberships.length === 0) return [];
 
-    // Rank + memberCount for every faction in the game, computed ONCE and reused
-    // below — previously each membership re-ran the full game-wide leaderboard
-    // aggregate (via getFactionRank) plus its own separate memberCount query,
-    // scaling with total factions in the game on every single call.
     const ranked = await getFactionsRankedByGame(gameId);
     const rankedById = new Map(ranked.map((f) => [f.id, f]));
 
@@ -120,7 +108,7 @@ export async function getMyFactionsList(userId: string, gameId: string) {
             memberCount = rankedEntry.memberCount;
             rank = rankedEntry.rank;
         } else {
-            // Fallback for the rare case a faction falls outside getFactionsRankedByGame's limit.
+
             const [{ memberCount: mc }] = await db
                 .select({ memberCount: count() })
                 .from(factionMembers)

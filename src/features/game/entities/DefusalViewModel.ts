@@ -1,4 +1,3 @@
-// src/features/game/entities/DefusalViewModel.ts
 import * as THREE from "three";
 import { ARSENAL_BY_ID } from "../data/defusalArsenal";
 import { buildDefusalWeapon, disposeWeaponRig, WeaponRig } from "./defusalWeaponModels";
@@ -32,18 +31,12 @@ function applyTransform(object: THREE.Object3D, transform: TunedTransform) {
     object.scale.setScalar(transform.scale);
 }
 
-// Each hand is built around a grip rod on its local X axis, so seating one is a
-// single rotation: line that axis up with whatever the weapon is held by — the
-// raked pistol grip at the back, the handguard running down the barrel in front.
 export interface HandRig {
     group: THREE.Group;
     left: THREE.Group;
     right: THREE.Group | null;
 }
 
-// Right hand on the pistol grip and trigger, left hand out on the handguard.
-// Each sits under a base group holding the solved seating, so the tunable
-// transform on the hand itself starts from a correct pose instead of zero.
 function buildHands(rig: WeaponRig): HandRig {
     const group = new THREE.Group();
     const glove = new THREE.MeshStandardMaterial({ color: 0x53585f, roughness: 0.8, metalness: 0.05 });
@@ -186,8 +179,6 @@ export class DefusalViewModel {
         this.applyVisibility();
     }
 
-    // Down the scope the model is out of the way entirely, the overlay is the
-    // whole sight picture — the same as the game this borrows from.
     setScopeActive(active: boolean) {
         this.scopeActive = active;
         this.applyVisibility();
@@ -275,8 +266,6 @@ export class DefusalViewModel {
             drawRoll + reloadRoll
         );
 
-        // A bat swing, not a rifle butt: wind up back and right, sweep flat
-        // across the screen to the left, then drift back to the ready pose.
         if (this.swing > 0) {
             this.swing = Math.max(0, this.swing - delta * 2.6);
 

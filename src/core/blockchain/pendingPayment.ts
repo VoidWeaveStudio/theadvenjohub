@@ -1,9 +1,9 @@
-// src/core/blockchain/pendingPayment.ts
 const STORAGE_KEY = "tanjo_pending_payments";
-const PENDING_TTL_MS = 24 * 60 * 60 * 1000;
+const PENDING_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 export interface PendingPayment {
   key: string;
+  orderId?: string;
   signature: string;
   amountTnj: number;
   createdAt: number;

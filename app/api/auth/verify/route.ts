@@ -1,4 +1,3 @@
-// app/api/auth/verify/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { Redis } from "@upstash/redis";
@@ -9,8 +8,7 @@ import { users } from "@/core/database/schema";
 import { eq } from "drizzle-orm";
 import { buildExpectedSignInMessages, verifySolanaSignature } from "@/core/auth/lib/signMessage";
 import { baseCookieOptions, clearLegacyDomainCookies, isDesktopClientRequest } from "@/core/auth/lib/cookieOptions";
-import { describeDevice, newSessionId, newTokenId, registerSession } from "@/core/auth/lib/sessionRegistry";
-import { clearRevocation } from "@/core/auth/lib/revocation";
+import { SessionUnavailable, describeDevice, newSessionId, newTokenId, registerSession } from "@/core/auth/lib/sessionRegistry";
 
 function allowsLegacyDesktopToken(platform: unknown): boolean {
   return platform === "desktop" && process.env.ALLOW_LEGACY_DESKTOP_TOKEN !== "0";
@@ -92,21 +90,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // @upstash/redis auto-deserializes JSON values, so this is already an
-    // object (or null) — not a string requiring a manual JSON.parse.
     const storedChallenge = await redis.get<{ nonce: string; domain: string }>(
       `auth:nonce:${wallet}`
     );
     const storedNonce = storedChallenge?.nonce;
     const storedDomain = storedChallenge?.domain;
-
-    if (process.env.NODE_ENV === "development") {
-      console.log("[verify] Nonce check:", {
-        received: nonce,
-        stored: storedNonce,
-        match: storedNonce === nonce,
-      });
-    }
 
     if (!storedNonce || !storedDomain || storedNonce !== nonce) {
       console.error("[verify] Invalid or expired nonce");
@@ -133,7 +121,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await redis.del(`auth:nonce:${wallet}`);
+    const consumed = await redis.eval(
+      "local raw=redis.call('GET',KEYS[1]);if not raw then return 0 end;local v=cjson.decode(raw);if v.nonce~=ARGV[1] or v.domain~=ARGV[2] then return 0 end;return redis.call('DEL',KEYS[1])",
+      ["auth:nonce:"+wallet],[nonce,storedDomain]);
+    if (consumed!==1) return NextResponse.json({error:"invalid_or_expired_nonce"},{status:401});
 
     const jwtSecret = process.env.JWT_SECRET;
     if (!jwtSecret || jwtSecret.length < 32) {
@@ -169,11 +160,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const sessionId = newSessionId();
     const accessToken = jwt.sign(
       {
         userId: finalUser.id,
         wallet: finalUser.wallet,
-        type: "access",
+        type: "access", sid: sessionId,
         iat: Math.floor(Date.now() / 1000),
       },
       jwtSecret,
@@ -185,7 +177,6 @@ export async function POST(req: NextRequest) {
       }
     );
 
-    const sessionId = newSessionId();
     const refreshTokenId = newTokenId();
 
     const refreshToken = jwt.sign(
@@ -204,8 +195,6 @@ export async function POST(req: NextRequest) {
         jwtid: refreshTokenId,
       }
     );
-
-    await clearRevocation(finalUser.id);
 
     await registerSession(finalUser.id, {
       sid: sessionId,
@@ -250,7 +239,7 @@ export async function POST(req: NextRequest) {
     return response;
 
   } catch (error) {
-    console.error("[verify] Error:", error);
+    if (error instanceof SessionUnavailable) return NextResponse.json({error:"session_unavailable"},{status:503});
     return NextResponse.json(
       { error: process.env.NODE_ENV === "production" ? "verification_failed" : "internal_error" },
       { status: 500 }

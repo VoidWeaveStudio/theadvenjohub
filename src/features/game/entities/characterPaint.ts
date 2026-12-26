@@ -1,4 +1,3 @@
-// src/features/game/entities/characterPaint.ts
 import * as THREE from "three";
 
 export function findPaintableMesh(root: THREE.Object3D): THREE.Mesh | null {

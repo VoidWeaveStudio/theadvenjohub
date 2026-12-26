@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useNpcDialogue.ts
 import { useCallback, useRef, useState } from "react";
 import { NPC_DIALOGUES_BY_ID, NpcDialogue, NpcId } from "../../data/npcDialogues";
 

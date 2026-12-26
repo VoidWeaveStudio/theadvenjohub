@@ -1,6 +1,3 @@
-// scripts/sync-arsenal.js
-// Regenerates game-server/defusalArsenal.js from the TypeScript table so the
-// server and client never drift. Run with --check in CI to fail on drift.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,7 +8,7 @@ const TARGET = resolve(here, "../../game-server/defusalArsenal.js");
 
 const EXPORTS = [
     "DEFUSAL_ECONOMY",
-    "ARSENAL", 
+    "ARSENAL",
     "ARSENAL_BY_ID",
     "DEFAULT_MELEE",
     "DEFAULT_PISTOL",
@@ -39,9 +36,6 @@ const header = "// game-server/defusalArsenal.js\n";
 
 const generated = `${header}${transpile(readFileSync(SOURCE, "utf8"))}\nmodule.exports = { ${EXPORTS.join(", ")} };\n`;
 
-// Line endings differ between a CRLF checkout and what this script writes, and
-// that is not drift — compare the content, the way sync-cave and sync-influence
-// already do, or the check goes permanently red on Windows.
 const normalise = (text) => text.replace(/\r\n/g, "\n");
 
 if (process.argv.includes("--check")) {

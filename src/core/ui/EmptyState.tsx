@@ -1,4 +1,3 @@
-// src/core/ui/EmptyState.tsx
 interface EmptyStateProps {
   title: string;
   description?: string;
@@ -15,4 +14,4 @@ export function EmptyState({ title, description, action, icon = "📭" }: EmptyS
       {action && <div className="mt-4">{action}</div>}
     </div>
   );
-}  
+}

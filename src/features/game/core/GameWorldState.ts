@@ -1,4 +1,3 @@
-// src/features/game/core/GameWorldState.ts
 import type { Game } from "./Game";
 import type { WorldStatusData } from "../network/NetworkManager";
 import { MainWorld } from "../world/locations/main-world/MainWorld";

@@ -1,4 +1,3 @@
-// src/features/game/systems/ShootingSystem.ts
 import * as THREE from "three";
 import { System } from "./System";
 import { Player } from "../entities/Player";
@@ -6,7 +5,7 @@ import { InputManager } from "../core/InputManager";
 import { CameraController } from "../core/CameraController";
 import { ResourceManager } from "../core/ResourceManager";
 import { NetworkManager } from "../network/NetworkManager";
-import { OtherPlayer } from "../entities/OtherPlayer"; 
+import { OtherPlayer } from "../entities/OtherPlayer";
 import type { ArsenalItem } from "../data/defusalArsenal";
 import { Location } from "../world/Location";
 import { CollisionGrid } from "../world/CollisionGrid";
@@ -251,16 +250,12 @@ export class ShootingSystem extends System {
         return this.weaponKind === "staff" ? WEAPONS.staff : WEAPONS.rifle;
     }
 
-    // Inside Dust II the arsenal item owns the trigger: its own fire rate, and
-    // only rifles keep firing while the button is held.
     setArsenalWeapon(item: ArsenalItem | null) {
         this.arsenalWeapon = item;
         this.nextShotAt = 0;
         this.player?.getWeapon().setFireRate(this.baseIntervalMs() / 1000);
     }
 
-    // In first person the visible barrel is the view model's, not the hidden
-    // third-person rig — tracers have to leave the gun the player can see.
     setMuzzleProvider(provider: (() => THREE.Vector3 | null) | null) {
         this.muzzleProvider = provider;
     }
@@ -621,7 +616,6 @@ export class ShootingSystem extends System {
             ? hitPoint
             : cameraPos.clone().add(cameraDir.clone().multiplyScalar(HITSCAN_RANGE));
 
-        // A muzzle further out than the impact would draw the tracer backwards.
         const visualOrigin = viewMuzzle && viewMuzzle.distanceTo(cameraPos) < finalHitPoint.distanceTo(cameraPos)
             ? viewMuzzle
             : shotOrigin;

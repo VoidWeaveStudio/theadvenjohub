@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/basement/utils/meshFactory.ts
 import * as THREE from "three";
 
 const geometryCache = new Map<string, THREE.BufferGeometry>();
@@ -67,7 +66,7 @@ export function createGlowTexture(): THREE.Texture {
     return texture;
 }
 
-const glowVertexShader = /* glsl */ `
+const glowVertexShader =   `
 varying vec3 vNormal;
 varying vec3 vViewDir;
 void main() {
@@ -78,7 +77,7 @@ void main() {
 }
 `;
 
-const glowFragmentShader = /* glsl */ `
+const glowFragmentShader =   `
 uniform vec3 glowColor;
 uniform float uOpacity;
 varying vec3 vNormal;

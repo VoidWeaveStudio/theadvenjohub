@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useCanyonMapState.ts
 import { useCallback, useState } from "react";
 import { CanyonMapData } from "../../network/NetworkManager";
 

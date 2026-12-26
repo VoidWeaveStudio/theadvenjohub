@@ -1,14 +1,9 @@
-// src/core/auth/lib/sessionRegistry.ts
 import { randomBytes } from "crypto";
 import { Redis } from "@upstash/redis";
 
 export const REFRESH_TTL_SECONDS = 7 * 24 * 60 * 60;
 export const ABSOLUTE_SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
 
-// How long the token a rotation just replaced still opens the session. A phone
-// coming back from sleep fires several requests at once and the tab that loses
-// the race is holding the previous token through no fault of its own; without
-// this window that tab's 401 tears down a session that is perfectly valid.
 export const ROTATION_GRACE_MS = 60_000;
 
 export interface SessionRecord {
@@ -23,12 +18,12 @@ export interface SessionRecord {
 
 let redis: Redis | null = null;
 
-function getRedis(): Redis | null {
+function getRedis(): Redis {
   if (redis) return redis;
 
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return null;
+  if (!url || !token) throw new SessionUnavailable();
 
   redis = new Redis({ url, token });
   return redis;
@@ -74,102 +69,79 @@ export function describeDevice(userAgent: string | null): string {
   return `${browser} · ${platform}`;
 }
 
+export class SessionUnavailable extends Error {
+  constructor() { super("session_unavailable"); }
+}
+
+async function required<T>(fn: (client: Redis) => Promise<T>): Promise<T> {
+  try { return await fn(getRedis()); }
+  catch { throw new SessionUnavailable(); }
+}
+
 export async function registerSession(
   userId: string,
   record: Omit<SessionRecord, "lastSeenAt"> & { lastSeenAt?: number }
 ): Promise<void> {
-  const client = getRedis();
-  if (!client) return;
-
-  const value: SessionRecord = { ...record, lastSeenAt: record.lastSeenAt ?? Date.now() };
-
-  try {
-    await client.set(sessionKey(userId, record.sid), value, { ex: REFRESH_TTL_SECONDS });
-    await client.sadd(indexKey(userId), record.sid);
-    await client.expire(indexKey(userId), ABSOLUTE_SESSION_TTL_SECONDS);
-  } catch (error) {
-    console.error("[sessionRegistry] Failed to register session:", error);
-  }
+  const row = { ...record, lastSeenAt: record.lastSeenAt ?? Date.now() };
+  await required(client => client.eval(`
+    redis.call("set", KEYS[1], ARGV[1], "EX", ARGV[2])
+    redis.call("sadd", KEYS[2], ARGV[3])
+    redis.call("expire", KEYS[2], ARGV[4])
+    return 1
+  `, [sessionKey(userId, row.sid), indexKey(userId)], [
+    JSON.stringify(row), REFRESH_TTL_SECONDS, row.sid, ABSOLUTE_SESSION_TTL_SECONDS
+  ]));
 }
 
 export async function readSession(userId: string, sid: string): Promise<SessionRecord | null> {
-  const client = getRedis();
-  if (!client) return null;
-
-  try {
-    return await client.get<SessionRecord>(sessionKey(userId, sid));
-  } catch (error) {
-    console.error("[sessionRegistry] Failed to read session:", error);
-    return null;
-  }
+  if (!/^[a-f0-9]{32}$/.test(sid)) return null;
+  const row = await required(client => client.get<SessionRecord>(sessionKey(userId, sid)));
+  if (row && (row.sid !== sid || !Number.isSafeInteger(row.createdAt) || row.createdAt > Date.now()+30000)) throw new SessionUnavailable();
+  return row && !isBeyondAbsoluteLifetime(row.createdAt) ? row : null;
 }
 
-export async function rotateSession(
-  userId: string,
-  sid: string,
-  nextJti: string
-): Promise<void> {
-  const client = getRedis();
-  if (!client) return;
-
-  const existing = await readSession(userId, sid);
-  if (!existing) return;
-
-  await registerSession(userId, {
-    sid,
-    jti: nextJti,
-    prevJti: existing.jti,
-    rotatedAt: Date.now(),
-    createdAt: existing.createdAt,
-    device: existing.device,
-    lastSeenAt: Date.now(),
-  });
-}
-
-// True for the token this session is on, and for the one it just rotated away
-// from while the grace window is open.
-export function acceptsTokenId(session: SessionRecord, jti: string | undefined): boolean {
-  if (!jti) return false;
-  if (session.jti === jti) return true;
-  if (session.prevJti !== jti) return false;
-  return Date.now() - (session.rotatedAt ?? 0) <= ROTATION_GRACE_MS;
+export async function rotateSession(userId: string, sid: string, jti: string): Promise<string | null> {
+  if (!/^[a-f0-9]{32}$/.test(sid) || !/^[a-f0-9]{32}$/.test(jti)) return null;
+  const token = await required(client => client.eval<string[], string | null>(`
+    local raw = redis.call("get", KEYS[1])
+    if not raw then return nil end
+    local row = cjson.decode(raw)
+    local now = tonumber(ARGV[3])
+    local age = now - tonumber(row.createdAt)
+    local left = tonumber(ARGV[4]) - age
+    if left <= 0 or age < -30000 or row.sid ~= ARGV[1] then return nil end
+    if row.jti ~= ARGV[2] then
+      local elapsed = now - tonumber(row.rotatedAt or 0)
+      if row.prevJti == ARGV[2] and elapsed >= 0 and elapsed <= tonumber(ARGV[5]) then return row.jti end
+      return nil
+    end
+    row.prevJti = row.jti
+    row.jti = ARGV[6]
+    row.rotatedAt = now
+    row.lastSeenAt = now
+    redis.call("set", KEYS[1], cjson.encode(row), "PX", math.min(left, tonumber(ARGV[7])))
+    return row.jti
+  `,[sessionKey(userId,sid)],[sid,jti,String(Date.now()),String(ABSOLUTE_SESSION_TTL_SECONDS*1000),String(ROTATION_GRACE_MS),newTokenId(),String(REFRESH_TTL_SECONDS*1000)]));
+  return token && /^[a-f0-9]{32}$/.test(token) ? token : null;
 }
 
 export async function revokeSession(userId: string, sid: string): Promise<void> {
-  const client = getRedis();
-  if (!client) return;
-
-  try {
-    await client.del(sessionKey(userId, sid));
-    await client.srem(indexKey(userId), sid);
-  } catch (error) {
-    console.error("[sessionRegistry] Failed to revoke session:", error);
-  }
+  await required(client => client.eval(`
+    redis.call("del", KEYS[1])
+    redis.call("srem", KEYS[2], ARGV[1])
+    return 1
+  `, [sessionKey(userId,sid),indexKey(userId)], [sid]));
 }
 
 export async function listSessions(userId: string): Promise<SessionRecord[]> {
-  const client = getRedis();
-  if (!client) return [];
-
-  try {
-    const ids = await client.smembers(indexKey(userId));
-    if (!ids?.length) return [];
-
-    const records = await Promise.all(ids.map((sid) => readSession(userId, sid)));
-    const alive = records.filter((record): record is SessionRecord => Boolean(record));
-
-    const staleIds = ids.filter((sid) => !alive.some((record) => record.sid === sid));
-    if (staleIds.length > 0) {
-      await client.srem(indexKey(userId), ...staleIds);
-    }
-
-    return alive.sort((a, b) => b.lastSeenAt - a.lastSeenAt);
-  } catch (error) {
-    console.error("[sessionRegistry] Failed to list sessions:", error);
-    return [];
-  }
+  const ids = await required(client => client.smembers(indexKey(userId)));
+  const rows = await Promise.all(ids.map(sid => readSession(userId,sid)));
+  const alive = rows.filter((row): row is SessionRecord => row !== null);
+  const stale = ids.filter(sid => !alive.some(row => row.sid === sid));
+  if (stale.length) await required(client => client.srem(indexKey(userId),...stale));
+  return alive.sort((a,b) => b.lastSeenAt-a.lastSeenAt);
 }
 
 export function isBeyondAbsoluteLifetime(createdAt: number): boolean {
-  return Date.now() - createdAt > ABSOLUTE_SESSION_TTL_SECONDS * 1000;
+  return Date.now()-createdAt >= ABSOLUTE_SESSION_TTL_SECONDS*1000;
 }

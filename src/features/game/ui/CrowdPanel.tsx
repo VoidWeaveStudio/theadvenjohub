@@ -1,4 +1,3 @@
-// src/features/game/ui/CrowdPanel.tsx
 "use client";
 
 import type { CrowdState } from "../systems/CrowdDirector";

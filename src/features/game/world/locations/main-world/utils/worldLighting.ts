@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/utils/worldLighting.ts
 import * as THREE from "three";
 
 export interface SkyKeyframe {
@@ -28,14 +27,14 @@ export const FOLIAGE_PALETTE = {
     groundTint: 0x8fa860,
 };
 
-export const FOLIAGE_PALETTE_GLSL = /* glsl */`
+export const FOLIAGE_PALETTE_GLSL =  `
     const vec3 GRASS_ROOT = vec3(0.020, 0.045, 0.016);
     const vec3 GRASS_MID  = vec3(0.068, 0.165, 0.040);
     const vec3 GRASS_TIP  = vec3(0.158, 0.315, 0.075);
     const vec3 GRASS_DRY  = vec3(0.225, 0.230, 0.088);
 `;
 
-export const WORLD_LIGHTING_UNIFORMS_GLSL = /* glsl */`
+export const WORLD_LIGHTING_UNIFORMS_GLSL =  `
     uniform vec3 uSunDir;
     uniform vec3 uSunColor;
     uniform vec3 uSkyColor;
@@ -51,13 +50,13 @@ export const WORLD_LIGHTING_UNIFORMS_GLSL = /* glsl */`
     uniform float uRadialFogStrength;
 `;
 
-export const RADIAL_FOG_GLSL = /* glsl */`
+export const RADIAL_FOG_GLSL =  `
     float radialFogAmount(vec2 worldXZ, vec2 range, float strength) {
         return smoothstep(range.x, range.y, length(worldXZ)) * strength;
     }
 `;
 
-export const WORLD_LIGHTING_FUNCTIONS_GLSL = /* glsl */`
+export const WORLD_LIGHTING_FUNCTIONS_GLSL =  `
     vec3 hemiAmbient(vec3 n) {
         float k = n.y * 0.35 + 0.65;
         vec3 sky = mix(uHorizonColor, uSkyColor, smoothstep(0.0, 1.0, k));

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/showcase/rooms/war/WarEffects.ts
 import * as THREE from "three";
 import { AssetBin } from "../../../../AssetBin";
 import { flameTexture, flashBurstTexture, smokeTexture, sparkTexture } from "./warTextures";
@@ -232,8 +231,6 @@ export class WarEffects {
                 fog: false,
             }));
 
-            // Dust wave along the ground and the skirt it kicks up — the old single
-            // neon torus read as a ring, not as a blast front.
             const ringMaterial = this.bin.material(new THREE.MeshBasicMaterial({
                 color: 0xd9c4a0,
                 transparent: true,
@@ -380,8 +377,6 @@ export class WarEffects {
         tracer.mesh.visible = true;
         (tracer.mesh.material as THREE.MeshBasicMaterial).color.setHex(color);
 
-        // Place it at the muzzle right away. Waiting for the first update meant the
-        // round appeared several metres downrange, detached from the barrel.
         this.tmpB.subVectors(to, from).normalize();
         tracer.mesh.position.copy(from);
         tracer.mesh.quaternion.setFromUnitVectors(this.up, this.tmpB);
@@ -467,8 +462,6 @@ export class WarEffects {
             break;
         }
 
-        // A low ring of dust plus a column that keeps climbing after the fireball is
-        // gone — the smoke is what sells the scale once the light has died.
         const skirtPuffs = Math.min(8, 3 + Math.round(radius * 0.5));
         for (let i = 0; i < skirtPuffs; i++) {
             const angle = (i / skirtPuffs) * Math.PI * 2 + this.random();
@@ -553,9 +546,6 @@ export class WarEffects {
                 continue;
             }
 
-            // The streak's tail stays at the muzzle until the head has outrun its own
-            // length, so the round is seen leaving the barrel rather than appearing
-            // already downrange.
             const distance = tracer.from.distanceTo(tracer.to);
             const travelled = t * distance;
             const visible = Math.min(tracer.streak, travelled);
@@ -625,7 +615,6 @@ export class WarEffects {
             (blast.core.material as THREE.ShaderMaterial).uniforms.uProgress.value = t;
             blast.core.rotation.y += delta * 0.6;
 
-            // The ground wave outruns the fireball and flattens out as it goes.
             const wave = Math.pow(t, 0.55);
             blast.ring.scale.setScalar(blast.radius * (0.6 + wave * 2.4));
             (blast.ring.material as THREE.MeshBasicMaterial).opacity = 0.5 * (1 - t) * (1 - t);

@@ -1,17 +1,3 @@
-// src/features/game/world/locations/showcase/water/SeaPlane.ts
-// WATER CODE — PARKED, NOT USED BY ANY ROOM RIGHT NOW.
-// A large body of open water: one plane, a scrolling normal map and a low roughness so
-// whatever the key light is (sun, full moon, a burning pad) lays a glitter path across
-// it. Built for the launch site's coastline and pulled back out when the sea was cut
-// from that set, kept because the next room that wants a sea, a lake, a reservoir or a
-// flooded floor should not write this again.
-// Use it from a room like this:
-//   this.water = new SeaPlane(this.scene, this.bin, { center, size, level, tint });
-//   this.water.create(anisotropy);          // in decorate()
-//   this.water.update(delta);               // in tick()
-//   this.water.dispose();                   // in dispose()
-// For a small pond with ripples, koi and lilies there is GardenWater instead; this one
-// is deliberately dumb and cheap so it can cover kilometres.
 import * as THREE from "three";
 import { AssetBin } from "../../../AssetBin";
 

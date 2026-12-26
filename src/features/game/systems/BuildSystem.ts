@@ -1,4 +1,3 @@
-// src/features/game/systems/BuildSystem.ts
 import * as THREE from "three";
 import { System } from "./System";
 import { Player } from "../entities/Player";
@@ -11,7 +10,6 @@ import { SoundManager } from "../core/SoundManager";
 
 const REACH_DISTANCE = 3;
 const REMOVE_RADIUS = 5;
-
 
 export class BuildSystem extends System {
     private scene!: THREE.Scene;
@@ -27,7 +25,6 @@ export class BuildSystem extends System {
     private signs: Map<string, Sign> = new Map();
     private pendingSigns: SignData[] = [];
     private ghost: Sign | null = null;
-
 
     private active: boolean = false;
     private armedItemId: string | null = null;

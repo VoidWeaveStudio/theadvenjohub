@@ -1,4 +1,3 @@
-// src/features/game/ui/shell/SubTabs.tsx
 "use client";
 
 function activeClass(isActive: boolean): string {

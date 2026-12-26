@@ -1,4 +1,3 @@
-// src/features/game/ui/SkillTreeWindow.tsx
 "use client";
 
 import { Zap } from "lucide-react";

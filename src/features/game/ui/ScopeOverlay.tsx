@@ -1,4 +1,3 @@
-// src/features/game/ui/ScopeOverlay.tsx
 "use client";
 
 interface ScopeOverlayProps {

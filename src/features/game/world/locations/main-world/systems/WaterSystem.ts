@@ -1,4 +1,3 @@
-// src/features/game/world/locations/main-world/systems/WaterSystem.ts
 import * as THREE from "three";
 import type { TerrainSystem } from "./TerrainSystem";
 import { bakeTerrainDepthMap, createWaterNormalTexture, DepthMap } from "../utils/waterDepthMap";
@@ -12,7 +11,7 @@ const LAKE_SEGMENTS = 48;
 const DEPTH_MAP_EXTENT = 1320;
 const DEPTH_MAP_RESOLUTION = 448;
 
-const waterVertexShader = /* glsl */`
+const waterVertexShader =  `
     uniform float uTime;
     uniform float uWaveHeight;
     uniform float uWaveScale;
@@ -96,7 +95,7 @@ const waterVertexShader = /* glsl */`
     }
 `;
 
-const waterFragmentShader = /* glsl */`
+const waterFragmentShader =  `
     uniform float uTime;
     uniform sampler2D uDepthMap;
     uniform sampler2D uNormalMap;

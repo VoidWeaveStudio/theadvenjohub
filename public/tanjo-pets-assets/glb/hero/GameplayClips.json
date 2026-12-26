@@ -1,0 +1,1326 @@
+{
+  "source_sha256": "fc815f9a57da2d3f2beb82b4752cf12a710b67adea01397f752416e80a9221b4",
+  "authoring_fps": 30,
+  "gltf_bake_fps": 120,
+  "skills_manual_playback_duration_factor": 0.68,
+  "clips": {
+    "idle": {
+      "duration_s": 3.0,
+      "source_frames": [
+        1.0,
+        91.0
+      ],
+      "loop": true,
+      "weapon_visible": false,
+      "markers": [
+        {
+          "name": "BreathPeak",
+          "source_frame": 46,
+          "time_s": 1.5
+        }
+      ],
+      "root_motion": {
+        "mode": "in_place",
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "distance_m": 0.0,
+        "duration_s": 3.0,
+        "speed_m_s": 0.0,
+        "unwrapped_y_samples": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "events": [
+        {
+          "event": "BreathPeak",
+          "frame": 46
+        }
+      ]
+    },
+    "walk": {
+      "duration_s": 1.1333333333333333,
+      "source_frames": [
+        1.0,
+        35.0
+      ],
+      "loop": true,
+      "weapon_visible": false,
+      "markers": [
+        {
+          "name": "FootContact.L",
+          "source_frame": 1,
+          "time_s": 0.0
+        },
+        {
+          "name": "ToeOff.R",
+          "source_frame": 4,
+          "time_s": 0.1
+        },
+        {
+          "name": "FootContact.R",
+          "source_frame": 18,
+          "time_s": 0.5666666666666667
+        },
+        {
+          "name": "ToeOff.L",
+          "source_frame": 21,
+          "time_s": 0.6666666666666666
+        }
+      ],
+      "root_motion": {
+        "mode": "in_place",
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "distance_m": 1.38,
+        "duration_s": 1.1333333333333333,
+        "speed_m_s": 1.2176470588235293,
+        "unwrapped_y_samples": [
+          -0.0,
+          -0.040588,
+          -0.081176,
+          -0.121765,
+          -0.162353,
+          -0.202941,
+          -0.243529,
+          -0.284118,
+          -0.324706,
+          -0.365294,
+          -0.405882,
+          -0.446471,
+          -0.487059,
+          -0.527647,
+          -0.568235,
+          -0.608824,
+          -0.649412,
+          -0.69,
+          -0.730588,
+          -0.771176,
+          -0.811765,
+          -0.852353,
+          -0.892941,
+          -0.933529,
+          -0.974118,
+          -1.014706,
+          -1.055294,
+          -1.095882,
+          -1.136471,
+          -1.177059,
+          -1.217647,
+          -1.258235,
+          -1.298824,
+          -1.339412,
+          -1.38
+        ]
+      },
+      "events": [
+        {
+          "event": "FootContact.L",
+          "frame": 1
+        },
+        {
+          "event": "ToeOff.R",
+          "frame": 4
+        },
+        {
+          "event": "FootContact.R",
+          "frame": 18
+        },
+        {
+          "event": "ToeOff.L",
+          "frame": 21
+        }
+      ]
+    },
+    "run": {
+      "duration_s": 0.8,
+      "source_frames": [
+        1.0,
+        25.0
+      ],
+      "loop": true,
+      "weapon_visible": false,
+      "markers": [
+        {
+          "name": "FootContact.L",
+          "source_frame": 1,
+          "time_s": 0.0
+        },
+        {
+          "name": "ToeOff.L",
+          "source_frame": 9,
+          "time_s": 0.26666666666666666
+        },
+        {
+          "name": "FootContact.R",
+          "source_frame": 13,
+          "time_s": 0.4
+        },
+        {
+          "name": "ToeOff.R",
+          "source_frame": 21,
+          "time_s": 0.6666666666666666
+        }
+      ],
+      "root_motion": {
+        "mode": "in_place",
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "distance_m": 2.4,
+        "duration_s": 0.8,
+        "speed_m_s": 3.0,
+        "unwrapped_y_samples": [
+          -0.0,
+          -0.1,
+          -0.2,
+          -0.3,
+          -0.4,
+          -0.5,
+          -0.6,
+          -0.7,
+          -0.8,
+          -0.9,
+          -1.0,
+          -1.1,
+          -1.2,
+          -1.3,
+          -1.4,
+          -1.5,
+          -1.6,
+          -1.7,
+          -1.8,
+          -1.9,
+          -2.0,
+          -2.1,
+          -2.2,
+          -2.3,
+          -2.4
+        ]
+      },
+      "events": [
+        {
+          "event": "FootContact.L",
+          "frame": 1
+        },
+        {
+          "event": "ToeOff.L",
+          "frame": 9
+        },
+        {
+          "event": "FootContact.R",
+          "frame": 13
+        },
+        {
+          "event": "ToeOff.R",
+          "frame": 21
+        }
+      ]
+    },
+    "jump": {
+      "duration_s": 1.6,
+      "source_frames": [
+        1.0,
+        49.0
+      ],
+      "loop": false,
+      "weapon_visible": false,
+      "markers": [
+        {
+          "name": "Crouch",
+          "source_frame": 8,
+          "time_s": 0.23333333333333334
+        },
+        {
+          "name": "Takeoff",
+          "source_frame": 16,
+          "time_s": 0.5
+        },
+        {
+          "name": "Apex",
+          "source_frame": 27,
+          "time_s": 0.8666666666666667
+        },
+        {
+          "name": "Land",
+          "source_frame": 38,
+          "time_s": 1.2333333333333334
+        },
+        {
+          "name": "Recover",
+          "source_frame": 49,
+          "time_s": 1.6
+        }
+      ],
+      "root_motion": {
+        "mode": "in_place",
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "distance_m": 0.0,
+        "duration_s": 1.6,
+        "speed_m_s": 0.0,
+        "unwrapped_y_samples": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vertical_motion": "self_contained_in_clip_do_not_apply_twice",
+        "pelvis_z_samples": [
+          1.16252,
+          1.16168,
+          1.1593,
+          1.15552,
+          1.15052,
+          1.12959,
+          1.08585,
+          1.03116,
+          0.9774,
+          0.93643,
+          0.92014,
+          0.92626,
+          0.9422,
+          0.99782,
+          1.09447,
+          1.18568,
+          1.26492,
+          1.33829,
+          1.403,
+          1.45866,
+          1.50669,
+          1.54707,
+          1.57978,
+          1.6048,
+          1.62212,
+          1.6317,
+          1.63364,
+          1.62806,
+          1.61496,
+          1.59432,
+          1.56616,
+          1.53046,
+          1.48647,
+          1.43273,
+          1.37018,
+          1.29991,
+          1.223,
+          1.14052,
+          1.06915,
+          1.01833,
+          0.99897,
+          1.01604,
+          1.05161,
+          1.08223,
+          1.10358,
+          1.12512,
+          1.14401,
+          1.15742,
+          1.16252
+        ]
+      },
+      "events": [
+        {
+          "event": "Crouch",
+          "frame": 8
+        },
+        {
+          "event": "Takeoff",
+          "frame": 16
+        },
+        {
+          "event": "Apex",
+          "frame": 27
+        },
+        {
+          "event": "Land",
+          "frame": 38
+        },
+        {
+          "event": "Recover",
+          "frame": 49
+        }
+      ]
+    },
+    "idle_staff": {
+      "duration_s": 3.0,
+      "source_frames": [
+        1.0,
+        91.0
+      ],
+      "loop": true,
+      "weapon_visible": true,
+      "markers": [
+        {
+          "name": "BreathPeak",
+          "source_frame": 46,
+          "time_s": 1.5
+        }
+      ],
+      "root_motion": {
+        "mode": "in_place",
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "distance_m": 0.0,
+        "duration_s": 3.0,
+        "speed_m_s": 0.0,
+        "unwrapped_y_samples": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "events": [
+        {
+          "event": "BreathPeak",
+          "frame": 46
+        }
+      ]
+    },
+    "walk_staff": {
+      "duration_s": 1.1333333333333333,
+      "source_frames": [
+        1.0,
+        35.0
+      ],
+      "loop": true,
+      "weapon_visible": true,
+      "markers": [
+        {
+          "name": "FootContact.L",
+          "source_frame": 1,
+          "time_s": 0.0
+        },
+        {
+          "name": "ToeOff.R",
+          "source_frame": 4,
+          "time_s": 0.1
+        },
+        {
+          "name": "FootContact.R",
+          "source_frame": 18,
+          "time_s": 0.5666666666666667
+        },
+        {
+          "name": "ToeOff.L",
+          "source_frame": 21,
+          "time_s": 0.6666666666666666
+        }
+      ],
+      "root_motion": {
+        "mode": "in_place",
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "distance_m": 1.38,
+        "duration_s": 1.1333333333333333,
+        "speed_m_s": 1.2176470588235293,
+        "unwrapped_y_samples": [
+          -0.0,
+          -0.040588,
+          -0.081176,
+          -0.121765,
+          -0.162353,
+          -0.202941,
+          -0.243529,
+          -0.284118,
+          -0.324706,
+          -0.365294,
+          -0.405882,
+          -0.446471,
+          -0.487059,
+          -0.527647,
+          -0.568235,
+          -0.608824,
+          -0.649412,
+          -0.69,
+          -0.730588,
+          -0.771176,
+          -0.811765,
+          -0.852353,
+          -0.892941,
+          -0.933529,
+          -0.974118,
+          -1.014706,
+          -1.055294,
+          -1.095882,
+          -1.136471,
+          -1.177059,
+          -1.217647,
+          -1.258235,
+          -1.298824,
+          -1.339412,
+          -1.38
+        ]
+      },
+      "events": [
+        {
+          "event": "FootContact.L",
+          "frame": 1
+        },
+        {
+          "event": "ToeOff.R",
+          "frame": 4
+        },
+        {
+          "event": "FootContact.R",
+          "frame": 18
+        },
+        {
+          "event": "ToeOff.L",
+          "frame": 21
+        }
+      ]
+    },
+    "run_staff": {
+      "duration_s": 0.8,
+      "source_frames": [
+        1.0,
+        25.0
+      ],
+      "loop": true,
+      "weapon_visible": true,
+      "markers": [
+        {
+          "name": "FootContact.L",
+          "source_frame": 1,
+          "time_s": 0.0
+        },
+        {
+          "name": "ToeOff.L",
+          "source_frame": 9,
+          "time_s": 0.26666666666666666
+        },
+        {
+          "name": "FootContact.R",
+          "source_frame": 13,
+          "time_s": 0.4
+        },
+        {
+          "name": "ToeOff.R",
+          "source_frame": 21,
+          "time_s": 0.6666666666666666
+        }
+      ],
+      "root_motion": {
+        "mode": "in_place",
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "distance_m": 2.4,
+        "duration_s": 0.8,
+        "speed_m_s": 3.0,
+        "unwrapped_y_samples": [
+          -0.0,
+          -0.1,
+          -0.2,
+          -0.3,
+          -0.4,
+          -0.5,
+          -0.6,
+          -0.7,
+          -0.8,
+          -0.9,
+          -1.0,
+          -1.1,
+          -1.2,
+          -1.3,
+          -1.4,
+          -1.5,
+          -1.6,
+          -1.7,
+          -1.8,
+          -1.9,
+          -2.0,
+          -2.1,
+          -2.2,
+          -2.3,
+          -2.4
+        ]
+      },
+      "events": [
+        {
+          "event": "FootContact.L",
+          "frame": 1
+        },
+        {
+          "event": "ToeOff.L",
+          "frame": 9
+        },
+        {
+          "event": "FootContact.R",
+          "frame": 13
+        },
+        {
+          "event": "ToeOff.R",
+          "frame": 21
+        }
+      ]
+    },
+    "jump_staff": {
+      "duration_s": 1.6,
+      "source_frames": [
+        1.0,
+        49.0
+      ],
+      "loop": false,
+      "weapon_visible": true,
+      "markers": [
+        {
+          "name": "Crouch",
+          "source_frame": 8,
+          "time_s": 0.23333333333333334
+        },
+        {
+          "name": "Takeoff",
+          "source_frame": 16,
+          "time_s": 0.5
+        },
+        {
+          "name": "Apex",
+          "source_frame": 27,
+          "time_s": 0.8666666666666667
+        },
+        {
+          "name": "Land",
+          "source_frame": 38,
+          "time_s": 1.2333333333333334
+        },
+        {
+          "name": "Recover",
+          "source_frame": 49,
+          "time_s": 1.6
+        }
+      ],
+      "root_motion": {
+        "mode": "in_place",
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "distance_m": 0.0,
+        "duration_s": 1.6,
+        "speed_m_s": 0.0,
+        "unwrapped_y_samples": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vertical_motion": "self_contained_in_clip_do_not_apply_twice",
+        "pelvis_z_samples": [
+          1.16252,
+          1.16168,
+          1.1593,
+          1.15552,
+          1.15052,
+          1.12959,
+          1.08585,
+          1.03116,
+          0.9774,
+          0.93643,
+          0.92014,
+          0.92626,
+          0.9422,
+          0.99782,
+          1.09447,
+          1.18568,
+          1.26492,
+          1.33829,
+          1.403,
+          1.45866,
+          1.50669,
+          1.54707,
+          1.57978,
+          1.6048,
+          1.62212,
+          1.6317,
+          1.63364,
+          1.62806,
+          1.61496,
+          1.59432,
+          1.56616,
+          1.53046,
+          1.48647,
+          1.43273,
+          1.37018,
+          1.29991,
+          1.223,
+          1.14052,
+          1.06915,
+          1.01833,
+          0.99897,
+          1.01604,
+          1.05161,
+          1.08223,
+          1.10358,
+          1.12512,
+          1.14401,
+          1.15742,
+          1.16252
+        ]
+      },
+      "events": [
+        {
+          "event": "Crouch",
+          "frame": 8
+        },
+        {
+          "event": "Takeoff",
+          "frame": 16
+        },
+        {
+          "event": "Apex",
+          "frame": 27
+        },
+        {
+          "event": "Land",
+          "frame": 38
+        },
+        {
+          "event": "Recover",
+          "frame": 49
+        }
+      ]
+    },
+    "hit": {
+      "duration_s": 1.0,
+      "source_frames": [
+        1.0,
+        31.0
+      ],
+      "loop": false,
+      "weapon_visible": true,
+      "markers": [
+        {
+          "name": "Impact",
+          "source_frame": 3,
+          "time_s": 0.06666666666666667
+        },
+        {
+          "name": "RecoilPeak",
+          "source_frame": 6,
+          "time_s": 0.16666666666666666
+        },
+        {
+          "name": "Return",
+          "source_frame": 31,
+          "time_s": 1.0
+        }
+      ],
+      "root_motion": {
+        "mode": "in_place",
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "distance_m": 0.0,
+        "duration_s": 1.0,
+        "speed_m_s": 0.0,
+        "unwrapped_y_samples": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "events": [
+        {
+          "event": "Impact",
+          "frame": 3
+        },
+        {
+          "event": "RecoilPeak",
+          "frame": 6
+        },
+        {
+          "event": "Return",
+          "frame": 31
+        }
+      ]
+    },
+    "attack": {
+      "duration_s": 2.55,
+      "source_frames": [
+        1.0,
+        77.5
+      ],
+      "loop": false,
+      "weapon_visible": true,
+      "markers": [
+        {
+          "name": "release",
+          "source_frame": 30,
+          "time_s": 0.9666666666666667
+        },
+        {
+          "name": "impact",
+          "source_frame": 34,
+          "time_s": 1.1
+        }
+      ],
+      "root_motion": null,
+      "events": {
+        "release": {
+          "frame": 30,
+          "time_seconds": 0.9666666666666667,
+          "effect_origin": "StaffEmitter",
+          "emitter_world": [
+            -0.23381175100803375,
+            -0.9034761190414429,
+            1.7668683528900146
+          ],
+          "grip_world": [
+            -0.3910271227359772,
+            -0.42865708470344543,
+            1.1696492433547974
+          ]
+        },
+        "impact": {
+          "frame": 34,
+          "time_seconds": 1.1,
+          "effect_origin": "StaffEmitter",
+          "emitter_world": [
+            -0.3396046459674835,
+            -1.0955684185028076,
+            1.5971736907958984
+          ],
+          "grip_world": [
+            -0.40977805852890015,
+            -0.4719155430793762,
+            1.1356834173202515
+          ]
+        }
+      }
+    },
+    "strike": {
+      "duration_s": 3.1,
+      "source_frames": [
+        1.0,
+        94.0
+      ],
+      "loop": false,
+      "weapon_visible": true,
+      "markers": [
+        {
+          "name": "release",
+          "source_frame": 39,
+          "time_s": 1.2666666666666666
+        },
+        {
+          "name": "impact",
+          "source_frame": 43,
+          "time_s": 1.4
+        }
+      ],
+      "root_motion": null,
+      "events": {
+        "release": {
+          "frame": 39,
+          "time_seconds": 1.2666666666666666,
+          "effect_origin": "StaffEmitter",
+          "emitter_world": [
+            -0.1625847965478897,
+            -1.1246355772018433,
+            1.64418363571167
+          ],
+          "grip_world": [
+            -0.3510020673274994,
+            -0.5190405249595642,
+            1.1918623447418213
+          ]
+        },
+        "impact": {
+          "frame": 43,
+          "time_seconds": 1.4,
+          "effect_origin": "StaffEmitter",
+          "emitter_world": [
+            -0.17915008962154388,
+            -1.192319393157959,
+            1.5971128940582275
+          ],
+          "grip_world": [
+            -0.363091379404068,
+            -0.5635780096054077,
+            1.175579309463501
+          ]
+        }
+      }
+    },
+    "heal": {
+      "duration_s": 2.8,
+      "source_frames": [
+        1.0,
+        85.0
+      ],
+      "loop": false,
+      "weapon_visible": true,
+      "markers": [
+        {
+          "name": "release",
+          "source_frame": 40,
+          "time_s": 1.3
+        },
+        {
+          "name": "apply",
+          "source_frame": 47,
+          "time_s": 1.5333333333333334
+        }
+      ],
+      "root_motion": null,
+      "events": {
+        "release": {
+          "frame": 40,
+          "time_seconds": 1.3,
+          "effect_origin": "StaffEmitter",
+          "emitter_world": [
+            -0.2877820134162903,
+            -0.2279135137796402,
+            1.9495360851287842
+          ],
+          "grip_world": [
+            -0.36567240953445435,
+            -0.21622996032238007,
+            1.1745281219482422
+          ]
+        },
+        "apply": {
+          "frame": 47,
+          "time_seconds": 1.5333333333333334,
+          "effect_origin": "StaffEmitter",
+          "emitter_world": [
+            -0.2784109115600586,
+            -0.21574538946151733,
+            1.9419426918029785
+          ],
+          "grip_world": [
+            -0.36409512162208557,
+            -0.21574552357196808,
+            1.167669653892517
+          ]
+        }
+      }
+    },
+    "ward": {
+      "duration_s": 2.4,
+      "source_frames": [
+        1.0,
+        73.0
+      ],
+      "loop": false,
+      "weapon_visible": true,
+      "markers": [
+        {
+          "name": "release",
+          "source_frame": 30,
+          "time_s": 0.9666666666666667
+        },
+        {
+          "name": "apply",
+          "source_frame": 36,
+          "time_s": 1.1666666666666667
+        }
+      ],
+      "root_motion": null,
+      "events": {
+        "release": {
+          "frame": 30,
+          "time_seconds": 0.9666666666666667,
+          "effect_origin": "StaffEmitter",
+          "emitter_world": [
+            -0.2955990433692932,
+            -0.5809194445610046,
+            1.8784838914871216
+          ],
+          "grip_world": [
+            -0.4122742712497711,
+            -0.3164559602737427,
+            1.1550984382629395
+          ]
+        },
+        "apply": {
+          "frame": 36,
+          "time_seconds": 1.1666666666666667,
+          "effect_origin": "StaffEmitter",
+          "emitter_world": [
+            -0.4003754258155823,
+            -0.21829570829868317,
+            1.9126348495483398
+          ],
+          "grip_world": [
+            -0.4432392418384552,
+            -0.21050237119197845,
+            1.1348541975021362
+          ]
+        }
+      }
+    },
+    "ultimate": {
+      "duration_s": 4.2,
+      "source_frames": [
+        1.0,
+        127.0
+      ],
+      "loop": false,
+      "weapon_visible": true,
+      "markers": [
+        {
+          "name": "release",
+          "source_frame": 67,
+          "time_s": 2.2
+        },
+        {
+          "name": "impact",
+          "source_frame": 74,
+          "time_s": 2.433333333333333
+        }
+      ],
+      "root_motion": null,
+      "events": {
+        "release": {
+          "frame": 67,
+          "time_seconds": 2.2,
+          "effect_origin": "StaffEmitter",
+          "emitter_world": [
+            -0.2820832431316376,
+            -0.9619875550270081,
+            1.9242181777954102
+          ],
+          "grip_world": [
+            -0.4834817945957184,
+            -0.4829324185848236,
+            1.3438857793807983
+          ]
+        },
+        "impact": {
+          "frame": 74,
+          "time_seconds": 2.433333333333333,
+          "effect_origin": "StaffEmitter",
+          "emitter_world": [
+            -0.2891852855682373,
+            -1.1375826597213745,
+            1.6793335676193237
+          ],
+          "grip_world": [
+            -0.4531312584877014,
+            -0.5264479517936707,
+            1.2249361276626587
+          ]
+        }
+      }
+    }
+  }
+}

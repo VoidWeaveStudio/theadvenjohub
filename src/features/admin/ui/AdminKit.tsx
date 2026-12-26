@@ -1,4 +1,3 @@
-// src/features/admin/ui/AdminKit.tsx
 "use client";
 
 import { ReactNode } from "react";

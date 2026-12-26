@@ -1,4 +1,3 @@
-// src/features/game/entities/npcModel.ts
 import * as THREE from "three";
 import { ResourceManager } from "../core/ResourceManager";
 import { CharacterAnimator } from "./CharacterAnimator";

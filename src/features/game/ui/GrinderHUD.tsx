@@ -1,4 +1,3 @@
-// src/features/game/ui/GrinderHUD.tsx
 "use client";
 
 import { useEffect, useState } from "react";

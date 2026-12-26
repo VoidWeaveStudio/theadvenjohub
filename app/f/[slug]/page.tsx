@@ -1,4 +1,3 @@
-// app/f/[slug]/page.tsx
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { BadgeCheck, Crown, Flame, Gamepad2, Layers, ShieldAlert, ShieldCheck, Sparkles, Users } from "lucide-react";

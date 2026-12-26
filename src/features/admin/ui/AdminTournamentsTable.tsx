@@ -1,4 +1,3 @@
-// src/features/admin/ui/AdminTournamentsTable.tsx
 "use client";
 
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from "react";
@@ -97,8 +96,7 @@ function toDraft(tournament: AdminTournament): Draft {
         title: tournament.title,
         description: tournament.description,
         rulesText: tournament.rulesText,
-        // The API hands back a fixed-scale numeric; trimming the tail keeps the
-        // input from reading "500.000000" every time the page loads.
+
         rewardAmount: String(Number(tournament.rewardAmount)),
         rewardCurrency: tournament.rewardCurrency,
         rewardNote: tournament.rewardNote,

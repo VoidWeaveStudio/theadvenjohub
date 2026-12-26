@@ -1,2 +1,1 @@
-// src/core/providers/index.ts
-export { SolanaProviders } from "./SolanaProviders";
+export{SolanaProviders}from"./SolanaProviders";

@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/main-hall/systems/TradingPosts.ts
 import * as THREE from "three";
 import { CollisionGrid } from "../../../../../CollisionGrid";
 import { AssetBin } from "../utils/assetBin";
@@ -201,8 +200,7 @@ function paintSignTile(ctx: CanvasRenderingContext2D, npc: HallNpc, index: numbe
 }
 
 export class TradingPosts {
-    // The plaques are painted into two atlases, so a language switch only has to
-    // repaint the tiles and flag the textures — no geometry is rebuilt.
+
     private screenAtlas: { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D } | null = null;
     private signAtlas: { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D } | null = null;
     private screenTexture: THREE.CanvasTexture | null = null;

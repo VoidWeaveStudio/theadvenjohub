@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/first-floor/utils/canyonTerrain.ts
 import { CANYON_HALF_WIDTH, CANYON_START_Z, halfWidthAt } from "./canyonMath";
 import { fbm, ridged, smoothstep } from "./canyonNoise";
 

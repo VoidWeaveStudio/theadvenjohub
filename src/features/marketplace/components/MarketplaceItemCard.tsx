@@ -1,4 +1,3 @@
-// src/features/marketplace/components/MarketplaceItemCard.tsx
 "use client";
 
 import { useState } from "react";
@@ -67,7 +66,6 @@ export function MarketplaceItemCard({
             <h3 className="text-lg font-semibold text-foreground truncate group-hover:text-primary transition-colors">
               {item.name}
             </h3>
-
 
             {shortDescription && (
               <p className="text-xs text-text-secondary line-clamp-1 mt-1">

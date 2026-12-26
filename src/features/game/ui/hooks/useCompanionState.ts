@@ -1,4 +1,3 @@
-// src/features/game/ui/hooks/useCompanionState.ts
 import { useCallback, useState } from "react";
 import { CompanionStateData, CrateOpenedData } from "../../network/NetworkManager";
 

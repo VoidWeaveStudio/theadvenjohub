@@ -1,4 +1,3 @@
-// app/api/client/updates/[target]/[arch]/[version]/route.ts
 import { NextRequest, NextResponse } from "next/server";
 
 const LATEST_VERSION = "0.1.4";
@@ -14,16 +13,16 @@ export async function GET(
   { params }: { params: Promise<{ target: string; arch: string; version: string }> }
 ) {
   const { target, arch, version } = await params;
-  
+
   if (version === LATEST_VERSION) {
     return NextResponse.json({ version: LATEST_VERSION }, { status: 204 });
   }
-  
+
   const platformKey = `${target}-${arch}`;
-  
+
   const response = {
     version: LATEST_VERSION,
-    notes: "Added language selector, multilingual support, bug fixes", 
+    notes: "Added language selector, multilingual support, bug fixes",
     pub_date: new Date().toISOString(),
     platforms: {
       [platformKey]: {
@@ -32,12 +31,12 @@ export async function GET(
       }
     }
   };
-  
+
   console.log(`[Updater] Update available: ${version} -> ${LATEST_VERSION} for ${platformKey}`);
-  
+
   return NextResponse.json(response, {
     headers: {
-      'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0', 
+      'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
       'Pragma': 'no-cache',
       'Expires': '0',
     }

@@ -1,9 +1,4 @@
-// src/features/game/world/locations/showcase/scene/subtitles.ts
 import type { SceneSubtitle } from "./SceneTimeline";
-
-// Scene dialogue is long enough that speech bubbles would shred it, so it plays as a
-// caption strip instead. The scene writes here and the HUD subscribes, the same way
-// captionVisibility is shared between the rooms and the cinema camera.
 
 let current: SceneSubtitle | null = null;
 const listeners = new Set<(subtitle: SceneSubtitle | null) => void>();

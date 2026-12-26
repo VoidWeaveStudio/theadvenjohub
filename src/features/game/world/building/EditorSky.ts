@@ -1,7 +1,6 @@
-// src/features/game/world/building/EditorSky.ts
 import * as THREE from "three";
 
-const vertexShader = /* glsl */`
+const vertexShader =  `
     uniform vec3 sunPosition;
     uniform float rayleigh;
     uniform float turbidity;
@@ -52,7 +51,7 @@ const vertexShader = /* glsl */`
     }
 `;
 
-const fragmentShader = /* glsl */`
+const fragmentShader =  `
     varying vec3 vWorldPosition;
     varying vec3 vSunDirection;
     varying vec3 vBetaR;

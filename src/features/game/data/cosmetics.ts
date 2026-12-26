@@ -1,4 +1,3 @@
-// src/features/game/data/cosmetics.ts
 export type CosmeticSlot = "skin" | "accessory";
 
 export type CosmeticId =

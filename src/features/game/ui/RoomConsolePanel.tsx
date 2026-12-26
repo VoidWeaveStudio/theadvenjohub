@@ -1,4 +1,3 @@
-// src/features/game/ui/RoomConsolePanel.tsx
 "use client";
 
 import { useCallback, useEffect, useState } from "react";

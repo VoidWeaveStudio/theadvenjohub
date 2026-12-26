@@ -1,4 +1,3 @@
-// src/features/game/world/locations/events/systems/LobbyDoors.ts
 import * as THREE from "three";
 import { CollisionGrid } from "../../../CollisionGrid";
 import { AssetBin } from "../../../AssetBin";
@@ -95,7 +94,6 @@ export class LobbyDoors {
             this.buildDoorway(event, bayAngle(index), materials, index);
         });
 
-        // A plaque is a baked canvas, so switching language has to repaint it.
         this.stopLanguageWatch = onLanguageChange(() => this.repaintPlaques());
     }
 

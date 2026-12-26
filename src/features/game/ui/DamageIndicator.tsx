@@ -1,4 +1,3 @@
-// src/features/game/ui/DamageIndicator.tsx
 "use client";
 
 import { useEffect, useState } from "react";
@@ -7,7 +6,6 @@ interface DamageIndicatorProps {
     attackerId: string | null;
     direction: number;
 }
-
 
 export function DamageIndicator({ attackerId, direction }: DamageIndicatorProps) {
     const [visible, setVisible] = useState(false);
@@ -29,7 +27,6 @@ export function DamageIndicator({ attackerId, direction }: DamageIndicatorProps)
     }, [direction, attackerId]);
 
     if (!visible || attackerId === null) return null;
-
 
     const rotationDeg = (displayDirection * 180) / Math.PI;
 

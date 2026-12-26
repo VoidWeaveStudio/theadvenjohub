@@ -1,4 +1,3 @@
-// src/features/game/world/locations/tower/floors/main-hall/utils/factionImages.ts
 const images = new Map<string, HTMLImageElement>();
 const pending = new Map<string, Array<() => void>>();
 const failed = new Set<string>();

@@ -1,5 +1,3 @@
-// src/features/game/world/locations/main-world/worldConfig.ts
-
 export const WORLD_SIZE = 1000;
 export const WORLD_HALF = WORLD_SIZE / 2;
 
