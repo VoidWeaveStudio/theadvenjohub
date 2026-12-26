@@ -8,9 +8,9 @@
   "profiles": {
     "HD": {
       "file": "Aurelia-Form01.glb",
-      "bytes": 23954068,
-      "sha256": "60ea7a58938446e6023a2026d82d7f76036b6cce8dc7f9f708d9c5887ffeb4d9",
-      "meshes": 20,
+      "bytes": 15912056,
+      "sha256": "e6b8d947b75e5f03c93f3208c0eab234bd53951c902aa0dc1aa9c10051a795d5",
+      "meshes": 14,
       "triangles": 163902,
       "vertex_count": 104828,
       "texture_images": [
@@ -18,31 +18,28 @@
           "name": "Aurelia | feather barb normal atlas 512x1024",
           "width": 512,
           "height": 1024,
-          "bytes": 111426,
-          "mime_type": "image/webp"
+          "bytes": 111426
         },
         {
           "name": "Aurelia_VaneTangentNormal",
           "width": 512,
           "height": 1024,
-          "bytes": 223446,
-          "mime_type": "image/webp"
+          "bytes": 223446
         },
         {
           "name": "Aurelia_VaneMicrofibres",
           "width": 512,
           "height": 1024,
-          "bytes": 112668,
-          "mime_type": "image/webp"
+          "bytes": 112668
         }
       ],
       "estimated_rgba8_mip_memory_bytes": 8388608
     },
     "Mobile": {
       "file": "Aurelia-Form01.glb",
-      "bytes": 23954068,
-      "sha256": "60ea7a58938446e6023a2026d82d7f76036b6cce8dc7f9f708d9c5887ffeb4d9",
-      "meshes": 20,
+      "bytes": 15912056,
+      "sha256": "e6b8d947b75e5f03c93f3208c0eab234bd53951c902aa0dc1aa9c10051a795d5",
+      "meshes": 14,
       "triangles": 163902,
       "vertex_count": 104828,
       "texture_images": [
@@ -50,27 +47,24 @@
           "name": "Aurelia | feather barb normal atlas 512x1024",
           "width": 512,
           "height": 1024,
-          "bytes": 111426,
-          "mime_type": "image/webp"
+          "bytes": 111426
         },
         {
           "name": "Aurelia_VaneTangentNormal",
           "width": 512,
           "height": 1024,
-          "bytes": 223446,
-          "mime_type": "image/webp"
+          "bytes": 223446
         },
         {
           "name": "Aurelia_VaneMicrofibres",
           "width": 512,
           "height": 1024,
-          "bytes": 112668,
-          "mime_type": "image/webp"
+          "bytes": 112668
         }
       ],
       "estimated_rgba8_mip_memory_bytes": 8388608,
       "shared_with": "HD",
-      "note": "Same verified web LOD; a separate reduced mobile LOD has not been produced."
+      "note": "Same verified optimized web asset as HD, no separate lower quality mobile mesh."
     }
   },
   "axes": {
@@ -664,10 +658,14 @@
     "separate_runtime_geometry": true
   },
   "morphs": {
-    "wing_mesh_count": 8,
+    "wing_mesh_count": 2,
     "corrective_targets_per_mesh": 12,
     "all_96_baked": true,
-    "playback": "Use AnimationMixer on whole glTF scene so skeletal TRS and all eight weight channels play in sync. Do not strip weight channels. Render flight/feather effects separately; no runtime drivers required."
+    "playback": "AnimationMixer on entire glTF scene, 2 batched wing mesh weight channels with identical curves and exact concatenated spatial regions representing all 96 original correctives. Do not strip either weight channel. Source Blender retains 8 editable meshes; runtime uses 2 identical-material/attribute-layout batches. FX unaffected.",
+    "source_wing_mesh_count": 8,
+    "source_corrective_regions": 96,
+    "actual_target_bindings": 24,
+    "all_96_source_correctives_preserved": true
   },
   "gameplay": {
     "authoritative": "server only; events in manifest are visual synchronization only",
@@ -696,8 +694,52 @@
     "visual_silhouette_iou": 1.0,
     "web_engine_integration_tested_here": false,
     "known_lod_residual": {
-      "detail": "One authored LOD toe seam edge may show local ratio ~2.59× in perch; pre-export report compared source surface within ~1 mm; native source-matched appearance and perch contacts preserved. Not a newly introduced GLB defect. Exact dense edge ratio is in audit.",
+      "detail": "One authored LOD toe seam edge may show local ratio ~2.59Г— in perch; pre-export report compared source surface within ~1 mm; native source-matched appearance and perch contacts preserved. Not a newly introduced GLB defect. Exact dense edge ratio is in audit.",
       "dense_max_visible_edge_ratio": 2.5943689346313477
+    },
+    "key_reduction_20261227": {
+      "status": "PASS",
+      "source_glb_sha256": "c8c0f88685772d798ce0978e26ed52f7cd89a4ba6927874606baf43abe4d4910",
+      "existing_lossless_webp_sha256": "60ea7a58938446e6023a2026d82d7f76036b6cce8dc7f9f708d9c5887ffeb4d9",
+      "candidate_sha256": "be822263830c797d97f4f7584ca9fbbddf688681ad3fddc3ce0fad77132fd68d",
+      "raw_key_reduced_sha256": "d8d02817138f520b841fa7eae57e614a6ef564f4c056a6ac4268c9553bacbab9",
+      "baseline_webp_bytes": 23954068,
+      "candidate_bytes": 23364528,
+      "input_keys": 148153,
+      "output_keys": 107004,
+      "dense_pose_samples": 11480,
+      "full_geometry_poses": 217,
+      "maximum_exact_vertex_delta_mm": 0.38694843582714816,
+      "maximum_foot_delta_mm": 0.1114689017006069,
+      "maximum_socket_delta_mm": 0.3514556937415094,
+      "maximum_ground_height_delta_mm": 0.2858888964270001,
+      "silhouette_iou_min": 0.9995759671211429,
+      "visual_comparison_pairs": 6,
+      "unchanged_vertices": 104828,
+      "unchanged_triangles": 163902,
+      "unchanged_morph_targets": 96,
+      "unchanged_gameplay_clips_and_anchor_contract": true,
+      "lossless_textures_same_payloads_as_prior_verified_variant": true,
+      "source_and_highpoly_preserved": true
+    },
+    "exact_batching_20261227": {
+      "status": "PASS",
+      "baseline_portable_sha256": "be822263830c797d97f4f7584ca9fbbddf688681ad3fddc3ce0fad77132fd68d",
+      "candidate_sha256": "24d7934c8aa6326a50cbe7103d773bb2a475f86b0933cefe7c839e582b13f3a2",
+      "primitive_draws_before": 20,
+      "primitive_draws_after": 14,
+      "actual_three_revision": "185",
+      "actual_three_pose_samples": 2895,
+      "actual_three_vertex_samples": 281600,
+      "maxBoneMatrixDelta": 0,
+      "maxMorphWeightDelta": 0,
+      "maxActualVertexDeltaM": 0,
+      "six_visual_render_silhouette_iou": 1.0,
+      "max_mean_rgb_difference": 6.559907446968253e-05,
+      "software_renderer_only": true,
+      "all_vertices_triangles_materials_exact": true,
+      "all_source_morph_delta_regions_exact": true,
+      "all_gameplay_clips_and_anchors_preserved": true
     }
   }
 }

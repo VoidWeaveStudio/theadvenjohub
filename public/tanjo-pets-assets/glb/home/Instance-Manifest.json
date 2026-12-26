@@ -1,25 +1,25 @@
 {
   "stats": {
-    "source_master_sha256": "e25fc7b295cf5d1acd980f0e24376d6e5377fa3a48d356deeaea1efc7265913d",
+    "source_master_sha256": "cd637c73af63b03d7e3deffd7ed724b496a79d2bc73cc3b1b13052234c68e467",
     "source_statistics": {
       "objects": 3036,
-      "evaluated_vertices": 159211,
-      "evaluated_triangles": 306698
+      "evaluated_vertices": 129675,
+      "evaluated_triangles": 247626
     },
-    "actual_shared_groups": 130,
+    "actual_shared_groups": 131,
     "data_linked_instances": 1611,
-    "unique_mesh_datablocks_after": 1555,
-    "unique_raw_template_triangles_after": 96890,
+    "unique_mesh_datablocks_after": 1556,
+    "unique_raw_template_triangles_after": 93958,
     "per_instance_rect_candidates": 525,
     "max_world_aabb_error_m": 4.76837158203125e-07,
-    "coordinate_system": "Source matrix fields Blender Z-up; only gltf_world_matrix_column_major and gltf_uv_scale/gltf_uv_offset are runtime Y-up; template GLB is exported Y-up.",
+    "coordinate_system": "Blender Z-up meters; future glTF conversion performed as (x,z,-y), not exported",
     "threejs_matrix": "column-major world transform; geometry templates carry actual reusable UV, one group can become InstancedMesh",
     "bake_policy": "Small repeated books/candles receive dedicated per-instance atlas rectangles; architectural receiving surfaces retain unique merged UV shading for visual fidelity",
     "actual_per_instance_atlas_rects": 525,
     "rectangle_resolution": 2048,
     "rectangle_policy": "Five texel gutters, unique baked shade per instance; shared TEMPLATE_UV and uv_scale/uv_offset retained in WEB-PREP file.",
-    "template_glb_sha256": "e6b30911d175c98e9ec15add6bef7e60f4051e764d422a17f5dfd7ef1fa1ac0b",
-    "template_glb_bytes": 180284,
+    "template_glb_sha256": "5577e9bd737058ddd9dcc49eb4f842dc020b809d46977cc2f06f8c6dab91dc3d",
+    "template_glb_bytes": 104780,
     "template_meshes_exported": 16,
     "future_engine": "Template geometry is optional. For runtime instancing hide/remove BATCH_PropInstances in main GLB, attach PropInstances static atlas, apply per-instance UV offset and scale and glTF Y-up transform. Avoid double drawing. Unique large architectural lightmapped geometry stays merged; shared source meshes remain editable."
   },
@@ -32,8 +32,8 @@
       "materials": [
         "Warm grained hearth sandstone"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 8,
       "instances": [
         {
@@ -639,8 +639,8 @@
       "materials": [
         "Indigo slate masonry"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 34,
       "instances": [
         {
@@ -3940,8 +3940,8 @@
       "materials": [
         "Warm grained hearth sandstone"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 7,
       "instances": [
         {
@@ -4473,8 +4473,8 @@
       "materials": [
         "Indigo slate masonry"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 30,
       "instances": [
         {
@@ -6708,8 +6708,8 @@
       "materials": [
         "Warm grained hearth sandstone"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 10,
       "instances": [
         {
@@ -7463,8 +7463,8 @@
       "materials": [
         "Indigo slate masonry"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 38,
       "instances": [
         {
@@ -10453,8 +10453,8 @@
       "materials": [
         "Warm grained hearth sandstone"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 10,
       "instances": [
         {
@@ -11208,8 +11208,8 @@
       "materials": [
         "Indigo slate masonry"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 38,
       "instances": [
         {
@@ -38424,15 +38424,15 @@
     },
     {
       "instance_group": "INST_0035",
-      "template_mesh": "SHARED_0035_0641664272118706d62bd0241b2368",
+      "template_mesh": "SHARED_0035_45141ca8e5105890f539db8b190570",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
         "Amber oak furniture"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
-      "instance_count": 93,
+      "template_vertices": 24,
+      "template_triangles": 44,
+      "instance_count": 88,
       "instances": [
         {
           "object": "North atrium balustrade narrow baluster",
@@ -44945,7 +44945,22 @@
             3.5999999046325684,
             1.0
           ]
-        },
+        }
+      ],
+      "per_instance_rect_candidate": false
+    },
+    {
+      "instance_group": "INST_0036",
+      "template_mesh": "SHARED_0036_0641664272118706d62bd0241b2368",
+      "mode": "identical_evaluated",
+      "role": "exact_geometry",
+      "materials": [
+        "Amber oak furniture"
+      ],
+      "template_vertices": 56,
+      "template_triangles": 108,
+      "instance_count": 5,
+      "instances": [
         {
           "object": "Landing outside stair gap south narrow baluster",
           "source_collection": "01 House architecture",
@@ -45320,8 +45335,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0036",
-      "template_mesh": "SHARED_0036_aea41c07fa84f5d2fd6db769721ebb",
+      "instance_group": "INST_0037",
+      "template_mesh": "SHARED_0037_aea41c07fa84f5d2fd6db769721ebb",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -45483,8 +45498,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0037",
-      "template_mesh": "SHARED_0037_dd13505250dbedd9569f7d57f85b5d",
+      "instance_group": "INST_0038",
+      "template_mesh": "SHARED_0038_dd13505250dbedd9569f7d57f85b5d",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -47570,8 +47585,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0038",
-      "template_mesh": "SHARED_0038_1cf44f658ef8d1ce9aa24c99a98e8b",
+      "instance_group": "INST_0039",
+      "template_mesh": "SHARED_0039_1cf44f658ef8d1ce9aa24c99a98e8b",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -47733,8 +47748,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0039",
-      "template_mesh": "SHARED_0039_8c5948c52fb09c7275abeae9e62042",
+      "instance_group": "INST_0040",
+      "template_mesh": "SHARED_0040_8c5948c52fb09c7275abeae9e62042",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -47896,8 +47911,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0040",
-      "template_mesh": "SHARED_0040_V2_TIMBER",
+      "instance_group": "INST_0041",
+      "template_mesh": "SHARED_0041_V2_TIMBER",
       "mode": "canonical_scaled",
       "role": "V2_TIMBER",
       "materials": [
@@ -49021,8 +49036,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0041",
-      "template_mesh": "SHARED_0041_01f24fb7b38273a80114db099037ad",
+      "instance_group": "INST_0042",
+      "template_mesh": "SHARED_0042_01f24fb7b38273a80114db099037ad",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -49184,8 +49199,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0042",
-      "template_mesh": "SHARED_0042_341974adc0e285ab50f9e084ea7600",
+      "instance_group": "INST_0043",
+      "template_mesh": "SHARED_0043_341974adc0e285ab50f9e084ea7600",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -49495,8 +49510,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0043",
-      "template_mesh": "SHARED_0043_afacceb08a0d145bc1fdbbec354e12",
+      "instance_group": "INST_0044",
+      "template_mesh": "SHARED_0044_afacceb08a0d145bc1fdbbec354e12",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -49658,8 +49673,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0044",
-      "template_mesh": "SHARED_0044_86698d0a0044bbed5a4b8a39664412",
+      "instance_group": "INST_0045",
+      "template_mesh": "SHARED_0045_86698d0a0044bbed5a4b8a39664412",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -49821,8 +49836,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0045",
-      "template_mesh": "SHARED_0045_cb9c61f7eb31688fcc46cd2c9e163d",
+      "instance_group": "INST_0046",
+      "template_mesh": "SHARED_0046_cb9c61f7eb31688fcc46cd2c9e163d",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -49984,8 +49999,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0046",
-      "template_mesh": "SHARED_0046_OAK_PLANK",
+      "instance_group": "INST_0047",
+      "template_mesh": "SHARED_0047_OAK_PLANK",
       "mode": "canonical_scaled",
       "role": "OAK_PLANK",
       "materials": [
@@ -52959,8 +52974,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0047",
-      "template_mesh": "SHARED_0047_OAK_PLANK",
+      "instance_group": "INST_0048",
+      "template_mesh": "SHARED_0048_OAK_PLANK",
       "mode": "canonical_scaled",
       "role": "OAK_PLANK",
       "materials": [
@@ -55638,8 +55653,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0048",
-      "template_mesh": "SHARED_0048_OAK_PLANK",
+      "instance_group": "INST_0049",
+      "template_mesh": "SHARED_0049_OAK_PLANK",
       "mode": "canonical_scaled",
       "role": "OAK_PLANK",
       "materials": [
@@ -57947,8 +57962,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0049",
-      "template_mesh": "SHARED_0049_OAK_PLANK",
+      "instance_group": "INST_0050",
+      "template_mesh": "SHARED_0050_OAK_PLANK",
       "mode": "canonical_scaled",
       "role": "OAK_PLANK",
       "materials": [
@@ -59442,15 +59457,15 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0050",
-      "template_mesh": "SHARED_0050_OAK_PLANK",
+      "instance_group": "INST_0051",
+      "template_mesh": "SHARED_0051_OAK_PLANK",
       "mode": "canonical_scaled",
       "role": "OAK_PLANK",
       "materials": [
         "Floor oak plank 4"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 36,
       "instances": [
         {
@@ -62121,8 +62136,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0051",
-      "template_mesh": "SHARED_0051_OAK_PLANK",
+      "instance_group": "INST_0052",
+      "template_mesh": "SHARED_0052_OAK_PLANK",
       "mode": "canonical_scaled",
       "role": "OAK_PLANK",
       "materials": [
@@ -64874,8 +64889,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0052",
-      "template_mesh": "SHARED_0052_05052eb5aa828a3ada8691d1d44d62",
+      "instance_group": "INST_0053",
+      "template_mesh": "SHARED_0053_05052eb5aa828a3ada8691d1d44d62",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -65185,8 +65200,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0053",
-      "template_mesh": "SHARED_0053_05052eb5aa828a3ada8691d1d44d62",
+      "instance_group": "INST_0054",
+      "template_mesh": "SHARED_0054_05052eb5aa828a3ada8691d1d44d62",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -65496,8 +65511,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0054",
-      "template_mesh": "SHARED_0054_f9cc97c1d9c4d8e67bc11f41e863fe",
+      "instance_group": "INST_0055",
+      "template_mesh": "SHARED_0055_f9cc97c1d9c4d8e67bc11f41e863fe",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -65659,8 +65674,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0055",
-      "template_mesh": "SHARED_0055_ed2bdf4eccb00cac8f8efc17a2f9f0",
+      "instance_group": "INST_0056",
+      "template_mesh": "SHARED_0056_ed2bdf4eccb00cac8f8efc17a2f9f0",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -65822,15 +65837,15 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0056",
-      "template_mesh": "SHARED_0056_9fd42cd0c3534cf0e75980b7962743",
+      "instance_group": "INST_0057",
+      "template_mesh": "SHARED_0057_8276d617c7fc4960be1c79b2fa6b40",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
         "Blackened wrought iron"
       ],
-      "template_vertices": 140,
-      "template_triangles": 276,
+      "template_vertices": 60,
+      "template_triangles": 116,
       "instance_count": 6,
       "instances": [
         {
@@ -65882,7 +65897,7 @@
             ]
           ],
           "source_bounds_m": [
-            0.049091242253780365,
+            0.04703444242477417,
             0.0494549386203289,
             0.6800003051757812
           ],
@@ -65956,7 +65971,7 @@
             ]
           ],
           "source_bounds_m": [
-            0.049091242253780365,
+            0.04703444242477417,
             0.0494549386203289,
             0.6800003051757812
           ],
@@ -66030,7 +66045,7 @@
             ]
           ],
           "source_bounds_m": [
-            0.049091242253780365,
+            0.04703444242477417,
             0.0494549386203289,
             0.6800003051757812
           ],
@@ -66104,7 +66119,7 @@
             ]
           ],
           "source_bounds_m": [
-            0.049091242253780365,
+            0.04703444242477417,
             0.0494549386203289,
             0.6800003051757812
           ],
@@ -66178,7 +66193,7 @@
             ]
           ],
           "source_bounds_m": [
-            0.049091242253780365,
+            0.04703444242477417,
             0.0494549386203289,
             0.6800003051757812
           ],
@@ -66252,7 +66267,7 @@
             ]
           ],
           "source_bounds_m": [
-            0.049091242253780365,
+            0.04703444242477417,
             0.0494549386203289,
             0.6800003051757812
           ],
@@ -66281,15 +66296,15 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0057",
-      "template_mesh": "SHARED_0057_3450fb7d2f88a05a1cd15671e38271",
+      "instance_group": "INST_0058",
+      "template_mesh": "SHARED_0058_6f877408cc4274059e3350e6afa716",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
         "Weathered dark bronze"
       ],
-      "template_vertices": 168,
-      "template_triangles": 332,
+      "template_vertices": 72,
+      "template_triangles": 140,
       "instance_count": 8,
       "instances": [
         {
@@ -66341,8 +66356,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.18696774542331696,
-            0.18696774542331696,
+            0.18482361733913422,
+            0.18482361733913422,
             0.05000000074505806
           ],
           "world_aabb_error_m": 0.0,
@@ -66415,8 +66430,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.18696774542331696,
-            0.18696774542331696,
+            0.18482361733913422,
+            0.18482361733913422,
             0.05000000074505806
           ],
           "world_aabb_error_m": 0.0,
@@ -66489,8 +66504,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.18696774542331696,
-            0.18696774542331696,
+            0.18482361733913422,
+            0.18482361733913422,
             0.05000000074505806
           ],
           "world_aabb_error_m": 0.0,
@@ -66563,8 +66578,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.18696774542331696,
-            0.18696774542331696,
+            0.18482361733913422,
+            0.18482361733913422,
             0.05000000074505806
           ],
           "world_aabb_error_m": 0.0,
@@ -66637,8 +66652,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.18696774542331696,
-            0.18696774542331696,
+            0.18482361733913422,
+            0.18482361733913422,
             0.05000000074505806
           ],
           "world_aabb_error_m": 0.0,
@@ -66711,8 +66726,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.18696774542331696,
-            0.18696774542331696,
+            0.18482361733913422,
+            0.18482361733913422,
             0.05000000074505806
           ],
           "world_aabb_error_m": 0.0,
@@ -66785,8 +66800,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.18696774542331696,
-            0.18696774542331696,
+            0.18482361733913422,
+            0.18482361733913422,
             0.05000000074505806
           ],
           "world_aabb_error_m": 0.0,
@@ -66859,8 +66874,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.18696774542331696,
-            0.18696774542331696,
+            0.18482361733913422,
+            0.18482361733913422,
             0.05000000074505806
           ],
           "world_aabb_error_m": 0.0,
@@ -66888,8 +66903,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0058",
-      "template_mesh": "SHARED_0058_a7a046c17e491e1c44056080295f4e",
+      "instance_group": "INST_0059",
+      "template_mesh": "SHARED_0059_a7a046c17e491e1c44056080295f4e",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -67199,8 +67214,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0059",
-      "template_mesh": "SHARED_0059_ab7121411a0bc3721ded8ac04c2d03",
+      "instance_group": "INST_0060",
+      "template_mesh": "SHARED_0060_ab7121411a0bc3721ded8ac04c2d03",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -67362,8 +67377,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0060",
-      "template_mesh": "SHARED_0060_cbef006e4f0c1eca1900616c2bf7c0",
+      "instance_group": "INST_0061",
+      "template_mesh": "SHARED_0061_cbef006e4f0c1eca1900616c2bf7c0",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -67525,8 +67540,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0061",
-      "template_mesh": "SHARED_0061_7a4c99b65fc30c974b6d7d73ac432b",
+      "instance_group": "INST_0062",
+      "template_mesh": "SHARED_0062_7a4c99b65fc30c974b6d7d73ac432b",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -67762,8 +67777,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0062",
-      "template_mesh": "SHARED_0062_6e67abda65cb7f130789d8e0fa8188",
+      "instance_group": "INST_0063",
+      "template_mesh": "SHARED_0063_6e67abda65cb7f130789d8e0fa8188",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -67999,8 +68014,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0063",
-      "template_mesh": "SHARED_0063_a51c38d46a01b8391cb00a885f573f",
+      "instance_group": "INST_0064",
+      "template_mesh": "SHARED_0064_a51c38d46a01b8391cb00a885f573f",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -68162,8 +68177,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0064",
-      "template_mesh": "SHARED_0064_77c0cea3f400c8aa39fba1075dc2e2",
+      "instance_group": "INST_0065",
+      "template_mesh": "SHARED_0065_77c0cea3f400c8aa39fba1075dc2e2",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -68769,8 +68784,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0065",
-      "template_mesh": "SHARED_0065_31216c784f9fe6b1e859fad5a78dbc",
+      "instance_group": "INST_0066",
+      "template_mesh": "SHARED_0066_31216c784f9fe6b1e859fad5a78dbc",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -68932,8 +68947,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0066",
-      "template_mesh": "SHARED_0066_61cb77031a06e57534747f39327b74",
+      "instance_group": "INST_0067",
+      "template_mesh": "SHARED_0067_61cb77031a06e57534747f39327b74",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -69095,8 +69110,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0067",
-      "template_mesh": "SHARED_0067_d1e8b6c8f4bddc30ffd8aff4877158",
+      "instance_group": "INST_0068",
+      "template_mesh": "SHARED_0068_d1e8b6c8f4bddc30ffd8aff4877158",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -69258,8 +69273,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0068",
-      "template_mesh": "SHARED_0068_f047343a627164cc991804a668bc50",
+      "instance_group": "INST_0069",
+      "template_mesh": "SHARED_0069_f047343a627164cc991804a668bc50",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -69569,8 +69584,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0069",
-      "template_mesh": "SHARED_0069_b841d3b4dc2122a1bc689e4f4a08f4",
+      "instance_group": "INST_0070",
+      "template_mesh": "SHARED_0070_b841d3b4dc2122a1bc689e4f4a08f4",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -69880,8 +69895,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0070",
-      "template_mesh": "SHARED_0070_bf29bb77ea48777a47b38cd356882e",
+      "instance_group": "INST_0071",
+      "template_mesh": "SHARED_0071_bf29bb77ea48777a47b38cd356882e",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -70043,15 +70058,15 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0071",
-      "template_mesh": "SHARED_0071_679c719735bf57f8f7bda6be756ce7",
+      "instance_group": "INST_0072",
+      "template_mesh": "SHARED_0072_7091a4a13ecbd15936e32509e98784",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
         "Honey walnut structural timbers"
       ],
-      "template_vertices": 336,
-      "template_triangles": 668,
+      "template_vertices": 144,
+      "template_triangles": 284,
       "instance_count": 2,
       "instances": [
         {
@@ -70103,8 +70118,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.6169415712356567,
-            0.6169415712356567,
+            0.6147789359092712,
+            0.6147789359092712,
             0.2199999988079071
           ],
           "world_aabb_error_m": 0.0,
@@ -70177,8 +70192,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.6169415712356567,
-            0.6169415712356567,
+            0.6147789359092712,
+            0.6147789359092712,
             0.2199999988079071
           ],
           "world_aabb_error_m": 0.0,
@@ -70206,8 +70221,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0072",
-      "template_mesh": "SHARED_0072_c7ca30a23b678377bd605739fa89a9",
+      "instance_group": "INST_0073",
+      "template_mesh": "SHARED_0073_c7ca30a23b678377bd605739fa89a9",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -70369,8 +70384,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0073",
-      "template_mesh": "SHARED_0073_d6014b586d3a243f0617d72ba69c2d",
+      "instance_group": "INST_0074",
+      "template_mesh": "SHARED_0074_d6014b586d3a243f0617d72ba69c2d",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -70532,8 +70547,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0074",
-      "template_mesh": "SHARED_0074_19b2fd0bd992a25622a9bfaeafe653",
+      "instance_group": "INST_0075",
+      "template_mesh": "SHARED_0075_19b2fd0bd992a25622a9bfaeafe653",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -70695,8 +70710,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0075",
-      "template_mesh": "SHARED_0075_80ce37937b5b2d46a6fdf157b51676",
+      "instance_group": "INST_0076",
+      "template_mesh": "SHARED_0076_80ce37937b5b2d46a6fdf157b51676",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -71154,8 +71169,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0076",
-      "template_mesh": "SHARED_0076_dfdc333db1b94b45f3741d269e4319",
+      "instance_group": "INST_0077",
+      "template_mesh": "SHARED_0077_dfdc333db1b94b45f3741d269e4319",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -71909,15 +71924,15 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0077",
-      "template_mesh": "SHARED_0077_6a308a9890e5f61d341a5afd7ee63f",
+      "instance_group": "INST_0078",
+      "template_mesh": "SHARED_0078_a2bfe4c0e423f51969b659a8fdbf5e",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
         "Antique brushed gold"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 10,
       "instances": [
         {
@@ -72664,8 +72679,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0078",
-      "template_mesh": "SHARED_0078_6a4756667467babf848730c4a6520e",
+      "instance_group": "INST_0079",
+      "template_mesh": "SHARED_0079_6a4756667467babf848730c4a6520e",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -72827,15 +72842,15 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0079",
-      "template_mesh": "SHARED_0079_BOOK_COVER",
+      "instance_group": "INST_0080",
+      "template_mesh": "SHARED_0080_BOOK_COVER",
       "mode": "canonical_scaled",
       "role": "BOOK_COVER",
       "materials": [
         "Book binding 5"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 24,
       "instances": [
         {
@@ -75143,18 +75158,19 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 0
     },
     {
-      "instance_group": "INST_0080",
-      "template_mesh": "SHARED_0080_BOOK_PAPER",
+      "instance_group": "INST_0081",
+      "template_mesh": "SHARED_0081_BOOK_PAPER",
       "mode": "canonical_scaled",
       "role": "BOOK_PAPER",
       "materials": [
         "Parchment edges"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 124,
       "instances": [
         {
@@ -87062,18 +87078,19 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 1
     },
     {
-      "instance_group": "INST_0081",
-      "template_mesh": "SHARED_0081_BOOK_GILT_STRIPE",
+      "instance_group": "INST_0082",
+      "template_mesh": "SHARED_0082_BOOK_GILT_STRIPE",
       "mode": "canonical_scaled",
       "role": "BOOK_GILT_STRIPE",
       "materials": [
         "Antique brushed gold"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 248,
       "instances": [
         {
@@ -110885,18 +110902,19 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 2
     },
     {
-      "instance_group": "INST_0082",
-      "template_mesh": "SHARED_0082_BOOK_COVER",
+      "instance_group": "INST_0083",
+      "template_mesh": "SHARED_0083_BOOK_COVER",
       "mode": "canonical_scaled",
       "role": "BOOK_COVER",
       "materials": [
         "Book binding 3"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 17,
       "instances": [
         {
@@ -112532,18 +112550,19 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 3
     },
     {
-      "instance_group": "INST_0083",
-      "template_mesh": "SHARED_0083_BOOK_COVER",
+      "instance_group": "INST_0084",
+      "template_mesh": "SHARED_0084_BOOK_COVER",
       "mode": "canonical_scaled",
       "role": "BOOK_COVER",
       "materials": [
         "Book binding 4"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 16,
       "instances": [
         {
@@ -114083,18 +114102,19 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 4
     },
     {
-      "instance_group": "INST_0084",
-      "template_mesh": "SHARED_0084_BOOK_COVER",
+      "instance_group": "INST_0085",
+      "template_mesh": "SHARED_0085_BOOK_COVER",
       "mode": "canonical_scaled",
       "role": "BOOK_COVER",
       "materials": [
         "Book binding 2"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 21,
       "instances": [
         {
@@ -116114,18 +116134,19 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 5
     },
     {
-      "instance_group": "INST_0085",
-      "template_mesh": "SHARED_0085_BOOK_COVER",
+      "instance_group": "INST_0086",
+      "template_mesh": "SHARED_0086_BOOK_COVER",
       "mode": "canonical_scaled",
       "role": "BOOK_COVER",
       "materials": [
         "Book binding 0"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 15,
       "instances": [
         {
@@ -117569,18 +117590,19 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 6
     },
     {
-      "instance_group": "INST_0086",
-      "template_mesh": "SHARED_0086_BOOK_COVER",
+      "instance_group": "INST_0087",
+      "template_mesh": "SHARED_0087_BOOK_COVER",
       "mode": "canonical_scaled",
       "role": "BOOK_COVER",
       "materials": [
         "Book binding 6"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 11,
       "instances": [
         {
@@ -118640,18 +118662,19 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 7
     },
     {
-      "instance_group": "INST_0087",
-      "template_mesh": "SHARED_0087_BOOK_COVER",
+      "instance_group": "INST_0088",
+      "template_mesh": "SHARED_0088_BOOK_COVER",
       "mode": "canonical_scaled",
       "role": "BOOK_COVER",
       "materials": [
         "Book binding 1"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 20,
       "instances": [
         {
@@ -120575,18 +120598,19 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 8
     },
     {
-      "instance_group": "INST_0088",
-      "template_mesh": "SHARED_0088_8dc5f472b74954a3fb942e134657b4",
+      "instance_group": "INST_0089",
+      "template_mesh": "SHARED_0089_4f89b1bf6c78edb850a072c5c6c119",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
         "Honey walnut structural timbers"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 4,
       "instances": [
         {
@@ -120889,8 +120913,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0089",
-      "template_mesh": "SHARED_0089_6e97b50d7bd0c2c2a253949261514a",
+      "instance_group": "INST_0090",
+      "template_mesh": "SHARED_0090_6e97b50d7bd0c2c2a253949261514a",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -121274,8 +121298,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0090",
-      "template_mesh": "SHARED_0090_f5cbacfa2d61a7bf0bcad2496fa869",
+      "instance_group": "INST_0091",
+      "template_mesh": "SHARED_0091_f5cbacfa2d61a7bf0bcad2496fa869",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -121659,15 +121683,15 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0091",
-      "template_mesh": "SHARED_0091_c5a36537b0b908483af16cbafeaace",
+      "instance_group": "INST_0092",
+      "template_mesh": "SHARED_0092_d8dc7a846ce579ffde7c91ba2b29c8",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
         "Honey walnut structural timbers"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 2,
       "instances": [
         {
@@ -121822,8 +121846,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0092",
-      "template_mesh": "SHARED_0092_35fbfcbc98b6a2c6a030778c3897d0",
+      "instance_group": "INST_0093",
+      "template_mesh": "SHARED_0093_35fbfcbc98b6a2c6a030778c3897d0",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -121985,8 +122009,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0093",
-      "template_mesh": "SHARED_0093_ab480b479ce858a8af2e153043fe4a",
+      "instance_group": "INST_0094",
+      "template_mesh": "SHARED_0094_ab480b479ce858a8af2e153043fe4a",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -122148,8 +122172,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0094",
-      "template_mesh": "SHARED_0094_cb1e617fb306c50c4cd563999904f9",
+      "instance_group": "INST_0095",
+      "template_mesh": "SHARED_0095_cb1e617fb306c50c4cd563999904f9",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -122311,8 +122335,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0095",
-      "template_mesh": "SHARED_0095_19ccb6fe50dc6f746c7a0421d6ca3a",
+      "instance_group": "INST_0096",
+      "template_mesh": "SHARED_0096_19ccb6fe50dc6f746c7a0421d6ca3a",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -122474,15 +122498,15 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0096",
-      "template_mesh": "SHARED_0096_BOOK_STACK_STRIPE",
+      "instance_group": "INST_0097",
+      "template_mesh": "SHARED_0097_BOOK_STACK_STRIPE",
       "mode": "canonical_scaled",
       "role": "BOOK_STACK_STRIPE",
       "materials": [
         "Antique brushed gold"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 8,
       "instances": [
         {
@@ -123254,18 +123278,19 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 9
     },
     {
-      "instance_group": "INST_0097",
-      "template_mesh": "SHARED_0097_BOOK_STACK",
+      "instance_group": "INST_0098",
+      "template_mesh": "SHARED_0098_BOOK_STACK",
       "mode": "canonical_scaled",
       "role": "BOOK_STACK",
       "materials": [
         "Book binding 3"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 2,
       "instances": [
         {
@@ -123461,18 +123486,19 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 10
     },
     {
-      "instance_group": "INST_0098",
-      "template_mesh": "SHARED_0098_BOOK_STACK",
+      "instance_group": "INST_0099",
+      "template_mesh": "SHARED_0099_BOOK_STACK",
       "mode": "canonical_scaled",
       "role": "BOOK_STACK",
       "materials": [
         "Book binding 4"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 2,
       "instances": [
         {
@@ -123668,18 +123694,19 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 11
     },
     {
-      "instance_group": "INST_0099",
-      "template_mesh": "SHARED_0099_BOOK_STACK",
+      "instance_group": "INST_0100",
+      "template_mesh": "SHARED_0100_BOOK_STACK",
       "mode": "canonical_scaled",
       "role": "BOOK_STACK",
       "materials": [
         "Book binding 5"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 2,
       "instances": [
         {
@@ -123875,11 +123902,12 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 12
     },
     {
-      "instance_group": "INST_0100",
-      "template_mesh": "SHARED_0100_e620d75e0f46127526f5dc1c49c948",
+      "instance_group": "INST_0101",
+      "template_mesh": "SHARED_0101_e620d75e0f46127526f5dc1c49c948",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -124189,8 +124217,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0101",
-      "template_mesh": "SHARED_0101_dd3e27f02226f65ddcf0c46626b800",
+      "instance_group": "INST_0102",
+      "template_mesh": "SHARED_0102_dd3e27f02226f65ddcf0c46626b800",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -124352,8 +124380,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0102",
-      "template_mesh": "SHARED_0102_8e3e1d4900fda361d1715aca8cf8f4",
+      "instance_group": "INST_0103",
+      "template_mesh": "SHARED_0103_8e3e1d4900fda361d1715aca8cf8f4",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -124515,8 +124543,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0103",
-      "template_mesh": "SHARED_0103_4460eae358f688faff2e3b8eeaf674",
+      "instance_group": "INST_0104",
+      "template_mesh": "SHARED_0104_4460eae358f688faff2e3b8eeaf674",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -124678,8 +124706,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0104",
-      "template_mesh": "SHARED_0104_1e90b68c83f829c1adfa42f324aef0",
+      "instance_group": "INST_0105",
+      "template_mesh": "SHARED_0105_1e90b68c83f829c1adfa42f324aef0",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -124841,8 +124869,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0105",
-      "template_mesh": "SHARED_0105_dcd67d6d64781e4e78f1ffff505970",
+      "instance_group": "INST_0106",
+      "template_mesh": "SHARED_0106_dcd67d6d64781e4e78f1ffff505970",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -125078,8 +125106,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0106",
-      "template_mesh": "SHARED_0106_5654a537b5efc622bbd2872ca930cf",
+      "instance_group": "INST_0107",
+      "template_mesh": "SHARED_0107_5654a537b5efc622bbd2872ca930cf",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -125389,8 +125417,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0107",
-      "template_mesh": "SHARED_0107_f7187852bc8a78b9ffd5633e564a92",
+      "instance_group": "INST_0108",
+      "template_mesh": "SHARED_0108_f7187852bc8a78b9ffd5633e564a92",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -125552,8 +125580,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0108",
-      "template_mesh": "SHARED_0108_8ad540dad4748f55e35645093b5027",
+      "instance_group": "INST_0109",
+      "template_mesh": "SHARED_0109_8ad540dad4748f55e35645093b5027",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -125715,8 +125743,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0109",
-      "template_mesh": "SHARED_0109_ad985be1bcede15ee9b4b2783d0c99",
+      "instance_group": "INST_0110",
+      "template_mesh": "SHARED_0110_ad985be1bcede15ee9b4b2783d0c99",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -126618,8 +126646,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0110",
-      "template_mesh": "SHARED_0110_1e43a755cec864eabbeaf0acf24b1d",
+      "instance_group": "INST_0111",
+      "template_mesh": "SHARED_0111_1e43a755cec864eabbeaf0acf24b1d",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -126855,8 +126883,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0111",
-      "template_mesh": "SHARED_0111_de1c19bf8342f495a63db816c9246f",
+      "instance_group": "INST_0112",
+      "template_mesh": "SHARED_0112_de1c19bf8342f495a63db816c9246f",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -127314,8 +127342,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0112",
-      "template_mesh": "SHARED_0112_c2bd79681afea1e6a52ba9034c2681",
+      "instance_group": "INST_0113",
+      "template_mesh": "SHARED_0113_c2bd79681afea1e6a52ba9034c2681",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -127773,8 +127801,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0113",
-      "template_mesh": "SHARED_0113_ed59cad2fa82d2779b1041cee558af",
+      "instance_group": "INST_0114",
+      "template_mesh": "SHARED_0114_ed59cad2fa82d2779b1041cee558af",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -127936,8 +127964,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0114",
-      "template_mesh": "SHARED_0114_6be22783462e283ce1495254ef47a0",
+      "instance_group": "INST_0115",
+      "template_mesh": "SHARED_0115_6be22783462e283ce1495254ef47a0",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -128099,8 +128127,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0115",
-      "template_mesh": "SHARED_0115_88ee50fbdb8205675cac8dd04d3784",
+      "instance_group": "INST_0116",
+      "template_mesh": "SHARED_0116_88ee50fbdb8205675cac8dd04d3784",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -128262,8 +128290,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0116",
-      "template_mesh": "SHARED_0116_a32265778d77169eeb0ee6b966d703",
+      "instance_group": "INST_0117",
+      "template_mesh": "SHARED_0117_a32265778d77169eeb0ee6b966d703",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -128425,15 +128453,15 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0117",
-      "template_mesh": "SHARED_0117_CANDLE_SAUCER",
+      "instance_group": "INST_0118",
+      "template_mesh": "SHARED_0118_CANDLE_SAUCER",
       "mode": "canonical_scaled",
       "role": "CANDLE_SAUCER",
       "materials": [
         "Antique brushed gold"
       ],
-      "template_vertices": 280,
-      "template_triangles": 556,
+      "template_vertices": 120,
+      "template_triangles": 236,
       "instance_count": 5,
       "instances": [
         {
@@ -128441,12 +128469,12 @@
           "source_collection": "06 Furnishings and ornament",
           "sector": "west_north",
           "matrix_world_column_major": [
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             0.0,
             0.0,
             0.0,
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             0.0,
             0.0,
@@ -128460,14 +128488,14 @@
           ],
           "matrix_world_row_major": [
             [
-              0.27780070900917053,
+              0.2762455642223358,
               0.0,
               0.0,
               -7.050000190734863
             ],
             [
               0.0,
-              0.27780070900917053,
+              0.2762455642223358,
               0.0,
               2.200000047683716
             ],
@@ -128485,8 +128513,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.27780070900917053,
-            0.27780070900917053,
+            0.2762455642223358,
+            0.2762455642223358,
             0.05000000074505806
           ],
           "world_aabb_error_m": 0.0,
@@ -128506,7 +128534,7 @@
           ],
           "padding_texels": 5,
           "gltf_world_matrix_column_major": [
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             0.0,
             0.0,
@@ -128516,7 +128544,7 @@
             0.0,
             0.0,
             0.0,
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             -7.050000190734863,
             2.6649999618530273,
@@ -128537,12 +128565,12 @@
           "source_collection": "06 Furnishings and ornament",
           "sector": "west_north",
           "matrix_world_column_major": [
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             0.0,
             0.0,
             0.0,
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             0.0,
             0.0,
@@ -128556,14 +128584,14 @@
           ],
           "matrix_world_row_major": [
             [
-              0.27780070900917053,
+              0.2762455642223358,
               0.0,
               0.0,
               -7.079999923706055
             ],
             [
               0.0,
-              0.27780070900917053,
+              0.2762455642223358,
               0.0,
               2.5299999713897705
             ],
@@ -128581,8 +128609,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.27780070900917053,
-            0.27780070900917053,
+            0.2762455642223358,
+            0.2762455642223358,
             0.05000000074505806
           ],
           "world_aabb_error_m": 0.0,
@@ -128602,7 +128630,7 @@
           ],
           "padding_texels": 5,
           "gltf_world_matrix_column_major": [
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             0.0,
             0.0,
@@ -128612,7 +128640,7 @@
             0.0,
             0.0,
             0.0,
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             -7.079999923706055,
             2.6649999618530273,
@@ -128633,12 +128661,12 @@
           "source_collection": "06 Furnishings and ornament",
           "sector": "west_north",
           "matrix_world_column_major": [
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             0.0,
             0.0,
             0.0,
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             0.0,
             0.0,
@@ -128652,14 +128680,14 @@
           ],
           "matrix_world_row_major": [
             [
-              0.27780070900917053,
+              0.2762455642223358,
               0.0,
               0.0,
               -6.650000095367432
             ],
             [
               0.0,
-              0.27780070900917053,
+              0.2762455642223358,
               0.0,
               4.550000190734863
             ],
@@ -128677,8 +128705,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.27780070900917053,
-            0.27780070900917053,
+            0.2762455642223358,
+            0.2762455642223358,
             0.05000000074505806
           ],
           "world_aabb_error_m": 0.0,
@@ -128698,7 +128726,7 @@
           ],
           "padding_texels": 5,
           "gltf_world_matrix_column_major": [
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             0.0,
             0.0,
@@ -128708,7 +128736,7 @@
             0.0,
             0.0,
             0.0,
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             -6.650000095367432,
             0.8149999976158142,
@@ -128825,12 +128853,12 @@
           "source_collection": "06 Furnishings and ornament",
           "sector": "west_north",
           "matrix_world_column_major": [
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             0.0,
             0.0,
             0.0,
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             0.0,
             0.0,
@@ -128844,14 +128872,14 @@
           ],
           "matrix_world_row_major": [
             [
-              0.27780070900917053,
+              0.2762455642223358,
               0.0,
               0.0,
               -5.680000305175781
             ],
             [
               0.0,
-              0.27780070900917053,
+              0.2762455642223358,
               0.0,
               4.12000036239624
             ],
@@ -128869,8 +128897,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.27780070900917053,
-            0.27780070900917053,
+            0.2762455642223358,
+            0.2762455642223358,
             0.05000000074505806
           ],
           "world_aabb_error_m": 0.0,
@@ -128890,7 +128918,7 @@
           ],
           "padding_texels": 5,
           "gltf_world_matrix_column_major": [
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             0.0,
             0.0,
@@ -128900,7 +128928,7 @@
             0.0,
             0.0,
             0.0,
-            0.27780070900917053,
+            0.2762455642223358,
             0.0,
             -5.680000305175781,
             4.421000003814697,
@@ -128917,18 +128945,19 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 13
     },
     {
-      "instance_group": "INST_0118",
-      "template_mesh": "SHARED_0118_CANDLE_WAX",
+      "instance_group": "INST_0119",
+      "template_mesh": "SHARED_0119_CANDLE_WAX",
       "mode": "canonical_scaled",
       "role": "CANDLE_WAX",
       "materials": [
         "Warm ivory wax"
       ],
-      "template_vertices": 224,
-      "template_triangles": 444,
+      "template_vertices": 96,
+      "template_triangles": 188,
       "instance_count": 5,
       "instances": [
         {
@@ -128936,12 +128965,12 @@
           "source_collection": "06 Furnishings and ornament",
           "sector": "west_north",
           "matrix_world_column_major": [
-            0.1134137511253357,
+            0.11158501356840134,
             0.0,
             0.0,
             0.0,
             0.0,
-            0.1134137511253357,
+            0.11158501356840134,
             0.0,
             0.0,
             0.0,
@@ -128955,14 +128984,14 @@
           ],
           "matrix_world_row_major": [
             [
-              0.1134137511253357,
+              0.11158501356840134,
               0.0,
               0.0,
               -7.050000190734863
             ],
             [
               0.0,
-              0.1134137511253357,
+              0.11158501356840134,
               0.0,
               2.200000047683716
             ],
@@ -128980,8 +129009,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.1134137511253357,
-            0.1134137511253357,
+            0.11158501356840134,
+            0.11158501356840134,
             0.2800000011920929
           ],
           "world_aabb_error_m": 0.0,
@@ -129001,7 +129030,7 @@
           ],
           "padding_texels": 5,
           "gltf_world_matrix_column_major": [
-            0.1134137511253357,
+            0.11158501356840134,
             0.0,
             0.0,
             0.0,
@@ -129011,7 +129040,7 @@
             0.0,
             0.0,
             0.0,
-            0.1134137511253357,
+            0.11158501356840134,
             0.0,
             -7.050000190734863,
             2.8350000381469727,
@@ -129032,12 +129061,12 @@
           "source_collection": "06 Furnishings and ornament",
           "sector": "west_north",
           "matrix_world_column_major": [
-            0.1134137511253357,
+            0.11158500611782074,
             0.0,
             0.0,
             0.0,
             0.0,
-            0.1134137511253357,
+            0.11158500611782074,
             0.0,
             0.0,
             0.0,
@@ -129051,14 +129080,14 @@
           ],
           "matrix_world_row_major": [
             [
-              0.1134137511253357,
+              0.11158500611782074,
               0.0,
               0.0,
               -7.079999923706055
             ],
             [
               0.0,
-              0.1134137511253357,
+              0.11158500611782074,
               0.0,
               2.5299999713897705
             ],
@@ -129076,8 +129105,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.1134137511253357,
-            0.1134137511253357,
+            0.11158500611782074,
+            0.11158500611782074,
             0.18000000715255737
           ],
           "world_aabb_error_m": 0.0,
@@ -129097,7 +129126,7 @@
           ],
           "padding_texels": 5,
           "gltf_world_matrix_column_major": [
-            0.1134137511253357,
+            0.11158500611782074,
             0.0,
             0.0,
             0.0,
@@ -129107,7 +129136,7 @@
             0.0,
             0.0,
             0.0,
-            0.1134137511253357,
+            0.11158500611782074,
             0.0,
             -7.079999923706055,
             2.7850000858306885,
@@ -129128,12 +129157,12 @@
           "source_collection": "06 Furnishings and ornament",
           "sector": "west_north",
           "matrix_world_column_major": [
-            0.11341375857591629,
+            0.11158501356840134,
             0.0,
             0.0,
             0.0,
             0.0,
-            0.11341375857591629,
+            0.11158501356840134,
             0.0,
             0.0,
             0.0,
@@ -129147,14 +129176,14 @@
           ],
           "matrix_world_row_major": [
             [
-              0.11341375857591629,
+              0.11158501356840134,
               0.0,
               0.0,
               -6.650000095367432
             ],
             [
               0.0,
-              0.11341375857591629,
+              0.11158501356840134,
               0.0,
               4.550000190734863
             ],
@@ -129172,8 +129201,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.11341375857591629,
-            0.11341375857591629,
+            0.11158501356840134,
+            0.11158501356840134,
             0.20000000298023224
           ],
           "world_aabb_error_m": 0.0,
@@ -129193,7 +129222,7 @@
           ],
           "padding_texels": 5,
           "gltf_world_matrix_column_major": [
-            0.11341375857591629,
+            0.11158501356840134,
             0.0,
             0.0,
             0.0,
@@ -129203,7 +129232,7 @@
             0.0,
             0.0,
             0.0,
-            0.11341375857591629,
+            0.11158501356840134,
             0.0,
             -6.650000095367432,
             0.9449999928474426,
@@ -129320,12 +129349,12 @@
           "source_collection": "06 Furnishings and ornament",
           "sector": "west_north",
           "matrix_world_column_major": [
-            0.11341375857591629,
+            0.11158501356840134,
             0.0,
             0.0,
             0.0,
             0.0,
-            0.11341375857591629,
+            0.11158501356840134,
             0.0,
             0.0,
             0.0,
@@ -129339,14 +129368,14 @@
           ],
           "matrix_world_row_major": [
             [
-              0.11341375857591629,
+              0.11158501356840134,
               0.0,
               0.0,
               -5.680000305175781
             ],
             [
               0.0,
-              0.11341375857591629,
+              0.11158501356840134,
               0.0,
               4.12000036239624
             ],
@@ -129364,8 +129393,8 @@
             ]
           ],
           "source_bounds_m": [
-            0.11341375857591629,
-            0.11341375857591629,
+            0.11158501356840134,
+            0.11158501356840134,
             0.20000000298023224
           ],
           "world_aabb_error_m": 0.0,
@@ -129385,7 +129414,7 @@
           ],
           "padding_texels": 5,
           "gltf_world_matrix_column_major": [
-            0.11341375857591629,
+            0.11158501356840134,
             0.0,
             0.0,
             0.0,
@@ -129395,7 +129424,7 @@
             0.0,
             0.0,
             0.0,
-            0.11341375857591629,
+            0.11158501356840134,
             0.0,
             -5.680000305175781,
             4.551000118255615,
@@ -129412,18 +129441,19 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 14
     },
     {
-      "instance_group": "INST_0119",
-      "template_mesh": "SHARED_0119_97c1935c125aa3afe4b9f9565209a4",
+      "instance_group": "INST_0120",
+      "template_mesh": "SHARED_0120_e2ce963e3fe9424cec984ba84e35eb",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
         "Parchment edges"
       ],
-      "template_vertices": 56,
-      "template_triangles": 108,
+      "template_vertices": 24,
+      "template_triangles": 44,
       "instance_count": 2,
       "instances": [
         {
@@ -129578,8 +129608,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0120",
-      "template_mesh": "SHARED_0120_9644e3c5898ba7041ba74589f3b4dc",
+      "instance_group": "INST_0121",
+      "template_mesh": "SHARED_0121_9644e3c5898ba7041ba74589f3b4dc",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -129963,8 +129993,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0121",
-      "template_mesh": "SHARED_0121_8265371a1319e954c065eadaf1a712",
+      "instance_group": "INST_0122",
+      "template_mesh": "SHARED_0122_8265371a1319e954c065eadaf1a712",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -130455,11 +130485,12 @@
           ]
         }
       ],
-      "per_instance_rect_candidate": true
+      "per_instance_rect_candidate": true,
+      "prototypeNodeIndex": 15
     },
     {
-      "instance_group": "INST_0122",
-      "template_mesh": "SHARED_0122_50dca26bfd705e1f6e11861ad99424",
+      "instance_group": "INST_0123",
+      "template_mesh": "SHARED_0123_50dca26bfd705e1f6e11861ad99424",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -130621,8 +130652,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0123",
-      "template_mesh": "SHARED_0123_6fb8531e2ae11ed9c2e37c7a9fe029",
+      "instance_group": "INST_0124",
+      "template_mesh": "SHARED_0124_6fb8531e2ae11ed9c2e37c7a9fe029",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -130932,8 +130963,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0124",
-      "template_mesh": "SHARED_0124_11a20db348584a2e7090d2247fe524",
+      "instance_group": "INST_0125",
+      "template_mesh": "SHARED_0125_11a20db348584a2e7090d2247fe524",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -131243,8 +131274,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0125",
-      "template_mesh": "SHARED_0125_e00639b61309fa5c08c045766e4ee7",
+      "instance_group": "INST_0126",
+      "template_mesh": "SHARED_0126_e00639b61309fa5c08c045766e4ee7",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -131406,8 +131437,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0126",
-      "template_mesh": "SHARED_0126_4fc3b680031ad095295025a0d865b1",
+      "instance_group": "INST_0127",
+      "template_mesh": "SHARED_0127_4fc3b680031ad095295025a0d865b1",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -131569,8 +131600,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0127",
-      "template_mesh": "SHARED_0127_7870335a7874331d690c5386c4e102",
+      "instance_group": "INST_0128",
+      "template_mesh": "SHARED_0128_7870335a7874331d690c5386c4e102",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -131732,8 +131763,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0128",
-      "template_mesh": "SHARED_0128_d1defe7820d2f2649ba3b6dff59b6d",
+      "instance_group": "INST_0129",
+      "template_mesh": "SHARED_0129_d1defe7820d2f2649ba3b6dff59b6d",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -132043,8 +132074,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0129",
-      "template_mesh": "SHARED_0129_b10d8450abe31be332946b289e22c2",
+      "instance_group": "INST_0130",
+      "template_mesh": "SHARED_0130_b10d8450abe31be332946b289e22c2",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [
@@ -132280,8 +132311,8 @@
       "per_instance_rect_candidate": false
     },
     {
-      "instance_group": "INST_0130",
-      "template_mesh": "SHARED_0130_22ff3b983b889a6d9b70972b88b992",
+      "instance_group": "INST_0131",
+      "template_mesh": "SHARED_0131_22ff3b983b889a6d9b70972b88b992",
       "mode": "identical_evaluated",
       "role": "exact_geometry",
       "materials": [

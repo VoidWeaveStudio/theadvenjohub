@@ -1,6 +1,6 @@
 {
   "source_master_sha256": "fc815f9a57da2d3f2beb82b4752cf12a710b67adea01397f752416e80a9221b4",
-  "portable_stage_sha256": "02fc67ba13444a0da07e9ebd301a7e56c7bcb27e4506bb9efac09ecf7f68dd60",
+  "portable_stage_sha256": "639c3fa96b35725a2207487b5003cd7e67864f29004c415c42f594a089bd26c2",
   "units": "metres",
   "gltf_axis": "Y-up, character forward +Z (from Blender -Y)",
   "main": "TANJO-Summoner-V41.glb",
@@ -194,5 +194,7 @@
     "Skirt.Back.R.01",
     "Skirt.Back.R.02"
   ],
-  "slots": "Use named skinned mesh groups and extras; do not merge/enable across replaceable garment groups; keep base coverage conservative."
+  "slots": "Keep named skinned mesh groups and extras; modular outfit/mask/staff. Every outfit must cover deleted body areas continuously, retaining collar/cuff/foot margins. Full-body master remains available for any future coverage variance.",
+  "previous_portable_stage_sha256": "02fc67ba13444a0da07e9ebd301a7e56c7bcb27e4506bb9efac09ecf7f68dd60",
+  "portable_stage_scope": "Native Blender authoring candidate; runtime is a byte-preserving derivative of the verified WebP release with corresponding geometry/material changes."
 }

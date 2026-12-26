@@ -4,29 +4,29 @@
   "assets": {
     "hd_portable": {
       "file": "temple-hd-portable.glb",
-      "bytes": 16987044,
-      "sha256": "8ba503ace0f57cec4ade54721f0122b8b9078c109d356dd67c1caaa04ae7c675",
+      "bytes": 16875288,
+      "sha256": "862bea1fe693c77a032a0c083268dbd487856c7b29901cfe5b38c49683dd2779",
       "usesDraco": false,
       "nodeCount": 16
     },
     "hd_draco": {
       "file": "temple-hd-draco.glb",
-      "bytes": 11705168,
-      "sha256": "5bea11cd4cd0a7d87149d27a8f62966297499647692ca072183ee8ad44a95b93",
+      "bytes": 11680660,
+      "sha256": "9034d2fae88ff022848cb4ccc06801553bf043d0440570f835f4295b66e91ce1",
       "usesDraco": true,
       "nodeCount": 16
     },
     "mobile_portable": {
       "file": "temple-mobile-portable.glb",
-      "bytes": 11164656,
-      "sha256": "e6a65c6366cf4811880ee3b81b8e306ea34a8acf8831f320698225625ba5d6c9",
+      "bytes": 11058056,
+      "sha256": "c77f322682111b2a74c955b3d55cc2f1aa41917aafdddb603ce6d6e41802c491",
       "usesDraco": false,
       "nodeCount": 16
     },
     "mobile_draco": {
       "file": "temple-mobile-draco.glb",
-      "bytes": 5882780,
-      "sha256": "680d63cbcbc0f48790c03b46788a7c05308c03f7f7252ae846f3a49e9bddbf77",
+      "bytes": 5863436,
+      "sha256": "55b4cafc337963fd32069acf0fc859cee54b6392746dad170109974d636fe54f",
       "usesDraco": true,
       "nodeCount": 16
     },
@@ -5769,7 +5769,7 @@
     },
     {
       "object": "BATCH_OrnamentEast",
-      "triangle_count": 29068,
+      "triangle_count": 25996,
       "three_world_aabb": [
         [
           -2.669999599456787,
@@ -5791,7 +5791,7 @@
     },
     {
       "object": "BATCH_OrnamentWest",
-      "triangle_count": 27788,
+      "triangle_count": 24716,
       "three_world_aabb": [
         [
           -28.68159294128418,
@@ -5801,7 +5801,7 @@
         [
           3.2750000953674316,
           14.083856582641602,
-          22.576967239379883
+          22.5748233795166
         ]
       ],
       "nodeIndices": {

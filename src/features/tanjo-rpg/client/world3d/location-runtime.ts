@@ -2,6 +2,8 @@ import * as T from 'three';
 import {AssetSession,type AssetLease} from './asset-cache';
 import {partitionLocationZones,splitInstanceRecords} from './spatial-zones';
 import {settleAll} from './scene-assets';
+import {cameraObstructionDistance} from './camera-motion';
+import {makeHomeNavigation} from './home-navigation';
 type Vec=number[];
 type Quality='low'|'medium'|'high';
 type Obj=Record<string,any>;
@@ -83,18 +85,6 @@ async function temple(a:Assets,group:T.Group,low:boolean):Promise<LocationRuntim
 }
 const semantics:Record<string,string>={E_HEARTH_ADD_WOOD:'hearth',E_SOFA_SIT:'sofa',E_PET_HEARTH_NEST:'bed',E_WINDOW:'window',E_WINDOW_SEAT:'sofa',E_LIBRARY_WEST:'books',E_LIBRARY_EAST:'books',E_READING_CHAIR:'books',E_DINING_TABLE:'table',E_DAYBED:'bed',E_PET_WINDOW_NEST:'bed',E_ENTRY_EXIT:'exit',E_UPPER_READING_SEAT:'books',E_UPPER_BOOKS:'books',E_UPPER_WRITING_DESK:'workbench',E_UPPER_WINDOW_NORTH:'window',E_UPPER_WINDOW_SOUTH:'window',E_UPPER_NORTH_WINDOW:'window',E_UPPER_PET_NEST:'bed',E_GROUND_LOUNGE_BENCH:'sofa',E_UPPER_WINDOW_BENCH:'sofa'};
 const poses:Record<string,string[]>={E_SOFA_SIT:['AI_SOFA_SEAT_1','AI_SOFA_SEAT_2','AI_SOFA_SEAT_3'],E_PET_HEARTH_NEST:['AI_PET_HEARTH_LIE'],E_WINDOW_SEAT:['AI_WINDOW_SEAT'],E_READING_CHAIR:['AI_READING_SEAT'],E_DINING_TABLE:['AI_DINING_SEAT_A','AI_DINING_SEAT_B'],E_DAYBED:['AI_HUMANOID_DAYBED_LIE'],E_PET_WINDOW_NEST:['AI_PET_WINDOW_LIE'],E_UPPER_READING_SEAT:['AI_UPPER_READING_SEAT'],E_UPPER_WRITING_DESK:['AI_UPPER_WRITING_SEAT'],E_UPPER_PET_NEST:['AI_UPPER_PET_LIE'],E_GROUND_LOUNGE_BENCH:['AI_GROUND_LOUNGE_SEAT'],E_UPPER_WINDOW_BENCH:['AI_UPPER_WINDOW_SEAT']};
-function homeRouter(nav:T.Mesh[],treads:T.Vector3[],bottom:T.Vector3,top:T.Vector3,ground:(p:T.Vector3,x:number,z:number)=>T.Vector3|undefined){
- type Cell={p:T.Vector3;links:string[]};
- const cells=new Map<string,Cell>(),k=(f:number,x:number,z:number)=>f+':'+x+':'+z;
- for(const mesh of nav){const f=Number(mesh.userData.floor),attr=mesh.geometry.getAttribute('position'),idx=mesh.geometry.index;if(!idx)continue;for(let i=0;i<idx.count;i+=3){const a=new T.Vector3().fromBufferAttribute(attr,idx.getX(i)).applyMatrix4(mesh.matrixWorld),b=new T.Vector3().fromBufferAttribute(attr,idx.getX(i+1)).applyMatrix4(mesh.matrixWorld),c=new T.Vector3().fromBufferAttribute(attr,idx.getX(i+2)).applyMatrix4(mesh.matrixWorld),p=a.add(b).add(c).divideScalar(3),x=Math.round((p.x+.07)/.21),z=Math.round(p.z/.21);cells.set(k(f,x,z),{p:new T.Vector3(-.07+x*.21,p.y-.02,z*.21),links:[]})}}
- const join=(a:string,b:string)=>{if(cells.has(a)&&cells.has(b)){cells.get(a)!.links.push(b);cells.get(b)!.links.push(a)}};
- for(const [key,cell] of cells){const [f,x,z]=key.split(':').map(Number);for(const b of [k(f,x+1,z),k(f,x,z+1)])if(cells.has(b)&&Math.abs(cell.p.y-cells.get(b)!.p.y)<.26)join(key,b)}
- const nearest=(p:T.Vector3,rejectStairs=false)=>{let score=Infinity,id:string|undefined;for(const [key,c] of cells){if(rejectStairs&&key.startsWith('stairs'))continue;const d=(c.p.x-p.x)**2+(c.p.z-p.z)**2+4*(c.p.y-p.y)**2;if(d<score){score=d;id=key}}return id};
- const start=nearest(bottom),end=nearest(top);for(const [i,p] of [bottom,...treads,top].entries()){const key='stairs'+i;cells.set(key,{p:p.clone(),links:[]});if(i>0)join('stairs'+(i-1),key)}if(start)join(start,'stairs0');if(end)join('stairs'+(treads.length+1),end);
- return (from:T.Vector3,to:T.Vector3)=>{const start=nearest(from),end=nearest(to);if(!start||!end)return [];const prev=new Map<string,string>(),seen=new Set<string>([start]),q=[start];for(let i=0;i<q.length&&q[i]!==end;i++)for(const n of cells.get(q[i])!.links)if(!seen.has(n)){seen.add(n);prev.set(n,q[i]);q.push(n)}if(!seen.has(end))return [];
- const route:T.Vector3[]=[];let cursor=end;while(cursor!==start){route.push(cells.get(cursor)!.p.clone());cursor=prev.get(cursor)!}route.reverse();route.push(to.clone());const out:T.Vector3[]=[];let current=from.clone(),index=0;while(index<route.length){let next=index;for(let j=index+1;j<Math.min(route.length,index+8);j++){const target=route[j];const step=steps(current,target.x-current.x,target.z-current.z,ground);if(step.distanceTo(target)<.06)next=j;else break}out.push(route[next]);current=route[next];index=next+1}return out}
-}
-
 async function home(a:Assets,group:T.Group,low:boolean):Promise<LocationRuntime>{
  const base=path+'home/';
  const [m,navigation,im,main,templates,optional,collision]=await settleAll([a.json<Obj>(base+'Interactions-YUp.json'),a.json<Obj>(base+'Navigation-YUp.Compact.json'),a.json<Obj>(base+'Instance-Manifest.Compact.json'),a.glb(base+(low?'SummonerHome-Mobile.glb':'SummonerHome-HD.glb')),a.glb(base+'SummonerHome-InstanceTemplates.glb'),a.glb(base+'SummonerHome-OptionalFX.glb'),a.glb(base+'SummonerHome-Collision.glb')] as const);group.add(main.scene);baked(main.scene);partitionLocationZones(main.scene,'home');
@@ -116,16 +106,10 @@ async function home(a:Assets,group:T.Group,low:boolean):Promise<LocationRuntime>
  const markers=(m.controls as Obj[]).map(c=>{const p=V(c.position_gltf);return marker(c.anchor,semantics[c.anchor]??c.kind,p,c.kind,c.floor,.75,p.clone().add(new T.Vector3(0,1,0)))});
  const treadCenters=(m.markers as Obj[]).filter(c=>/^NAV_STAIR_/.test(c.name)).map(c=>V(c.position_gltf)).sort((a,b)=>a.x-b.x);
  for(const c of treadCenters)for(const side of [-1,1]){const middle=c.clone().add(new T.Vector3(0,.5,side*m.stair.width_m/2));solid.push(new T.Box3().setFromCenterAndSize(middle,new T.Vector3(m.stair.tread_m,1,.15)))}
- const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0),spawn=V(m.player_spawn_position_gltf),companionSpawn=V(m.companion_spawn_position_gltf);
- const heights=new Map<string,number[]>();for(const mesh of nav){const attr=mesh.geometry.getAttribute('position'),idx=mesh.geometry.index;if(!idx)continue;for(let i=0;i<idx.count;i+=3){const p=new T.Vector3().fromBufferAttribute(attr,idx.getX(i)).add(new T.Vector3().fromBufferAttribute(attr,idx.getX(i+1))).add(new T.Vector3().fromBufferAttribute(attr,idx.getX(i+2))).divideScalar(3).applyMatrix4(mesh.matrixWorld),key=Math.round((p.x+.07)/.21)+':'+Math.round(p.z/.21),prior=heights.get(key)??[];if(!prior.some(y=>Math.abs(y-p.y+.02)<.003))prior.push(p.y-.02);heights.set(key,prior)}}
- function ground(p:T.Vector3,x:number,z:number){const candidates=(heights.get(Math.round((x+.07)/.21)+':'+Math.round(z/.21))??[]).filter(y=>Math.abs(y-p.y)<=.30);
-  if(x>=.38&&x<=1.02&&Math.abs(z-5.15)<=.47&&Math.abs(p.y-3.66)<.29)candidates.push(3.66);
-  for(const c of treadCenters)if(Math.abs(x-c.x)<=m.stair.tread_m/2+.016&&Math.abs(z-c.z)<=m.stair.width_m/2-radius+.03&&Math.abs(c.y-p.y)<.29)candidates.push(c.y);
-  if(!candidates.length){for(const [ox,oz] of [[0,0],[.026,0],[-.026,0],[0,.026],[0,-.026],[.026,.026],[-.026,-.026],[.026,-.026],[-.026,.026]]){ray.set(new T.Vector3(x+ox,p.y+.30,z+oz),down);ray.far=.62;const hits=ray.intersectObjects(nav,false);for(const hit of hits)candidates.push(hit.point.y-.02);if(hits.length)break}}
-  if(!candidates.length)return;return new T.Vector3(x,Math.max(...candidates),z)}
- const route=homeRouter(nav,treadCenters,anchor('UPPER_STAIR_BOTTOM')!,anchor('UPPER_STAIR_TOP')!,ground); const runtime={route,kind:'home' as const,group,spawn,companionSpawn,ritualStand:spawn.clone(),ritualEye:spawn.clone().add(new T.Vector3(0,1.62,0)),markers,bounds,anchor,cameraPose:()=>undefined,move:(from:T.Vector3,dx:number,dz:number)=>steps(from,dx,dz,ground),aim:(r:T.Ray)=>closestRay(r,markers,2.7),setSelected:()=>{},
+ const spawn=V(m.player_spawn_position_gltf),companionSpawn=V(m.companion_spawn_position_gltf);
+ const {route,move}=makeHomeNavigation(nav,treadCenters,anchor('UPPER_STAIR_BOTTOM')!,anchor('UPPER_STAIR_TOP')!,m.stair); const runtime={route,kind:'home' as const,group,spawn,companionSpawn,ritualStand:spawn.clone(),ritualEye:spawn.clone().add(new T.Vector3(0,1.62,0)),markers,bounds,anchor,cameraPose:()=>undefined,move,aim:(r:T.Ray)=>closestRay(r,markers,2.7),setSelected:()=>{},
  activity:(id:string,index:number)=>{const c=controls.get(id);if(!c||!c.ai_activity)return;const approach=V(c.position_gltf),targets=poses[id]??[],poseName=targets[Math.abs(index)%targets.length],position=(poseName&&anchor(poseName))||approach.clone();const facing=poseName?allMarkers.get(poseName)?.properties?.facing:c.safe_facing;const look=m.activity_look_at_gltf?.[id==='E_HEARTH_ADD_WOOD'?'AI_HEARTH_LOOK':id==='E_WINDOW'?'AI_WINDOW_LOOK':''];const yaw=look?Math.atan2(look[0]-position.x,look[2]-position.z):facing==='negative X'?-Math.PI/2:facing==='positive X'?Math.PI/2:facing==='positive Y' || facing==='negative Z'?Math.PI:undefined;return {position,approach,yaw,action:c.ai_activity}},
- cameraDistance:(target:T.Vector3,desired:T.Vector3)=>obstructed(target,desired,solid),interact:(id:string)=>{if(id==='E_HEARTH_ADD_WOOD'&&log)log.visible=true},update:()=>{},dispose:()=>{a.dispose();group.clear()}};
+ cameraDistance:(target:T.Vector3,desired:T.Vector3)=>cameraObstructionDistance(target,desired,solid),interact:(id:string)=>{if(id==='E_HEARTH_ADD_WOOD'&&log)log.visible=true},update:()=>{},dispose:()=>{a.dispose();group.clear()}};
  if(navigation.capsule_radius!==radius||treadCenters.length!==21)throw new Error('Unexpected home navigation contract');return runtime;
 }
 export async function loadLocation(kind:'temple'|'home',quality:Quality,session?:AssetSession):Promise<LocationRuntime>{

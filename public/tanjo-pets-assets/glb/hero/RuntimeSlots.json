@@ -1,6 +1,6 @@
 {
   "source_master_sha256": "fc815f9a57da2d3f2beb82b4752cf12a710b67adea01397f752416e80a9221b4",
-  "body_policy": "Keep full Base. No destructive culling. Future optional coverage masks keyed to exact equipped garment variant, with visible seam guard band and multi-pose validation.",
+  "body_policy": "Lightweight permanent covered-body runtime: pruned only dense-pose-verified hidden leg/pelvis faces; original full anatomy retained in master. All future outfits must cover removed zones with reserved seam/overlap margins; preserve arms, hands, neck/head and mask.",
   "default_mask": "Astral ceremonial in character asset, exactly one active; IvoryVeil-Mask is standalone alternative requiring same named skeleton bind",
   "slots": {
     "Top/Main": {
@@ -64,7 +64,7 @@
       "mesh": 0,
       "skin": 0,
       "primitives": 3,
-      "triangles": 37998,
+      "triangles": 28867,
       "default_visible": true,
       "future_replacement_policy": "hide/show all nodes of same owner/variant together; never replace core skeleton"
     },
@@ -568,7 +568,7 @@
     }
   },
   "weapon_runtime": "Load staff GLB only in dungeon; parent its identity grip-root to TANJO_StaffSocket; FX originates actual attached StaffEmitter; no weapon outside.",
-  "bind_matrices_max_error_across_character_and_alternate": 0.0,
+  "bind_matrices_max_error_across_character_and_alternate": 0,
   "joint_count": 70,
   "joint_names": [
     "Root",
@@ -641,5 +641,12 @@
     "Skirt.Front.R.02",
     "Skirt.Back.R.01",
     "Skirt.Back.R.02"
-  ]
+  ],
+  "lightbody_source_sha256": "4fb8e88024559cce752bbf75ea76e39514e983dc8a861ff65bca76655e601651",
+  "lightbody_pruned_regions": {
+    "thighs": 5045,
+    "pelvis": 59,
+    "shins": 3940,
+    "feet": 87
+  }
 }

@@ -11,13 +11,13 @@
   "profiles": {
     "HD": {
       "file": "Granite-Form1-HD-FINAL.glb",
-      "bytes": 33856728,
-      "sha256": "61c256580c41a5d1dc708da3101aee0ea457a4a4bbc1622afd333cc19046c795"
+      "bytes": 17450496,
+      "sha256": "2bfd39f11fcc035b617c0e21ced2739f65e2a08f0a93841b5466fbb2b63e5765"
     },
     "Mobile": {
       "file": "Granite-Form1-Mobile-FINAL.glb",
-      "bytes": 28689316,
-      "sha256": "5de7e86f56f0d8ec8aa46a5fd0fbbff15163d58fa97b0ff0c9bee6dc3e419929"
+      "bytes": 12305152,
+      "sha256": "8da718a48f8f4e1c4abdcb53ae293066902199202f4fa5d6bd6a1969abab9a78"
     }
   },
   "anchors": {

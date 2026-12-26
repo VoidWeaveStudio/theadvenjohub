@@ -64,7 +64,7 @@ export class CompanionRuntime{
     this.root.name='CompanionGLB:'+manifest.asset;
     for(const clip of clips){this.clips.set(clip.name,clip);this.clipNames.set(clip.name.toLowerCase(),clip.name)}
     for(const info of manifest.animations){if(this.clips.has(info.name)){this.infos.set(info.name,info);if(info.skill)this.skills.set(info.skill,info.name)}}
-    this.root.traverse(obj=>{if(obj.name&&!this.anchors.has(obj.name))this.anchors.set(obj.name,obj);if(obj instanceof T.Mesh){obj.castShadow=true;obj.receiveShadow=false;obj.userData.shadowEligible=true;obj.userData.shadowImportance=1}});
+    this.root.traverse(obj=>{if(obj.name&&!this.anchors.has(obj.name))this.anchors.set(obj.name,obj);if(obj instanceof T.Mesh){obj.castShadow=true;obj.receiveShadow=false;obj.userData.shadowEligible=true;obj.userData.shadowReceive=false;obj.userData.shadowImportance=1}});
     root.updateMatrixWorld(true);
     this.height=new T.Box3().setFromObject(root).getSize(new T.Vector3()).y;
     this.mixer.addEventListener('finished',this.onFinished);

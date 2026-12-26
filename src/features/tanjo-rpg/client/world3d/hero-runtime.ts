@@ -19,11 +19,22 @@ type Slots={slots:Record<string,Slot>,joint_count:number};
 export type HeroFrame={moving?:boolean,movementSpeed?:number,armed:boolean,reduced?:boolean,action?:string,eventSeq?:number,actionDuration?:number,eventElapsed?:number,dead?:boolean,onMarker?:(name:string,position:T.Vector3)=>void};
 const actions=new Set<string>(['jump','hit','attack','strike','heal','ward','ultimate']);
 function eachMesh(root:T.Object3D,visit:(mesh:T.Mesh)=>void){root.traverse(o=>{if(o instanceof T.Mesh)visit(o)})}
-function setup(root:T.Object3D){eachMesh(root,m=>{m.castShadow=true;m.receiveShadow=true;m.userData.shadowEligible=true;m.userData.shadowImportance=.4;if(m instanceof T.SkinnedMesh)m.frustumCulled=false})}
+function setup(root:T.Object3D){eachMesh(root,m=>{m.castShadow=true;m.receiveShadow=false;m.userData.shadowEligible=true;m.userData.shadowReceive=false;m.userData.shadowImportance=.4;if(m instanceof T.SkinnedMesh)m.frustumCulled=false})}
+function shareSkeletons(root:T.Object3D){
+ const palettes:T.Skeleton[]=[];
+ eachMesh(root,m=>{if(!(m instanceof T.SkinnedMesh))return;
+  const current=m.skeleton,shared=palettes.find(s=>s.bones.length===current.bones.length&&s.boneInverses.length===current.boneInverses.length&&s.bones.every((bone,i)=>bone===current.bones[i])&&s.boneInverses.every((matrix,i)=>matrix.equals(current.boneInverses[i])));
+  if(shared)m.skeleton=shared;else palettes.push(current)
+ });
+}
+const strideClip=(name:ClipName)=>name==='walk'||name==='run'||name==='walk_staff'||name==='run_staff';
+const idleClip=(name:ClipName)=>name==='idle'||name==='idle_staff';
 export class HeroRuntime{
  readonly root=new T.Group();
  readonly mixer:T.AnimationMixer;
  private readonly clipActions=new Map<ClipName,T.AnimationAction>();
+ private readonly weights=new Map<T.AnimationAction,number>();
+ private transition?:{target:T.AnimationAction,from:Map<T.AnimationAction,number>,elapsed:number,duration:number};
  private staffLease?:AssetLease;
  private ivoryLease?:AssetLease;
  private maskSkeletons=new Set<T.Skeleton>();
@@ -45,7 +56,7 @@ export class HeroRuntime{
  private deadTime=0;
  constructor(private core:AssetLease,private session:AssetSession,private ownSession:boolean,private gameplay:Gameplay,private contract:Attachment,private slots:Slots,private astral:T.Object3D,private staffSocket:T.Object3D){
   this.root.name='TANJO_EtherWanderer_V41';
-  this.root.add(core.scene);setup(core.scene);this.mixer=new T.AnimationMixer(core.scene);
+  this.root.add(core.scene);shareSkeletons(core.scene);setup(core.scene);this.mixer=new T.AnimationMixer(core.scene);
   for(const name of CLIPS){const clip=core.animations.find(c=>c.name===name),def=gameplay.clips[name];if(!clip||!def||Math.abs(clip.duration-def.duration_s)>.002)throw new Error('Hero animation contract mismatch: '+name);const action=this.mixer.clipAction(clip);action.setLoop(def.loop?T.LoopRepeat:T.LoopOnce,def.loop?Infinity:1);action.clampWhenFinished=!def.loop;this.clipActions.set(name,action)}
   this.play('idle',.0);this.mixer.update(0);
  }
@@ -77,12 +88,33 @@ export class HeroRuntime{
   if(this.ivory&&!this.disposed){this.ivory.visible=this.maskWanted==='Ivory';this.astral.visible=this.maskWanted==='Astral'}
  }
  private play(name:ClipName,fade=.11,rate=1,offset=0){
-  const next=this.clipActions.get(name)!;const prior=this.current;
-  if(prior===next&&this.currentName===name&&offset===0&&!this.activeAction){next.setEffectiveTimeScale(rate);return}
-  if(prior&&prior!==next&&fade>0)prior.fadeOut(fade);else if(prior&&prior!==next)prior.stop();
-  next.stopFading();next.stopWarping();next.reset().setEffectiveWeight(1).setEffectiveTimeScale(rate).play();
-  next.time=Math.min(Math.max(0,offset),Math.max(0,next.getClip().duration-1e-5));if(prior&&prior!==next&&fade>0)next.fadeIn(fade);
+  const next=this.clipActions.get(name)!,prior=this.current,priorName=this.currentName;
+  if(prior===next&&priorName===name&&offset===0&&!this.activeAction){next.setEffectiveTimeScale(rate);return}
+  const initial=this.weights.get(next)??0,loop=this.gameplay.clips[name].loop,continuing=loop&&initial>0&&prior!==next;
+  const duration=next.getClip().duration;
+  if(!continuing){
+   const aligned=loop&&prior&&priorName&&((strideClip(name)&&strideClip(priorName))||(idleClip(name)&&idleClip(priorName)));
+   const phase=aligned?((prior.time/prior.getClip().duration)%1+1)%1:0;
+   next.reset().setEffectiveWeight(initial).play();
+   next.time=Math.min(Math.max(0,aligned?phase*duration:offset),Math.max(0,duration-1e-5))
+  }
+  next.stopFading();next.stopWarping();next.enabled=true;next.paused=false;next.setEffectiveTimeScale(rate);
+  this.weights.set(next,initial);
+  if(prior&&prior!==next&&fade>0)this.transition={target:next,from:new Map(this.weights),elapsed:0,duration:fade};
+  else this.finishBlend(next);
   this.current=next;this.currentName=name;
+ }
+ private finishBlend(target:T.AnimationAction){
+  for(const action of this.weights.keys())if(action!==target){action.stop();this.weights.delete(action)}
+  this.weights.set(target,1);target.setEffectiveWeight(1);this.transition=undefined
+ }
+ private advance(dt:number){
+  const tr=this.transition;
+  if(tr){tr.elapsed+=dt;const progress=Math.min(1,tr.elapsed/tr.duration),k=progress*progress*(3-2*progress);
+   for(const [action,from] of tr.from){const weight=from*(1-k)+(action===tr.target?k:0);this.weights.set(action,weight);action.setEffectiveWeight(weight)}
+   if(progress>=1)this.finishBlend(tr.target)
+  }
+  this.mixer.update(dt);
  }
  update(dt:number,frame:HeroFrame){
   if(this.disposed||!Number.isFinite(dt)||dt<0)return;
@@ -99,15 +131,15 @@ export class HeroRuntime{
    }
   }
   if(frame.dead)this.deadTime+=dt;else this.deadTime=0;
-  if(this.activeAction&&this.currentName){const def=this.gameplay.clips[this.currentName];this.onceElapsed+=dt;this.mixer.update(dt);
+  if(this.activeAction&&this.currentName){const def=this.gameplay.clips[this.currentName];this.onceElapsed+=dt;this.advance(dt);
    while(this.markerCursor<def.markers.length&&def.markers[this.markerCursor].time_s*this.onceDuration/def.duration_s<=this.onceElapsed){const marker=def.markers[this.markerCursor++];frame.onMarker?.(marker.name,this.emitterPosition())}
    if(this.onceElapsed>=this.onceDuration)this.activeAction=false;
   }else{
    const speed=Number.isFinite(frame.movementSpeed)?Math.max(0,frame.movementSpeed!):frame.moving?HERO_RUN_SPEED:0;
-   const move=!frame.dead&&frame.moving&&speed>.04,walk=move&&speed<2.05;
+   const move=!frame.dead&&frame.moving&&speed>.04,wasRunning=this.currentName==='run'||this.currentName==='run_staff',walk=move&&speed<(wasRunning?1.95:2.15);
    const base=move?(walk?'walk':'run'):'idle',name=(frame.armed?base+'_staff':base) as ClipName;
    const scale=move?Math.max(.15,Math.min(2,speed/(walk?HERO_WALK_SPEED:HERO_RUN_SPEED))):1;
-   this.play(name,.12,scale);this.mixer.update(dt);
+   this.play(name,.12,scale);this.advance(dt);
   }
   const fallen=frame.dead?Math.min(1,Math.max(0,(this.deadTime-.15)/.55)):0,fall=fallen*fallen*(3-2*fallen);this.core.scene.rotation.z=fall*1.44;this.core.scene.position.y=fall*.22;
  }

@@ -27,7 +27,7 @@ export class Workshop{
   meshes:T.InstancedMesh[]=[];
   obj=new T.Object3D(); shadows=true; shadowLevel='medium';
   casts(importance:number){return this.shadows&&importance>(this.shadowLevel==='low'?.045:this.shadowLevel==='medium'?.009:0)}
-  setShadows(enabled:boolean,root:T.Scene,quality='medium'){this.shadows=enabled;this.shadowLevel=quality;root.traverse(o=>{if(o instanceof T.Mesh&&o.userData.shadowEligible){o.castShadow=this.casts(o.userData.shadowImportance??1);o.receiveShadow=enabled}})}
+  setShadows(enabled:boolean,root:T.Scene,quality='medium'){this.shadows=enabled;this.shadowLevel=quality;root.traverse(o=>{if(o instanceof T.Mesh&&o.userData.shadowEligible){o.castShadow=this.casts(o.userData.shadowImportance??1);o.receiveShadow=enabled&&o.userData.shadowReceive!==false}})}
   solid=(group:T.Group):Put=>(s,c,x,y,z,w=1,h=1,d=1,ry=0,rz=0,rx=0,glow=false)=>{
     const key=c+':'+glow; let mat=this.colors.get(key);
     if(!mat){mat=glow?new T.MeshBasicMaterial({color:c}):new T.MeshStandardMaterial({color:c,roughness:.79,flatShading:true});this.colors.set(key,mat)}
