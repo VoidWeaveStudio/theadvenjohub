@@ -145,6 +145,6 @@ root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b
 });
 document.addEventListener('pointerdown',e=>{if(state&&!state.pet&&introPhase==='narrating'&&introFailed&&!introSilent&&!e.target.closest('button')){introFailed=false;introPart(introIndex,introToken)}},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal){modal=null;render()}});
-window.addEventListener('focus',()=>void refresh());document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh()});
+window.addEventListener('focus',()=>void refresh(true));window.addEventListener('pageshow',()=>void refresh(true));document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh(true)});
 setInterval(tick,500);setInterval(()=>void refresh(),15000);setInterval(()=>{if(modal?.kind==='pair'||state?.linkRequest)void refresh()},2500);
 refresh(true);

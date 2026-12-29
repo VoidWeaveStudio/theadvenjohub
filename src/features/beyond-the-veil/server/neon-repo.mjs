@@ -59,7 +59,7 @@ export function createNeonRepo(sql){
   return rows[0]??null;
  },
  async linkRequest(requestId,siteUserId,wallet){
-  const rows=await sql`SELECT r.id,r.account_id,r.match_code,r.wallet,r.status,r.expires_at FROM btv_link_requests r JOIN users u ON u.id=r.site_user_id
+  const rows=await sql`SELECT r.id,r.account_id,r.match_code,r.wallet,CASE WHEN r.status='pending' AND NOT EXISTS(SELECT 1 FROM btv_pair_codes p WHERE p.account_id=r.account_id AND p.code_hash=r.pair_code_hash AND p.consumed_at IS NULL AND p.expires_at>now()) THEN 'rejected' ELSE r.status END AS status,r.expires_at FROM btv_link_requests r JOIN users u ON u.id=r.site_user_id
     WHERE r.id=${requestId}::uuid AND r.site_user_id=${siteUserId}::uuid AND r.wallet=${wallet} AND u.wallet=r.wallet AND u.is_banned=false`;
   return rows[0]??null;
  },
