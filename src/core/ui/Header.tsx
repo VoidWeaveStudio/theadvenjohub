@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Store, Tag, MessageSquare, Info, Headphones, Download } from "lucide-react";
+import { Store, Tag, MessageSquare, Info, Headphones, Download, BookOpen } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -73,6 +73,7 @@ export function Header() {
 
   const links = [
     { href: "/", label: "nav.store", icon: Store },
+    { href: "/developer-library", label: "nav.developerLibrary", icon: BookOpen },
     { href: "/marketplace", label: "nav.marketplace", icon: Tag },
     { href: "/forum", label: "nav.forum", icon: MessageSquare },
     { href: "/about", label: "nav.about", icon: Info },

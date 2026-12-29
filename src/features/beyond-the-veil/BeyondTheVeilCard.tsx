@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export function BeyondTheVeilCard(){return <Link href="/beyond-the-veil" prefetch={false} data-testid="beyond-the-veil-card" className="holiday-game-card group card card-hover flex min-h-36 flex-col justify-between p-5 hover:border-primary/50 hover:shadow-xl"><span className="w-fit rounded-full border border-current px-2 py-1 text-xs font-semibold">WEB</span><h3 className="text-lg font-bold text-foreground group-hover:text-primary">Beyond the Veil</h3></Link>}

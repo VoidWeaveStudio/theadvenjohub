@@ -1,4 +1,5 @@
 import {versionedAssetUrl} from './asset-release-version';
+import {validStreamBytes} from './streaming-assets';
 
 const CACHE='last-summoners-static-glb-v1',MAX=128*1024*1024,MAX_FILE=48*1024*1024;
 let writes:Promise<void>=Promise.resolve();
@@ -17,7 +18,7 @@ async function readGlb(url:string):Promise<ArrayBuffer|undefined>{
  try{const cache=await caches.open(CACHE),req=new Request(new URL(path,location.origin),{credentials:'omit'}),response=await cache.match(req);
   if(!response)return;const length=Number(response.headers.get('content-length'));
   if(!Number.isSafeInteger(length)||length<20||length>MAX_FILE){await cache.delete(req);return}
-  const bytes=await response.arrayBuffer();if(bytes.byteLength!==length||!await validGlbBytes(bytes,hashPattern.exec(path)![1])){await cache.delete(req);return}
+  const bytes=await response.arrayBuffer();if(bytes.byteLength!==length||!await validGlbBytes(bytes,hashPattern.exec(path)![1])||!await validStreamBytes(url,bytes)){await cache.delete(req);return}
   return bytes;
  }catch{return}
 }
@@ -27,7 +28,7 @@ export async function readPersistentGlb(url:string):Promise<ArrayBuffer|undefine
 export function savePersistentGlb(url:string,bytes:ArrayBuffer):Promise<void>{
  const path=key(url);if(!path||!cacheAvailable()||bytes.byteLength>MAX_FILE)return Promise.resolve();
  const task=async()=>{try{
-  if(!await validGlbBytes(bytes,hashPattern.exec(path)![1]))return;
+  if(!await validGlbBytes(bytes,hashPattern.exec(path)![1])||!await validStreamBytes(url,bytes))return;
   const estimate=typeof navigator!=='undefined'&&navigator.storage?.estimate?await navigator.storage.estimate():undefined;
   if(estimate?.quota!==undefined&&estimate.usage!==undefined&&estimate.quota-estimate.usage<bytes.byteLength+8*1024*1024)return;
   const cache=await caches.open(CACHE),req=new Request(new URL(path,location.origin),{credentials:'omit'}),existing=await cache.match(req);if(existing)return;

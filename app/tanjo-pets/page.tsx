@@ -1,4 +1,4 @@
-import {generateGameMetadata,redirectLegacyGame} from '@/features/tanjo-rpg/public-metadata';
+import {redirect} from 'next/navigation';
 export const dynamic='force-dynamic';
-export const generateMetadata=generateGameMetadata;
-export default redirectLegacyGame;
+export const metadata={title:'Beyond the Veil',robots:{index:false,follow:false}};
+export default function LegacyPetsPage(){redirect('/beyond-the-veil');}

@@ -401,6 +401,7 @@ export const id: PartialTranslations = {
   "about.featureSpeed": "Dibangun untuk Kecepatan",
   "about.featureSpeedText": "Biaya rendah dan throughput tinggi Solana berarti pembelian instan, pembaruan mulus, dan pengalaman lancar bagi semua orang.",
   "nav.store": "Toko",
+  "nav.developerLibrary": "Perpustakaan",
   "nav.forum": "Forum",
   "nav.about": "Tentang",
   "nav.support": "Dukungan",

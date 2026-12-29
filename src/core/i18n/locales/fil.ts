@@ -401,6 +401,7 @@ export const fil: PartialTranslations = {
   "about.featureSpeed": "Ginawa para sa bilis",
   "about.featureSpeedText": "Ang mababang bayarin at mataas na throughput ng Solana ay nangangahulugan ng instant na pagbili, seamless na updates, at maayos na karanasan para sa lahat.",
   "nav.store": "Store",
+  "nav.developerLibrary": "Aklatan",
   "nav.forum": "Forum",
   "nav.about": "Tungkol sa amin",
   "nav.support": "Support",

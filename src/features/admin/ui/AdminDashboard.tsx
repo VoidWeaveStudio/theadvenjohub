@@ -41,7 +41,7 @@ import { AdminInfluencePanel } from "./AdminInfluencePanel";
 import { AdminOverview } from "./AdminOverview";
 import { AdminPurchasesTable } from "./AdminPurchasesTable";
 import { AdminBotsPanel } from "./AdminBotsPanel";
-import { AdminSummonersPanel } from "./AdminSummonersPanel";
+import { AdminGamesPanel } from "./AdminGamesPanel";
 import { AdminTableRef } from "./AdminTableRef";
 import { Badge, Panel } from "./AdminKit";
 
@@ -84,9 +84,9 @@ const NAV: { group: string; items: NavEntry[] }[] = [
         ],
     },
     {
-        group: "The Last Summoners",
+        group: "Games",
         items: [
-            { id: "summoners", label: "Game accounts", title: "The Last Summoners", subtitle: "Guest, linked and wallet accounts, game progress and activity", icon: Gamepad2 },
+            { id: "summoners", label: "Game analytics", title: "Games", subtitle: "Choose a game and inspect its players, statistics and progress", icon: Gamepad2 },
         ],
     },
     {
@@ -280,7 +280,7 @@ export function AdminDashboard() {
                 {section === "overview" && <AdminOverview refreshKey={refreshTick} onNavigate={(next) => setSection(next as AdminSection)} />}
                 {section === "players" && <AdminPlayersTable ref={playersRef} />}
                 {section === "bots" && <AdminBotsPanel refreshKey={refreshTick} />}
-                {section === "summoners" && <AdminSummonersPanel refreshKey={refreshTick} />}
+                {section === "summoners" && <><AdminGamesPanel refreshKey={refreshTick} /><Panel title="Developer platform"><p>Private pilot. Data and payments are unavailable until the audited backend is connected.</p><div className="a-row"><button className="a-btn" type="button" onClick={() => router.push("/admin/creator")}>Creator moderation</button><button className="a-btn" type="button" onClick={() => router.push("/creator")}>Creator cabinet</button></div></Panel></>}
                 {section === "factions" && <AdminFactionsTable ref={factionsRef} />}
                 {section === "quests" && (
                     <Panel title="Faction quests">

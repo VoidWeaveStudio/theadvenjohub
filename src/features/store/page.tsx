@@ -14,6 +14,7 @@ import { FeaturedCarousel } from "./components/FeaturedCarousel";
 import { CategoryBar } from "./components/CategoryBar";
 import type { StoreCategory, StoreGame } from "./types";
 import { SbsCard } from "@/features/sbs/SbsCard";
+import { BeyondTheVeilCard } from "@/features/beyond-the-veil/BeyondTheVeilCard";
 import { TanjoPetsCard } from "@/features/tanjo-pets/TanjoPetsCard";
 
 export default function StorePage() {
@@ -47,9 +48,9 @@ export default function StorePage() {
   );
 
   const counts = useMemo(() => {
-    const result = { all: sorted.length } as Record<StoreCategory, number>;
+    const result = { all: sorted.length + 1 } as Record<StoreCategory, number>;
     for (const platform of GAME_PLATFORMS) {
-      result[platform] = sorted.filter((game) => game.platforms.includes(platform)).length;
+      result[platform] = sorted.filter((game) => game.platforms.includes(platform)).length + (platform === "web" ? 1 : 0);
     }
     return result;
   }, [sorted]);
@@ -71,6 +72,7 @@ export default function StorePage() {
     return lead ? [lead, ...sorted.filter((game) => game !== lead)] : sorted;
   }, [sorted]);
 
+  const showBtv = (category === "all" || category === "web") && (!needle || "beyond the veil".includes(needle));
   const showCarousel = category === "all" && needle === "";
 
   return (
@@ -101,14 +103,14 @@ export default function StorePage() {
             </div>
           ))}
         </div>
-      ) : games.length === 0 ? (
+      ) : games.length === 0 && !showBtv ? (
         <div className="holiday-panel py-16 text-center text-text-secondary">
           <p className="mb-2 text-lg">🎮 {t("store.noGames")}</p>
           <p className="text-sm">{t("store.noGamesHint")}</p>
         </div>
       ) : (
         <div className="holiday-catalog space-y-8">
-          {showCarousel && <FeaturedCarousel games={slides} />}
+          {showCarousel && slides.length > 0 && <FeaturedCarousel games={slides} />}
 
           <CategoryBar
             active={category}
@@ -118,7 +120,7 @@ export default function StorePage() {
             onQueryChange={setQuery}
           />
 
-          {visible.length === 0 ? (
+          {visible.length === 0 && !showBtv ? (
             <div className="card flex flex-col items-center px-6 py-14 text-center">
               <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-surface-elevated text-text-muted">
                 {category === "all" ? (
@@ -134,6 +136,7 @@ export default function StorePage() {
             </div>
           ) : (
             <div className="holiday-game-grid grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {showBtv && <BeyondTheVeilCard />}
               {visible.map((game) => (
                 <GameCard key={game.id} game={game} />
               ))}

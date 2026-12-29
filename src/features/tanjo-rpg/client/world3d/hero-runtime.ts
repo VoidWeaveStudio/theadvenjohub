@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {AssetSession,type AssetLease} from './asset-cache';
 import {settleAll} from './scene-assets';
+import {heroStream,STREAM_PACKS_ENABLED} from './streaming-assets';
 
 export const HERO_ASSET_ROOT='/tanjo-pets-assets/glb/hero/';
 export const HERO_WALK_SPEED=1.38/(34/30);
@@ -53,12 +54,27 @@ export class HeroRuntime{
  private pendingIvory?:Promise<void>;
  private maskWanted:'Astral'|'Ivory'='Astral';
  private disposed=false;
+ private combatLease?:AssetLease;
+ private pendingCombat?:Promise<void>;
  private deadTime=0;
- constructor(private core:AssetLease,private session:AssetSession,private ownSession:boolean,private gameplay:Gameplay,private contract:Attachment,private slots:Slots,private astral:T.Object3D,private staffSocket:T.Object3D){
+ constructor(private core:AssetLease,private session:AssetSession,private ownSession:boolean,private gameplay:Gameplay,private contract:Attachment,private slots:Slots,private astral:T.Object3D,private staffSocket:T.Object3D,private streamed=false){
   this.root.name='TANJO_EtherWanderer_V41';
   this.root.add(core.scene);shareSkeletons(core.scene);setup(core.scene);this.mixer=new T.AnimationMixer(core.scene);
-  for(const name of CLIPS){const clip=core.animations.find(c=>c.name===name),def=gameplay.clips[name];if(!clip||!def||Math.abs(clip.duration-def.duration_s)>.002)throw new Error('Hero animation contract mismatch: '+name);const action=this.mixer.clipAction(clip);action.setLoop(def.loop?T.LoopRepeat:T.LoopOnce,def.loop?Infinity:1);action.clampWhenFinished=!def.loop;this.clipActions.set(name,action)}
+  this.registerClips(core.animations,streamed?heroStream.baseClips as ClipName[]:CLIPS);
   this.play('idle',.0);this.mixer.update(0);
+ }
+ private registerClips(clips:T.AnimationClip[],names:readonly ClipName[]){
+  const validated=names.map(name=>{const clip=clips.find(c=>c.name===name),def=this.gameplay.clips[name];if(!clip||!def||Math.abs(clip.duration-def.duration_s)>.002)throw new Error('Hero animation contract mismatch: '+name);return {name,clip,def}});
+  for(const {name,clip,def} of validated){if(this.clipActions.has(name))continue;const action=this.mixer.clipAction(clip);action.setLoop(def.loop?T.LoopRepeat:T.LoopOnce,def.loop?Infinity:1);action.clampWhenFinished=!def.loop;this.clipActions.set(name,action)}
+ }
+ get combatReady(){return heroStream.combatClips.every(name=>this.clipActions.has(name as ClipName))}
+ async ensureCombat(){
+  if(this.combatReady||this.disposed)return;
+  if(!this.pendingCombat)this.pendingCombat=this.session.acquireGLTF(heroStream.combat,{retain:true}).then(lease=>{
+   if(this.disposed){lease.release();return}
+   try{this.registerClips(lease.animations,heroStream.combatClips as ClipName[]);this.combatLease=lease}catch(e){lease.release();throw e}
+  }).finally(()=>{this.pendingCombat=undefined});
+  return this.pendingCombat
  }
  get animation(){return this.currentName??'idle'}
  get hasStaff(){return this.armed&&!!this.staff}
@@ -125,7 +141,7 @@ export class HeroRuntime{
    const name=(action==='jump'&&frame.armed?'jump_staff':action) as ClipName,def=this.gameplay.clips[name];
    const duration=Number.isFinite(frame.actionDuration)&&frame.actionDuration!>0?Math.max(.05,frame.actionDuration!):def.duration_s;
    const offset=Number.isFinite(frame.eventElapsed)?Math.max(0,frame.eventElapsed!):0;
-   if(offset<duration&&(!frame.dead||action==='hit')){
+   if(this.clipActions.has(name)&&offset<duration&&(!frame.dead||action==='hit')){
     this.activeAction=true;this.onceElapsed=offset;this.onceDuration=duration;this.markerCursor=0;this.play(name,.08,def.duration_s/duration,offset*def.duration_s/duration);
     while(this.markerCursor<def.markers.length&&def.markers[this.markerCursor].time_s*duration/def.duration_s<offset)this.markerCursor++;
    }
@@ -139,18 +155,18 @@ export class HeroRuntime{
    const move=!frame.dead&&frame.moving&&speed>.04,wasRunning=this.currentName==='run'||this.currentName==='run_staff',walk=move&&speed<(wasRunning?1.95:2.15);
    const base=move?(walk?'walk':'run'):'idle',name=(frame.armed?base+'_staff':base) as ClipName;
    const scale=move?Math.max(.15,Math.min(2,speed/(walk?HERO_WALK_SPEED:HERO_RUN_SPEED))):1;
-   this.play(name,.12,scale);this.advance(dt);
+   this.play(this.clipActions.has(name)?name:base as ClipName,.12,scale);this.advance(dt);
   }
   const fallen=frame.dead?Math.min(1,Math.max(0,(this.deadTime-.15)/.55)):0,fall=fallen*fallen*(3-2*fallen);this.core.scene.rotation.z=fall*1.44;this.core.scene.position.y=fall*.22;
  }
- dispose(){if(this.disposed)return;this.disposed=true;this.mixer.stopAllAction();this.mixer.uncacheRoot(this.core.scene);this.ivory?.removeFromParent();for(const sk of this.maskSkeletons)sk.dispose();this.maskSkeletons.clear();this.ivoryLease?.release();this.staffLease?.release();this.core.release();this.root.removeFromParent();if(this.ownSession)this.session.dispose()}
+ dispose(){if(this.disposed)return;this.disposed=true;this.mixer.stopAllAction();this.mixer.uncacheRoot(this.core.scene);this.ivory?.removeFromParent();for(const sk of this.maskSkeletons)sk.dispose();this.maskSkeletons.clear();this.ivoryLease?.release();this.staffLease?.release();this.combatLease?.release();this.core.release();this.root.removeFromParent();if(this.ownSession)this.session.dispose()}
 }
 export async function loadHeroRuntime(armed=false,provided?:AssetSession):Promise<HeroRuntime>{
  const session=provided??new AssetSession();let core:AssetLease|undefined,runtime:HeroRuntime|undefined;
  try{
-  const [gameplay,contract,slots,model]=await settleAll([session.json<Gameplay>(HERO_ASSET_ROOT+'GameplayClips.json'),session.json<Attachment>(HERO_ASSET_ROOT+'AttachmentContract.json'),session.json<Slots>(HERO_ASSET_ROOT+'RuntimeSlots.json'),session.acquireGLTF(HERO_ASSET_ROOT+'TANJO-Summoner-V41.glb').then(lease=>{core=lease;return lease})] as const);
+  const [gameplay,contract,slots,model]=await settleAll([session.json<Gameplay>(HERO_ASSET_ROOT+'GameplayClips.json'),session.json<Attachment>(HERO_ASSET_ROOT+'AttachmentContract.json'),session.json<Slots>(HERO_ASSET_ROOT+'RuntimeSlots.json'),session.acquireGLTF(STREAM_PACKS_ENABLED?heroStream.base:heroStream.source).then(lease=>{core=lease;return lease})] as const);
   if(contract.main!=='TANJO-Summoner-V41.glb'||contract.weapon!=='AstralCompass-Weapon.glb'||contract.alternate_mask!=='IvoryVeil-Mask.glb'||!contract.weapon_emitter.includes('StaffEmitter')||slots.joint_count!==70)throw new Error('Unexpected hero asset contract');
   core=model;
-  const astral=await core.node(slots.slots['Mask/Astral'].node_index),staff=core.scene.getObjectByName(contract.weapon_attach_socket);if(!astral||!staff)throw new Error('Hero attachment absent');runtime=new HeroRuntime(core,session,!provided,gameplay,contract,slots,astral,staff);if(armed)await runtime.setStaff(true);return runtime
+  const astral=await core.node(slots.slots['Mask/Astral'].node_index),staff=core.scene.getObjectByName(contract.weapon_attach_socket);if(!astral||!staff)throw new Error('Hero attachment absent');runtime=new HeroRuntime(core,session,!provided,gameplay,contract,slots,astral,staff,STREAM_PACKS_ENABLED);if(armed)await Promise.all([runtime.setStaff(true),runtime.ensureCombat()]);return runtime
  }catch(error){if(runtime)runtime.dispose();else{core?.release();if(!provided)session.dispose()}throw error}
 }

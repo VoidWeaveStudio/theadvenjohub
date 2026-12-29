@@ -7,7 +7,7 @@ export class WorldOverlay{
   root:HTMLDivElement;layer:HTMLDivElement;hint:HTMLButtonElement;hp=new Map<string,HpView>();coarse:MediaQueryList;activate:()=>void;nearest:Nearby|null=null;
   constructor(root:HTMLDivElement,activate:()=>void){
     this.root=root;this.activate=activate;this.coarse=matchMedia('(pointer:coarse)');this.layer=document.createElement('div');this.layer.dataset.hpOverlay='';this.layer.setAttribute('aria-hidden','true');this.layer.style.cssText='position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden';
-    this.root.appendChild(this.layer);this.hint=document.createElement('button');this.hint.type='button';this.hint.dataset.interactionHint='';this.hint.textContent='E';this.hint.setAttribute('aria-label','E');
+    this.root.appendChild(this.layer);this.hint=document.createElement('button');this.hint.type='button';this.hint.dataset.interactionHint='';this.hint.textContent='F';this.hint.setAttribute('aria-label','F');
     this.hint.style.cssText='display:none;position:absolute;z-index:3;left:0;top:0;min-width:29px;height:29px;align-items:center;justify-content:center;color:#fff1cb;background:#172031e8;border:1px solid #f4d49a;border-radius:7px;padding:0 7px;font:800 15px system-ui;box-shadow:0 2px 11px #0c111f80;touch-action:manipulation;transform:translate(-50%,-115%)';
     this.hint.addEventListener('click',this.touchInteract);this.hint.addEventListener('pointerdown',this.stopPointer);this.root.appendChild(this.hint);this.coarse.addEventListener('change',this.setTouch);this.setTouch();
   }
@@ -51,7 +51,7 @@ export class WorldOverlay{
       for(const prev of placed)if(Math.abs(x-prev.x)<(barW+prev.w)*.5+3&&Math.abs(y-prev.y)<24)y=prev.y-24;
       placed.push({x,y,w:barW});v.root.style.display='block';v.root.style.width=barW+'px';v.root.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) translate(-50%,-100%)';
     }
-    this.nearest=nearest;rootData(this.root,'nearbyInteraction',nearest?.id??'');const label=nearest?.pointer?(nearest.label??'')+(nearest.selected?' ✓':nearest.disabled?' 🔒':''):nearest?.label?'E · '+nearest.label:'E';this.hint.dataset.ritualPointer=String(!!nearest?.pointer);this.hint.dataset.ritualBlocked=String(!!nearest?.disabled);this.hint.style.opacity=nearest?.disabled?'.65':'1';this.hint.style.pointerEvents=nearest?.pointer?'none':this.coarse.matches?'auto':'none';if(this.hint.textContent!==label){this.hint.textContent=label;this.hint.setAttribute('aria-label',label)}
+    this.nearest=nearest;rootData(this.root,'nearbyInteraction',nearest?.id??'');const label=nearest?.pointer?(nearest.label??'')+(nearest.selected?' ✓':nearest.disabled?' 🔒':''):nearest?.label?'F · '+nearest.label:'F';this.hint.dataset.ritualPointer=String(!!nearest?.pointer);this.hint.dataset.ritualBlocked=String(!!nearest?.disabled);this.hint.style.opacity=nearest?.disabled?'.65':'1';this.hint.style.pointerEvents=nearest?.pointer?'none':this.coarse.matches?'auto':'none';if(this.hint.textContent!==label){this.hint.textContent=label;this.hint.setAttribute('aria-label',label)}
     if(!nearest){this.hint.style.display='none';return}
     projected.copy(nearest.position).project(camera);const visible=projected.z>=-1&&projected.z<=1&&Math.abs(projected.x)<1.1&&Math.abs(projected.y)<1.1;
     const x=visible?clamp((projected.x+1)*width*.5,width*.10,width*.90):width*.50,y=visible?clamp((1-projected.y)*height*.5,height*.18,height*.73):height*.70;

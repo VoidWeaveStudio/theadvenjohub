@@ -401,6 +401,7 @@ export const it: PartialTranslations = {
   "about.featureSpeed": "Costruito per la velocità",
   "about.featureSpeedText": "Le basse commissioni e l'elevato throughput di Solana significano acquisti istantanei, aggiornamenti fluidi e un'esperienza scorrevole per tutti.",
   "nav.store": "Negozio",
+  "nav.developerLibrary": "Libreria",
   "nav.forum": "Forum",
   "nav.about": "Chi siamo",
   "nav.support": "Supporto",

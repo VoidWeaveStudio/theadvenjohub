@@ -1,0 +1,20 @@
+{
+  "en": {
+    "voice": "Microsoft Zira Desktop",
+    "lines": [
+      "You are here to become a guardian.",
+      "You will travel to a world where a sentient companion lives.",
+      "Help your companion throughout their life. Guide them, but remember: their choices are their own.",
+      "When their journey ends, you will help preserve their soul beyond the veil. Now it is time to set out."
+    ]
+  },
+  "ru": {
+    "voice": "Microsoft Irina Desktop",
+    "lines": [
+      "Ты здесь, чтобы стать хранителем.",
+      "Тебе предстоит отправиться в один из миров, где живут разумные спутники.",
+      "Помогай спутнику на протяжении его жизни. Направляй его, но помни: выбор всегда остаётся за ним.",
+      "Когда его путь завершится, ты поможешь сохранить его душу за завесой. Теперь пора отправляться."
+    ]
+  }
+}

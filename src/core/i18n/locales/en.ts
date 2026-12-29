@@ -339,6 +339,7 @@ export const en: Translations = {
   "about.featureSpeed": "Built for Speed",
   "about.featureSpeedText": "Solana's low fees and high throughput mean instant purchases, seamless updates, and a smooth experience for everyone.",
   "nav.store": "Store",
+  "nav.developerLibrary": "Library",
   "nav.forum": "Forum",
   "nav.about": "About",
   "nav.support": "Support",

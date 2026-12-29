@@ -401,6 +401,7 @@ export const vi: PartialTranslations = {
   "about.featureSpeed": "Xây dựng cho tốc độ",
   "about.featureSpeedText": "Phí thấp và thông lượng cao của Solana mang lại giao dịch tức thì, cập nhật mượt mà và trải nghiệm trơn tru cho mọi người.",
   "nav.store": "Cửa hàng",
+  "nav.developerLibrary": "Thư viện",
   "nav.forum": "Diễn đàn",
   "nav.about": "Giới thiệu",
   "nav.support": "Hỗ trợ",

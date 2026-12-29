@@ -318,6 +318,7 @@ export const ko: Translations = {
   "about.featureSpeed": "속도를 위한 설계",
   "about.featureSpeedText": "Solana 의 낮은 수수료와 높은 처리량은 즉각적인 구매, 원활한 업데이트, 모두를 위한 부드러운 경험을 의미합니다.",
   "nav.store": "스토어",
+  "nav.developerLibrary": "라이브러리",
   "nav.forum": "포럼",
   "nav.about": "소개",
   "nav.support": "지원",

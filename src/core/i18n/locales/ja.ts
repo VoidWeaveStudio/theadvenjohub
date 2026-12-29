@@ -333,6 +333,7 @@ export const ja: Translations = {
   "about.featureSpeed": "速度のために設計",
   "about.featureSpeedText": "Solana の低手数料と高いスループットにより、即時購入、シームレスなアップデート、全員のためのスムーズな体験を実現します。",
   "nav.store": "ストア",
+  "nav.developerLibrary": "ライブラリ",
   "nav.forum": "フォーラム",
   "nav.about": "概要",
   "nav.support": "サポート",

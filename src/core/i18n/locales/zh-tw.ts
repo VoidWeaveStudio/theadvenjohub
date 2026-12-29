@@ -333,6 +333,7 @@ export const zhTw: Translations = {
   "about.featureSpeed": "為速度而生",
   "about.featureSpeedText": "Solana 的低費用和高吞吐量意味著即時購買、無縫更新和流暢的體驗。",
   "nav.store": "商店",
+  "nav.developerLibrary": "資源庫",
   "nav.forum": "論壇",
   "nav.about": "關於我們",
   "nav.support": "支援",

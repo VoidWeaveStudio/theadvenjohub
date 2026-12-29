@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "activeCommit": "0fe7e6bb91025073059da5e532e569a2e0f377a0",
+  "releases": [
+    {
+      "commit": "0fe7e6bb91025073059da5e532e569a2e0f377a0",
+      "revision": "0.188.0 development snapshot",
+      "upstreamDate": "2026-12-24T20:06:48+10:00",
+      "reviewedAt": "2026-12-26T23:12:01+10:00",
+      "status": "verified",
+      "summary": "Initial static audit baseline: 620 official indexed examples and 620 verified upstream JPEGs. 343 passed the defined static screen for reference; 277 require review before recommendation. No upstream code was executed. Prior file change history was not audited. Code and external asset/binary/runtime limitations remain.",
+      "baseline": true,
+      "changes": []
+    }
+  ]
+}

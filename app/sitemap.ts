@@ -9,6 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/"), changeFrequency: "daily", priority: 1 },
     { url: absoluteUrl("/factions"), changeFrequency: "daily", priority: 0.8 },
     { url: absoluteUrl("/about"), changeFrequency: "monthly", priority: 0.3 },
+    { url: absoluteUrl("/developer-library"), changeFrequency: "weekly", priority: 0.7 },
   ];
 
   try {

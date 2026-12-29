@@ -322,6 +322,7 @@ export const ru: Translations = {
   "about.featureSpeed": "Создано для скорости",
   "about.featureSpeedText": "Низкие комиссии и высокая пропускная способность Solana означают мгновенные покупки, бесшовные обновления и плавный опыт для всех.",
   "nav.store": "Магазин",
+  "nav.developerLibrary": "Библиотека",
   "nav.forum": "Форум",
   "nav.about": "О нас",
   "nav.support": "Поддержка",

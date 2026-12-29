@@ -7,6 +7,7 @@ const __dirname = path.dirname(__filename);
 const isDev = process.env.NODE_ENV !== 'production';
 
 const nextConfig = {
+  outputFileTracingIncludes: { "/api/beyond-the-veil/**": ["./src/features/beyond-the-veil/runtime/**/*"] },
   compiler: { removeConsole: !isDev },
   productionBrowserSourceMaps: false,
   reactStrictMode: false,

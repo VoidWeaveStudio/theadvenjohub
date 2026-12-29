@@ -1,0 +1,645 @@
+{
+  "version": 1,
+  "hero": {
+    "source": "/tanjo-pets-assets/glb/hero/TANJO-Summoner-V41.glb",
+    "sha256": "365b6b3329e541679ad6a5a9d7c26f07d1eae7e7cad21da2c2514baa396e7c7b",
+    "base": "/tanjo-pets-assets/glb/hero/TANJO-Summoner-V41-stream-base.glb",
+    "combat": "/tanjo-pets-assets/glb/hero/TANJO-Summoner-V41-stream-combat.glb",
+    "baseClips": [
+      "hit",
+      "idle",
+      "jump",
+      "run",
+      "walk"
+    ],
+    "combatClips": [
+      "attack",
+      "heal",
+      "idle_staff",
+      "jump_staff",
+      "run_staff",
+      "strike",
+      "ultimate",
+      "walk_staff",
+      "ward"
+    ]
+  },
+  "locations": {
+    "/tanjo-pets-assets/glb/temple/temple-hd-draco.glb": {
+      "sha256": "26de2bc7954af6ad60a852ea7d7c81bd241d3f48880415cab6e3eaaa9c957bd9",
+      "parts": [
+        {
+          "zone": "approach",
+          "url": "/tanjo-pets-assets/glb/temple/temple-hd-draco-zone-approach.glb",
+          "nodeIndices": [
+            0,
+            1,
+            9
+          ]
+        },
+        {
+          "zone": "cave",
+          "url": "/tanjo-pets-assets/glb/temple/temple-hd-draco-zone-cave.glb",
+          "nodeIndices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "zone": "east",
+          "url": "/tanjo-pets-assets/glb/temple/temple-hd-draco-zone-east.glb",
+          "nodeIndices": [
+            5,
+            10
+          ]
+        },
+        {
+          "zone": "west",
+          "url": "/tanjo-pets-assets/glb/temple/temple-hd-draco-zone-west.glb",
+          "nodeIndices": [
+            6,
+            11
+          ]
+        },
+        {
+          "zone": "ritual",
+          "url": "/tanjo-pets-assets/glb/temple/temple-hd-draco-zone-ritual.glb",
+          "nodeIndices": [
+            7,
+            8,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ]
+    },
+    "/tanjo-pets-assets/glb/temple/temple-mobile-draco.glb": {
+      "sha256": "f1e8983fd72dbb4fe9ddd5cc27bf43486af036f1ef59c38a42c2bc2404280414",
+      "parts": [
+        {
+          "zone": "approach",
+          "url": "/tanjo-pets-assets/glb/temple/temple-mobile-draco-zone-approach.glb",
+          "nodeIndices": [
+            0,
+            1,
+            9
+          ]
+        },
+        {
+          "zone": "cave",
+          "url": "/tanjo-pets-assets/glb/temple/temple-mobile-draco-zone-cave.glb",
+          "nodeIndices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "zone": "east",
+          "url": "/tanjo-pets-assets/glb/temple/temple-mobile-draco-zone-east.glb",
+          "nodeIndices": [
+            5,
+            10
+          ]
+        },
+        {
+          "zone": "west",
+          "url": "/tanjo-pets-assets/glb/temple/temple-mobile-draco-zone-west.glb",
+          "nodeIndices": [
+            6,
+            11
+          ]
+        },
+        {
+          "zone": "ritual",
+          "url": "/tanjo-pets-assets/glb/temple/temple-mobile-draco-zone-ritual.glb",
+          "nodeIndices": [
+            7,
+            8,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ]
+    },
+    "/tanjo-pets-assets/glb/temple/temple-hd-portable.glb": {
+      "sha256": "b9a296b9bcfddfdf646bdb946d3d9e3575434e9d4c84c735bd9492fb45099d60",
+      "parts": [
+        {
+          "zone": "approach",
+          "url": "/tanjo-pets-assets/glb/temple/temple-hd-portable-zone-approach.glb",
+          "nodeIndices": [
+            0,
+            1,
+            9
+          ]
+        },
+        {
+          "zone": "cave",
+          "url": "/tanjo-pets-assets/glb/temple/temple-hd-portable-zone-cave.glb",
+          "nodeIndices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "zone": "east",
+          "url": "/tanjo-pets-assets/glb/temple/temple-hd-portable-zone-east.glb",
+          "nodeIndices": [
+            5,
+            10
+          ]
+        },
+        {
+          "zone": "west",
+          "url": "/tanjo-pets-assets/glb/temple/temple-hd-portable-zone-west.glb",
+          "nodeIndices": [
+            6,
+            11
+          ]
+        },
+        {
+          "zone": "ritual",
+          "url": "/tanjo-pets-assets/glb/temple/temple-hd-portable-zone-ritual.glb",
+          "nodeIndices": [
+            7,
+            8,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ]
+    },
+    "/tanjo-pets-assets/glb/temple/temple-mobile-portable.glb": {
+      "sha256": "3ef2df1e1fee9d17743e40882f493cb0ec03fd5ab35ff7d603770eaee7c57f71",
+      "parts": [
+        {
+          "zone": "approach",
+          "url": "/tanjo-pets-assets/glb/temple/temple-mobile-portable-zone-approach.glb",
+          "nodeIndices": [
+            0,
+            1,
+            9
+          ]
+        },
+        {
+          "zone": "cave",
+          "url": "/tanjo-pets-assets/glb/temple/temple-mobile-portable-zone-cave.glb",
+          "nodeIndices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "zone": "east",
+          "url": "/tanjo-pets-assets/glb/temple/temple-mobile-portable-zone-east.glb",
+          "nodeIndices": [
+            5,
+            10
+          ]
+        },
+        {
+          "zone": "west",
+          "url": "/tanjo-pets-assets/glb/temple/temple-mobile-portable-zone-west.glb",
+          "nodeIndices": [
+            6,
+            11
+          ]
+        },
+        {
+          "zone": "ritual",
+          "url": "/tanjo-pets-assets/glb/temple/temple-mobile-portable-zone-ritual.glb",
+          "nodeIndices": [
+            7,
+            8,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ]
+    },
+    "/tanjo-pets-assets/glb/home/SummonerHome-HD.glb": {
+      "sha256": "6ef06fb619c7fffc4ffbcb5eeeb603949fdf0947cde09739187a6dbac8cab1e7",
+      "parts": [
+        {
+          "zone": "effects",
+          "url": "/tanjo-pets-assets/glb/home/SummonerHome-HD-zone-effects.glb",
+          "nodeIndices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "zone": "lower",
+          "url": "/tanjo-pets-assets/glb/home/SummonerHome-HD-zone-lower.glb",
+          "nodeIndices": [
+            5,
+            94,
+            96,
+            98,
+            99,
+            100,
+            102,
+            103
+          ]
+        },
+        {
+          "zone": "upper",
+          "url": "/tanjo-pets-assets/glb/home/SummonerHome-HD-zone-upper.glb",
+          "nodeIndices": [
+            6,
+            7,
+            8,
+            35,
+            36,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            70,
+            71,
+            95,
+            97,
+            101,
+            104
+          ]
+        },
+        {
+          "zone": "anchors",
+          "url": "/tanjo-pets-assets/glb/home/SummonerHome-HD-zone-anchors.glb",
+          "nodeIndices": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            68,
+            69,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93
+          ]
+        },
+        {
+          "zone": "instances",
+          "url": "/tanjo-pets-assets/glb/home/SummonerHome-HD-zone-instances.glb",
+          "nodeIndices": [
+            105
+          ]
+        }
+      ]
+    },
+    "/tanjo-pets-assets/glb/home/SummonerHome-Mobile.glb": {
+      "sha256": "acc224856c16aa9648e6f5819667dea077f7852bb01fcf7483c633c36e77b297",
+      "parts": [
+        {
+          "zone": "effects",
+          "url": "/tanjo-pets-assets/glb/home/SummonerHome-Mobile-zone-effects.glb",
+          "nodeIndices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "zone": "lower",
+          "url": "/tanjo-pets-assets/glb/home/SummonerHome-Mobile-zone-lower.glb",
+          "nodeIndices": [
+            5,
+            94,
+            96,
+            98,
+            99,
+            100,
+            102,
+            103
+          ]
+        },
+        {
+          "zone": "upper",
+          "url": "/tanjo-pets-assets/glb/home/SummonerHome-Mobile-zone-upper.glb",
+          "nodeIndices": [
+            6,
+            7,
+            8,
+            35,
+            36,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            70,
+            71,
+            95,
+            97,
+            101,
+            104
+          ]
+        },
+        {
+          "zone": "anchors",
+          "url": "/tanjo-pets-assets/glb/home/SummonerHome-Mobile-zone-anchors.glb",
+          "nodeIndices": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            68,
+            69,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93
+          ]
+        },
+        {
+          "zone": "instances",
+          "url": "/tanjo-pets-assets/glb/home/SummonerHome-Mobile-zone-instances.glb",
+          "nodeIndices": [
+            105
+          ]
+        }
+      ]
+    }
+  },
+  "files": {
+    "/tanjo-pets-assets/glb/hero/TANJO-Summoner-V41-stream-base.glb": {
+      "bytes": 9806860,
+      "sha256": "b2d9ec288766dc339d73f7f32a31d72621def4ea33467374fcfc57b445643abe"
+    },
+    "/tanjo-pets-assets/glb/hero/TANJO-Summoner-V41-stream-combat.glb": {
+      "bytes": 1627312,
+      "sha256": "521bebd1af6c25784f82df1921bd08ae689a07320e01667c50f72d57a3711ec1"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-hd-draco-zone-approach.glb": {
+      "bytes": 1196808,
+      "sha256": "8c393af66d5b997cdad7138185360c9291b1a39e5021edac13d7c10a5163aaeb"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-hd-draco-zone-cave.glb": {
+      "bytes": 1037392,
+      "sha256": "2d600241bcf7083fa2ec29b86a04c435bc045f1ec010a1b1608781ea14eff3a1"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-hd-draco-zone-east.glb": {
+      "bytes": 1252812,
+      "sha256": "4a73e22520f30c196392a307f7c729da1ab132f76ab4e6d5964b011e8e0f3112"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-hd-draco-zone-west.glb": {
+      "bytes": 1174712,
+      "sha256": "6eb001db890fda598a815dbbf3251c2f62a1847096df9e6e1cec2ff2c863c91b"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-hd-draco-zone-ritual.glb": {
+      "bytes": 2815448,
+      "sha256": "076997b5e6d48ff6f3fb35d13f56f7889b35a11b9812a9f18b7d36bfce09099d"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-mobile-draco-zone-approach.glb": {
+      "bytes": 1293552,
+      "sha256": "8204c5156c921de1c1b07b6ab5745cf62500d455cf0900468a38cdd2eb694006"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-mobile-draco-zone-cave.glb": {
+      "bytes": 781324,
+      "sha256": "6590f47af193007728499744614422dceec962f704204d74a2add3a959b066f9"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-mobile-draco-zone-east.glb": {
+      "bytes": 1048824,
+      "sha256": "f016e94daaf3b1f49549ca86564717312a726524676dffaef3af75489265785a"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-mobile-draco-zone-west.glb": {
+      "bytes": 956660,
+      "sha256": "a01d6e79d1f2fa3b736b7e959fec6eac42b027aabb9e0e605cd571bfbb6daaed"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-mobile-draco-zone-ritual.glb": {
+      "bytes": 1655936,
+      "sha256": "23f8ed7cfd23928c872295574d013f8b15fa2446edc8a10787cdb2b004cd814c"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-hd-portable-zone-approach.glb": {
+      "bytes": 1938744,
+      "sha256": "ae3dff870c0511267c363a60d7b759e3d8e30ada5b465f4c0af9f917f20951e0"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-hd-portable-zone-cave.glb": {
+      "bytes": 1564032,
+      "sha256": "8dc73ab5a8ccf303be9eded97eefb7e5fb799ba6cbe42dcf9d6267e5fc8bbfcd"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-hd-portable-zone-east.glb": {
+      "bytes": 2610060,
+      "sha256": "2692ea3c87dd77bde0ee2764d90c6cbf78b0c243dd469c6edc1fefd8afa97ff7"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-hd-portable-zone-west.glb": {
+      "bytes": 2506948,
+      "sha256": "5887a828dd0cddced9bdb9c22a89fb43fe8ed319d7046f45a3673108aac49c3a"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-hd-portable-zone-ritual.glb": {
+      "bytes": 4051748,
+      "sha256": "e58a47dee546ac4e040999121c8524cb3b49d6679711d5c22100ec3d820731cc"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-mobile-portable-zone-approach.glb": {
+      "bytes": 2035488,
+      "sha256": "189e6d96ad33f5e552385eabd53ad972c544788e8a488465c3c33f4862077d48"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-mobile-portable-zone-cave.glb": {
+      "bytes": 1307964,
+      "sha256": "acca10efc8cdf477f738ec431a3d8f4360adb6ea37d9fe23574a5719073959a1"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-mobile-portable-zone-east.glb": {
+      "bytes": 2406072,
+      "sha256": "8453108c38f147d9596df000dcabf4e7cae37513b76f151c4c45ca04ecde0467"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-mobile-portable-zone-west.glb": {
+      "bytes": 2288896,
+      "sha256": "21e1ba1b7756576d95168bc0f32bdb8ec9f018e50c83b2584e4bd0214a2e056d"
+    },
+    "/tanjo-pets-assets/glb/temple/temple-mobile-portable-zone-ritual.glb": {
+      "bytes": 2892240,
+      "sha256": "cc4c0de9fde2062d214ad4f2fb69237ca1bb896f9eaf428a0c3c53e8ea8d1f8c"
+    },
+    "/tanjo-pets-assets/glb/home/SummonerHome-HD-zone-effects.glb": {
+      "bytes": 26368,
+      "sha256": "c7f6a41585b19ae882c93160483c46b09ab59394eaa1000b437ee6c65b96df60"
+    },
+    "/tanjo-pets-assets/glb/home/SummonerHome-HD-zone-lower.glb": {
+      "bytes": 2904840,
+      "sha256": "fca8eb94375d119148084688b04b4d55be3747c1fc5d5c5a8321f33745bde23a"
+    },
+    "/tanjo-pets-assets/glb/home/SummonerHome-HD-zone-upper.glb": {
+      "bytes": 1952708,
+      "sha256": "e76a67880127f47eb1ba8ea43ed48e7468081eea6adea193c54d2edad84d3e0f"
+    },
+    "/tanjo-pets-assets/glb/home/SummonerHome-HD-zone-anchors.glb": {
+      "bytes": 17612,
+      "sha256": "711cb2306f121789c50ddcc6aed74a3a58f48bc7181cbbbaa9898a68b3dbd3ac"
+    },
+    "/tanjo-pets-assets/glb/home/SummonerHome-HD-zone-instances.glb": {
+      "bytes": 565076,
+      "sha256": "d67f4698512e49130c6e693d86c3a66a265889c207a6aa494a6fe49f7046e8d0"
+    },
+    "/tanjo-pets-assets/glb/home/SummonerHome-Mobile-zone-effects.glb": {
+      "bytes": 26368,
+      "sha256": "c7f6a41585b19ae882c93160483c46b09ab59394eaa1000b437ee6c65b96df60"
+    },
+    "/tanjo-pets-assets/glb/home/SummonerHome-Mobile-zone-lower.glb": {
+      "bytes": 2590020,
+      "sha256": "9c4afeec48f1c220d1228b34f59bcfa6ff20cad819fd3e131018428d6026e0df"
+    },
+    "/tanjo-pets-assets/glb/home/SummonerHome-Mobile-zone-upper.glb": {
+      "bytes": 1573768,
+      "sha256": "ab8dd335fbb089f74d65846ef0302fbf944516e6c3412db917a15cfd4ad1643e"
+    },
+    "/tanjo-pets-assets/glb/home/SummonerHome-Mobile-zone-anchors.glb": {
+      "bytes": 17612,
+      "sha256": "711cb2306f121789c50ddcc6aed74a3a58f48bc7181cbbbaa9898a68b3dbd3ac"
+    },
+    "/tanjo-pets-assets/glb/home/SummonerHome-Mobile-zone-instances.glb": {
+      "bytes": 622484,
+      "sha256": "b023c7d12c017f777afc6ca633d10258e7667c9c67c79e4de217b3b69d8cab63"
+    }
+  }
+}

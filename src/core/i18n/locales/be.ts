@@ -401,6 +401,7 @@ export const be: PartialTranslations = {
   "about.featureSpeed": "Створана дзеля хуткасці",
   "about.featureSpeedText": "Нізкія камісіі і высокая прапускная здольнасць Solana азначаюць імгненныя пакупкі, бясшвовыя абнаўленні і плаўны досвед для ўсіх.",
   "nav.store": "Крама",
+  "nav.developerLibrary": "Бібліятэка",
   "nav.forum": "Форум",
   "nav.about": "Пра нас",
   "nav.support": "Падтрымка",

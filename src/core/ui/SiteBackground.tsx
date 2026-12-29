@@ -6,6 +6,7 @@ import {GAME_ROUTE} from "@/features/tanjo-rpg/shared/branding.mjs";
 const PAGES = new Map([
   ["/", "store"],
   ["/marketplace", "marketplace"],
+  ["/developer-library", "store"],
   ["/forum", "forum"],
   ["/about", "about"],
   ["/support", "support"],

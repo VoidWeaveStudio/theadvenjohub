@@ -1,6 +1,7 @@
 import {versionedAssetUrl} from './asset-release-version';
+import {validStreamBytes} from './streaming-assets';
 
-export type AssetFailureCode='network'|'stall'|'deadline'|'http'|'format'|'decode';
+export type AssetFailureCode='network'|'stall'|'deadline'|'http'|'format'|'decode'|'decoder';
 export class AssetLoadError extends Error{
  constructor(readonly code:AssetFailureCode,readonly transient=false){super('Asset '+code);this.name='AssetLoadError'}
 }
@@ -29,5 +30,5 @@ async function attempt(url:string,options:TransferOptions):Promise<ArrayBuffer>{
 
 export async function transferAsset(url:string,options:TransferOptions={}):Promise<ArrayBuffer>{
  const retries=options.retryCount??1;
- for(let i=0;;i++){try{return await attempt(url,options)}catch(error){if(!(error instanceof AssetLoadError)||!error.transient||options.signal?.aborted||i>=retries)throw error;await pause(options.retryDelayMs??1500);if(options.signal?.aborted)throw new AssetLoadError('network')}}
+ for(let i=0;;i++){try{const bytes=await attempt(url,options);if(!await validStreamBytes(url,bytes))throw new AssetLoadError('format');return bytes}catch(error){if(!(error instanceof AssetLoadError)||!error.transient||options.signal?.aborted||i>=retries)throw error;await pause(options.retryDelayMs??1500);if(options.signal?.aborted)throw new AssetLoadError('network')}}
 }
