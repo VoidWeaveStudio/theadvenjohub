@@ -1,6 +1,11 @@
 import type { PartialTranslations } from "../types";
 
 export const it: PartialTranslations = {
+  "nav.marketShort": "Mercato",
+  "nav.more": "Altro",
+  "store.closedBeta": "Beta chiusa",
+  "store.btvDescription": "Esplora l’ignoto.",
+
   "g.menu.factions": "Fazioni",
   "g.menu.quests": "Missioni",
   "g.menu.social": "Social",

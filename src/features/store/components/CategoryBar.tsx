@@ -1,6 +1,7 @@
 "use client";
 
-import { LayoutGrid, Search, X } from "lucide-react";
+import { useState } from "react";
+import { LayoutGrid, Search, X, SlidersHorizontal } from "lucide-react";
 import { useLanguage } from "@/core/i18n/LanguageContext";
 import { GAME_PLATFORMS } from "@/core/lib/gamePlatforms";
 import { PLATFORM_LABEL_KEYS, PlatformIcon } from "@/features/shared/PlatformIcon";
@@ -18,10 +19,12 @@ const CATEGORIES: StoreCategory[] = ["all", ...GAME_PLATFORMS];
 
 export function CategoryBar({ active, counts, onChange, query, onQueryChange }: CategoryBarProps) {
   const { t } = useLanguage();
+  const [expanded, setExpanded] = useState(false);
 
   return (
     <div className="holiday-toolbar holiday-panel flex flex-col gap-3 lg:flex-row lg:items-center">
-      <div className="relative w-full lg:w-72 lg:shrink-0">
+      <div className="mobile-search-row flex gap-2 lg:w-72 lg:shrink-0">
+      <div className="relative min-w-0 flex-1">
         <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" aria-hidden="true" />
         <input
           type="text"
@@ -42,8 +45,13 @@ export function CategoryBar({ active, counts, onChange, query, onQueryChange }: 
           </button>
         )}
       </div>
+      <button type="button" className="mobile-filter-toggle" aria-label={t("marketplace.filters")} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        <SlidersHorizontal size={19} aria-hidden="true" />
+      </button>
+      </div>
 
       <div
+        data-expanded={expanded}
         role="tablist"
         className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
@@ -57,6 +65,7 @@ export function CategoryBar({ active, counts, onChange, query, onQueryChange }: 
               type="button"
               role="tab"
               aria-selected={selected}
+              data-platform={category}
               onClick={() => onChange(category)}
               className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold ${
                 selected

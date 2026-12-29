@@ -1,6 +1,11 @@
 import type { Translations } from "../types";
 
 export const zhTw: Translations = {
+  "nav.marketShort": "市場",
+  "nav.more": "更多",
+  "store.closedBeta": "封閉測試",
+  "store.btvDescription": "探索未知。",
+
     "support.links.dexscreener": "Dexscreener",
   "support.links.geckoterminal": "GeckoTerminal",
   "support.links.jupiterProfile": "Jupiter 認證資料",

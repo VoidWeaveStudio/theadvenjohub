@@ -11,5 +11,5 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: libraryCopy[locale].title + " | Tanjo Game Store", description: universalCopy[locale].intro };
 }
 export default function DeveloperLibraryPage() {
-  return <DeveloperLibrary catalog={catalog} ledger={releaseLedger} repositories={repositoryCatalog} />;
+  return <DeveloperLibrary catalog={catalog} ledger={releaseLedger} repositories={repositoryCatalog} ratingsEnabled={process.env.DEVELOPER_LIBRARY_RATINGS_ENABLED === "true"} />;
 }

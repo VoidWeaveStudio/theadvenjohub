@@ -1,6 +1,11 @@
 import type { PartialTranslations } from "../types";
 
 export const vi: PartialTranslations = {
+  "nav.marketShort": "Chợ",
+  "nav.more": "Thêm",
+  "store.closedBeta": "Beta kín",
+  "store.btvDescription": "Khám phá điều chưa biết.",
+
   "g.menu.factions": "Phe phái",
   "g.menu.quests": "Nhiệm vụ",
   "g.menu.social": "Xã hội",

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Store, Tag, MessageSquare, Info, Headphones, Download, BookOpen } from "lucide-react";
+import { Store, Tag, MessageSquare, Info, Headphones, Download, BookOpen, Ellipsis } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -80,6 +80,7 @@ export function Header() {
     { href: "/support", label: "nav.support", icon: Headphones },
   ];
 
+  const showMobileNav = links.some((link) => pathname === link.href) || pathname.startsWith("/games/");
   if (!mounted) return null;
 
   return (
@@ -98,7 +99,7 @@ export function Header() {
           <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center bg-surface">
             <img src="/logo.png" alt={t("header.appName")} className="w-full h-full object-contain opacity-85 brightness-90" />
           </div>
-          <span className="text-lg font-semibold text-foreground tracking-tight whitespace-nowrap">{t("header.appName")}</span>
+          <span className="text-lg font-semibold text-foreground tracking-tight whitespace-nowrap">{t("header.appName")}<small className="mobile-brand-caption" aria-hidden="true">GAME STORE</small></span>
         </Link>
 
         <nav className="seasonal-nav hidden md:flex items-center gap-1 justify-center flex-1 min-w-0 px-1">
@@ -241,6 +242,19 @@ export function Header() {
           document.body
         )}
       </div>
+      {showMobileNav && createPortal(
+        <nav className="mobile-bottom-nav" hidden={mobileMenuOpen} aria-label={t("header.openMenu")}>
+          {links.slice(0, 4).map((link) => (
+            <Link key={link.href} href={link.href} aria-label={t(link.label)} aria-current={pathname === link.href || (link.href === "/" && pathname.startsWith("/games/")) ? "page" : undefined}>
+              <link.icon aria-hidden="true" />
+              <span>{t(link.href === "/marketplace" ? "nav.marketShort" : link.label)}</span>
+            </Link>
+          ))}
+          <button type="button" aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(true)}>
+            <Ellipsis aria-hidden="true" /><span>{t("nav.more")}</span>
+          </button>
+        </nav>, document.body
+      )}
     </header>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { Search, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/core/i18n/LanguageContext";
 import { apiGet } from "@/core/api/client";
 import { DEFAULT_GAME_SLUG } from "@/core/lib/defaultGame";
@@ -23,6 +23,14 @@ export default function StorePage() {
   const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState<StoreCategory>("all");
   const [query, setQuery] = useState("");
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const update = () => setWide(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   const loadGames = useCallback(async () => {
     try {
@@ -87,8 +95,7 @@ export default function StorePage() {
         </div>
       </section>
 
-      <SbsCard />
-      <TanjoPetsCard />
+      <div className="mobile-quick-launch"><SbsCard /><TanjoPetsCard /></div>
 
       {loading ? (
         <div className="holiday-game-grid grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -110,7 +117,7 @@ export default function StorePage() {
         </div>
       ) : (
         <div className="holiday-catalog space-y-8">
-          {showCarousel && slides.length > 0 && <FeaturedCarousel games={slides} />}
+          {wide && showCarousel && slides.length > 0 && <FeaturedCarousel games={slides} />}
 
           <CategoryBar
             active={category}
@@ -137,10 +144,17 @@ export default function StorePage() {
           ) : (
             <div className="holiday-game-grid grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {showBtv && <BeyondTheVeilCard />}
-              {visible.map((game) => (
+              {(wide ? visible : [...visible].sort((a,b) => Number(b.platforms.includes("web")) - Number(a.platforms.includes("web")))).map((game) => (
                 <GameCard key={game.id} game={game} />
               ))}
             </div>
+          )}
+          {!wide && showCarousel && slides[0] && (
+            <Link href={`/games/${slides[0].slug}`} className="mobile-feature holiday-panel">
+              {slides[0].coverImage && <img src={slides[0].coverImage} alt="" loading="lazy" />}
+              <span><small>{t("store.featured")}</small><strong>{slides[0].title}</strong></span>
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
           )}
         </div>
       )}

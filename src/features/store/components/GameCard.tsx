@@ -22,7 +22,7 @@ export function GameCard({ game }: { game: StoreGame }) {
             src={game.coverImage}
             alt={game.title}
             fill
-            sizes="(min-width: 1280px) 20vw, (min-width: 1050px) 25vw, (min-width: 768px) 33vw, (min-width: 440px) 50vw, 100vw"
+            sizes="(min-width: 1280px) 20vw, (min-width: 1050px) 25vw, (min-width: 768px) 33vw, 50vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (

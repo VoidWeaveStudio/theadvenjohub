@@ -47,9 +47,10 @@ test('exact public title and canonical SEO metadata across all twelve site langu
 test('canonical route remains password-gated; old routes redirect without loading old gameplay and preserve a valid language',async()=>{
  const route=read('app/the-last-summoners/page.tsx');
  assert.match(route,/RpgAccessPage/);assert.match(route,/<RpgAccessPage\/>/);assert.match(route,/generateMetadata=generateGameMetadata/);
- for(const f of ['app/tanjo-pets/page.tsx','app/tanjo-rpg/page.tsx']){
+ for(const f of ['app/tanjo-rpg/page.tsx']){
   const src=read(f);assert.match(src,/export default redirectLegacyGame/);assert.doesNotMatch(src,/<RpgAccessPage/);
  }
+ const petsRoute=read('app/tanjo-pets/page.tsx');assert.match(petsRoute,/redirect\('\/beyond-the-veil'\)/);assert.doesNotMatch(petsRoute,/<RpgAccessPage/);
  for(const lang of locales){const h=metadataHarness({});await h.redirectLegacyGame({searchParams:Promise.resolve({lang})});assert.equal(h.target(),GAME_ROUTE+'?lang='+lang);}
  const fallback=metadataHarness({});await fallback.redirectLegacyGame({searchParams:Promise.resolve({lang:'invalid',account:'legacy'})});assert.equal(fallback.target(),GAME_ROUTE);
  const h=metadataHarness({});await h.redirectLegacyGame({searchParams:Promise.resolve({lang:['zh-Hant','ru']})});assert.equal(h.target(),GAME_ROUTE+'?lang=zh-tw');

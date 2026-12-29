@@ -1,6 +1,11 @@
 import type { Translations } from "../types";
 
 export const ja: Translations = {
+  "nav.marketShort": "マーケット",
+  "nav.more": "その他",
+  "store.closedBeta": "クローズドベータ",
+  "store.btvDescription": "未知の世界を探索。",
+
     "support.links.dexscreener": "Dexscreener",
   "support.links.geckoterminal": "GeckoTerminal",
   "support.links.jupiterProfile": "Jupiter 認証プロフィール",

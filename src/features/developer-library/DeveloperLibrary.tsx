@@ -176,6 +176,7 @@ function ThreeLibrary({catalog,ledger}:{catalog:Catalog;ledger:ReleaseLedger}){
 
 function UniversalLibrary({catalog,repositories,requestedResource,onClearRequested}:{catalog:Catalog;repositories:RepositoryEntry[];requestedResource?:string|null;onClearRequested?:()=>void}){
   const {language}=useLanguage(),t=libraryCopy[language],u=repoCopy[language],c=universalCopy[language],ctx=useFeedback();
+  const [mobileFilters,setMobileFilters]=useState(false);
   const [f,setF]=useState<UniversalFilters>(blankUniversal),[active,setActive]=useState<UniversalResource|null>(null),[page,setPage]=useState(1),[ratingSweep,setRatingSweep]=useState<"idle"|"loading"|"done">("idle");
   const index=useMemo(()=>createIndex(catalog.items,language),[catalog.items,language]);
   const resources=useMemo(()=>makeUniversal(catalog.items,repositories),[catalog.items,repositories]);
@@ -209,7 +210,11 @@ function UniversalLibrary({catalog,repositories,requestedResource,onClearRequest
     {value:"topic:repo",label:u.tools,group:u.tools,count:formatCount(repositories.length,language)},
     ...categories.filter(cat=>cat.startsWith("repo:")).map(cat=>({value:"category:"+cat,label:resourceCategory(cat,language),group:u.tools,count:formatCount(resources.filter(r=>r.category===cat).length,language)})).sort((a,b)=>a.label.localeCompare(b.label,language==="zh-tw"?"zh-TW":language))];
   return <div className="dl" data-developer-library data-universal-catalog>
-    <header className="dl-panel dl-search-first"><div className="dl-search-first-title"><h1>{t.title}</h1><small>{formatCount(resources.length,language)} · {c.allResources}</small></div><label className="dl-search"><Search size={22}/><span className="dl-sr-only">{t.search}</span><input data-universal-search type="search" maxLength={240} value={f.query} placeholder={universalSearchCopy[language]} onChange={e=>change({query:e.target.value})} onKeyDown={e=>{if(e.key==="Enter")listRef.current?.scrollIntoView({block:"start",behavior:"instant"})}}/></label>
+    <header className="dl-panel dl-search-first" data-mobile-filters={mobileFilters}><div className="dl-search-first-title"><h1>{t.title}</h1><small>{formatCount(resources.length,language)} · {c.allResources}</small></div><label className="dl-search"><Search size={22}/><span className="dl-sr-only">{t.search}</span><input data-universal-search type="search" maxLength={240} value={f.query} placeholder={universalSearchCopy[language]} onChange={e=>change({query:e.target.value})} onKeyDown={e=>{if(e.key==="Enter")listRef.current?.scrollIntoView({block:"start",behavior:"instant"})}}/></label>
+      <div className="dl-mobile-quick">
+        {["all","JavaScript","TypeScript","Python","C++"].filter(code=>code==="all"||codeLanguages.some(value=>value===code)).map(code=><button key={code} type="button" aria-pressed={f.codeLanguage===code} onClick={()=>change({codeLanguage:code})}>{code==="all"?t.all:code}</button>)}
+        <button type="button" aria-label={compactCopy[language][1]} aria-expanded={mobileFilters} onClick={()=>setMobileFilters(v=>!v)}><SlidersHorizontal size={16}/></button>
+      </div>
       <div className="dl-compact-bar-grid dl-primary-filters">
         <CompactFilter name="universal-category" label={t.category} value={categoryValue} options={categoryOptions} onChange={chooseCategory} searchLabel={t.search} emptyLabel={t.noResults}/>
         <CompactFilter name="universal-language" label={compactCopy[language][0]} value={f.codeLanguage} options={["all",...codeLanguages].map(code=>({value:code,label:code==="all"?t.all:code,count:formatCount(topicResources.filter(r=>code==="all"||r.languages.includes(code)).length,language)}))} onChange={value=>change({codeLanguage:value})} searchLabel={t.search} emptyLabel={t.noResults}/>
@@ -239,7 +244,7 @@ function UniversalLibrary({catalog,repositories,requestedResource,onClearRequest
   </div>
 }
 
-export default function DeveloperLibrary({catalog,ledger,repositories}:{catalog:Catalog;ledger:ReleaseLedger;repositories:RepositoryEntry[]}){
+export default function DeveloperLibrary({catalog,ledger,repositories,ratingsEnabled=true}:{catalog:Catalog;ledger:ReleaseLedger;repositories:RepositoryEntry[];ratingsEnabled?:boolean}){
   const {language}=useLanguage(),u=repoCopy[language],t=libraryCopy[language],c=universalCopy[language];
   const [section,setSection]=useState<"all"|"three"|"tools">("all");
   const searchParams=useSearchParams();
@@ -249,7 +254,7 @@ export default function DeveloperLibrary({catalog,ledger,repositories}:{catalog:
   const clearRequested=()=>{const url=new URL(window.location.href);url.searchParams.delete("resource");window.history.replaceState(window.history.state,"",url.href)};
   useEffect(()=>{const value=new URLSearchParams(window.location.search).get("section");if(value==="tools"||value==="three")setSection(value)},[]);
   const choose=(value:"all"|"three"|"tools")=>{setSection(value);const url=new URL(window.location.href);url.searchParams.delete("resource");if(value==="all")url.searchParams.delete("section");else url.searchParams.set("section",value);window.history.replaceState(window.history.state,"",url.href)};
-  return <FeedbackProvider><nav className="dl dl-section-nav" aria-label={t.title}>
+  return <FeedbackProvider enabled={ratingsEnabled}><nav className="dl dl-section-nav" aria-label={t.title}>
     <div className="dl-section-tabs">
       <button type="button" data-library-section="all" aria-pressed={section==="all"} onClick={()=>choose("all")}><span>{c.allResources}</span><strong>{formatCount(catalog.items.length+repositories.length,language)}</strong></button>
       <button type="button" data-library-section="three" aria-pressed={section==="three"} onClick={()=>choose("three")}><span>{u.three}</span><strong>{formatCount(catalog.items.length,language)}</strong></button>

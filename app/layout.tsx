@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import "@/core/styles/globals.css";
 import "@/core/styles/holiday.css";
+import "@/core/styles/mobile.css";
 import { SiteBackground } from "@/core/ui/SiteBackground";
 import { Inter, Oxanium } from "next/font/google";
 import { Header } from "@/core/ui/Header";

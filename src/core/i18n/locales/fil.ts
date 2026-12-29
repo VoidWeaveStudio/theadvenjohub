@@ -1,6 +1,11 @@
 import type { PartialTranslations } from "../types";
 
 export const fil: PartialTranslations = {
+  "nav.marketShort": "Merkado",
+  "nav.more": "Iba pa",
+  "store.closedBeta": "Pribadong beta",
+  "store.btvDescription": "Tuklasin ang di-kilala.",
+
   "g.menu.factions": "Mga Paksyon",
   "g.menu.quests": "Mga Misyon",
   "g.menu.social": "Sosyal",

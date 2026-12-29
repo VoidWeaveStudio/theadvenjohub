@@ -1,6 +1,11 @@
 import type { Translations } from "../types";
 
 export const en: Translations = {
+  "nav.marketShort": "Market",
+  "nav.more": "More",
+  "store.closedBeta": "Closed beta",
+  "store.btvDescription": "Explore the unknown.",
+
     "support.links.dexscreener": "Dexscreener",
   "support.links.geckoterminal": "GeckoTerminal",
   "support.links.jupiterProfile": "Jupiter Verified Profile",

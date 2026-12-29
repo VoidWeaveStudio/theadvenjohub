@@ -1,6 +1,11 @@
 import type { Translations } from "../types";
 
 export const ko: Translations = {
+  "nav.marketShort": "마켓",
+  "nav.more": "더 보기",
+  "store.closedBeta": "비공개 베타",
+  "store.btvDescription": "미지의 세계를 탐험하세요.",
+
     "support.links.dexscreener": "Dexscreener",
   "support.links.geckoterminal": "GeckoTerminal",
   "support.links.jupiterProfile": "Jupiter 인증 프로필",

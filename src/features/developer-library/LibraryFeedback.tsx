@@ -14,7 +14,7 @@ type Review={id:string;nickname:string;rating:number;text:string;updatedAt:strin
 type OwnReview={rating:number;text:string|null;moderationStatus:"pending"|"published"|"hidden"|"none"};
 type ReviewData={reviews:Review[];myReview:OwnReview|null;canRate:boolean;authUnavailable?:boolean;hasMore?:boolean;fixture?:boolean};
 type Availability="loading"|"ready"|"unavailable";
-type RatingContextValue={summaries:Record<string,RatingSummary>;ranking:RatingSummary[];availability:Availability;fixture:boolean;loadIds:(ids:string[])=>Promise<void>;update:(summary:RatingSummary)=>void;invalidate:(itemId:string)=>void;refreshRanking:()=>Promise<void>};
+type RatingContextValue={enabled:boolean;summaries:Record<string,RatingSummary>;ranking:RatingSummary[];availability:Availability;fixture:boolean;loadIds:(ids:string[])=>Promise<void>;update:(summary:RatingSummary)=>void;invalidate:(itemId:string)=>void;refreshRanking:()=>Promise<void>};
 const RatingContext=createContext<RatingContextValue|null>(null);
 const base="/api/developer-library/ratings";
 const isSummary=(v:unknown):v is RatingSummary=>{if(!v||typeof v!=="object")return false;const x=v as RatingSummary;return typeof x.itemId==="string"&&/^(?:three|repo):[a-z0-9_-]{1,115}$/i.test(x.itemId)&&Number.isSafeInteger(x.ratingCount)&&x.ratingCount>=0&&Number.isSafeInteger(x.reviewCount)&&x.reviewCount>=0&&x.reviewCount<=x.ratingCount&&(x.ratingCount===0?x.averageRating===null:typeof x.averageRating==="number"&&Number.isFinite(x.averageRating)&&x.averageRating>=1&&x.averageRating<=5)};
@@ -27,12 +27,13 @@ async function getJson(url:string,signal?:AbortSignal){
   if(!r.ok)throw Error("ratings_unavailable");
   const v:unknown=await r.json();if(!v||typeof v!=="object")throw Error("ratings_unavailable");return v as Record<string,unknown>;
 }
-export function FeedbackProvider({children}:{children:ReactNode}){
-  const [map,setMap]=useState<Record<string,RatingSummary>>({}),[ranking,setRanking]=useState<RatingSummary[]>([]),[availability,setAvailability]=useState<Availability>("loading"),[fixture,setFixture]=useState(false);
+export function FeedbackProvider({children,enabled=true}:{children:ReactNode;enabled?:boolean}){
+  const [map,setMap]=useState<Record<string,RatingSummary>>({}),[ranking,setRanking]=useState<RatingSummary[]>([]),[availability,setAvailability]=useState<Availability>(enabled?"loading":"unavailable"),[fixture,setFixture]=useState(false);
   const known=useRef(new Set<string>()),inFlight=useRef(new Set<string>());
-  const refreshRanking=useCallback(async()=>{try{const data=await getJson(base);const actual=summaries(data.ranking).filter(x=>x.ratingCount>0&&x.averageRating!==null);if(!Array.isArray(data.ranking))throw Error("ranking unavailable");setRanking(actual);setAvailability("ready");if(data.fixture===true)setFixture(true);setMap(old=>({...old,...Object.fromEntries(actual.map(x=>[x.itemId,x]))}));}catch{setAvailability("unavailable");setRanking([]);}},[]);
+  const refreshRanking=useCallback(async()=>{if(!enabled)return;try{const data=await getJson(base);const actual=summaries(data.ranking).filter(x=>x.ratingCount>0&&x.averageRating!==null);if(!Array.isArray(data.ranking))throw Error("ranking unavailable");setRanking(actual);setAvailability("ready");if(data.fixture===true)setFixture(true);setMap(old=>({...old,...Object.fromEntries(actual.map(x=>[x.itemId,x]))}));}catch{setAvailability("unavailable");setRanking([]);}},[enabled]);
   useEffect(()=>{void refreshRanking()},[refreshRanking]);
   const loadIds=useCallback(async(ids:string[])=>{
+    if(!enabled)return;
     const needed=[...new Set(ids)].filter(x=>/^(?:three|repo):[a-z0-9_-]{1,115}$/i.test(x)&&!known.current.has(x)&&!inFlight.current.has(x));
     for(const id of needed)inFlight.current.add(id);
     try{
@@ -44,10 +45,10 @@ export function FeedbackProvider({children}:{children:ReactNode}){
         if(data.fixture===true)setFixture(true);
       }
     }catch{}finally{needed.forEach(id=>inFlight.current.delete(id));}
-  },[]);
+  },[enabled]);
   const update=useCallback((s:RatingSummary)=>{if(!isSummary(s))return;known.current.add(s.itemId);setMap(old=>({...old,[s.itemId]:s}));},[]);
   const invalidate=useCallback((id:string)=>{known.current.delete(id);setMap(old=>{const next={...old};delete next[id];return next})},[]);
-  const value=useMemo(()=>({summaries:map,ranking,availability,fixture,loadIds,update,invalidate,refreshRanking}),[map,ranking,availability,fixture,loadIds,update,invalidate,refreshRanking]);
+  const value=useMemo(()=>({enabled,summaries:map,ranking,availability,fixture,loadIds,update,invalidate,refreshRanking}),[enabled,map,ranking,availability,fixture,loadIds,update,invalidate,refreshRanking]);
   return <RatingContext.Provider value={value}>{children}</RatingContext.Provider>;
 }
 export function useFeedback(){const value=useContext(RatingContext);if(!value)throw Error("FeedbackProvider is required");return value}
@@ -68,10 +69,11 @@ export function ItemFeedback({itemId,status}:{itemId:string;status:ReviewStatus}
   useEffect(()=>{
     scopeRef.current=scope;setOwnedData(null);setState("loading");setScore(0);setText("");setBusy(false);setLoadingMore(false);setResult(null);
     if(status!=="static-reviewed")return;
+    if(!ctx.enabled){setState("unavailable");return;}
     const controller=new AbortController(),requestScope=scope;
     getJson(base+"/reviews?"+new URLSearchParams({itemId}),controller.signal).then(v=>{if(controller.signal.aborted||scopeRef.current!==requestScope)return;if(!Array.isArray(v.reviews)||typeof v.canRate!=="boolean")throw Error("bad response");setReviewData(v as unknown as ReviewData,requestScope)}).catch(()=>{if(!controller.signal.aborted&&scopeRef.current===requestScope)setState("unavailable")});
     return ()=>controller.abort();
-  },[itemId,status,scope]);
+  },[itemId,status,scope,ctx.enabled]);
   async function submit(e:React.FormEvent){e.preventDefault();if(!data?.canRate||!identity||score<1||score>5||busy)return;const requestScope=scope;setBusy(true);setResult(null);
     try{const csrf=getCsrfToken();if(!csrf)throw Error("missing csrf");const r=await fetch(base+"/reviews",{method:"PUT",credentials:"include",headers:{"Content-Type":"application/json","x-csrf-token":csrf},body:JSON.stringify({itemId,rating:score,text:text.trim()||null})});if(!r.ok)throw Error("save");const v=await r.json();if(!v.myReview)throw Error("bad save result");if(scopeRef.current!==requestScope)return;if(isSummary(v.summary)&&v.summary.itemId===itemId)ctx.update(v.summary);else{ctx.invalidate(itemId);void ctx.loadIds([itemId])}setOwnedData(old=>old?.scope===requestScope?{scope:requestScope,payload:{...old.payload,myReview:v.myReview}}:old);setResult("saved");void ctx.refreshRanking();try{const refreshed=await getJson(base+"/reviews?"+new URLSearchParams({itemId}));if(Array.isArray(refreshed.reviews)&&typeof refreshed.canRate==="boolean")setReviewData(refreshed as unknown as ReviewData,requestScope)}catch{}
     }catch{if(scopeRef.current===requestScope)setResult("failed")}finally{if(scopeRef.current===requestScope)setBusy(false)}
