@@ -57,6 +57,15 @@ export function getSafeBrowseTarget(): string | null {
   const { origin, pathname, protocol } = window.location;
   if (protocol !== "https:") return null;
 
+  if (pathname === '/beyond-the-veil/connect') {
+    const query = new URLSearchParams(window.location.search);
+    const safe = new URLSearchParams();
+    const lang = query.get('lang');
+    const boost = query.get('boost');
+    if (lang && /^(en|ru|be|es|it|zh|zh-tw|ja|ko|vi|id|fil)$/.test(lang)) safe.set('lang', lang);
+    if (boost === 'half' || boost === 'instant') safe.set('boost', boost);
+    return `${origin}${pathname}${safe.size ? '?' + safe.toString() : ''}`;
+  }
   return `${origin}${pathname}`;
 }
 

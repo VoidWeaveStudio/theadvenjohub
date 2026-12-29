@@ -15,6 +15,7 @@ try{
  for(const name of ['0058_beyond_the_veil_manual.sql','0059_beyond_the_veil_identity_manual.sql','0060_beyond_the_veil_boost_manual.sql','0061_beyond_the_veil_pair_confirm_manual.sql','0062_beyond_the_veil_signing_manual.sql'])await db.exec(await readFile(new URL('../src/core/database/drizzle/'+name,import.meta.url),'utf8'));
  await db.query('INSERT INTO users VALUES($1,$2,false),($3,$4,false)',[uid,wallet,uid2,wallet2]);
  assert.equal((await request('state',{cookies:{}})).status,403);
+ const fresh=await request('wallet/session',{cookies:{gate:'phantom',token:'signed-session'}});assert.deepEqual(fresh.body,{hasSession:false,hasCookie:false,walletLinked:false});assert.equal((await sql(['select id from btv_accounts'])).length,0);assert.equal((await request('wallet/link-current',{method:'POST',cookies:{gate:'phantom',token:'signed-session'}})).body.error,'no_session');
  const phone=await request('state');assert.equal(phone.status,200);assert.equal(phone.body.state.summonPool.length,6);
  const cookies={gate:'phone','btv-session':phone.cookie},s=await request('action',{method:'POST',cookies,value:{type:'summon',star:0,revision:0,operationId:randomUUID()}});
  assert.equal(s.status,200);assert.equal(s.body.state.pet,'granite');
@@ -26,11 +27,12 @@ try{
  assert.equal((await request('link/reject',{method:'POST',cookies,value:{requestId:intercepted.body.requestId}})).status,200);
  assert.equal((await request('link/finish',{method:'POST',cookies:{...pc,token:'second-session'},value:{requestId:intercepted.body.requestId}})).body.error,'link_rejected');
  const newLink=await request('link/start',{method:'POST',cookies});assert.equal(newLink.status,200);
- const claim=await request('link/claim',{method:'POST',cookies:pc,value:{code:newLink.body.code}});assert.equal(claim.status,200);assert.equal((await request('state',{cookies})).body.state.linkRequest.matchCode,undefined);
+ const phantom={gate:'phantom',token:'signed-session'};const claim=await request('link/claim',{method:'POST',cookies:phantom,value:{code:newLink.body.code}});assert.equal(claim.status,200);assert.equal((await request('state',{cookies})).body.state.linkRequest.matchCode,undefined);
  assert.equal((await request('link/finish',{method:'POST',cookies:pc,value:{requestId:claim.body.requestId}})).body.error,'link_pending');
  assert.equal((await request('link/confirm',{method:'POST',cookies,value:{requestId:claim.body.requestId,matchCode:'999999'===claim.body.matchCode?'888888':'999999'}})).status,409);assert.equal((await request('link/confirm',{method:'POST',cookies,value:{requestId:claim.body.requestId,matchCode:claim.body.matchCode}})).status,200);
- const finishedLink=await request('link/finish',{method:'POST',cookies:pc,value:{requestId:claim.body.requestId}});assert.equal(finishedLink.status,200);assert.equal(finishedLink.body.state.petId,s.body.state.petId);assert.equal(finishedLink.body.state.walletLinked,true);
+ const finishedLink=await request('link/finish',{method:'POST',cookies:phantom,value:{requestId:claim.body.requestId}});assert.equal(finishedLink.status,200);assert.equal(finishedLink.body.state.petId,s.body.state.petId);assert.equal(finishedLink.body.state.walletLinked,true);
  assert.equal((await request('link/claim',{method:'POST',cookies:pc,value:{code:newLink.body.code}})).status,409);
+ const phantomRestore=await request('wallet/restore',{method:'POST',cookies:{gate:'phantom',token:'signed-session'}});assert.equal(phantomRestore.status,200);assert.equal(phantomRestore.body.state.petId,s.body.state.petId);assert.deepEqual((await request('wallet/session',{cookies:{gate:'phantom','btv-session':phantomRestore.cookie}})).body,{hasSession:true,hasCookie:true,walletLinked:true});assert.deepEqual((await request('wallet/session',{cookies:{gate:'phantom','btv-session':'C'.repeat(43)}})).body,{hasSession:false,hasCookie:true,walletLinked:false});
  const restore=await request('state',{cookies:{gate:'PC',token:'signed-session'}});assert.equal(restore.body.state.petId,s.body.state.petId);
  assert.equal((await request('state',{cookies})).body.state.petId,s.body.state.petId);
  assert.equal((await request('boost/quote',{method:'POST',cookies,value:{action:'half'}})).body.error,'boost_unavailable');

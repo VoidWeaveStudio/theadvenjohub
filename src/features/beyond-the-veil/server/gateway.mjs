@@ -26,13 +26,14 @@ export function createGateway({gate,gateCredential,repoFactory=neonRepo,enabled=
    const key=segments.join('/');
    if(req.method==='GET'&&(key==='play'||key.startsWith('static/'))){const file=key==='play'?'index.html':Object.hasOwn(assets,key.slice(7))?assets[key.slice(7)]:null;if(!file||!Object.hasOwn(types,path.extname(file)))return json({error:'not_found'},404);const data=await readFile(path.join(root,file));return new Response(data,{headers:{...security,'Content-Type':types[path.extname(file)]}});}
    const post=['action','link/start','link/claim','link/confirm','link/reject','link/finish','wallet/restore','wallet/link-current','boost/quote','boost/pending','boost/begin','boost/submitted','boost/cancel','boost/verify'];
-   if(!((req.method==='GET'&&key==='state')||(req.method==='POST'&&post.includes(key))))return json({error:'not_found'},404);
+   if(!((req.method==='GET'&&(key==='state'||key==='wallet/session'))||(req.method==='POST'&&post.includes(key))))return json({error:'not_found'},404);
    if(!enabled())return json({error:'storage_unavailable'},503);
    const gateToken=gateCredential(req);if(limit&&gateToken&&!await limit(sha(gateToken),key))return json({error:'too_many_attempts'},429);
    if(new URL(req.url).search)return json({error:'invalid_request'},400);
    const repo=repoFactory(),service=createService(repo,{clock:now,...(draw?{draw}:{})});
    const token=req.cookies.get(cookieName())?.value;let owner=null,extra={};
    if(token&&/^[A-Za-z0-9_-]{43}$/.test(token))owner=await repo.owner(sha(token));
+   if(key==='wallet/session')return json({hasSession:!!owner,hasCookie:!!token,walletLinked:!!owner&&!!await repo.walletFor(owner)});
    const siteUser=async mutation=>{if(!auth)throw fail('wallet_required',401);const u=await auth(req,mutation);if(!u)throw fail('wallet_required',401);return u;};
    const withCredential=async id=>{const secret=secretToken();if(!await repo.issueCredential(id,sha(secret),null,owner))throw fail('no_session',401);owner=id;extra={'Set-Cookie':cookie(secret)};};
    const emptyGuest=async id=>{if(!id||await repo.walletFor(id))return false;const a=(await repo.read(id))?.snapshot;return !!a&&!a.firstPetId&&!a.activePetId&&!a.pets?.length&&!a.energy&&!a.summonPoints&&!a.freeAttempts&&!a.dailyDone?.length&&!a.challenge&&!a.summonResult;};
