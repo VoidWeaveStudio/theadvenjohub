@@ -77,6 +77,11 @@ const hasFinishedFinal=s=>s.archived||!!s.nft;
 function ensureStory(s,now){
  if(!s.pet||draftCompanion(s))return;
  if(s.story){
+   if((s.pet==='aurelia'||s.pet==='crystal-fox'||(['thunder-ram','iron-scarab','moss-turtle','ice-serpent','dream-moth'].includes(s.pet)&&(s.storyVersion==null||s.storyVersion===1)))&&!s.archived&&!s.nft&&!s.activity&&s.storyVersion!==modernVersion(s.pet)){
+     const previous={...s.story},fromVersion=s.storyVersion??1;s.storyVersion=modernVersion(s.pet);
+     event(s,'story_migrated',now,{fromVersion,toVersion:s.storyVersion,previous,storyId:storySteps(s.pet,s.storyVersion)[0].id,syncBP:s.syncBP});
+     s.story={index:0,progress:0,activatedAt:now};touch(s);
+   }
    if(s.pet==='granite'&&!s.archived&&!s.nft&&!s.activity&&![2,3,4].includes(s.storyVersion)){
      const previous={...s.story};s.storyVersion=2;
      event(s,'story_migrated',now,{fromVersion:1,toVersion:2,previous,storyId:'G71',syncBP:s.syncBP});

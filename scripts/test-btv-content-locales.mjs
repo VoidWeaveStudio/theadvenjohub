@@ -18,7 +18,7 @@ for(const lang of languages){
   const value=entries[row.id];
   assert.ok(typeof value==='string'&&value.trim()&&!value.includes('\ufffd'),lang+': '+row.id);
   assert.equal(localizeText(row.en,row.ru,lang),value);
-  for(const name of ['Granite','Lior','Saar','Naya','Mirro','Kald'])if(new RegExp('\\b'+name+'\\b').test(row.en))assert.ok(value.includes(name),lang+' name '+name+': '+row.id);
+  for(const name of ['Granite','Lior','Saar','Naya','Mirro','Kald','Veira','Errin','Aurelia','Luma','Torven','Karb','Tavi','Siver','Somna'])if(new RegExp('\\b'+name+'\\b').test(row.en))assert.ok(value.includes(name),lang+' name '+name+': '+row.id);
  }
  assert.equal(localizePair([rows[0].ru,rows[0].en],lang),entries[0]);
  assert.deepEqual(localizedFields({en:[rows[0].en,''],ru:[rows[0].ru,'']},lang),[entries[0],'']);
@@ -36,6 +36,15 @@ import {saarDesign} from '../src/features/beyond-the-veil/runtime/saar.mjs';
 import {nayaDesign} from '../src/features/beyond-the-veil/runtime/naya.mjs';
 import {mirroDesign} from '../src/features/beyond-the-veil/runtime/mirro.mjs';
 import {kaldDesign} from '../src/features/beyond-the-veil/runtime/kald.mjs';
+import {veiraDesign} from '../src/features/beyond-the-veil/runtime/veira.mjs';
+import {errinDesign} from '../src/features/beyond-the-veil/runtime/errin.mjs';
+import {aureliaDesign} from '../src/features/beyond-the-veil/runtime/aurelia.mjs';
+import {lumaDesign} from '../src/features/beyond-the-veil/runtime/luma.mjs';
+import {torvenDesign} from '../src/features/beyond-the-veil/runtime/torven.mjs';
+import {karbDesign} from '../src/features/beyond-the-veil/runtime/karb.mjs';
+import {taviDesign} from '../src/features/beyond-the-veil/runtime/tavi.mjs';
+import {siverDesign} from '../src/features/beyond-the-veil/runtime/siver.mjs';
+import {somnaDesign} from '../src/features/beyond-the-veil/runtime/somna.mjs';
 const keySet=new Set(contentKeys),observed=new Set();
 function check(value){
  if(typeof value!=='string'||!value.trim())return;
@@ -54,7 +63,7 @@ for(const r of Object.values(roster).filter(r=>r.availableStory)){
 }
 for(const c of campaign){checkFields(c);c.tasks.forEach(checkFields)}
 checkFields(idleRoutine);checkFields(idleService);
-for(const d of [liorDesign,saarDesign,nayaDesign,mirroDesign,kaldDesign]){
+for(const d of [liorDesign,saarDesign,nayaDesign,mirroDesign,kaldDesign,veiraDesign,errinDesign,aureliaDesign,lumaDesign,torvenDesign,karbDesign,taviDesign,siverDesign,somnaDesign]){
  for(const k of ['biography','worldDescription','lifeGoal','finalTitle','finalResult','epilogue'])checkPair(d[k]);
  for(const s of d.stops){checkFields(s);checkPair(s.desc)}
  for(const c of d.chapters){checkFields(c);c.work.forEach(checkFields);c.tasks.forEach(checkFields)}
@@ -81,4 +90,4 @@ assert.ok(bio,'Granite biography not found');
 check(bio[1]);
 ['Life goal','Planned assignments','Story and assignments are in development.'].forEach(check);
 assert.equal(observed.size,keySet.size,'All content rows must match actual runtime sources');
-console.log('Coverage verified: '+observed.size+' exact visible content sources from six complete companions, guardians and narration.');
+console.log('Coverage verified: '+observed.size+' exact visible content sources from fifteen complete companions, guardians and narration.');

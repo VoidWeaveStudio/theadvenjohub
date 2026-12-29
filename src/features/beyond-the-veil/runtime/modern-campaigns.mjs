@@ -3,6 +3,15 @@ import {saarDesign} from './saar.mjs';
 import {nayaDesign} from './naya.mjs';
 import {mirroDesign} from './mirro.mjs';
 import {kaldDesign} from './kald.mjs';
+import {veiraDesign} from './veira.mjs';
+import {errinDesign} from './errin.mjs';
+import {aureliaDesign} from './aurelia.mjs';
+import {lumaDesign} from './luma.mjs';
+import {torvenDesign} from './torven.mjs';
+import {karbDesign} from './karb.mjs';
+import {taviDesign} from './tavi.mjs';
+import {siverDesign} from './siver.mjs';
+import {somnaDesign} from './somna.mjs';
 const freeze=o=>{if(o&&typeof o==='object'&&!Object.isFrozen(o)){Object.freeze(o);for(const v of Object.values(o))freeze(v)}return o};
 function build(design,version){
  freeze(design);
@@ -15,7 +24,7 @@ function build(design,version){
  const flags=(index,progress)=>{const out={};for(let i=0;i<campaign.length;i++){const count=i<index?campaign[i].tasks.length:i===index?progress:0;for(const t of campaign[i].tasks.slice(0,count))out[t.flag]=t.value;}return out};
  return freeze({version,design,campaign,steps,taskByKind,workByKind,workPlan,missionDefinitions,workStatus,flags});
 }
-const list=[build(liorDesign,5),build(saarDesign,6),build(nayaDesign,7),build(mirroDesign,8),build(kaldDesign,9)];
+const list=[build(liorDesign,5),build(saarDesign,6),build(nayaDesign,7),build(mirroDesign,8),build(kaldDesign,9),build(veiraDesign,10),build(errinDesign,11),build(aureliaDesign,12),build(lumaDesign,13),build(torvenDesign,14),build(karbDesign,15),build(taviDesign,16),build(siverDesign,17),build(somnaDesign,18)];
 const merge=key=>{const all=Object.create(null);for(const c of list)for(const[k,v]of Object.entries(c[key])){if(Object.hasOwn(all,k))throw Error('Duplicate campaign mission '+k);all[k]=v;}return freeze(all);};
 const byPet=Object.freeze(Object.fromEntries(list.map(c=>[c.design.species,c])));
 export const modernCampaign=(pet,version)=>Object.hasOwn(byPet,pet)&&byPet[pet].version===version?byPet[pet]:null;
