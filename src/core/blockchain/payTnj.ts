@@ -213,10 +213,12 @@ export async function payTnjIntent(
   adapter: Adapter | null | undefined,
   payer: PublicKey | null | undefined,
   quote: TnjIntentQuote,
-  onStage?: (stage: PayStage) => void
+  onStage?: (stage: PayStage) => void,
+  purpose: "pets" | "btv" = "pets",
+  onSubmitted?: (signature: string) => void
 ): Promise<string> {
   if (!adapter || !payer || typeof adapter.sendTransaction !== "function") throw new PayTnjError("wallet_not_connected");
-  if (!/^[0-9a-f-]{36}$/i.test(quote.id) || quote.memo !== "TANJO-PETS:" + quote.id || !/^\d{1,20}$/.test(quote.amountAtomic) || !Number.isInteger(quote.decimals) || Date.now() >= quote.expiresAt) throw new PayTnjError("invalid_amount");
+  if (!/^[0-9a-f-]{36}$/i.test(quote.id) || quote.memo !== (purpose === "btv" ? "BTV-BOOST:" : "TANJO-PETS:") + quote.id || !/^\d{1,20}$/.test(quote.amountAtomic) || !Number.isInteger(quote.decimals) || Date.now() >= quote.expiresAt) throw new PayTnjError("invalid_amount");
   const amount = BigInt(quote.amountAtomic);
   if (amount <= 0n || amount > 18446744073709551615n) throw new PayTnjError("invalid_amount");
   const config = await loadPaymentConfig();
@@ -229,6 +231,7 @@ export async function payTnjIntent(
   let signature: string;
   try { signature = await adapter.sendTransaction(transaction, connection, { skipPreflight: false, preflightCommitment: "confirmed" }); }
   catch (error) { throw new PayTnjError(isUserRejection(error) ? "user_rejected" : "send_failed", { cause: error }); }
+  onSubmitted?.(signature);
   onStage?.("confirming");
   try { await confirmSignature(connection, signature, lastValidBlockHeight); } catch {}
   return signature;

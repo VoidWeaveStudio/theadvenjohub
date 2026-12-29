@@ -805,3 +805,207 @@ html[data-world="mushroom-guardian"] .status-pill{color:#fce8d0;background:#6940
  html[data-world="mushroom-guardian"] .waypoint:nth-child(4) strong,html[data-world="mushroom-guardian"] .waypoint:nth-child(5) strong,html[data-world="mushroom-guardian"] .waypoint:nth-child(6) strong{font-size:.60rem}
 }
 
+
+
+html[data-world="coal-salamander"]{
+ --bg:#312215;--panel:#f1e2c9;--border:#ba9e7a;--gold:#f1d29b;--accent:#ecdac4;--muted:#eedfca;--text:#fff3dd;
+ --coal-home:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-home-desktop.webp');--coal-map:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-map-desktop.webp');
+ --coal-tl:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-ui-corner-top-left.webp');--coal-tr:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-ui-corner-top-right.webp');
+ --coal-bl:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-ui-corner-bottom-left.webp');--coal-br:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-ui-corner-bottom-right.webp');
+ --coal-divider:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-ui-divider-horizontal.webp');--coal-wood:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-ui-panel-large.webp');
+ --coal-paper:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-ui-panel-small.webp');--coal-crest:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-ui-icon-gear.webp');
+ --coal-mapicon:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-ui-icon-map.webp');--coal-trowel:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-ui-icon-anvil.webp');
+ --coal-seed:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-ui-icon-crystal.webp');--coal-book:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-ui-icon-book.webp');
+ --coal-portal:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-ui-icon-portal.webp');--coal-chest:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-ui-icon-chest.webp');
+ --coal-water:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-ui-icon-anvil.webp');
+}
+html[data-world="coal-salamander"] body{background:radial-gradient(ellipse at 50% -10%,#71563e 0%,#453526 47%,#302115);color:var(--text)}
+html[data-world="coal-salamander"] .site-header{background:linear-gradient(180deg,#59442e,#3b2e21);border-color:#b89b72;box-shadow:0 8px 15px #22191155}
+html[data-world="coal-salamander"] .brand span{border:0;border-radius:0;color:transparent;background:var(--coal-crest) center/contain no-repeat}
+html[data-world="coal-salamander"] .brand b{color:#f4e9d2;font-style:italic}
+html[data-world="coal-salamander"] .header-tools select{background:#443526;color:#f6ecd7;border-color:#9e805e;border-radius:12px}
+html[data-world="coal-salamander"] .game-shell{gap:15px}
+html[data-world="coal-salamander"] .game-main,html[data-world="coal-salamander"] .game-sidebar>section,html[data-world="coal-salamander"] .game-status>section,html[data-world="coal-salamander"] .game-status>details,html[data-world="coal-salamander"] .modal{position:relative;border:2px solid #9b824b;border-radius:9px;box-shadow:inset 0 0 0 2px #d1b983,0 8px 24px #18130c55}
+html[data-world="coal-salamander"] .game-main::before,html[data-world="coal-salamander"] .game-main::after,html[data-world="coal-salamander"] .game-sidebar>section::before,html[data-world="coal-salamander"] .game-sidebar>section::after,html[data-world="coal-salamander"] .game-status>section::before,html[data-world="coal-salamander"] .game-status>section::after,html[data-world="coal-salamander"] .modal::before,html[data-world="coal-salamander"] .modal::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:var(--coal-tl) left top/53px 41px no-repeat,var(--coal-tr) right top/53px 41px no-repeat}
+html[data-world="coal-salamander"] .game-main::after,html[data-world="coal-salamander"] .game-sidebar>section::after,html[data-world="coal-salamander"] .game-status>section::after,html[data-world="coal-salamander"] .modal::after{background:var(--coal-bl) left bottom/53px 41px no-repeat,var(--coal-br) right bottom/53px 41px no-repeat}
+html[data-world="coal-salamander"]:not([data-world=""]):not([data-world="granite"]) .side-world{background:linear-gradient(180deg,#573f26b9,#3b2d20ec 50%,#473524ed),var(--coal-home) center/cover!important;border-color:#b39d6b}
+html[data-world="coal-salamander"] .world-emblem{width:49px;height:54px;color:transparent;border:0;border-radius:0;background:var(--coal-crest) center/contain no-repeat}
+html[data-world="coal-salamander"] .side-world>small{color:#ecd1aa}
+html[data-world="coal-salamander"] .side-world h2{color:#f6ebcf;font-style:italic}
+html[data-world="coal-salamander"] .side-divider{height:27px;margin:11px 0;background:var(--coal-divider) center/100% 100% no-repeat}
+html[data-world="coal-salamander"] .side-link,html[data-world="coal-salamander"] .nav-item{border-radius:9px;color:#f0e8d7}
+html[data-world="coal-salamander"] .side-link.selected,html[data-world="coal-salamander"] .nav-item.active{background:linear-gradient(120deg,#f0d8a9df,#e1c699ed),var(--coal-paper) center/100% 100%;color:#4b3c2c;border-color:#edd2a3;box-shadow:inset 0 0 0 1px #998353}
+html[data-world="coal-salamander"] .side-link:hover:not(.selected){background:#76624e}
+html[data-world="coal-salamander"] .side-link span,html[data-world="coal-salamander"] .nav-item span{font-size:0;color:transparent;width:31px;height:31px;flex-shrink:0;background:var(--coal-nav-icon) center/contain no-repeat}
+html[data-world="coal-salamander"] [data-tab="home"]{--coal-nav-icon:var(--coal-crest)}
+html[data-world="coal-salamander"] [data-tab="map"]{--coal-nav-icon:var(--coal-mapicon)}
+html[data-world="coal-salamander"] [data-tab="daily"]{--coal-nav-icon:var(--coal-trowel)}
+html[data-world="coal-salamander"] [data-tab="collection"]{--coal-nav-icon:var(--coal-chest)}
+html[data-world="coal-salamander"] [data-tab="about"]{--coal-nav-icon:var(--coal-book)}
+html[data-world="coal-salamander"] .world-stage{background:#5a4631;border-radius:9px}
+html[data-world="coal-salamander"] .world-stage:before{background:var(--coal-home) center 62%/cover no-repeat!important}
+html[data-world="coal-salamander"] .world-stage:after{background:linear-gradient(0deg,#482a2140 0%,transparent 28%,transparent 92%,#5b442a24)}
+html[data-world="coal-salamander"] .clean-stage .scene-character{inset:10% 10% 8%}
+html[data-world="coal-salamander"] .scene-character img{filter:drop-shadow(0 11px 10px #47371d85)}
+html[data-world="coal-salamander"] .stage-ground{background:radial-gradient(ellipse,#35271485,transparent 71%)}
+html[data-world="coal-salamander"]:not([data-world=""]):not([data-world="granite"]) .game-main:not(.scene-main){background:linear-gradient(175deg,#534130e8,#3b2a1bf2),var(--coal-home) center/cover}
+html[data-world="coal-salamander"] .game-main .section h1{color:#f2e8d2;font-style:italic;letter-spacing:.01em}
+html[data-world="coal-salamander"] .game-sidebar>.side-objective,html[data-world="coal-salamander"] .game-status>section:not(.active-card),html[data-world="coal-salamander"] .game-status>details,html[data-world="coal-salamander"] .game-main .section .activity-card,html[data-world="coal-salamander"] .game-main .section .daily-card,html[data-world="coal-salamander"] .about-bio,html[data-world="coal-salamander"] .about-world,html[data-world="coal-salamander"] .about-route,html[data-world="coal-salamander"] .collection-resources>div,html[data-world="coal-salamander"] .owned-card,html[data-world="coal-salamander"] .guardian-prompt,html[data-world="coal-salamander"] .chapter-work,html[data-world="coal-salamander"] .empty-card,html[data-world="coal-salamander"] .modal{
+ background:linear-gradient(145deg,#f1e6cfe8,#decfaeea),var(--coal-paper) center/100% 100%;border:2px solid #a18751;border-radius:9px;color:#46392a;box-shadow:inset 0 0 0 2px #f0daad,0 4px 12px #221d1644
+}
+html[data-world="coal-salamander"] .game-status>section:not(.active-card) small,html[data-world="coal-salamander"] .game-status>section:not(.active-card) dt,html[data-world="coal-salamander"] .game-status>section:not(.active-card) dd,html[data-world="coal-salamander"] .game-status>section:not(.active-card) b,html[data-world="coal-salamander"] .game-status>section:not(.active-card) strong,html[data-world="coal-salamander"] .game-status>details dt,html[data-world="coal-salamander"] .game-status>details dd,html[data-world="coal-salamander"] .game-status>details summary,html[data-world="coal-salamander"] .side-objective small,html[data-world="coal-salamander"] .side-objective p,html[data-world="coal-salamander"] .side-objective h3,html[data-world="coal-salamander"] .activity-info p,html[data-world="coal-salamander"] .activity-meta,html[data-world="coal-salamander"] .activity-meta span,html[data-world="coal-salamander"] .about-bio p,html[data-world="coal-salamander"] .about-world p,html[data-world="coal-salamander"] .about-route p,html[data-world="coal-salamander"] .about-bio h2,html[data-world="coal-salamander"] .about-world h2,html[data-world="coal-salamander"] .about-route h2,html[data-world="coal-salamander"] .about-meta,html[data-world="coal-salamander"] .about-bio small,html[data-world="coal-salamander"] .about-world small,html[data-world="coal-salamander"] .owned-card small,html[data-world="coal-salamander"] .collection-resources small,html[data-world="coal-salamander"] .daily-title p,html[data-world="coal-salamander"] .daily-overview small,html[data-world="coal-salamander"] .daily-energy,html[data-world="coal-salamander"] .guardian-prompt p,html[data-world="coal-salamander"] .guardian-prompt small,html[data-world="coal-salamander"] .modal p,html[data-world="coal-salamander"] .modal-price,html[data-world="coal-salamander"] .chapter-work b,html[data-world="coal-salamander"] .bond-label,html[data-world="coal-salamander"] .chapter-dots,html[data-world="coal-salamander"] .about-route .draft-assignments{color:#54402c}
+html[data-world="coal-salamander"] .stat-bond{color:#634b31}
+html[data-world="coal-salamander"] .game-status dl>div{border-color:#b4a884}
+html[data-world="coal-salamander"] .chapter-dots .reached{color:#3c2d17;font-weight:800}
+html[data-world="coal-salamander"] .primary{border-radius:14px;color:#fff4dc;background:linear-gradient(130deg,#846443,#654c32);border:1px solid #756039;box-shadow:inset 0 1px 0 #caa57b}
+html[data-world="coal-salamander"] .secondary,html[data-world="coal-salamander"] .quiet,html[data-world="coal-salamander"] .boost{border-radius:13px;color:#fbeed3;background:linear-gradient(125deg,#72593e,#4a302d),var(--coal-wood) center/100% 100%;border:1px solid #92764a}
+html[data-world="coal-salamander"] button:not(:disabled):hover{filter:brightness(1.1)}
+html[data-world="coal-salamander"] .progress{border-radius:9px;background:#ac967e95;border:1px solid #ae9472;box-shadow:inset 0 1px 2px #3a2f2560}
+html[data-world="coal-salamander"] .progress i{border-radius:9px;background:linear-gradient(90deg,#b2885c,#f0c791)}
+html[data-world="coal-salamander"] .game-status .active-card,html[data-world="coal-salamander"] .game-main .active-card{background:linear-gradient(145deg,#463a23f0,#332c21f5),var(--coal-wood) center/100% 100%;color:#fff0d5;border:2px solid #b89b64;border-radius:9px}
+html[data-world="coal-salamander"] .map-banner{background:linear-gradient(105deg,#473c25e7,#443a2ce8),var(--coal-wood) center/100% 100%;border:2px solid #ad915c;border-radius:9px}
+html[data-world="coal-salamander"] .map-banner small,html[data-world="coal-salamander"] .map-banner h2,html[data-world="coal-salamander"] .map-bond,html[data-world="coal-salamander"] .timer{color:#f5e3bd}
+html[data-world="coal-salamander"] .region-tag{color:#e8e9ce;border:1px solid #a28e6f;background:#4c4234;border-radius:20px}
+html[data-world="coal-salamander"] .current-region{color:#362e21;background:#e0d4b0;border-color:#c2a975}
+html[data-world="coal-salamander"] .activity-icon,html[data-world="coal-salamander"] .daily-icon{color:transparent;border:0;border-radius:0;background:var(--coal-trowel) center/contain no-repeat}
+html[data-world="coal-salamander"] .daily-overview .daily-icon{background-image:var(--coal-seed)}
+html[data-world="coal-salamander"] .daily-slot:nth-child(2) .activity-icon{background-image:var(--coal-mapicon)}
+html[data-world="coal-salamander"] .daily-slot:nth-child(3) .activity-icon{background-image:var(--coal-book)}
+html[data-world="coal-salamander"] .daily-slot:nth-child(4) .activity-icon{background-image:var(--coal-water)}
+html[data-world="coal-salamander"] .daily-slot.done .activity-icon{background-color:transparent}
+html[data-world="coal-salamander"] .world-route{background:#4a3929;border:2px solid #ae925e;border-radius:9px;padding:10px}
+html[data-world="coal-salamander"] .world-route summary{color:#f6e4bd;font-style:italic;padding:0 7px}
+html[data-world="coal-salamander"] .route-art{display:block;aspect-ratio:849/478;min-height:0;padding:0;overflow:hidden;background:var(--coal-map) center/100% 100% no-repeat;border:2px solid #cfba8c;border-radius:12px}
+html[data-world="coal-salamander"] .route-line{display:none}
+html[data-world="coal-salamander"] .waypoint{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:100px;gap:2px;z-index:1;opacity:1}
+html[data-world="coal-salamander"] .waypoint:nth-child(2){--x:15%;--y:45%}
+html[data-world="coal-salamander"] .waypoint:nth-child(3){--x:33%;--y:23%}
+html[data-world="coal-salamander"] .waypoint:nth-child(4){--x:44%;--y:58%}
+html[data-world="coal-salamander"] .waypoint:nth-child(5){--x:55%;--y:17%}
+html[data-world="coal-salamander"] .waypoint:nth-child(6){--x:79%;--y:26%}
+html[data-world="coal-salamander"] .waypoint:nth-child(7){--x:86%;--y:57%}
+html[data-world="coal-salamander"] .waypoint-mark{width:32px;height:32px;border:2px solid #f0d59f;border-radius:50%;background:#685039f4;color:#fff0d0;box-shadow:0 2px 8px #241e15c0;font-size:.9rem}
+html[data-world="coal-salamander"] .waypoint strong,html[data-world="coal-salamander"] .waypoint small{display:block;background:#433222f5;border:1px solid #c1a17a;color:#fff1d5;text-shadow:none;max-width:100%;padding:1px 4px;border-radius:6px;font-size:.69rem;line-height:1.2}
+html[data-world="coal-salamander"] .waypoint.future .waypoint-mark{background:#7e6b56f5;color:#e8e0d4;border-color:#d2c4a3}
+html[data-world="coal-salamander"] .waypoint.current .waypoint-mark{background:#af8355;border-color:#ffebbb;box-shadow:0 0 14px 3px #ffcf88;color:#fff3d7}
+html[data-world="coal-salamander"] .waypoint.visited .waypoint-mark{background:#6d6252;border-color:#d2be9f;color:#f5edd6}
+html[data-world="coal-salamander"] .about-stop{background:#ead8b9;color:#4c3d2e;border-color:#ba9f7e;border-radius:11px}
+html[data-world="coal-salamander"] .about-stop h3,html[data-world="coal-salamander"] .about-stop p,html[data-world="coal-salamander"] .about-gate small,html[data-world="coal-salamander"] .about-gate b{color:#544434}
+html[data-world="coal-salamander"] .about-stop.available{border-color:#87704d}
+html[data-world="coal-salamander"] .owned-card.selected-card{border-color:#876f4c}
+html[data-world="coal-salamander"] .modal-bg{background:#302012dc}
+html[data-world="coal-salamander"] #toast{background:#6d533a;border-color:#c2a27b;color:#fff3da;border-radius:14px}
+@media(max-width:999px){
+ html[data-world="coal-salamander"]{--coal-home:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-home-mobile.webp');--coal-map:url('/api/beyond-the-veil/static/assets/coalbreath/coalbreath-map-mobile.webp')}
+ html[data-world="coal-salamander"] .site-header .primary-nav{background:linear-gradient(0deg,#453424,#66513c);border-color:#b79c64;border-radius:20px 20px 0 0}
+ html[data-world="coal-salamander"] .nav-item span{width:27px;height:27px}
+ html[data-world="coal-salamander"] .game-shell{gap:10px}
+ html[data-world="coal-salamander"] .game-main,html[data-world="coal-salamander"] .game-status>section,html[data-world="coal-salamander"] .game-status>details{border-radius:9px}
+ html[data-world="coal-salamander"] .game-main::before,html[data-world="coal-salamander"] .game-main::after,html[data-world="coal-salamander"] .game-status>section::before,html[data-world="coal-salamander"] .game-status>section::after{background-size:32px 25px}
+ html[data-world="coal-salamander"] .world-stage:before{background-position:center 69%!important}
+ html[data-world="coal-salamander"] .clean-stage .scene-character{inset:8% 6% 8%}
+ html[data-world="coal-salamander"] .route-art{aspect-ratio:308/548}
+ html[data-world="coal-salamander"] .waypoint{width:100px}
+ html[data-world="coal-salamander"] .waypoint:nth-child(2){--x:34%;--y:76%}
+ html[data-world="coal-salamander"] .waypoint:nth-child(3){--x:23%;--y:42%}
+ html[data-world="coal-salamander"] .waypoint:nth-child(4){--x:68%;--y:53%}
+ html[data-world="coal-salamander"] .waypoint:nth-child(5){--x:36%;--y:25%}
+ html[data-world="coal-salamander"] .waypoint:nth-child(6){--x:77%;--y:30%}
+ html[data-world="coal-salamander"] .waypoint:nth-child(7){--x:50%;--y:11%}
+ html[data-world="coal-salamander"] .waypoint-mark{width:28px;height:28px}
+}
+@media(max-width:380px){html[data-world="coal-salamander"] .waypoint{width:78px}html[data-world="coal-salamander"] .waypoint strong,html[data-world="coal-salamander"] .waypoint small{font-size:.61rem}}
+
+@media(max-width:999px){html[data-world="coal-salamander"] .waypoint:nth-child(3){width:110px}html[data-world="coal-salamander"] .waypoint:nth-child(3) strong{font-size:.61rem;overflow-wrap:normal;word-break:normal}}
+
+
+html[data-world="coal-salamander"] body{background:radial-gradient(ellipse at 50% -5%,#84684c 0%,#513c28 42%,#302115 100%);color:#fff4e2}
+html[data-world="coal-salamander"] .site-header{background:linear-gradient(160deg,#55402b,#3e2c1c);border-bottom:2px solid #b89979;box-shadow:0 5px 15px #2f1e1066}
+html[data-world="coal-salamander"] .brand b{font-style:normal;letter-spacing:.045em;color:#f9e0b4}
+html[data-world="coal-salamander"] .header-tools select{background:#56422e;color:#f8e5c5;border-color:#ba9e7d;border-radius:9px}
+html[data-world="coal-salamander"] .game-shell{gap:15px}
+html[data-world="coal-salamander"] .game-main,html[data-world="coal-salamander"] .game-sidebar>section,html[data-world="coal-salamander"] .game-status>section,html[data-world="coal-salamander"] .game-status>details,html[data-world="coal-salamander"] .modal{border:2px solid #be9f75;border-radius:35px 35px 19px 19px;box-shadow:inset 0 0 0 2px #826545,0 8px 24px #2b1d1169}
+html[data-world="coal-salamander"] .game-main::before,html[data-world="coal-salamander"] .game-main::after,html[data-world="coal-salamander"] .game-sidebar>section::before,html[data-world="coal-salamander"] .game-sidebar>section::after,html[data-world="coal-salamander"] .game-status>section::before,html[data-world="coal-salamander"] .game-status>section::after,html[data-world="coal-salamander"] .modal::before,html[data-world="coal-salamander"] .modal::after{background-size:51px 51px}
+html[data-world="coal-salamander"]:not([data-world=""]):not([data-world="granite"]) .side-world{background:linear-gradient(135deg,#4b3d2fce,#3c2d20f0 60%),var(--coal-home) center/cover!important;border-color:#bda07a}
+html[data-world="coal-salamander"] .side-world h2{font-style:normal;color:#fce2b3}
+html[data-world="coal-salamander"] .side-world>small{color:#f1c6be}
+html[data-world="coal-salamander"] .side-link,html[data-world="coal-salamander"] .nav-item{border-radius:9px 25px 11px 11px;color:#f9e7c9}
+html[data-world="coal-salamander"] .side-link.selected,html[data-world="coal-salamander"] .nav-item.active{background:linear-gradient(120deg,#f3e1c4dc,#e0c7a4ea),var(--coal-paper) center/100% 100%;color:#4d3b29;border-color:#ead0aa;box-shadow:inset 0 0 0 1px #b99872}
+html[data-world="coal-salamander"] .side-link:hover:not(.selected){background:#77624d}
+html[data-world="coal-salamander"] .world-stage{background:#604933;border-radius:33px 33px 17px 17px}
+html[data-world="coal-salamander"] .world-stage:before{background-position:center 65%!important}
+html[data-world="coal-salamander"] .world-stage:after{background:linear-gradient(0deg,#3e2a1538,transparent 31%,transparent 92%,#4c361e1a)}
+html[data-world="coal-salamander"] .clean-stage .scene-character{inset:12% 9% 8%}
+html[data-world="coal-salamander"] .scene-character img{filter:drop-shadow(0 9px 9px #2e2113a0)}
+html[data-world="coal-salamander"] .stage-ground{background:radial-gradient(ellipse,#402e1d90,transparent 71%)}
+html[data-world="coal-salamander"]:not([data-world=""]):not([data-world="granite"]) .game-main:not(.scene-main){background:linear-gradient(155deg,#534231e8,#38281bee),var(--coal-home) center/cover}
+html[data-world="coal-salamander"] .game-main .section h1{font-style:normal;color:#f6dcb3}
+html[data-world="coal-salamander"] .game-status>section:not(.active-card),html[data-world="coal-salamander"] .game-status>details,html[data-world="coal-salamander"] .game-main .section .activity-card,html[data-world="coal-salamander"] .game-main .section .daily-card,html[data-world="coal-salamander"] .about-bio,html[data-world="coal-salamander"] .about-world,html[data-world="coal-salamander"] .about-route,html[data-world="coal-salamander"] .collection-resources>div,html[data-world="coal-salamander"] .owned-card,html[data-world="coal-salamander"] .guardian-prompt,html[data-world="coal-salamander"] .chapter-work,html[data-world="coal-salamander"] .empty-card,html[data-world="coal-salamander"] .modal{
+ background:linear-gradient(135deg,#674b2de0,#47311eeb),var(--coal-wood) center/100% 100%;border:2px solid #bfa17c;border-radius:9px;color:#fff2dc;box-shadow:inset 0 0 0 1px #cdb185,0 5px 14px #30221664
+}
+html[data-world="coal-salamander"] .game-sidebar>.side-objective{
+ background:linear-gradient(135deg,#f5e1bee6,#dec5a1e8),var(--coal-paper) center/100% 100%;border-radius:9px;color:#463729
+}
+html[data-world="coal-salamander"] .side-objective small,html[data-world="coal-salamander"] .side-objective p,html[data-world="coal-salamander"] .side-objective h3{color:#4c3d2e}
+html[data-world="coal-salamander"] .game-status>section:not(.active-card) small,html[data-world="coal-salamander"] .game-status>section:not(.active-card) b,html[data-world="coal-salamander"] .stat-bond{color:#ffe1ad}
+html[data-world="coal-salamander"] .game-status>section:not(.active-card) dt,html[data-world="coal-salamander"] .game-status>section:not(.active-card) dd,html[data-world="coal-salamander"] .game-status>section:not(.active-card) strong,html[data-world="coal-salamander"] .game-status>details dt,html[data-world="coal-salamander"] .game-status>details dd,html[data-world="coal-salamander"] .game-status>details summary,html[data-world="coal-salamander"] .activity-info p,html[data-world="coal-salamander"] .activity-meta,html[data-world="coal-salamander"] .activity-meta span,html[data-world="coal-salamander"] .about-bio p,html[data-world="coal-salamander"] .about-world p,html[data-world="coal-salamander"] .about-route p,html[data-world="coal-salamander"] .about-bio h2,html[data-world="coal-salamander"] .about-world h2,html[data-world="coal-salamander"] .about-route h2,html[data-world="coal-salamander"] .about-meta,html[data-world="coal-salamander"] .about-bio small,html[data-world="coal-salamander"] .about-world small,html[data-world="coal-salamander"] .owned-card small,html[data-world="coal-salamander"] .collection-resources small,html[data-world="coal-salamander"] .daily-title p,html[data-world="coal-salamander"] .daily-overview small,html[data-world="coal-salamander"] .daily-energy,html[data-world="coal-salamander"] .guardian-prompt p,html[data-world="coal-salamander"] .guardian-prompt small,html[data-world="coal-salamander"] .modal p,html[data-world="coal-salamander"] .modal-price,html[data-world="coal-salamander"] .chapter-work b,html[data-world="coal-salamander"] .bond-label,html[data-world="coal-salamander"] .chapter-dots{color:#f6e3c6}
+html[data-world="coal-salamander"] .stat-bond{color:#ffe1a8}
+html[data-world="coal-salamander"] .game-status dl>div{border-color:#ad9278}
+html[data-world="coal-salamander"] .chapter-dots .reached{color:#ffecbf;font-weight:800}
+html[data-world="coal-salamander"] .primary{background:linear-gradient(135deg,#e8c598,#cdab83);color:#443524;border-color:#f5dbb4;border-radius:9px;box-shadow:inset 0 1px 0 #ffeec9}
+html[data-world="coal-salamander"] .secondary,html[data-world="coal-salamander"] .quiet,html[data-world="coal-salamander"] .boost{background:linear-gradient(125deg,#84694d,#594631);border-color:#bca07d;color:#fff1d7;border-radius:9px}
+html[data-world="coal-salamander"] .progress{border-radius:12px;background:#3a291a;border-color:#ad9177;box-shadow:inset 0 2px 3px #291b0e}
+html[data-world="coal-salamander"] .progress i{border-radius:12px;background:linear-gradient(90deg,#b0875d,#f4ce91)}
+html[data-world="coal-salamander"] .game-status .active-card,html[data-world="coal-salamander"] .game-main .active-card{background:linear-gradient(145deg,#6a563fef,#433221e8),var(--coal-wood) center/100% 100%;border-radius:9px}
+html[data-world="coal-salamander"] .map-banner{background:linear-gradient(120deg,#775b3fe0,#473524ec),var(--coal-wood) center/100% 100%;border:2px solid #c3a67d;border-radius:9px}
+html[data-world="coal-salamander"] .region-tag{color:#f7e3c5;border:1px solid #bb9e7a;background:#68513b;border-radius:9px}
+html[data-world="coal-salamander"] .current-region{color:#4d3d2c;background:#efd9b2;border-color:#dfbd8c}
+html[data-world="coal-salamander"] .world-route{background:#513c29;border-color:#be9f78;border-radius:9px}
+html[data-world="coal-salamander"] .world-route summary{font-style:normal;color:#f7dcb2}
+html[data-world="coal-salamander"] .route-art{border-radius:9px;border-color:#d4b385}
+html[data-world="coal-salamander"] .waypoint strong,html[data-world="coal-salamander"] .waypoint small{background:#453322f4;color:#fff1d9;border-color:#c7a680;border-radius:7px}
+html[data-world="coal-salamander"] .waypoint:nth-child(4),html[data-world="coal-salamander"] .waypoint:nth-child(5),html[data-world="coal-salamander"] .waypoint:nth-child(6){width:116px}
+html[data-world="coal-salamander"] .waypoint:nth-child(4) strong,html[data-world="coal-salamander"] .waypoint:nth-child(5) strong,html[data-world="coal-salamander"] .waypoint:nth-child(6) strong{font-size:.62rem;overflow-wrap:normal;word-break:normal}
+html[data-world="coal-salamander"] .about-stop{background:#5a4530;color:#f7e4c6;border-color:#b39675;border-radius:9px}
+html[data-world="coal-salamander"] .about-stop h3,html[data-world="coal-salamander"] .about-stop p,html[data-world="coal-salamander"] .about-gate small,html[data-world="coal-salamander"] .about-gate b{color:#f6e3c6}
+html[data-world="coal-salamander"] .about-stop.available{border-color:#edca99}
+html[data-world="coal-salamander"] .owned-card.selected-card{border-color:#e7c48e}
+html[data-world="coal-salamander"] .status-pill{color:#fcebd0;background:#6c553d}
+@media(max-width:999px){
+ html[data-world="coal-salamander"] .site-header .primary-nav{background:linear-gradient(160deg,#634e39,#443324);border-top:2px solid #b89878;border-radius:9px}
+ html[data-world="coal-salamander"] .game-main,html[data-world="coal-salamander"] .game-status>section,html[data-world="coal-salamander"] .game-status>details{border-radius:9px}
+ html[data-world="coal-salamander"] .game-main::before,html[data-world="coal-salamander"] .game-main::after,html[data-world="coal-salamander"] .game-status>section::before,html[data-world="coal-salamander"] .game-status>section::after{background-size:27px 27px}
+ html[data-world="coal-salamander"] .world-stage:before{background-position:center 72%!important}
+ html[data-world="coal-salamander"] .clean-stage .scene-character{inset:9% 7% 8%}
+ html[data-world="coal-salamander"] .waypoint:nth-child(4),html[data-world="coal-salamander"] .waypoint:nth-child(5),html[data-world="coal-salamander"] .waypoint:nth-child(6){width:99px}
+ html[data-world="coal-salamander"] .waypoint:nth-child(4) strong,html[data-world="coal-salamander"] .waypoint:nth-child(5) strong,html[data-world="coal-salamander"] .waypoint:nth-child(6) strong{font-size:.60rem}
+}
+
+html[data-world="coal-salamander"]{--bg:#24170f;--panel:#382b25;--border:#c68a4e;--gold:#ffcd86;--accent:#f7a952;--muted:#d8b99a;--text:#fff0dc}
+html[data-world="coal-salamander"] .game-main,html[data-world="coal-salamander"] .game-sidebar>section,html[data-world="coal-salamander"] .game-status>section,html[data-world="coal-salamander"] .game-status>details,html[data-world="coal-salamander"] .modal{border:1px solid #b67946;border-radius:9px;box-shadow:inset 0 0 0 2px #7b4c2e,0 7px 20px #1d120e70}
+html[data-world="coal-salamander"] .site-header,html[data-world="coal-salamander"] .site-header .primary-nav{background:linear-gradient(165deg,#492d1f,#221b1a);border-color:#cc8b4f}
+html[data-world="coal-salamander"] .primary{background:linear-gradient(135deg,#f1b66c,#ca763b);color:#20130c;border-color:#ffe1a0;border-radius:7px}
+html[data-world="coal-salamander"] .secondary,html[data-world="coal-salamander"] .quiet,html[data-world="coal-salamander"] .boost{background:#3c2d29;color:#fff0db;border-color:#bc8150;border-radius:7px}
+html[data-world="coal-salamander"] .game-sidebar,html[data-world="coal-salamander"] .game-status{min-width:0}
+html[data-world="coal-salamander"] .route-art{background-size:100% 100%;border-radius:8px}
+html[data-world="coal-salamander"] .waypoint{width:105px}
+html[data-world="coal-salamander"] .waypoint strong{font-size:.64rem}
+html[data-world="coal-salamander"] .waypoint:nth-child(2){--x:16%;--y:67%}
+html[data-world="coal-salamander"] .waypoint:nth-child(3){--x:20%;--y:22%}
+html[data-world="coal-salamander"] .waypoint:nth-child(4){--x:44%;--y:48%}
+html[data-world="coal-salamander"] .waypoint:nth-child(5){--x:61%;--y:72%}
+html[data-world="coal-salamander"] .waypoint:nth-child(6){--x:83%;--y:43%}
+html[data-world="coal-salamander"] .waypoint:nth-child(7){--x:64%;--y:18%}
+html[data-world="coal-salamander"] .waypoint.current .waypoint-mark{background:#d98135;border-color:#ffe3a0;color:#23140c}
+html[data-world="coal-salamander"] .waypoint strong,html[data-world="coal-salamander"] .waypoint small{background:#2d1f19f2;color:#fff1dc;border:1px solid #c4894f}
+@media(max-width:999px){
+ html[data-world="coal-salamander"] .waypoint{width:92px}
+ html[data-world="coal-salamander"] .waypoint strong{font-size:.62rem;white-space:normal}
+ html[data-world="coal-salamander"] .waypoint:nth-child(2){--x:28%;--y:82%}
+ html[data-world="coal-salamander"] .waypoint:nth-child(3){--x:26%;--y:25%}
+ html[data-world="coal-salamander"] .waypoint:nth-child(4){--x:30%;--y:51%}
+ html[data-world="coal-salamander"] .waypoint:nth-child(5){--x:72%;--y:67%}
+ html[data-world="coal-salamander"] .waypoint:nth-child(6){--x:73%;--y:38%}
+ html[data-world="coal-salamander"] .waypoint:nth-child(7){--x:69%;--y:12%}
+}
+.boost-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.boost-actions button{flex:1;min-width:100px}

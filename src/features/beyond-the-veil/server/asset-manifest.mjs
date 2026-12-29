@@ -146,5 +146,25 @@ export const assets=Object.freeze({
   "assets/stonewake/stonewake-ui-icon-map.webp": "images/stonewake/stonewake-ui-icon-map.webp",
   "assets/stonewake/stonewake-ui-icon-portal.webp": "images/stonewake/stonewake-ui-icon-portal.webp",
   "assets/stonewake/stonewake-ui-panel-large.webp": "images/stonewake/stonewake-ui-panel-large.webp",
-  "assets/stonewake/stonewake-ui-panel-small.webp": "images/stonewake/stonewake-ui-panel-small.webp"
-});
+  "assets/stonewake/stonewake-ui-panel-small.webp": "images/stonewake/stonewake-ui-panel-small.webp",
+  "kald.mjs": "kald.mjs",
+  "assets/coalbreath/coalbreath-home-desktop.webp": "images/coalbreath/coalbreath-home-desktop.webp",
+  "assets/coalbreath/coalbreath-home-mobile.webp": "images/coalbreath/coalbreath-home-mobile.webp",
+  "assets/coalbreath/coalbreath-map-desktop.webp": "images/coalbreath/coalbreath-map-desktop.webp",
+  "assets/coalbreath/coalbreath-map-mobile.webp": "images/coalbreath/coalbreath-map-mobile.webp",
+  "assets/coalbreath/coalbreath-ui-corner-bottom-left.webp": "images/coalbreath/coalbreath-ui-corner-bottom-left.webp",
+  "assets/coalbreath/coalbreath-ui-corner-bottom-right.webp": "images/coalbreath/coalbreath-ui-corner-bottom-right.webp",
+  "assets/coalbreath/coalbreath-ui-corner-top-left.webp": "images/coalbreath/coalbreath-ui-corner-top-left.webp",
+  "assets/coalbreath/coalbreath-ui-corner-top-right.webp": "images/coalbreath/coalbreath-ui-corner-top-right.webp",
+  "assets/coalbreath/coalbreath-ui-divider-horizontal.webp": "images/coalbreath/coalbreath-ui-divider-horizontal.webp",
+  "assets/coalbreath/coalbreath-ui-divider-vertical.webp": "images/coalbreath/coalbreath-ui-divider-vertical.webp",
+  "assets/coalbreath/coalbreath-ui-icon-anvil.webp": "images/coalbreath/coalbreath-ui-icon-anvil.webp",
+  "assets/coalbreath/coalbreath-ui-icon-book.webp": "images/coalbreath/coalbreath-ui-icon-book.webp",
+  "assets/coalbreath/coalbreath-ui-icon-chest.webp": "images/coalbreath/coalbreath-ui-icon-chest.webp",
+  "assets/coalbreath/coalbreath-ui-icon-crystal.webp": "images/coalbreath/coalbreath-ui-icon-crystal.webp",
+  "assets/coalbreath/coalbreath-ui-icon-gear.webp": "images/coalbreath/coalbreath-ui-icon-gear.webp",
+  "assets/coalbreath/coalbreath-ui-icon-map.webp": "images/coalbreath/coalbreath-ui-icon-map.webp",
+  "assets/coalbreath/coalbreath-ui-icon-portal.webp": "images/coalbreath/coalbreath-ui-icon-portal.webp",
+  "assets/coalbreath/coalbreath-ui-panel-large.webp": "images/coalbreath/coalbreath-ui-panel-large.webp",
+  "assets/coalbreath/coalbreath-ui-panel-small.webp": "images/coalbreath/coalbreath-ui-panel-small.webp"
+} );

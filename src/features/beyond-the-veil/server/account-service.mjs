@@ -1,5 +1,5 @@
 import {createHash,randomUUID,randomInt} from 'node:crypto';
-import {newState,apply,projection,definitions,DAY} from '../runtime/engine.mjs';
+import {newState,apply,projection,definitions,DAY,applyVerifiedBoost} from '../runtime/engine.mjs';
 import {drawCompanion,summonPool} from '../runtime/roster.mjs';
 import {guardianTasks,guardianById,DAILY_ACCOUNT_CAP,isDailyTask} from '../runtime/idle.mjs';
 export const fail=(code,status=409)=>Object.assign(new Error(code),{code,status});
@@ -9,6 +9,9 @@ const fields=(x,n)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).le
 export const newAccount=(id,now)=>({id,revision:0,lastClock:now,firstPetId:null,activePetId:null,energy:0,summonPoints:0,freeAttempts:0,summonResult:null,pets:[],day:Math.floor(now/DAY),dailyDone:[],challenge:null});
 const chosen=(a,day)=>guardianTasks.map(x=>({x,h:hash('r13-guardian:'+a.id+':'+day+':'+x.id)})).sort((a,b)=>a.h.localeCompare(b.h)).slice(0,4).map(x=>x.x);
 const current=a=>a.pets.find(p=>p.id===a.activePetId);
+const betaPool=Object.freeze(summonPool.filter(p=>definitions[p.id].availableStory));
+const betaTotal=betaPool.reduce((sum,p)=>sum+p.weightBP,0);
+const betaDraw=draw=>()=>{let n=draw(betaTotal),offset=0;if(!Number.isInteger(n)||n<0||n>=betaTotal)throw fail('invalid_draw',500);for(const p of summonPool){if(definitions[p.id].availableStory){if(n<p.weightBP)return offset+n;n-=p.weightBP;}offset+=p.weightBP;}throw fail('invalid_draw',500);};
 function appendEvents(a,p,events,before){for(const e of p.state.events)if(!before.has(e.id))events.push({id:e.id,petId:p.id,kind:e.kind,at:e.at,data:e});}
 function settle(a,now,events){let changed=false;const day=Math.floor(now/DAY);if(day!==a.day){a.day=day;a.dailyDone=[];a.challenge=null;changed=true;}
  for(const p of a.pets){const s=p.state,r=s.revision,known=new Set(s.events.map(e=>e.id));projection(s,now);if(s.revision!==r){appendEvents(a,p,events,known);changed=true;}}
@@ -17,7 +20,7 @@ function settle(a,now,events){let changed=false;const day=Math.floor(now/DAY);if
 const record=(events,kind,now,data={},petId=null)=>events.push({id:randomUUID(),petId,kind,at:now,data});
 function createPet(a,s,now,events){projection(s,now);const p={id:randomUUID(),species:s.pet,world:definitions[s.pet].world,acquiredAt:now,state:s};a.pets.push(p);appendEvents(a,p,events,new Set());return p;}
 export function publicState(a,now){const p=current(a),s=p?.state??newState(now),slots=chosen(a,a.day).map(t=>({...t,kind:t.id,energy:2,completed:a.dailyDone.includes(t.id),lockedReason:a.dailyDone.includes(t.id)?'daily_completed':a.dailyDone.length*2>=DAILY_ACCOUNT_CAP?'daily_limit':null,ready:!!p&&!a.dailyDone.includes(t.id)&&a.dailyDone.length*2<DAILY_ACCOUNT_CAP}));const q=a.challenge&&!a.dailyDone.includes(a.challenge.slot)?a.challenge:null;
- return {...projection(structuredClone(s),now),revision:a.revision,petId:a.activePetId,firstPetId:a.firstPetId,collection:a.pets.map(p=>({id:p.id,species:p.species,world:p.world,acquiredAt:p.acquiredAt,syncBP:p.state.syncBP,syncPercent:p.state.syncBP/100,archived:!!p.state.archived,activity:p.state.activity,shards:p.state.shards,nft:p.state.nft?{status:p.state.nft.status}:null})),energy:a.energy,summonPoints:a.summonPoints,freeAttempts:a.freeAttempts,summonCost:8,summonPool,firstSummonGuaranteed:null,developmentCampaign:false,summonResult:a.summonResult,availablePortraits:Object.keys(definitions),boost:{mode:'disabled',available:false,options:[],quote:null},daily:{rewarded:a.dailyDone.length*2>=DAILY_ACCOUNT_CAP,accountUsed:a.dailyDone.length*2,accountCap:DAILY_ACCOUNT_CAP,energyReward:2,resetsAt:(a.day+1)*DAY,slots,challenge:q,completedSlots:a.dailyDone.length}};
+ return {...projection(structuredClone(s),now),revision:a.revision,petId:a.activePetId,firstPetId:a.firstPetId,collection:a.pets.map(p=>({id:p.id,species:p.species,world:p.world,acquiredAt:p.acquiredAt,syncBP:p.state.syncBP,syncPercent:p.state.syncBP/100,archived:!!p.state.archived,activity:p.state.activity,shards:p.state.shards,nft:p.state.nft?{status:p.state.nft.status}:null})),energy:a.energy,summonPoints:a.summonPoints,freeAttempts:a.freeAttempts,summonCost:8,summonPool:betaPool,firstSummonGuaranteed:null,developmentCampaign:false,summonResult:a.summonResult,availablePortraits:Object.keys(definitions),boost:{mode:'disabled',available:false,options:[],quote:null},daily:{rewarded:a.dailyDone.length*2>=DAILY_ACCOUNT_CAP,accountUsed:a.dailyDone.length*2,accountCap:DAILY_ACCOUNT_CAP,energyReward:2,resetsAt:(a.day+1)*DAY,slots,challenge:q,completedSlots:a.dailyDone.length}};
 }
 function mutate(a,payload,now,events,draw){
  if(!Number.isSafeInteger(payload.revision)||payload.revision!==a.revision)throw fail('stale_revision');
@@ -33,9 +36,25 @@ function mutate(a,payload,now,events,draw){
 }
 export function createService(repo,{clock=Date.now,draw=randomInt}={}){
  async function get(owner,operation){for(let tries=0;tries<4;tries++){const old=await repo.read(owner);if(!old)throw fail('no_session',401);const now=Math.max(clock(),old.snapshot.lastClock),a=structuredClone(old.snapshot),events=[];let changed=settle(a,now,events),op=null,error=null,replayed=false;
-  if(operation){if(!operation||typeof operation!=='object'||Array.isArray(operation)||!UUID.test(operation.operationId??''))throw fail('invalid_operation',400);const {operationId,...payload}=operation,digest=hash(JSON.stringify(Object.fromEntries(Object.entries(payload).sort(([a],[b])=>a.localeCompare(b)))));const seen=await repo.operation(owner,operationId);if(seen){if(seen.digest!==digest)throw fail('operation_conflict');replayed=true;error=seen.error?fail(seen.error,seen.status):null;}else{const draft=structuredClone(a),delta=[];try{mutate(draft,payload,now,delta,draw);Object.assign(a,draft);events.push(...delta);changed=true;}catch(e){if(!e.status||e.status>=500)throw e;error=e;}op={id:operationId,digest,status:error?.status??200,error:error?.code??null};}}
+  if(operation){if(!operation||typeof operation!=='object'||Array.isArray(operation)||!UUID.test(operation.operationId??''))throw fail('invalid_operation',400);const {operationId,...payload}=operation,digest=hash(JSON.stringify(Object.fromEntries(Object.entries(payload).sort(([a],[b])=>a.localeCompare(b)))));const seen=await repo.operation(owner,operationId);if(seen){if(seen.digest!==digest)throw fail('operation_conflict');replayed=true;error=seen.error?fail(seen.error,seen.status):null;}else{const draft=structuredClone(a),delta=[];try{mutate(draft,payload,now,delta,betaDraw(draw));Object.assign(a,draft);events.push(...delta);changed=true;}catch(e){if(!e.status||e.status>=500)throw e;error=e;}op={id:operationId,digest,status:error?.status??200,error:error?.code??null};}}
   if(changed||op){if(!await repo.commit(owner,old.version,a,events,op))continue;}
   return {state:publicState(a,now),replayed,...(error?{error}:{})};
  }throw fail('stale_revision');}
- return {get,create:async({owner,credential,gateDigest})=>repo.create(owner,credential,gateDigest,newAccount(owner,clock()))};
+ async function applyBoost(owner,intent,proof){
+  for(let tries=0;tries<4;tries++){
+   const existing=await repo.boostReceipt(owner,intent.id);
+   if(existing){if(existing.signature!==proof.signature)throw fail('signature_used');return {state:(await get(owner)).state,status:existing.status,replayed:true};}
+   const old=await repo.read(owner);if(!old)throw fail('no_session',401);
+   const now=Math.max(clock(),old.snapshot.lastClock),a=structuredClone(old.snapshot),events=[];
+   settle(a,now,events);
+   let status='applied';const p=a.pets.find(x=>x.id===intent.pet_id);
+   try{if(!p)throw fail('boost_unavailable');const known=new Set(p.state.events.map(e=>e.id));applyVerifiedBoost(p.state,intent,proof,now);appendEvents(a,p,events,known);}
+   catch(e){if(e.code!=='boost_unavailable')throw e;status='review_required';}
+   record(events,status==='applied'?'boost_payment_applied':'boost_payment_review_required',now,{intentId:intent.id,signature:proof.signature,activityId:intent.activity_id,amountAtomic:proof.amountAtomic,action:intent.action},p?.id??null);
+   a.revision++;
+   if(await repo.commitBoost(owner,old.version,a,events,intent.id,proof,status))return {state:publicState(a,now),status,replayed:false};
+  }
+  throw fail('verification_pending',503);
+ }
+ return {get,applyBoost,create:async({owner,credential,gateDigest})=>repo.create(owner,credential,gateDigest,newAccount(owner,clock()))};
 }

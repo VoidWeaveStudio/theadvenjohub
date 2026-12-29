@@ -1,6 +1,7 @@
 import { PublicKey } from '@solana/web3.js';
 import { TOKEN_2022_PROGRAM_ID, getAssociatedTokenAddressSync } from '@solana/spl-token';
 export const PETS_MEMO_PREFIX='TANJO-PETS:';
+export const BTV_BOOST_MEMO_PREFIX='BTV-BOOST:';
 const MEMO='MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr';
 const COMPUTE='ComputeBudget111111111111111111111111111111';
 const U64=18446744073709551615n;
@@ -9,20 +10,20 @@ const key=v=>typeof v==='string'?v:v?.pubkey?.toString?.()??v?.toString?.();
 const decimal=v=>typeof v==='string'&&/^(?:0|[1-9]\d*)(?:\.\d{1,36})?$/.test(v)&&v.length<=64?v:null;
 export function atomicTnjAmount(usdCents,priceUsd,decimals){
  const s=decimal(priceUsd);
- if(!s||usdCents!==1000||!Number.isInteger(decimals)||decimals<0||decimals>12)return null;
+ if(!s||![150,300,1000].includes(usdCents)||!Number.isInteger(decimals)||decimals<0||decimals>12)return null;
  const [whole,fraction='']=s.split('.'),price=BigInt(whole+fraction);
  if(price<=0n)return null;
  const numerator=BigInt(usdCents)*10n**BigInt(decimals+fraction.length),denominator=100n*price;
  const amount=(numerator+denominator-1n)/denominator;
  return amount>0n&&amount<=U64?String(amount):null;
 }
-export function strictPairQuote(pair,config,observedAt,now=Date.now()){
+export function strictPairQuote(pair,config,observedAt,now=Date.now(),usdCents=1000){
  if(!pair||pair.chainId!=='solana'||pair.pairAddress!==config.pair||pair.baseToken?.address!==config.mint||pair.quoteToken?.address!==config.quoteMint||!address(config.mint)||!address(config.recipient)||!address(config.pair)||!address(config.quoteMint))return null;
  if(!Number.isSafeInteger(observedAt)||now-observedAt>20000||observedAt>now+2000||!Number.isFinite(pair.liquidity?.usd)||pair.liquidity.usd<5000)return null;
  const buys=pair.txns?.m5?.buys,sells=pair.txns?.m5?.sells;if(!Number.isSafeInteger(buys)||!Number.isSafeInteger(sells)||buys<0||sells<0||buys+sells<1)return null;
- const amount=atomicTnjAmount(1000,pair.priceUsd,config.decimals);
+ const amount=atomicTnjAmount(usdCents,pair.priceUsd,config.decimals);
  if(!amount)return null;
- return {usdCents:1000,mint:config.mint,recipient:config.recipient,decimals:config.decimals,amountAtomic:amount,priceUsd:pair.priceUsd,observedAt};
+ return {usdCents,mint:config.mint,recipient:config.recipient,decimals:config.decimals,amountAtomic:amount,priceUsd:pair.priceUsd,observedAt};
 }
 function memoValue(ix){
  if(ix?.programId?.toString?.()!==MEMO)return null;
@@ -32,11 +33,14 @@ function memoValue(ix){
 }
 export function hasReservedPetsMemo(tx){
  const outer=tx?.transaction?.message?.instructions??[],inner=(tx?.meta?.innerInstructions??[]).flatMap(x=>x.instructions??[]);
- return [...outer,...inner].some(i=>memoValue(i)?.startsWith(PETS_MEMO_PREFIX)||memoValue(i)?.startsWith("HUB:")||memoValue(i)?.startsWith("HUB-REFUND:"));
+ return [...outer,...inner].some(i=>memoValue(i)?.startsWith(PETS_MEMO_PREFIX)||memoValue(i)?.startsWith(BTV_BOOST_MEMO_PREFIX)||memoValue(i)?.startsWith("HUB:")||memoValue(i)?.startsWith("HUB-REFUND:"));
 }
 const amountOf=v=>{try{return typeof v==='string'&&/^\d{1,20}$/.test(v)?BigInt(v):null;}catch{return null;}};
 export function verifyIntentTransaction(tx,signature,intent,now=Date.now()){
  return checkTransfer(tx,signature,intent,now,PETS_MEMO_PREFIX);
+}
+export function verifyBoostTransaction(tx,signature,intent,now=Date.now()){
+ return checkTransfer(tx,signature,intent,now,BTV_BOOST_MEMO_PREFIX);
 }
 export function verifyCheckoutTransaction(tx,signature,order,now=Date.now()){
  const verified=checkTransfer(tx,signature,{...order,memo:"HUB:"+order.id,expires_ms:now+30000},now,"HUB:");

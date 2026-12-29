@@ -2,6 +2,7 @@ import {liorDesign} from './lior.mjs';
 import {saarDesign} from './saar.mjs';
 import {nayaDesign} from './naya.mjs';
 import {mirroDesign} from './mirro.mjs';
+import {kaldDesign} from './kald.mjs';
 const freeze=o=>{if(o&&typeof o==='object'&&!Object.isFrozen(o)){Object.freeze(o);for(const v of Object.values(o))freeze(v)}return o};
 function build(design,version){
  freeze(design);
@@ -14,7 +15,7 @@ function build(design,version){
  const flags=(index,progress)=>{const out={};for(let i=0;i<campaign.length;i++){const count=i<index?campaign[i].tasks.length:i===index?progress:0;for(const t of campaign[i].tasks.slice(0,count))out[t.flag]=t.value;}return out};
  return freeze({version,design,campaign,steps,taskByKind,workByKind,workPlan,missionDefinitions,workStatus,flags});
 }
-const list=[build(liorDesign,5),build(saarDesign,6),build(nayaDesign,7),build(mirroDesign,8)];
+const list=[build(liorDesign,5),build(saarDesign,6),build(nayaDesign,7),build(mirroDesign,8),build(kaldDesign,9)];
 const merge=key=>{const all=Object.create(null);for(const c of list)for(const[k,v]of Object.entries(c[key])){if(Object.hasOwn(all,k))throw Error('Duplicate campaign mission '+k);all[k]=v;}return freeze(all);};
 const byPet=Object.freeze(Object.fromEntries(list.map(c=>[c.design.species,c])));
 export const modernCampaign=(pet,version)=>Object.hasOwn(byPet,pet)&&byPet[pet].version===version?byPet[pet]:null;
