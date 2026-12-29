@@ -7,7 +7,9 @@ import {PGlite} from '@electric-sql/pglite';
 const phases=[
  ['0058_beyond_the_veil_manual.sql',['btv_accounts','btv_events','btv_operations']],
  ['0059_beyond_the_veil_identity_manual.sql',['btv_device_credentials','btv_wallet_links','btv_pair_codes']],
- ['0060_beyond_the_veil_boost_manual.sql',['btv_boost_intents','btv_boost_receipts']]
+ ['0060_beyond_the_veil_boost_manual.sql',['btv_boost_intents','btv_boost_receipts']],
+ ['0061_beyond_the_veil_pair_confirm_manual.sql',['btv_link_requests']],
+ ['0062_beyond_the_veil_signing_manual.sql',['btv_boost_signings']]
 ];
 const names=phases.flatMap(p=>p[1]),inTables=names.map(n=>"'"+n+"'").join(',');
 const queries={

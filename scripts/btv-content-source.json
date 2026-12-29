@@ -1,0 +1,4370 @@
+[
+  {
+    "id": 0,
+    "en": "You are here to become a guardian.",
+    "ru": "Ты здесь, чтобы стать хранителем.",
+    "group": "intro"
+  },
+  {
+    "id": 1,
+    "en": "You will travel to a world where a sentient companion lives.",
+    "ru": "Тебе предстоит отправиться в один из миров, где живут разумные спутники.",
+    "group": "intro"
+  },
+  {
+    "id": 2,
+    "en": "Help your companion throughout their life. Guide them, but remember: their choices are their own.",
+    "ru": "Помогай спутнику на протяжении его жизни. Направляй его, но помни: выбор всегда остаётся за ним.",
+    "group": "intro"
+  },
+  {
+    "id": 3,
+    "en": "When their journey ends, you will help preserve their soul beyond the veil. Now it is time to set out.",
+    "ru": "Когда его путь завершится, ты поможешь сохранить его душу за завесой. Теперь пора отправляться.",
+    "group": "intro"
+  },
+  {
+    "id": 4,
+    "en": "Inspect a companion",
+    "ru": "Осмотреть спутника",
+    "group": "guardian"
+  },
+  {
+    "id": 5,
+    "en": "Inspect the companion’s portrait.",
+    "ru": "Посмотрите изображение спутника.",
+    "group": "guardian"
+  },
+  {
+    "id": 6,
+    "en": "Greet your companion",
+    "ru": "Поприветствовать спутника",
+    "group": "guardian"
+  },
+  {
+    "id": 7,
+    "en": "Tap the companion’s portrait.",
+    "ru": "Коснитесь изображения спутника.",
+    "group": "guardian"
+  },
+  {
+    "id": 8,
+    "en": "Check the bond",
+    "ru": "Проверить связь",
+    "group": "guardian"
+  },
+  {
+    "id": 9,
+    "en": "View your companion’s current Bond.",
+    "ru": "Посмотрите текущую связь со спутником.",
+    "group": "guardian"
+  },
+  {
+    "id": 10,
+    "en": "Check companion status",
+    "ru": "Проверить состояние спутника",
+    "group": "guardian"
+  },
+  {
+    "id": 11,
+    "en": "Review what your companion is doing.",
+    "ru": "Посмотрите, чем занят спутник.",
+    "group": "guardian"
+  },
+  {
+    "id": 12,
+    "en": "Learn about the world",
+    "ru": "Узнать о мире",
+    "group": "guardian"
+  },
+  {
+    "id": 13,
+    "en": "Inspect the home world information.",
+    "ru": "Откройте сведения о родном мире.",
+    "group": "guardian"
+  },
+  {
+    "id": 14,
+    "en": "Learn the companion’s story",
+    "ru": "Узнать историю спутника",
+    "group": "guardian"
+  },
+  {
+    "id": 15,
+    "en": "Inspect the companion’s biography.",
+    "ru": "Посмотрите биографию спутника.",
+    "group": "guardian"
+  },
+  {
+    "id": 16,
+    "en": "Learn the companion’s traits",
+    "ru": "Узнать особенности спутника",
+    "group": "guardian"
+  },
+  {
+    "id": 17,
+    "en": "Inspect the companion’s origin and element.",
+    "ru": "Посмотрите происхождение и стихию спутника.",
+    "group": "guardian"
+  },
+  {
+    "id": 18,
+    "en": "Inspect locations",
+    "ru": "Проверить локации",
+    "group": "guardian"
+  },
+  {
+    "id": 19,
+    "en": "Review accessible areas.",
+    "ru": "Посмотрите доступные районы.",
+    "group": "guardian"
+  },
+  {
+    "id": 20,
+    "en": "Inspect the journey",
+    "ru": "Проверить путь главы",
+    "group": "guardian"
+  },
+  {
+    "id": 21,
+    "en": "Review the current chapter and route.",
+    "ru": "Посмотрите текущую главу и путь.",
+    "group": "guardian"
+  },
+  {
+    "id": 22,
+    "en": "Inspect the assignment",
+    "ru": "Изучить занятие",
+    "group": "guardian"
+  },
+  {
+    "id": 23,
+    "en": "Review the current or next assignment.",
+    "ru": "Посмотрите текущее или следующее занятие.",
+    "group": "guardian"
+  },
+  {
+    "id": 24,
+    "en": "Inspect the collection",
+    "ru": "Осмотреть коллекцию",
+    "group": "guardian"
+  },
+  {
+    "id": 25,
+    "en": "Review your obtained companions.",
+    "ru": "Посмотрите открытых спутников.",
+    "group": "guardian"
+  },
+  {
+    "id": 26,
+    "en": "Review travel",
+    "ru": "Проверить переход в новый мир",
+    "group": "guardian"
+  },
+  {
+    "id": 27,
+    "en": "Check the travel requirements; no purchase needed.",
+    "ru": "Посмотрите условия путешествия; тратить ничего не нужно.",
+    "group": "guardian"
+  },
+  {
+    "id": 28,
+    "en": "Collect useful materials",
+    "ru": "Собрать полезные материалы",
+    "group": "daily"
+  },
+  {
+    "id": 29,
+    "en": "Check the supply route",
+    "ru": "Проверить путь снабжения",
+    "group": "daily"
+  },
+  {
+    "id": 30,
+    "en": "Sort supplies",
+    "ru": "Рассортировать припасы",
+    "group": "daily"
+  },
+  {
+    "id": 31,
+    "en": "Clear a passage",
+    "ru": "Освободить проход",
+    "group": "daily"
+  },
+  {
+    "id": 32,
+    "en": "Deliver provisions",
+    "ru": "Доставить припасы",
+    "group": "daily"
+  },
+  {
+    "id": 33,
+    "en": "Inspect the storage",
+    "ru": "Осмотреть хранилище",
+    "group": "daily"
+  },
+  {
+    "id": 34,
+    "en": "Restock supplies",
+    "ru": "Пополнить запасы",
+    "group": "daily"
+  },
+  {
+    "id": 35,
+    "en": "Scout a safe trail",
+    "ru": "Разведать безопасную тропу",
+    "group": "daily"
+  },
+  {
+    "id": 36,
+    "en": "Prepare tools",
+    "ru": "Подготовить инструменты",
+    "group": "daily"
+  },
+  {
+    "id": 37,
+    "en": "Check the shelters",
+    "ru": "Проверить укрытия",
+    "group": "daily"
+  },
+  {
+    "id": 38,
+    "en": "Mark landmarks",
+    "ru": "Отметить ориентиры",
+    "group": "daily"
+  },
+  {
+    "id": 39,
+    "en": "Gather local resources",
+    "ru": "Собрать местные ресурсы",
+    "group": "daily"
+  },
+  {
+    "id": 40,
+    "en": "Collect stone suitable for building.",
+    "ru": "В горах нужен пригодный для строительства камень.",
+    "group": "daily-granite"
+  },
+  {
+    "id": 41,
+    "en": "Check the mountain route to the supplies.",
+    "ru": "Проверь горную дорогу к запасам.",
+    "group": "daily-granite"
+  },
+  {
+    "id": 42,
+    "en": "Sort stone and other building materials.",
+    "ru": "Подготовь камень и другие материалы к работе.",
+    "group": "daily-granite"
+  },
+  {
+    "id": 43,
+    "en": "Remove small debris from the trail.",
+    "ru": "Убери мелкие обломки с тропы.",
+    "group": "daily-granite"
+  },
+  {
+    "id": 44,
+    "en": "Carry materials to the worksite.",
+    "ru": "Отнеси материалы к месту работ.",
+    "group": "daily-granite"
+  },
+  {
+    "id": 45,
+    "en": "Check dry storage for building stone.",
+    "ru": "Проверь сухое место хранения камня.",
+    "group": "daily-granite"
+  },
+  {
+    "id": 46,
+    "en": "Restock supplies for the settlement.",
+    "ru": "Собери запас для жителей поселения.",
+    "group": "daily-granite"
+  },
+  {
+    "id": 47,
+    "en": "Find a safe passage through the ravine.",
+    "ru": "Отыщи безопасный проход через ущелье.",
+    "group": "daily-granite"
+  },
+  {
+    "id": 48,
+    "en": "Prepare repair tools.",
+    "ru": "Подготовь инструменты для ремонта.",
+    "group": "daily-granite"
+  },
+  {
+    "id": 49,
+    "en": "Check shelters along mountain trails.",
+    "ru": "Проверь укрытия на горных тропах.",
+    "group": "daily-granite"
+  },
+  {
+    "id": 50,
+    "en": "Mark safe turns in the passage.",
+    "ru": "Отметь безопасные повороты прохода.",
+    "group": "daily-granite"
+  },
+  {
+    "id": 51,
+    "en": "Find useful minerals.",
+    "ru": "Найди полезные минералы.",
+    "group": "daily-granite"
+  },
+  {
+    "id": 52,
+    "en": "Stonewake",
+    "ru": "Каменный Предел",
+    "group": "roster"
+  },
+  {
+    "id": 53,
+    "en": "Earth",
+    "ru": "Камень",
+    "group": "roster"
+  },
+  {
+    "id": 54,
+    "en": "Stone golem",
+    "ru": "Каменный голем",
+    "group": "roster"
+  },
+  {
+    "id": 55,
+    "en": "A young guardian of a mountain settlement. His purpose is to restore the Great Stone Bridge and reconnect two isolated valleys.",
+    "ru": "Молодой страж горного поселения. Его цель — восстановить Великий каменный мост и вновь связать две отрезанные долины.",
+    "group": "roster"
+  },
+  {
+    "id": 56,
+    "en": "Mountain ravines, luminous crystals and stone settlements beneath vast arches. A violent storm destroyed the Great Stone Bridge, cutting off two valleys.",
+    "ru": "Горные ущелья, сияющие кристаллы и каменные поселения под сводами. После сильной бури Великий каменный мост рухнул, разделив две долины.",
+    "group": "world"
+  },
+  {
+    "id": 57,
+    "en": "Leafmere",
+    "ru": "Листвень",
+    "group": "roster"
+  },
+  {
+    "id": 58,
+    "en": "Growth",
+    "ru": "Рост",
+    "group": "roster"
+  },
+  {
+    "id": 59,
+    "en": "Forest harefolk",
+    "ru": "Лесной заячий народ",
+    "group": "roster"
+  },
+  {
+    "id": 60,
+    "en": "A gardener who preserves the living seeds of a forest civilization.",
+    "ru": "Садовник, сохраняющий живые семена лесной цивилизации.",
+    "group": "roster"
+  },
+  {
+    "id": 61,
+    "en": "Groves of giant ferns, flowering trees and glowing forest trails.",
+    "ru": "Рощи гигантских папоротников, цветущие деревья и светящиеся лесные тропы.",
+    "group": "world"
+  },
+  {
+    "id": 62,
+    "en": "Duneshift",
+    "ru": "Барханар",
+    "group": "roster"
+  },
+  {
+    "id": 63,
+    "en": "Sand",
+    "ru": "Песок",
+    "group": "roster"
+  },
+  {
+    "id": 64,
+    "en": "Sand lizardfolk",
+    "ru": "Песчаный ящеролюд",
+    "group": "roster"
+  },
+  {
+    "id": 65,
+    "en": "A desert traveler seeking safe water routes for nomadic communities.",
+    "ru": "Странник пустыни, ищущий безопасные водные пути для кочевых общин.",
+    "group": "roster"
+  },
+  {
+    "id": 66,
+    "en": "Copper dunes, deep canyons and ancient nomadic waterworks.",
+    "ru": "Медные барханы, глубокие каньоны и древние водосборники кочевников.",
+    "group": "world"
+  },
+  {
+    "id": 67,
+    "en": "Riverveil",
+    "ru": "Течелесье",
+    "group": "roster"
+  },
+  {
+    "id": 68,
+    "en": "Water",
+    "ru": "Вода",
+    "group": "roster"
+  },
+  {
+    "id": 69,
+    "en": "River spirit",
+    "ru": "Речной дух",
+    "group": "roster"
+  },
+  {
+    "id": 70,
+    "en": "A healer who works to save the river and teach others her craft.",
+    "ru": "Целительница, защищающая реку и обучающая своему ремеслу.",
+    "group": "roster"
+  },
+  {
+    "id": 71,
+    "en": "Branching rivers, floating gardens and settlements built on rafts.",
+    "ru": "Разветвлённые реки, плавучие сады и поселения на плотах.",
+    "group": "world"
+  },
+  {
+    "id": 72,
+    "en": "Sporedeep",
+    "ru": "Споровье",
+    "group": "roster"
+  },
+  {
+    "id": 73,
+    "en": "Spore",
+    "ru": "Споры",
+    "group": "roster"
+  },
+  {
+    "id": 74,
+    "en": "Fungal guardian",
+    "ru": "Грибной хранитель",
+    "group": "roster"
+  },
+  {
+    "id": 75,
+    "en": "A cultivator who hopes to end hunger beneath the fungal canopy.",
+    "ru": "Земледелец, стремящийся победить голод в подземном грибном мире.",
+    "group": "roster"
+  },
+  {
+    "id": 76,
+    "en": "Warm caverns, enormous fungal canopies and mycelium bridges.",
+    "ru": "Тёплые пещеры, грибные купола и мицелиевые мосты.",
+    "group": "world"
+  },
+  {
+    "id": 77,
+    "en": "Coalbreath",
+    "ru": "Зольные поля",
+    "group": "roster"
+  },
+  {
+    "id": 78,
+    "en": "Ember",
+    "ru": "Жар",
+    "group": "roster"
+  },
+  {
+    "id": 79,
+    "en": "Salamanderfolk",
+    "ru": "Народ саламандр",
+    "group": "roster"
+  },
+  {
+    "id": 80,
+    "en": "A forge worker studying the safe use of volcanic heat.",
+    "ru": "Мастер кузни, изучающий безопасное использование вулканического жара.",
+    "group": "roster"
+  },
+  {
+    "id": 81,
+    "en": "Volcanic wastelands, black cliffs, hot springs and forging settlements.",
+    "ru": "Лавовые пустоши, чёрные скалы, тёплые источники и кузнечные поселения.",
+    "group": "world"
+  },
+  {
+    "id": 82,
+    "en": "Granite is a young, sapient stone guardian skilled at working heavy stone. His goal is to rebuild the Great Stone Bridge and reconnect the two valleys.",
+    "ru": "Гранит — молодой разумный каменный страж, умеющий работать с тяжёлым камнем. Он хочет восстановить Великий каменный мост и вновь соединить две долины.",
+    "group": "granite-biography"
+  },
+  {
+    "id": 83,
+    "en": "Frontier",
+    "ru": "Предгорье",
+    "group": "granite-stop"
+  },
+  {
+    "id": 84,
+    "en": "Mountain trails and working materials.",
+    "ru": "Тропы и материалы для работы.",
+    "group": "granite-stop"
+  },
+  {
+    "id": 85,
+    "en": "Lower Tunnels",
+    "ru": "Нижние штольни",
+    "group": "granite-stop"
+  },
+  {
+    "id": 86,
+    "en": "Find a safe passage after a rockfall.",
+    "ru": "Поиск безопасного пути после обвала.",
+    "group": "granite-stop"
+  },
+  {
+    "id": 87,
+    "en": "Old Quarry",
+    "ru": "Старый карьер",
+    "group": "granite-stop"
+  },
+  {
+    "id": 88,
+    "en": "Supply route and foundation stone.",
+    "ru": "Дорога снабжения и камень для фундамента.",
+    "group": "granite-stop"
+  },
+  {
+    "id": 89,
+    "en": "Rune Hall",
+    "ru": "Рунный зал",
+    "group": "granite-stop"
+  },
+  {
+    "id": 90,
+    "en": "Old plans and drainage.",
+    "ru": "Старые чертежи и водоотвод.",
+    "group": "granite-stop"
+  },
+  {
+    "id": 91,
+    "en": "Seven Supports",
+    "ru": "Семь опор",
+    "group": "granite-stop"
+  },
+  {
+    "id": 92,
+    "en": "Construct and test the supports.",
+    "ru": "Строительство и испытание опор.",
+    "group": "granite-stop"
+  },
+  {
+    "id": 93,
+    "en": "Great Crossing",
+    "ru": "Большой переход",
+    "group": "granite-stop"
+  },
+  {
+    "id": 94,
+    "en": "Work toward a safe crossing.",
+    "ru": "Работы над безопасной переправой.",
+    "group": "granite-stop"
+  },
+  {
+    "id": 95,
+    "en": "First Collapse",
+    "ru": "Первый завал",
+    "group": "granite-chapter"
+  },
+  {
+    "id": 96,
+    "en": "Survey the Lower Mine",
+    "ru": "Разведать Нижнюю штольню",
+    "group": "granite-task"
+  },
+  {
+    "id": 97,
+    "en": "Find a safe route after the collapse.",
+    "ru": "Найти безопасный маршрут после обвала.",
+    "group": "granite-task"
+  },
+  {
+    "id": 98,
+    "en": "A stable route was found.",
+    "ru": "Найден устойчивый обход.",
+    "group": "granite-task"
+  },
+  {
+    "id": 99,
+    "en": "Shore the passage",
+    "ru": "Укрепить проход",
+    "group": "granite-task"
+  },
+  {
+    "id": 100,
+    "en": "Brace weak sections of the passage.",
+    "ru": "Закрепить слабые участки прохода.",
+    "group": "granite-task"
+  },
+  {
+    "id": 101,
+    "en": "The passage is shored.",
+    "ru": "Проход укреплён.",
+    "group": "granite-task"
+  },
+  {
+    "id": 102,
+    "en": "Rescue the workers",
+    "ru": "Вывести рабочих",
+    "group": "granite-task"
+  },
+  {
+    "id": 103,
+    "en": "Evacuate the crew along the checked route.",
+    "ru": "Вывести рабочих по проверенному маршруту.",
+    "group": "granite-task"
+  },
+  {
+    "id": 104,
+    "en": "The workers returned home.",
+    "ru": "Рабочие вернулись домой.",
+    "group": "granite-task"
+  },
+  {
+    "id": 105,
+    "en": "Road Home",
+    "ru": "Дорога домой",
+    "group": "granite-chapter"
+  },
+  {
+    "id": 106,
+    "en": "Map a detour",
+    "ru": "Найти обход",
+    "group": "granite-task"
+  },
+  {
+    "id": 107,
+    "en": "Find a route for loaded carts.",
+    "ru": "Найти маршрут для гружёных телег.",
+    "group": "granite-task"
+  },
+  {
+    "id": 108,
+    "en": "The safe detour is mapped.",
+    "ru": "Безопасный обход нанесён на карту.",
+    "group": "granite-task"
+  },
+  {
+    "id": 109,
+    "en": "Escort the caravan",
+    "ru": "Провести караван",
+    "group": "granite-task"
+  },
+  {
+    "id": 110,
+    "en": "Escort a caravan carrying food and medicine.",
+    "ru": "Сопроводить караван с едой и лекарствами.",
+    "group": "granite-task"
+  },
+  {
+    "id": 111,
+    "en": "The caravan arrived safely.",
+    "ru": "Караван прибыл без потерь.",
+    "group": "granite-task"
+  },
+  {
+    "id": 112,
+    "en": "Recover three foundation stones",
+    "ru": "Найти три опорных камня",
+    "group": "granite-task"
+  },
+  {
+    "id": 113,
+    "en": "Deliver three sound foundation stones from the quarry.",
+    "ru": "Доставить три опорных камня из карьера.",
+    "group": "granite-task"
+  },
+  {
+    "id": 114,
+    "en": "All three stones were delivered.",
+    "ru": "Все три камня доставлены.",
+    "group": "granite-task"
+  },
+  {
+    "id": 115,
+    "en": "Heart of the Pass",
+    "ru": "Сердце перевала",
+    "group": "granite-chapter"
+  },
+  {
+    "id": 116,
+    "en": "Recover the bridge plans",
+    "ru": "Восстановить чертежи",
+    "group": "granite-task"
+  },
+  {
+    "id": 117,
+    "en": "Recover the plan fragments in Rune Hall.",
+    "ru": "Собрать фрагменты чертежа в Рунном зале.",
+    "group": "granite-task"
+  },
+  {
+    "id": 118,
+    "en": "The crossing plans are complete.",
+    "ru": "Чертежи переправы восстановлены.",
+    "group": "granite-task"
+  },
+  {
+    "id": 119,
+    "en": "Clear the drainage",
+    "ru": "Расчистить водоотвод",
+    "group": "granite-task"
+  },
+  {
+    "id": 120,
+    "en": "Clear the drainage near the bridge foundation.",
+    "ru": "Расчистить водоотвод у основания моста.",
+    "group": "granite-task"
+  },
+  {
+    "id": 121,
+    "en": "The drainage channel is clear.",
+    "ru": "Водоотвод свободен.",
+    "group": "granite-task"
+  },
+  {
+    "id": 122,
+    "en": "Guide the Stonegnawer to the cavern",
+    "ru": "Направить камнегрыза в пещеру",
+    "group": "granite-task"
+  },
+  {
+    "id": 123,
+    "en": "Open a safe route for the local creature without harming it.",
+    "ru": "Открыть безопасный путь местному существу, не причиняя вреда.",
+    "group": "granite-task"
+  },
+  {
+    "id": 124,
+    "en": "The Stonegnawer reached its cavern; the plans and drainage are certified.",
+    "ru": "Камнегрыз ушёл в пещеру; водоотвод и чертёж проверены.",
+    "group": "granite-task"
+  },
+  {
+    "id": 125,
+    "en": "Deliver materials",
+    "ru": "Доставить материалы",
+    "group": "granite-task"
+  },
+  {
+    "id": 126,
+    "en": "Deliver masonry and tools to the site.",
+    "ru": "Доставить инструменты и камни на стройку.",
+    "group": "granite-task"
+  },
+  {
+    "id": 127,
+    "en": "The supplies reached the builders.",
+    "ru": "Материалы доставлены строителям.",
+    "group": "granite-task"
+  },
+  {
+    "id": 128,
+    "en": "Build seven supports",
+    "ru": "Установить семь опор",
+    "group": "granite-task"
+  },
+  {
+    "id": 129,
+    "en": "Install seven supports for the new bridge.",
+    "ru": "Установить семь опор нового моста.",
+    "group": "granite-task"
+  },
+  {
+    "id": 130,
+    "en": "Seven supports are in place.",
+    "ru": "Семь опор установлены.",
+    "group": "granite-task"
+  },
+  {
+    "id": 131,
+    "en": "Load-test the supports",
+    "ru": "Испытать опоры",
+    "group": "granite-task"
+  },
+  {
+    "id": 132,
+    "en": "Test the strength of every support.",
+    "ru": "Проверить прочность всех опор.",
+    "group": "granite-task"
+  },
+  {
+    "id": 133,
+    "en": "The supports are certified.",
+    "ru": "Прочность опор подтверждена.",
+    "group": "granite-task"
+  },
+  {
+    "id": 134,
+    "en": "A Bridge for Everyone",
+    "ru": "Мост для всех",
+    "group": "granite-chapter"
+  },
+  {
+    "id": 135,
+    "en": "Complete the span",
+    "ru": "Соединить пролёт",
+    "group": "granite-task"
+  },
+  {
+    "id": 136,
+    "en": "Install the last crossing span.",
+    "ru": "Установить последний пролёт переправы.",
+    "group": "granite-task"
+  },
+  {
+    "id": 137,
+    "en": "The final span is in place.",
+    "ru": "Последний пролёт установлен.",
+    "group": "granite-task"
+  },
+  {
+    "id": 138,
+    "en": "Inspect the crossing",
+    "ru": "Проверить переправу",
+    "group": "granite-task"
+  },
+  {
+    "id": 139,
+    "en": "Inspect the bridge and test an unloaded crossing.",
+    "ru": "Проверить мост и провести первый проход без груза.",
+    "group": "granite-task"
+  },
+  {
+    "id": 140,
+    "en": "The crossing is certified safe.",
+    "ru": "Переправа проверена и безопасна.",
+    "group": "granite-task"
+  },
+  {
+    "id": 141,
+    "en": "The first caravan",
+    "ru": "Первый караван",
+    "group": "granite-task"
+  },
+  {
+    "id": 142,
+    "en": "Escort the first caravan across the new bridge.",
+    "ru": "Сопроводить первый караван по новому мосту.",
+    "group": "granite-task"
+  },
+  {
+    "id": 143,
+    "en": "The bridge is open. Granite became Keeper of the Pass.",
+    "ru": "Мост открыт. Гранит стал Смотрителем Перевала.",
+    "group": "granite-task"
+  },
+  {
+    "id": 144,
+    "en": "Mountain survey",
+    "ru": "Горная разведка",
+    "group": "granite-task"
+  },
+  {
+    "id": 145,
+    "en": "Check the trails and gather building stone.",
+    "ru": "Проверить тропы и собрать строительный камень.",
+    "group": "granite-task"
+  },
+  {
+    "id": 146,
+    "en": "Survey complete.",
+    "ru": "Разведка завершена.",
+    "group": "granite-task"
+  },
+  {
+    "id": 147,
+    "en": "Daily service",
+    "ru": "Помощь миру",
+    "group": "granite-task"
+  },
+  {
+    "id": 148,
+    "en": "Help the home world. Bond does not change.",
+    "ru": "Помочь в родном мире. Связь не изменяется.",
+    "group": "granite-task"
+  },
+  {
+    "id": 149,
+    "en": "Service complete.",
+    "ru": "Помощь завершена.",
+    "group": "granite-task"
+  },
+  {
+    "id": 150,
+    "en": "Survey mountain trails",
+    "ru": "Разведка горных троп",
+    "group": "granite-work"
+  },
+  {
+    "id": 151,
+    "en": "Find a usable route to the worksite.",
+    "ru": "Найти пригодный маршрут к месту работ.",
+    "group": "granite-work"
+  },
+  {
+    "id": 152,
+    "en": "Mark the trail",
+    "ru": "Разметить путь",
+    "group": "granite-work"
+  },
+  {
+    "id": 153,
+    "en": "Mark dangerous bends and a safe passage.",
+    "ru": "Обозначить опасные повороты и безопасный проход.",
+    "group": "granite-work"
+  },
+  {
+    "id": 154,
+    "en": "Check the supply road",
+    "ru": "Проверка дороги снабжения",
+    "group": "granite-work"
+  },
+  {
+    "id": 155,
+    "en": "Find a stable route to restoration supplies.",
+    "ru": "Найти устойчивый путь к запасам для восстановления.",
+    "group": "granite-work"
+  },
+  {
+    "id": 156,
+    "en": "Survey old workings",
+    "ru": "Разведка старых выработок",
+    "group": "granite-work"
+  },
+  {
+    "id": 157,
+    "en": "Check entrances to the ancient hall.",
+    "ru": "Проверить входы к древнему залу.",
+    "group": "granite-work"
+  },
+  {
+    "id": 158,
+    "en": "Gather tools",
+    "ru": "Сбор инструментов",
+    "group": "granite-work"
+  },
+  {
+    "id": 159,
+    "en": "Prepare usable equipment for work underground.",
+    "ru": "Собрать пригодное снаряжение для работы в глубине.",
+    "group": "granite-work"
+  },
+  {
+    "id": 160,
+    "en": "Prepare the hall approach",
+    "ru": "Подготовка подхода к залу",
+    "group": "granite-work"
+  },
+  {
+    "id": 161,
+    "en": "Clear small obstacles along the route.",
+    "ru": "Убрать небольшие препятствия на маршруте.",
+    "group": "granite-work"
+  },
+  {
+    "id": 162,
+    "en": "Prepare building stone",
+    "ru": "Подготовка камня",
+    "group": "granite-work"
+  },
+  {
+    "id": 163,
+    "en": "Select material for the future supports.",
+    "ru": "Подобрать материал для будущих опор.",
+    "group": "granite-work"
+  },
+  {
+    "id": 164,
+    "en": "Check bridge approaches",
+    "ru": "Проверка подходов к мосту",
+    "group": "granite-work"
+  },
+  {
+    "id": 165,
+    "en": "Find safe routes for materials.",
+    "ru": "Найти безопасные пути для материалов.",
+    "group": "granite-work"
+  },
+  {
+    "id": 166,
+    "en": "Gather span stone",
+    "ru": "Добыча камня для пролёта",
+    "group": "granite-work"
+  },
+  {
+    "id": 167,
+    "en": "Collect sturdy stone for the crossing.",
+    "ru": "Собрать прочный камень для переправы.",
+    "group": "granite-work"
+  },
+  {
+    "id": 168,
+    "en": "Deliver supplies",
+    "ru": "Доставка припасов",
+    "group": "granite-work"
+  },
+  {
+    "id": 169,
+    "en": "Stock the worksite with needed provisions.",
+    "ru": "Обеспечить место работ необходимыми запасами.",
+    "group": "granite-work"
+  },
+  {
+    "id": 170,
+    "en": "Prepare construction tools",
+    "ru": "Подготовка строительных инструментов",
+    "group": "granite-work"
+  },
+  {
+    "id": 171,
+    "en": "Prepare equipment before final construction.",
+    "ru": "Подготовить инструменты перед финальной стройкой.",
+    "group": "granite-work"
+  },
+  {
+    "id": 172,
+    "en": "Check the construction site",
+    "ru": "Проверка строительной площадки",
+    "group": "granite-work"
+  },
+  {
+    "id": 173,
+    "en": "Confirm the final approaches are safe.",
+    "ru": "Проверить безопасность последних подходов.",
+    "group": "granite-work"
+  },
+  {
+    "id": 174,
+    "en": "Lior is a sapient gardener of the forest harefolk. He tends his own seed garden and aims to restore seven lost plant species so the forest can feed its inhabitants for generations.",
+    "ru": "Лиор — разумный садовник лесного заячьего народа. Он ведёт собственный семенной сад и хочет вернуть семь утраченных видов растений, чтобы лес вновь мог кормить жителей на протяжении поколений.",
+    "group": "lior-biography"
+  },
+  {
+    "id": 175,
+    "en": "Leafmere is an independent forest world of giant ferns, root-built settlements, streams, sunlit crowns and living paths. The lost plants vanished after the forest's natural cycle was disrupted; restoration begins with seeds and the recovery of fertile soil.",
+    "ru": "Листвень — самостоятельный лесной мир гигантских папоротников, корневых поселений, ручьёв, светлых крон и живых троп. Утраченные растения исчезли после нарушения естественного цикла леса; восстановление начинается с семян и возвращения плодородия.",
+    "group": "lior-worldDescription"
+  },
+  {
+    "id": 176,
+    "en": "Restore seven lost species and establish a sustainable communal garden with seed reserves and a planting calendar that can continue feeding the forest beyond his own lifetime.",
+    "ru": "Вернуть семь утраченных видов и создать устойчивый общинный сад с семенным резервом и календарём посадок, чтобы сад мог прокормить жителей после завершения его собственной жизни.",
+    "group": "lior-lifeGoal"
+  },
+  {
+    "id": 177,
+    "en": "A Garden for Everyone",
+    "ru": "Сад для всех",
+    "group": "lior-finalTitle"
+  },
+  {
+    "id": 178,
+    "en": "The communal garden is open. Seven lost species have returned to Leafmere; its inhabitants now have a seed reserve, a planting calendar and knowledge for generations to come.",
+    "ru": "Общинный сад открыт. Семь утраченных видов вернулись в Листвень; теперь у жителей есть семенной резерв, календарь посадок и знания для будущих поколений.",
+    "group": "lior-finalResult"
+  },
+  {
+    "id": 179,
+    "en": "Lior lived a long, peaceful life beside the garden. He passed on the seed reserve and knowledge, and the garden continued to yield food. When his natural life ended, the guardian preserved his soul beyond the veil. It was not defeat or accidental death.",
+    "ru": "Лиор прожил долгую спокойную жизнь рядом с садом. Он передал семенной запас и знания; сад продолжил приносить урожай. Когда его естественная жизнь подошла к концу, хранитель сохранил его душу в межпространстве. Это не поражение и не случайная гибель.",
+    "group": "lior-epilogue"
+  },
+  {
+    "id": 180,
+    "en": "Seed Yard",
+    "ru": "Двор семян",
+    "group": "lior-stop"
+  },
+  {
+    "id": 181,
+    "en": "Lior's home, old seed stores and the first forest trail.",
+    "ru": "Дом Лиора, хранилище старых семян, начало зелёной тропы.",
+    "group": "lior-stop"
+  },
+  {
+    "id": 182,
+    "en": "Fern Hollow",
+    "ru": "Папоротниковая низина",
+    "group": "lior-stop"
+  },
+  {
+    "id": 183,
+    "en": "Giant ferns and the first surviving seeds.",
+    "ru": "Гигантские папоротники и первые уцелевшие семена.",
+    "group": "lior-stop"
+  },
+  {
+    "id": 184,
+    "en": "Mossbrook",
+    "ru": "Моховой ручей",
+    "group": "lior-stop"
+  },
+  {
+    "id": 185,
+    "en": "A clear brook, damp soil and two more plant species.",
+    "ru": "Прозрачный ручей, влажная почва и ещё два вида.",
+    "group": "lior-stop"
+  },
+  {
+    "id": 186,
+    "en": "Root Terrace",
+    "ru": "Корневая терраса",
+    "group": "lior-stop"
+  },
+  {
+    "id": 187,
+    "en": "Root pockets and wind carrying seeds from the upper branches.",
+    "ru": "Корневые карманы и ветер, приносящий семена верхних ветвей.",
+    "group": "lior-stop"
+  },
+  {
+    "id": 188,
+    "en": "Sunlit Canopy",
+    "ru": "Светлая крона",
+    "group": "lior-stop"
+  },
+  {
+    "id": 189,
+    "en": "Sunlit branches and a sheltered nursery for seven species.",
+    "ru": "Светлые ветви и защищённый рассадник для семи видов.",
+    "group": "lior-stop"
+  },
+  {
+    "id": 190,
+    "en": "Commons Garden",
+    "ru": "Общинный сад",
+    "group": "lior-stop"
+  },
+  {
+    "id": 191,
+    "en": "An open irrigated glade and a new seed reserve.",
+    "ru": "Открытая орошаемая поляна и новый семенной запас.",
+    "group": "lior-stop"
+  },
+  {
+    "id": 192,
+    "en": "First Seeds",
+    "ru": "Первые семена",
+    "group": "lior-chapter"
+  },
+  {
+    "id": 193,
+    "en": "Inspect stored seeds",
+    "ru": "Проверить старые запасы",
+    "group": "lior-work"
+  },
+  {
+    "id": 194,
+    "en": "Inspect the seed stores and set aside damaged batches.",
+    "ru": "Осмотреть семенной запас и отделить испорченные партии.",
+    "group": "lior-work"
+  },
+  {
+    "id": 195,
+    "en": "Stores inspected.",
+    "ru": "Запасы проверены.",
+    "group": "lior-work"
+  },
+  {
+    "id": 196,
+    "en": "Survey forest trails",
+    "ru": "Обследовать лесные тропы",
+    "group": "lior-work"
+  },
+  {
+    "id": 197,
+    "en": "Find an approach to Fern Hollow and prepare a seed pouch.",
+    "ru": "Найти подход к папоротниковой низине и приготовить сумку для семян.",
+    "group": "lior-work"
+  },
+  {
+    "id": 198,
+    "en": "Route and seed pouch ready.",
+    "ru": "Маршрут и сумка готовы.",
+    "group": "lior-work"
+  },
+  {
+    "id": 199,
+    "en": "Find the first two species",
+    "ru": "Найти первые два вида",
+    "group": "lior-task"
+  },
+  {
+    "id": 200,
+    "en": "Recover surviving seeds of Silver Fern and Amber Bean.",
+    "ru": "Собрать уцелевшие семена серебряного папоротника и янтарного боба.",
+    "group": "lior-task"
+  },
+  {
+    "id": 201,
+    "en": "Two lost species recovered.",
+    "ru": "Два утраченных вида возвращены.",
+    "group": "lior-task"
+  },
+  {
+    "id": 202,
+    "en": "Check the living seeds",
+    "ru": "Проверить живые семена",
+    "group": "lior-task"
+  },
+  {
+    "id": 203,
+    "en": "Select viable seeds and keep each species separate.",
+    "ru": "Отобрать жизнеспособные семена и сохранить отдельно каждый вид.",
+    "group": "lior-task"
+  },
+  {
+    "id": 204,
+    "en": "The first seed lots are verified and stored.",
+    "ru": "Первые партии проверены и сохранены.",
+    "group": "lior-task"
+  },
+  {
+    "id": 205,
+    "en": "Establish trial beds",
+    "ru": "Заложить пробные посевы",
+    "group": "lior-task"
+  },
+  {
+    "id": 206,
+    "en": "Prepare separate beds and sow the first recovered plants.",
+    "ru": "Подготовить отдельные грядки и посеять первые восстановленные растения.",
+    "group": "lior-task"
+  },
+  {
+    "id": 207,
+    "en": "The first trial beds are planted.",
+    "ru": "Первые посевы заложены.",
+    "group": "lior-task"
+  },
+  {
+    "id": 208,
+    "en": "Living Soil",
+    "ru": "Живая почва",
+    "group": "lior-chapter"
+  },
+  {
+    "id": 209,
+    "en": "Prepare the water route",
+    "ru": "Подготовить водный маршрут",
+    "group": "lior-work"
+  },
+  {
+    "id": 210,
+    "en": "Check the lower paths and prepare water containers.",
+    "ru": "Проверить нижние тропы и приготовить ёмкости для воды.",
+    "group": "lior-work"
+  },
+  {
+    "id": 211,
+    "en": "The water route is ready.",
+    "ru": "Водный маршрут подготовлен.",
+    "group": "lior-work"
+  },
+  {
+    "id": 212,
+    "en": "Free the brook",
+    "ru": "Освободить ручей",
+    "group": "lior-task"
+  },
+  {
+    "id": 213,
+    "en": "Clear the natural channels of Mossbrook while preserving its banks.",
+    "ru": "Очистить природные протоки Мохового ручья, сохранив его берега.",
+    "group": "lior-task"
+  },
+  {
+    "id": 214,
+    "en": "The gentle water flow is restored.",
+    "ru": "Мягкий поток воды восстановлен.",
+    "group": "lior-task"
+  },
+  {
+    "id": 215,
+    "en": "Restore living soil",
+    "ru": "Восстановить живую почву",
+    "group": "lior-task"
+  },
+  {
+    "id": 216,
+    "en": "Restore moisture and fertile layers to damaged forest beds.",
+    "ru": "Вернуть влажность и плодородный слой в повреждённые лесные грядки.",
+    "group": "lior-task"
+  },
+  {
+    "id": 217,
+    "en": "The soil is ready for planting again.",
+    "ru": "Почва снова подходит для посадки.",
+    "group": "lior-task"
+  },
+  {
+    "id": 218,
+    "en": "Find two more species",
+    "ru": "Найти ещё два вида",
+    "group": "lior-task"
+  },
+  {
+    "id": 219,
+    "en": "Recover surviving seeds of Brook Lotus and Mossroot.",
+    "ru": "Собрать сохранившиеся семена ручьевого лотоса и мшистого корня.",
+    "group": "lior-task"
+  },
+  {
+    "id": 220,
+    "en": "Four species are now recovered.",
+    "ru": "В коллекции четыре восстановленных вида.",
+    "group": "lior-task"
+  },
+  {
+    "id": 221,
+    "en": "Seven Living Species",
+    "ru": "Семь живых видов",
+    "group": "lior-chapter"
+  },
+  {
+    "id": 222,
+    "en": "Mark the root trail",
+    "ru": "Разметить корневую тропу",
+    "group": "lior-work"
+  },
+  {
+    "id": 223,
+    "en": "Find a stable approach to Root Terrace.",
+    "ru": "Найти устойчивый подход к корневой террасе.",
+    "group": "lior-work"
+  },
+  {
+    "id": 224,
+    "en": "The safe approach is marked.",
+    "ru": "Безопасный подход отмечен.",
+    "group": "lior-work"
+  },
+  {
+    "id": 225,
+    "en": "Prepare seed packets",
+    "ru": "Подготовить гербарий",
+    "group": "lior-work"
+  },
+  {
+    "id": 226,
+    "en": "Prepare separately labelled packets for rare seeds.",
+    "ru": "Приготовить отдельные подписанные пакеты для редких семян.",
+    "group": "lior-work"
+  },
+  {
+    "id": 227,
+    "en": "Seed packets are ready.",
+    "ru": "Семенные пакеты готовы.",
+    "group": "lior-work"
+  },
+  {
+    "id": 228,
+    "en": "Study the seed rain",
+    "ru": "Изучить семенной дождь",
+    "group": "lior-work"
+  },
+  {
+    "id": 229,
+    "en": "Track where wind and water carry seeds from the upper branches.",
+    "ru": "Проследить, куда ветер и вода приносят семена с верхних ветвей.",
+    "group": "lior-work"
+  },
+  {
+    "id": 230,
+    "en": "Useful directions are marked.",
+    "ru": "Полезные направления отмечены.",
+    "group": "lior-work"
+  },
+  {
+    "id": 231,
+    "en": "Recover Rootberry",
+    "ru": "Найти корневую ягоду",
+    "group": "lior-task"
+  },
+  {
+    "id": 232,
+    "en": "Survey sheltered root pockets and recover Rootberry seeds.",
+    "ru": "Обследовать защищённые корневые карманы и восстановить семена корневой ягоды.",
+    "group": "lior-task"
+  },
+  {
+    "id": 233,
+    "en": "The fifth lost species is recovered.",
+    "ru": "Пятый утраченный вид возвращён.",
+    "group": "lior-task"
+  },
+  {
+    "id": 234,
+    "en": "Recover Sun Nut",
+    "ru": "Найти солнечный орех",
+    "group": "lior-task"
+  },
+  {
+    "id": 235,
+    "en": "Recover surviving nuts that fell from the upper branches onto the terrace.",
+    "ru": "Собрать уцелевшие орехи, упавшие с верхних ветвей на террасу.",
+    "group": "lior-task"
+  },
+  {
+    "id": 236,
+    "en": "The sixth lost species is recovered.",
+    "ru": "Шестой утраченный вид возвращён.",
+    "group": "lior-task"
+  },
+  {
+    "id": 237,
+    "en": "Recover Crown Honeyflower",
+    "ru": "Найти кронный медоцвет",
+    "group": "lior-task"
+  },
+  {
+    "id": 238,
+    "en": "Find wind-preserved Honeyflower seeds and verify the full seed collection.",
+    "ru": "Отыскать сохранённые ветром семена медоцвета и проверить весь семенной запас.",
+    "group": "lior-task"
+  },
+  {
+    "id": 239,
+    "en": "All seven lost species are recovered and preserved.",
+    "ru": "Все семь утраченных видов возвращены и сохранены.",
+    "group": "lior-task"
+  },
+  {
+    "id": 240,
+    "en": "Garden of Tomorrow",
+    "ru": "Сад будущего",
+    "group": "lior-chapter"
+  },
+  {
+    "id": 241,
+    "en": "Prepare the nursery",
+    "ru": "Подготовить рассадник",
+    "group": "lior-work"
+  },
+  {
+    "id": 242,
+    "en": "Check the light and gather materials for sheltered nursery beds.",
+    "ru": "Проверить свет и собрать материалы для защищённых грядок.",
+    "group": "lior-work"
+  },
+  {
+    "id": 243,
+    "en": "The nursery site is ready.",
+    "ru": "Место для рассадника подготовлено.",
+    "group": "lior-work"
+  },
+  {
+    "id": 244,
+    "en": "Lay out seven beds",
+    "ru": "Разбить семь грядок",
+    "group": "lior-task"
+  },
+  {
+    "id": 245,
+    "en": "Create suitable separate beds for all seven recovered plants.",
+    "ru": "Создать подходящие отдельные места для всех семи восстановленных растений.",
+    "group": "lior-task"
+  },
+  {
+    "id": 246,
+    "en": "Seven beds are ready.",
+    "ru": "Семь грядок подготовлены.",
+    "group": "lior-task"
+  },
+  {
+    "id": 247,
+    "en": "Establish irrigation",
+    "ru": "Настроить орошение",
+    "group": "lior-task"
+  },
+  {
+    "id": 248,
+    "en": "Set up dependable watering and protect young plants from drying out.",
+    "ru": "Устроить устойчивую подачу воды и защитить молодые посадки от пересыхания.",
+    "group": "lior-task"
+  },
+  {
+    "id": 249,
+    "en": "Irrigation is working.",
+    "ru": "Орошение работает.",
+    "group": "lior-task"
+  },
+  {
+    "id": 250,
+    "en": "Transplant seven species",
+    "ru": "Пересадить семь видов",
+    "group": "lior-task"
+  },
+  {
+    "id": 251,
+    "en": "Move prepared seedlings of all seven species into the stable nursery.",
+    "ru": "Перенести подготовленные саженцы всех видов в устойчивый рассадник.",
+    "group": "lior-task"
+  },
+  {
+    "id": 252,
+    "en": "All seven species are growing in the new nursery.",
+    "ru": "Все семь видов выращиваются в новом рассаднике.",
+    "group": "lior-task"
+  },
+  {
+    "id": 253,
+    "en": "Prepare the garden path",
+    "ru": "Подготовить дорогу к саду",
+    "group": "lior-work"
+  },
+  {
+    "id": 254,
+    "en": "Mark stable paths to the future communal clearing.",
+    "ru": "Отметить устойчивые тропы к будущей общей поляне.",
+    "group": "lior-work"
+  },
+  {
+    "id": 255,
+    "en": "The garden path is ready.",
+    "ru": "Дорога подготовлена.",
+    "group": "lior-work"
+  },
+  {
+    "id": 256,
+    "en": "Gather planting stock",
+    "ru": "Собрать посадочный запас",
+    "group": "lior-work"
+  },
+  {
+    "id": 257,
+    "en": "Prepare healthy young plants and soil reserves.",
+    "ru": "Подготовить здоровые молодые растения и запас почвы.",
+    "group": "lior-work"
+  },
+  {
+    "id": 258,
+    "en": "Planting stock is assembled.",
+    "ru": "Посадочный запас собран.",
+    "group": "lior-work"
+  },
+  {
+    "id": 259,
+    "en": "Check the water reserve",
+    "ru": "Проверить запас воды",
+    "group": "lior-work"
+  },
+  {
+    "id": 260,
+    "en": "Ensure water reserves will support the new planting.",
+    "ru": "Убедиться, что воды хватит после пересадки.",
+    "group": "lior-work"
+  },
+  {
+    "id": 261,
+    "en": "Water reserves are verified.",
+    "ru": "Запас воды проверен.",
+    "group": "lior-work"
+  },
+  {
+    "id": 262,
+    "en": "Prepare seed storage",
+    "ru": "Устроить хранение семян",
+    "group": "lior-work"
+  },
+  {
+    "id": 263,
+    "en": "Prepare dry compartments for the next generation of seeds.",
+    "ru": "Подготовить сухие ячейки для следующего поколения семян.",
+    "group": "lior-work"
+  },
+  {
+    "id": 264,
+    "en": "Seed storage is ready.",
+    "ru": "Семенное хранилище готово.",
+    "group": "lior-work"
+  },
+  {
+    "id": 265,
+    "en": "Check the plantings",
+    "ru": "Проверить устойчивость посадок",
+    "group": "lior-work"
+  },
+  {
+    "id": 266,
+    "en": "Inspect nutrition and temporary shelters of cultivated plants.",
+    "ru": "Осмотреть питание и съёмные укрытия выращенных растений.",
+    "group": "lior-work"
+  },
+  {
+    "id": 267,
+    "en": "The plantings are ready to move.",
+    "ru": "Посадки готовы к переносу.",
+    "group": "lior-work"
+  },
+  {
+    "id": 268,
+    "en": "Gather a new seed stock",
+    "ru": "Собрать новый семенной запас",
+    "group": "lior-task"
+  },
+  {
+    "id": 269,
+    "en": "Collect mature seeds of every recovered species and preserve a reserve.",
+    "ru": "Собрать созревший запас семян всех восстановленных видов и сохранить резерв.",
+    "group": "lior-task"
+  },
+  {
+    "id": 270,
+    "en": "A new viable seed stock is secured.",
+    "ru": "Новый жизнеспособный семенной запас создан.",
+    "group": "lior-task"
+  },
+  {
+    "id": 271,
+    "en": "Create the planting calendar",
+    "ru": "Составить календарь посадок",
+    "group": "lior-task"
+  },
+  {
+    "id": 272,
+    "en": "Record growth cycles, planting order and seed-preservation practices.",
+    "ru": "Описать циклы роста, очередность посевов и правила сохранения семян.",
+    "group": "lior-task"
+  },
+  {
+    "id": 273,
+    "en": "The planting calendar and care plan are ready.",
+    "ru": "Календарь и план ухода готовы.",
+    "group": "lior-task"
+  },
+  {
+    "id": 274,
+    "en": "Open the communal garden",
+    "ru": "Открыть общинный сад",
+    "group": "lior-task"
+  },
+  {
+    "id": 275,
+    "en": "Finish moving the plants and establish a sustainable garden with seed reserves for all Leafmere.",
+    "ru": "Завершить перенос растений и открыть устойчивый сад с семенным резервом для всего Лиственя.",
+    "group": "lior-task"
+  },
+  {
+    "id": 276,
+    "en": "The communal garden is open. Seven lost species have returned to Leafmere.",
+    "ru": "Общинный сад открыт. Семь утраченных видов вернулись в Листвень.",
+    "group": "lior-task"
+  },
+  {
+    "id": 277,
+    "en": "Saar is a sapient sand lizardfolk traveler of Duneshift. He reads stars, winds and tracks in the sand, seeking safe water routes for nomadic communities.",
+    "ru": "Саар — разумный песчаный ящеролюд, опытный странник Барханара. Он читает звёзды, ветер и следы на песке, ищет безопасные водные маршруты для кочевых общин.",
+    "group": "saar-biography"
+  },
+  {
+    "id": 278,
+    "en": "Duneshift is a world of shifting dunes, scattered oases and nomadic craft settlements. Wells are failing and winds erase familiar paths.",
+    "ru": "Барханар — мир подвижных барханов, рассеянных оазисов и поселений кочевых ремесленников. Колодцы мелеют, а ветер стирает привычные пути.",
+    "group": "saar-worldDescription"
+  },
+  {
+    "id": 279,
+    "en": "Find a dependable water source and safe routes to it, freeing communities from reliance on failing wells.",
+    "ru": "Найти надёжный источник воды и безопасные пути к нему, чтобы общины больше не зависели от исчезающих колодцев.",
+    "group": "saar-lifeGoal"
+  },
+  {
+    "id": 280,
+    "en": "Caravan Oasis",
+    "ru": "Караванный оазис",
+    "group": "saar-finalTitle"
+  },
+  {
+    "id": 281,
+    "en": "Caravan Oasis is open. The first water caravan used the safe route; the source, reserves and maps are verified.",
+    "ru": "Караванный оазис открыт. Первый водный караван прошёл по безопасному маршруту; источник, запас воды и карты проверены.",
+    "group": "saar-finalResult"
+  },
+  {
+    "id": 282,
+    "en": "Saar became a keeper of water routes, living a long life and passing on his knowledge of stars, winds and springs to other travelers. When his natural life ended, the guardian preserved his soul beyond the Veil. This is neither accidental death nor defeat.",
+    "ru": "Саар стал проводником водных путей. Он прожил долгую жизнь, передав знания о звёздах, ветрах и источниках другим странникам. Когда его жизнь естественно завершилась, хранитель сохранил его душу за Завесой. Это не случайная гибель и не поражение.",
+    "group": "saar-epilogue"
+  },
+  {
+    "id": 283,
+    "en": "Wayfarer's Court",
+    "ru": "Двор путника",
+    "group": "saar-stop"
+  },
+  {
+    "id": 284,
+    "en": "Saar's home, shaded shelters and a water cistern.",
+    "ru": "Дом Саара, навесы и цистерна для запаса воды.",
+    "group": "saar-stop"
+  },
+  {
+    "id": 285,
+    "en": "Dune Sea",
+    "ru": "Море барханов",
+    "group": "saar-stop"
+  },
+  {
+    "id": 286,
+    "en": "Shifting dunes and stone markers for night travel.",
+    "ru": "Подвижные барханы и каменные ориентиры для ночного пути.",
+    "group": "saar-stop"
+  },
+  {
+    "id": 287,
+    "en": "Dry Wells",
+    "ru": "Сухие колодцы",
+    "group": "saar-stop"
+  },
+  {
+    "id": 288,
+    "en": "Old stone wells and a fading oasis.",
+    "ru": "Старые каменные колодцы и иссякающий оазис.",
+    "group": "saar-stop"
+  },
+  {
+    "id": 289,
+    "en": "Wind Gates",
+    "ru": "Ветровые ворота",
+    "group": "saar-stop"
+  },
+  {
+    "id": 290,
+    "en": "Sandstone corridor with shelter from sandstorms.",
+    "ru": "Коридор песчаника с укрытиями от песчаных бурь.",
+    "group": "saar-stop"
+  },
+  {
+    "id": 291,
+    "en": "Hidden Aquifer",
+    "ru": "Скрытый водоносный слой",
+    "group": "saar-stop"
+  },
+  {
+    "id": 292,
+    "en": "Rock basin with a natural fissure and underground spring.",
+    "ru": "Скалистая котловина с природной трещиной и подземным источником.",
+    "group": "saar-stop"
+  },
+  {
+    "id": 293,
+    "en": "Reliable watering station and marked caravan paths.",
+    "ru": "Надёжный водопой и размеченные тропы для караванов.",
+    "group": "saar-stop"
+  },
+  {
+    "id": 294,
+    "en": "Reading the Stars",
+    "ru": "Путь по звёздам",
+    "group": "saar-chapter"
+  },
+  {
+    "id": 295,
+    "en": "Check supplies",
+    "ru": "Проверить снаряжение",
+    "group": "saar-work"
+  },
+  {
+    "id": 296,
+    "en": "Prepare flasks, map and measuring cord.",
+    "ru": "Подготовить фляги, карту и измерительный шнур.",
+    "group": "saar-work"
+  },
+  {
+    "id": 297,
+    "en": "Supplies ready.",
+    "ru": "Снаряжение готово.",
+    "group": "saar-work"
+  },
+  {
+    "id": 298,
+    "en": "Survey dune edges",
+    "ru": "Изучить край барханов",
+    "group": "saar-work"
+  },
+  {
+    "id": 299,
+    "en": "Locate stable landmarks near the settlement.",
+    "ru": "Найти устойчивые ориентиры рядом с поселением.",
+    "group": "saar-work"
+  },
+  {
+    "id": 300,
+    "en": "Landmarks mapped.",
+    "ru": "Ориентиры нанесены на карту.",
+    "group": "saar-work"
+  },
+  {
+    "id": 301,
+    "en": "Chart the stars",
+    "ru": "Составить звёздную карту",
+    "group": "saar-task"
+  },
+  {
+    "id": 302,
+    "en": "Record directions from night constellations.",
+    "ru": "Записать направление по ночным созвездиям.",
+    "group": "saar-task"
+  },
+  {
+    "id": 303,
+    "en": "Star map ready.",
+    "ru": "Звёздная карта готова.",
+    "group": "saar-task"
+  },
+  {
+    "id": 304,
+    "en": "Study dune drift",
+    "ru": "Изучить движение песка",
+    "group": "saar-task"
+  },
+  {
+    "id": 305,
+    "en": "Measure wind-driven dune shifts.",
+    "ru": "Измерить, как ветер меняет гребни барханов.",
+    "group": "saar-task"
+  },
+  {
+    "id": 306,
+    "en": "Dangerous directions marked.",
+    "ru": "Опасные направления отмечены.",
+    "group": "saar-task"
+  },
+  {
+    "id": 307,
+    "en": "Mark the first route",
+    "ru": "Разметить первый путь",
+    "group": "saar-task"
+  },
+  {
+    "id": 308,
+    "en": "Verify a trail between stable stone markers.",
+    "ru": "Проверить тропу между устойчивыми каменными ориентирами.",
+    "group": "saar-task"
+  },
+  {
+    "id": 309,
+    "en": "First route mapped.",
+    "ru": "Первый маршрут нанесён на карту.",
+    "group": "saar-task"
+  },
+  {
+    "id": 310,
+    "en": "Vanishing Water",
+    "ru": "Исчезающая вода",
+    "group": "saar-chapter"
+  },
+  {
+    "id": 311,
+    "en": "Scout old watering sites",
+    "ru": "Обойти старые водопои",
+    "group": "saar-work"
+  },
+  {
+    "id": 312,
+    "en": "Map old wells and safe approaches.",
+    "ru": "Отметить старые колодцы и безопасные подходы.",
+    "group": "saar-work"
+  },
+  {
+    "id": 313,
+    "en": "Wells located.",
+    "ru": "Колодцы найдены.",
+    "group": "saar-work"
+  },
+  {
+    "id": 314,
+    "en": "Measure well depth",
+    "ru": "Измерить глубину колодцев",
+    "group": "saar-task"
+  },
+  {
+    "id": 315,
+    "en": "Inspect water levels in old wells.",
+    "ru": "Проверить уровень воды в старых колодцах.",
+    "group": "saar-task"
+  },
+  {
+    "id": 316,
+    "en": "Water levels recorded.",
+    "ru": "Уровень воды записан.",
+    "group": "saar-task"
+  },
+  {
+    "id": 317,
+    "en": "Check water samples",
+    "ru": "Проверить воду",
+    "group": "saar-task"
+  },
+  {
+    "id": 318,
+    "en": "Compare fresh and saline water supplies.",
+    "ru": "Сравнить запасы пресной и солёной воды.",
+    "group": "saar-task"
+  },
+  {
+    "id": 319,
+    "en": "Usable reserves identified.",
+    "ru": "Пригодные запасы определены.",
+    "group": "saar-task"
+  },
+  {
+    "id": 320,
+    "en": "Trace damp sand",
+    "ru": "Проследить влажный песок",
+    "group": "saar-task"
+  },
+  {
+    "id": 321,
+    "en": "Follow signs of moisture toward underground flow.",
+    "ru": "Найти направление подземного стока по следам влаги.",
+    "group": "saar-task"
+  },
+  {
+    "id": 322,
+    "en": "Deep-water clue found.",
+    "ru": "Найден след глубинной воды.",
+    "group": "saar-task"
+  },
+  {
+    "id": 323,
+    "en": "A Route Against the Wind",
+    "ru": "Дорога против ветра",
+    "group": "saar-chapter"
+  },
+  {
+    "id": 324,
+    "en": "Survey the ravine",
+    "ru": "Обследовать ущелье",
+    "group": "saar-work"
+  },
+  {
+    "id": 325,
+    "en": "Locate a safe entrance between cliffs.",
+    "ru": "Найти безопасный вход между скал.",
+    "group": "saar-work"
+  },
+  {
+    "id": 326,
+    "en": "Entrance marked.",
+    "ru": "Вход отмечен.",
+    "group": "saar-work"
+  },
+  {
+    "id": 327,
+    "en": "Track wind changes",
+    "ru": "Изучить смену ветра",
+    "group": "saar-work"
+  },
+  {
+    "id": 328,
+    "en": "Compare morning and evening wind directions.",
+    "ru": "Сравнить направление ветра утром и вечером.",
+    "group": "saar-work"
+  },
+  {
+    "id": 329,
+    "en": "Wind pattern recorded.",
+    "ru": "Режим ветра записан.",
+    "group": "saar-work"
+  },
+  {
+    "id": 330,
+    "en": "Locate shelters",
+    "ru": "Найти укрытия",
+    "group": "saar-work"
+  },
+  {
+    "id": 331,
+    "en": "Check rock recesses for storm protection.",
+    "ru": "Проверить скальные ниши на защиту от бурь.",
+    "group": "saar-work"
+  },
+  {
+    "id": 332,
+    "en": "Rest stops marked.",
+    "ru": "Места отдыха отмечены.",
+    "group": "saar-work"
+  },
+  {
+    "id": 333,
+    "en": "Check wind shadows",
+    "ru": "Проверить ветровые тени",
+    "group": "saar-task"
+  },
+  {
+    "id": 334,
+    "en": "Measure sheltered corridors in the ravine.",
+    "ru": "Измерить защищённые коридоры в ущелье.",
+    "group": "saar-task"
+  },
+  {
+    "id": 335,
+    "en": "Safe passages found.",
+    "ru": "Безопасные проходы найдены.",
+    "group": "saar-task"
+  },
+  {
+    "id": 336,
+    "en": "Place five markers",
+    "ru": "Поставить пять ориентиров",
+    "group": "saar-task"
+  },
+  {
+    "id": 337,
+    "en": "Mark turns with stone cairns above the sand.",
+    "ru": "Отметить повороты каменными маяками выше песка.",
+    "group": "saar-task"
+  },
+  {
+    "id": 338,
+    "en": "Five route markers placed.",
+    "ru": "Пять ориентиров установлены.",
+    "group": "saar-task"
+  },
+  {
+    "id": 339,
+    "en": "Verify the gate crossing",
+    "ru": "Проверить путь через ворота",
+    "group": "saar-task"
+  },
+  {
+    "id": 340,
+    "en": "Travel the route with water and rest allowances.",
+    "ru": "Пройти маршрут с запасом воды и временем на отдых.",
+    "group": "saar-task"
+  },
+  {
+    "id": 341,
+    "en": "Wind Gates crossing verified.",
+    "ru": "Путь через Ветровые ворота проверен.",
+    "group": "saar-task"
+  },
+  {
+    "id": 342,
+    "en": "Water Beneath Stone",
+    "ru": "Вода под камнем",
+    "group": "saar-chapter"
+  },
+  {
+    "id": 343,
+    "en": "Survey the rock basin",
+    "ru": "Обследовать котловину",
+    "group": "saar-work"
+  },
+  {
+    "id": 344,
+    "en": "Locate fissures where water seeps.",
+    "ru": "Определить трещины, по которым просачивается вода.",
+    "group": "saar-work"
+  },
+  {
+    "id": 345,
+    "en": "Fissures marked.",
+    "ru": "Трещины отмечены.",
+    "group": "saar-work"
+  },
+  {
+    "id": 346,
+    "en": "Find the natural spring",
+    "ru": "Найти природный источник",
+    "group": "saar-task"
+  },
+  {
+    "id": 347,
+    "en": "Follow the damp fissure to an underground spring.",
+    "ru": "Проследить влажную трещину до подземного родника.",
+    "group": "saar-task"
+  },
+  {
+    "id": 348,
+    "en": "Spring found.",
+    "ru": "Источник найден.",
+    "group": "saar-task"
+  },
+  {
+    "id": 349,
+    "en": "Test spring reliability",
+    "ru": "Проверить устойчивость родника",
+    "group": "saar-task"
+  },
+  {
+    "id": 350,
+    "en": "Compare flow and replenishment after drawing water.",
+    "ru": "Сравнить поток и восстановление воды после забора.",
+    "group": "saar-task"
+  },
+  {
+    "id": 351,
+    "en": "Reliable flow verified.",
+    "ru": "Устойчивый дебит подтверждён.",
+    "group": "saar-task"
+  },
+  {
+    "id": 352,
+    "en": "Prepare a protected intake",
+    "ru": "Подготовить защищённый водозабор",
+    "group": "saar-task"
+  },
+  {
+    "id": 353,
+    "en": "Prepare an intake without damaging the natural spring.",
+    "ru": "Обуcтроить водозабор без повреждения природного источника.",
+    "group": "saar-task"
+  },
+  {
+    "id": 354,
+    "en": "Intake protected.",
+    "ru": "Водозабор защищён.",
+    "group": "saar-task"
+  },
+  {
+    "id": 355,
+    "en": "Calculate daily reserve",
+    "ru": "Рассчитать дневной запас",
+    "group": "saar-work"
+  },
+  {
+    "id": 356,
+    "en": "Compare daily water demand with spring flow.",
+    "ru": "Сопоставить потребность в воде с дебитом источника.",
+    "group": "saar-work"
+  },
+  {
+    "id": 357,
+    "en": "Safe capacity calculated.",
+    "ru": "Безопасный объём рассчитан.",
+    "group": "saar-work"
+  },
+  {
+    "id": 358,
+    "en": "Prepare cisterns",
+    "ru": "Подготовить цистерны",
+    "group": "saar-work"
+  },
+  {
+    "id": 359,
+    "en": "Check seals on containers and lids.",
+    "ru": "Проверить герметичность ёмкостей и крышек.",
+    "group": "saar-work"
+  },
+  {
+    "id": 360,
+    "en": "Cisterns ready.",
+    "ru": "Цистерны готовы.",
+    "group": "saar-work"
+  },
+  {
+    "id": 361,
+    "en": "Mark the return route",
+    "ru": "Разметить обратный путь",
+    "group": "saar-work"
+  },
+  {
+    "id": 362,
+    "en": "Place durable markers from the spring to the settlement.",
+    "ru": "Поставить устойчивые ориентиры от источника к поселению.",
+    "group": "saar-work"
+  },
+  {
+    "id": 363,
+    "en": "Return route marked.",
+    "ru": "Обратный путь размечен.",
+    "group": "saar-work"
+  },
+  {
+    "id": 364,
+    "en": "Map watering points",
+    "ru": "Составить карту водопоев",
+    "group": "saar-work"
+  },
+  {
+    "id": 365,
+    "en": "Combine routes, shelters and water sources into one map.",
+    "ru": "Объединить маршруты, укрытия и водопои в одну карту.",
+    "group": "saar-work"
+  },
+  {
+    "id": 366,
+    "en": "Water-route map ready.",
+    "ru": "Карта готова.",
+    "group": "saar-work"
+  },
+  {
+    "id": 367,
+    "en": "Verify water reserves",
+    "ru": "Проверить запас воды",
+    "group": "saar-work"
+  },
+  {
+    "id": 368,
+    "en": "Check filled containers and sand protection.",
+    "ru": "Проверить заполнение ёмкостей и защиту от песка.",
+    "group": "saar-work"
+  },
+  {
+    "id": 369,
+    "en": "Water reserve ready.",
+    "ru": "Резерв воды готов.",
+    "group": "saar-work"
+  },
+  {
+    "id": 370,
+    "en": "Prepare the first water load",
+    "ru": "Подготовить первый водный груз",
+    "group": "saar-task"
+  },
+  {
+    "id": 371,
+    "en": "Draw a verified quantity of water and secure the containers.",
+    "ru": "Набрать проверенный объём и закрепить ёмкости.",
+    "group": "saar-task"
+  },
+  {
+    "id": 372,
+    "en": "First water load ready.",
+    "ru": "Первый груз готов.",
+    "group": "saar-task"
+  },
+  {
+    "id": 373,
+    "en": "Escort the first water caravan",
+    "ru": "Провести первый водный караван",
+    "group": "saar-task"
+  },
+  {
+    "id": 374,
+    "en": "Follow the marked route with the load, preserving water reserves.",
+    "ru": "Пройти размеченный путь с грузом, не теряя запас воды.",
+    "group": "saar-task"
+  },
+  {
+    "id": 375,
+    "en": "Caravan reached the oasis.",
+    "ru": "Караван достиг оазиса.",
+    "group": "saar-task"
+  },
+  {
+    "id": 376,
+    "en": "Open Caravan Oasis",
+    "ru": "Открыть Караванный оазис",
+    "group": "saar-task"
+  },
+  {
+    "id": 377,
+    "en": "Verify the watering station, reserves and safe route access.",
+    "ru": "Проверить водопой, запас и доступность безопасного маршрута.",
+    "group": "saar-task"
+  },
+  {
+    "id": 378,
+    "en": "Caravan Oasis open.",
+    "ru": "Караванный оазис открыт.",
+    "group": "saar-task"
+  },
+  {
+    "id": 379,
+    "en": "Naya is a sapient river spirit and healer of Riverveil. She understands water and medicinal plants; she seeks to restore the river and the health of its inhabitants.",
+    "ru": "Найя — разумный речной дух и целительница Течелесья. Она понимает свойства воды и лекарственных растений; её задача — спасти реку и помочь жителям вернуть здоровье.",
+    "group": "naya-biography"
+  },
+  {
+    "id": 380,
+    "en": "Riverveil is a world of rivers and watery terraces where settlements rely on healthy currents. Polluted sediment from upstream tributaries disrupted natural water purification and caused illness downstream.",
+    "ru": "Течелесье — мир рек и водяных террас, где поселения зависят от здоровья течений. Загрязнённый ил из верхних притоков нарушил природную очистку воды и вызвал болезни ниже по течению.",
+    "group": "naya-worldDescription"
+  },
+  {
+    "id": 381,
+    "en": "Restore the river and its inhabitants' health, then establish a medicinal pool where the craft can be passed on.",
+    "ru": "Восстановить чистоту реки, здоровье жителей и открыть лекарственную заводь, где знания можно передавать дальше.",
+    "group": "naya-lifeGoal"
+  },
+  {
+    "id": 382,
+    "en": "Medicinal Pool",
+    "ru": "Лекарственная заводь",
+    "group": "naya-finalTitle"
+  },
+  {
+    "id": 383,
+    "en": "The Medicinal Pool is open. Clean currents sustain river life again, care supplies are ready, and restorative practices and knowledge are preserved.",
+    "ru": "Лекарственная заводь открыта. Чистый поток снова поддерживает жизнь реки, средства ухода готовы, правила оздоровления и знания сохранены.",
+    "group": "naya-finalResult"
+  },
+  {
+    "id": 384,
+    "en": "Naya lived a long life beside the pool. She protected the currents and passed her craft on to future healers. When her natural life ended, the guardian preserved her soul beyond the Veil. This is neither defeat nor accidental death.",
+    "ru": "Найя прожила долгую жизнь у заводи. Она сохранила здоровье течений и передала своё ремесло будущим целителям. Когда её естественная жизнь завершилась, хранитель сохранил её душу за Завесой. Это не поражение и не случайная гибель.",
+    "group": "naya-epilogue"
+  },
+  {
+    "id": 385,
+    "en": "Quiet Backwater",
+    "ru": "Тихая заводь",
+    "group": "naya-stop"
+  },
+  {
+    "id": 386,
+    "en": "Naya's home, watery terraces and a small preparation table.",
+    "ru": "Дом Найи, водные террасы и небольшой стол для приготовления средств.",
+    "group": "naya-stop"
+  },
+  {
+    "id": 387,
+    "en": "Tributary Confluence",
+    "ru": "Слияние притоков",
+    "group": "naya-stop"
+  },
+  {
+    "id": 388,
+    "en": "Two river branches bring cloudy sediment into one current.",
+    "ru": "Две ветви реки несут мутный ил к общему течению.",
+    "group": "naya-stop"
+  },
+  {
+    "id": 389,
+    "en": "Flooded Terraces",
+    "ru": "Затопленные террасы",
+    "group": "naya-stop"
+  },
+  {
+    "id": 390,
+    "en": "Water steps clogged with polluted sediment.",
+    "ru": "Водные ступени загрязнены илом и нуждаются в очистке.",
+    "group": "naya-stop"
+  },
+  {
+    "id": 391,
+    "en": "Reedbed Filter",
+    "ru": "Камышовый фильтр",
+    "group": "naya-stop"
+  },
+  {
+    "id": 392,
+    "en": "Wide reedbed floodplain with natural settling channels.",
+    "ru": "Широкая камышовая пойма с природными каналами осаждения.",
+    "group": "naya-stop"
+  },
+  {
+    "id": 393,
+    "en": "Azure Cascades",
+    "ru": "Лазурные каскады",
+    "group": "naya-stop"
+  },
+  {
+    "id": 394,
+    "en": "Cool clean-water cascades and riverside medicinal plants.",
+    "ru": "Прохладные каскады чистой воды и береговые лечебные растения.",
+    "group": "naya-stop"
+  },
+  {
+    "id": 395,
+    "en": "Clean pool, stone shelves and a place to prepare care supplies.",
+    "ru": "Чистая заводь, каменные полки и место для приготовления средств ухода.",
+    "group": "naya-stop"
+  },
+  {
+    "id": 396,
+    "en": "Trace the Pollution",
+    "ru": "След загрязнения",
+    "group": "naya-chapter"
+  },
+  {
+    "id": 397,
+    "en": "Check home supplies",
+    "ru": "Проверить домашние запасы",
+    "group": "naya-work"
+  },
+  {
+    "id": 398,
+    "en": "Prepare sample jars and an observation log.",
+    "ru": "Подготовить пробные сосуды и журнал наблюдений.",
+    "group": "naya-work"
+  },
+  {
+    "id": 399,
+    "en": "Jars and log ready.",
+    "ru": "Сосуды и журнал готовы.",
+    "group": "naya-work"
+  },
+  {
+    "id": 400,
+    "en": "Survey the current",
+    "ru": "Осмотреть течение",
+    "group": "naya-work"
+  },
+  {
+    "id": 401,
+    "en": "Mark discolored water and sediment deposits.",
+    "ru": "Отметить участки с изменённым цветом воды и осевшим илом.",
+    "group": "naya-work"
+  },
+  {
+    "id": 402,
+    "en": "Changes mapped.",
+    "ru": "Изменения нанесены на карту.",
+    "group": "naya-work"
+  },
+  {
+    "id": 403,
+    "en": "Sample two tributaries",
+    "ru": "Взять пробы двух притоков",
+    "group": "naya-task"
+  },
+  {
+    "id": 404,
+    "en": "Collect samples from both branches.",
+    "ru": "Собрать образцы в двух ветвях реки.",
+    "group": "naya-task"
+  },
+  {
+    "id": 405,
+    "en": "Two samples collected.",
+    "ru": "Две пробы собраны.",
+    "group": "naya-task"
+  },
+  {
+    "id": 406,
+    "en": "Locate polluted stretches",
+    "ru": "Найти участки загрязнения",
+    "group": "naya-task"
+  },
+  {
+    "id": 407,
+    "en": "Compare samples and trace cloudy currents.",
+    "ru": "Сравнить пробы и проследить движение мутной воды.",
+    "group": "naya-task"
+  },
+  {
+    "id": 408,
+    "en": "Pollution path identified.",
+    "ru": "Путь загрязнения определён.",
+    "group": "naya-task"
+  },
+  {
+    "id": 409,
+    "en": "Plan the cleanup",
+    "ru": "Наметить очистку",
+    "group": "naya-task"
+  },
+  {
+    "id": 410,
+    "en": "Mark the stretches that need cleaning first.",
+    "ru": "Отметить участки, требующие очистки в первую очередь.",
+    "group": "naya-task"
+  },
+  {
+    "id": 411,
+    "en": "Cleanup plan ready.",
+    "ru": "План очистки готов.",
+    "group": "naya-task"
+  },
+  {
+    "id": 412,
+    "en": "Free the Current",
+    "ru": "Освободить течение",
+    "group": "naya-chapter"
+  },
+  {
+    "id": 413,
+    "en": "Inspect flooded steps",
+    "ru": "Осмотреть затопленные ступени",
+    "group": "naya-work"
+  },
+  {
+    "id": 414,
+    "en": "Mark sediment buildup and blocked channels.",
+    "ru": "Отметить участки скопления ила и засорённые протоки.",
+    "group": "naya-work"
+  },
+  {
+    "id": 415,
+    "en": "Blockages mapped.",
+    "ru": "Засоры нанесены на карту.",
+    "group": "naya-work"
+  },
+  {
+    "id": 416,
+    "en": "Remove polluted sediment",
+    "ru": "Удалить загрязнённый ил",
+    "group": "naya-task"
+  },
+  {
+    "id": 417,
+    "en": "Collect polluted sediment without carrying it downstream.",
+    "ru": "Собрать загрязнённый ил без переноса ниже по реке.",
+    "group": "naya-task"
+  },
+  {
+    "id": 418,
+    "en": "Polluted sediment removed.",
+    "ru": "Загрязнённый ил удалён.",
+    "group": "naya-task"
+  },
+  {
+    "id": 419,
+    "en": "Clear water channels",
+    "ru": "Расчистить протоки",
+    "group": "naya-task"
+  },
+  {
+    "id": 420,
+    "en": "Unblock natural channels and restore circulation.",
+    "ru": "Освободить природные протоки и восстановить течение.",
+    "group": "naya-task"
+  },
+  {
+    "id": 421,
+    "en": "Circulation restored.",
+    "ru": "Течение восстановлено.",
+    "group": "naya-task"
+  },
+  {
+    "id": 422,
+    "en": "Check restored terraces",
+    "ru": "Проверить восстановленные террасы",
+    "group": "naya-task"
+  },
+  {
+    "id": 423,
+    "en": "Confirm water flows without new stagnation.",
+    "ru": "Убедиться, что вода проходит без нового застоя.",
+    "group": "naya-task"
+  },
+  {
+    "id": 424,
+    "en": "Water terraces verified.",
+    "ru": "Водные террасы проверены.",
+    "group": "naya-task"
+  },
+  {
+    "id": 425,
+    "en": "A Self-Cleansing River",
+    "ru": "Река очищает себя",
+    "group": "naya-chapter"
+  },
+  {
+    "id": 426,
+    "en": "Locate natural settling areas",
+    "ru": "Найти природные отстойники",
+    "group": "naya-work"
+  },
+  {
+    "id": 427,
+    "en": "Survey shallows among the reeds.",
+    "ru": "Обследовать мелководье у камышей.",
+    "group": "naya-work"
+  },
+  {
+    "id": 428,
+    "en": "Suitable areas located.",
+    "ru": "Подходящие участки найдены.",
+    "group": "naya-work"
+  },
+  {
+    "id": 429,
+    "en": "Assess the reeds",
+    "ru": "Проверить камыши",
+    "group": "naya-work"
+  },
+  {
+    "id": 430,
+    "en": "Mark healthy reeds and damaged patches.",
+    "ru": "Отметить здоровые заросли и повреждённые участки.",
+    "group": "naya-work"
+  },
+  {
+    "id": 431,
+    "en": "Reedbed condition recorded.",
+    "ru": "Состояние камышей записано.",
+    "group": "naya-work"
+  },
+  {
+    "id": 432,
+    "en": "Prepare filter channels",
+    "ru": "Подготовить русла фильтра",
+    "group": "naya-work"
+  },
+  {
+    "id": 433,
+    "en": "Plan gentle circulation through the floodplain.",
+    "ru": "Наметить плавное движение воды через пойму.",
+    "group": "naya-work"
+  },
+  {
+    "id": 434,
+    "en": "Channel layout ready.",
+    "ru": "Схема русел готова.",
+    "group": "naya-work"
+  },
+  {
+    "id": 435,
+    "en": "Restore settling zones",
+    "ru": "Восстановить зоны осаждения",
+    "group": "naya-task"
+  },
+  {
+    "id": 436,
+    "en": "Clear natural settling zones and restore gentle circulation.",
+    "ru": "Очистить природные отстойники и вернуть плавное течение.",
+    "group": "naya-task"
+  },
+  {
+    "id": 437,
+    "en": "Settling zones working.",
+    "ru": "Зоны осаждения работают.",
+    "group": "naya-task"
+  },
+  {
+    "id": 438,
+    "en": "Restore five channels",
+    "ru": "Восстановить пять каналов",
+    "group": "naya-task"
+  },
+  {
+    "id": 439,
+    "en": "Guide flow through five healthy reedbed sections.",
+    "ru": "Направить поток через пять участков здорового камыша.",
+    "group": "naya-task"
+  },
+  {
+    "id": 440,
+    "en": "Five channels working.",
+    "ru": "Пять каналов действуют.",
+    "group": "naya-task"
+  },
+  {
+    "id": 441,
+    "en": "Verify natural filtration",
+    "ru": "Проверить естественную очистку",
+    "group": "naya-task"
+  },
+  {
+    "id": 442,
+    "en": "Compare water condition before and after the reedbed.",
+    "ru": "Сравнить состояние воды до и после камышовой поймы.",
+    "group": "naya-task"
+  },
+  {
+    "id": 443,
+    "en": "Natural filtration verified.",
+    "ru": "Естественная очистка подтверждена.",
+    "group": "naya-task"
+  },
+  {
+    "id": 444,
+    "en": "The Healer's Craft",
+    "ru": "Ремесло целителя",
+    "group": "naya-chapter"
+  },
+  {
+    "id": 445,
+    "en": "Survey cascade banks",
+    "ru": "Исследовать берега каскадов",
+    "group": "naya-work"
+  },
+  {
+    "id": 446,
+    "en": "Locate medicinal plant habitats.",
+    "ru": "Найти места роста лекарственных растений.",
+    "group": "naya-work"
+  },
+  {
+    "id": 447,
+    "en": "Medicinal plants located.",
+    "ru": "Лечебные растения найдены.",
+    "group": "naya-work"
+  },
+  {
+    "id": 448,
+    "en": "Gather three medicinal species",
+    "ru": "Собрать три лечебных вида",
+    "group": "naya-task"
+  },
+  {
+    "id": 449,
+    "en": "Carefully gather River Mint, Azure Moss and Cascade Root.",
+    "ru": "Бережно собрать речную мяту, лазурный мох и корень каскада.",
+    "group": "naya-task"
+  },
+  {
+    "id": 450,
+    "en": "Three medicinal species gathered.",
+    "ru": "Три лечебных вида собраны.",
+    "group": "naya-task"
+  },
+  {
+    "id": 451,
+    "en": "Prepare care supplies",
+    "ru": "Приготовить средства ухода",
+    "group": "naya-task"
+  },
+  {
+    "id": 452,
+    "en": "Prepare in-game herbal remedies and store them safely.",
+    "ru": "Приготовить игровые травяные средства и убрать их на хранение.",
+    "group": "naya-task"
+  },
+  {
+    "id": 453,
+    "en": "Care supplies ready.",
+    "ru": "Средства ухода готовы.",
+    "group": "naya-task"
+  },
+  {
+    "id": 454,
+    "en": "Check recovery",
+    "ru": "Проверить восстановление здоровья",
+    "group": "naya-task"
+  },
+  {
+    "id": 455,
+    "en": "Review the care log and the river's condition.",
+    "ru": "Сверить журнал оказанной помощи и состояние реки.",
+    "group": "naya-task"
+  },
+  {
+    "id": 456,
+    "en": "Recovery verified.",
+    "ru": "Восстановление здоровья подтверждено.",
+    "group": "naya-task"
+  },
+  {
+    "id": 457,
+    "en": "Pool of Life",
+    "ru": "Заводь жизни",
+    "group": "naya-chapter"
+  },
+  {
+    "id": 458,
+    "en": "Select clean shallows",
+    "ru": "Выбрать чистое мелководье",
+    "group": "naya-work"
+  },
+  {
+    "id": 459,
+    "en": "Inspect calm, safe currents below the cascades.",
+    "ru": "Проверить безопасное тихое течение ниже каскадов.",
+    "group": "naya-work"
+  },
+  {
+    "id": 460,
+    "en": "Pool site selected.",
+    "ru": "Участок заводи выбран.",
+    "group": "naya-work"
+  },
+  {
+    "id": 461,
+    "en": "Prepare stone shelves",
+    "ru": "Подготовить каменные полки",
+    "group": "naya-work"
+  },
+  {
+    "id": 462,
+    "en": "Prepare dry places for storing care supplies.",
+    "ru": "Обустроить сухие места для хранения средств ухода.",
+    "group": "naya-work"
+  },
+  {
+    "id": 463,
+    "en": "Shelves ready.",
+    "ru": "Полки готовы.",
+    "group": "naya-work"
+  },
+  {
+    "id": 464,
+    "en": "Collect observation records",
+    "ru": "Собрать записи наблюдений",
+    "group": "naya-work"
+  },
+  {
+    "id": 465,
+    "en": "Combine flow, purification and recovery observations.",
+    "ru": "Свести записи о течении, очистке и восстановлении.",
+    "group": "naya-work"
+  },
+  {
+    "id": 466,
+    "en": "Log compiled.",
+    "ru": "Журнал собран.",
+    "group": "naya-work"
+  },
+  {
+    "id": 467,
+    "en": "Stock care supplies",
+    "ru": "Подготовить запасы средств",
+    "group": "naya-work"
+  },
+  {
+    "id": 468,
+    "en": "Check the stored in-game care supplies.",
+    "ru": "Проверить сохранность игровых лечебных средств.",
+    "group": "naya-work"
+  },
+  {
+    "id": 469,
+    "en": "Supplies verified.",
+    "ru": "Запасы проверены.",
+    "group": "naya-work"
+  },
+  {
+    "id": 470,
+    "en": "Inspect pool access",
+    "ru": "Осмотреть доступ к заводи",
+    "group": "naya-work"
+  },
+  {
+    "id": 471,
+    "en": "Confirm safe access and a clean, calm current.",
+    "ru": "Убедиться в безопасном входе и чистом тихом потоке.",
+    "group": "naya-work"
+  },
+  {
+    "id": 472,
+    "en": "Safe pool access verified.",
+    "ru": "Безопасный доступ проверен.",
+    "group": "naya-work"
+  },
+  {
+    "id": 473,
+    "en": "Preserve the healing craft",
+    "ru": "Сохранить ремесло целителя",
+    "group": "naya-task"
+  },
+  {
+    "id": 474,
+    "en": "Compile notes on local plants and river care.",
+    "ru": "Подготовить записи о местных растениях и уходе за течением.",
+    "group": "naya-task"
+  },
+  {
+    "id": 475,
+    "en": "Craft guide ready.",
+    "ru": "Руководство по ремеслу готово.",
+    "group": "naya-task"
+  },
+  {
+    "id": 476,
+    "en": "Verify river health",
+    "ru": "Проверить здоровье реки",
+    "group": "naya-task"
+  },
+  {
+    "id": 477,
+    "en": "Confirm clean currents, working filters and care outcomes.",
+    "ru": "Подтвердить чистоту течения, работу фильтра и результаты помощи.",
+    "group": "naya-task"
+  },
+  {
+    "id": 478,
+    "en": "River and care outcomes verified.",
+    "ru": "Река и результаты ухода проверены.",
+    "group": "naya-task"
+  },
+  {
+    "id": 479,
+    "en": "Open the Medicinal Pool",
+    "ru": "Открыть Лекарственную заводь",
+    "group": "naya-task"
+  },
+  {
+    "id": 480,
+    "en": "Verify calm water, accessibility and care supplies.",
+    "ru": "Проверить спокойную воду, доступность и запас средств ухода.",
+    "group": "naya-task"
+  },
+  {
+    "id": 481,
+    "en": "Medicinal Pool open.",
+    "ru": "Лекарственная заводь открыта.",
+    "group": "naya-task"
+  },
+  {
+    "id": 482,
+    "en": "Mirro is a sapient fungal guardian and cultivator of Sporedeep. He understands fungal growth cycles and hopes his community will never again go hungry between harvests.",
+    "ru": "Мирро — разумный грибной хранитель и земледелец Споровья. Он знает циклы грибного роста и мечтает, чтобы его община больше не голодала в периоды между урожаями.",
+    "group": "mirro-biography"
+  },
+  {
+    "id": 483,
+    "en": "Sporedeep is an underground world of fungal forests, glowing caps and farming communities. Depleted substrate and poorly coordinated growth cycles cause seasonal harvest failures.",
+    "ru": "Споровье — подземный мир грибных лесов, светящихся шляпок и общин, живущих земледелием. Истощённый грунт и несогласованные циклы роста приводят к сезонным провалам урожая.",
+    "group": "mirro-worldDescription"
+  },
+  {
+    "id": 484,
+    "en": "Establish reliable cultivation of food and medicinal fungi so the community no longer suffers seasonal hunger.",
+    "ru": "Создать устойчивое выращивание питательных и целебных грибов, избавив свою общину от сезонного голода.",
+    "group": "mirro-lifeGoal"
+  },
+  {
+    "id": 485,
+    "en": "Cycle Farm",
+    "ru": "Циклическая ферма",
+    "group": "mirro-finalTitle"
+  },
+  {
+    "id": 486,
+    "en": "The Cycle Farm is open. Batches fruit in succession, food and medicinal cultures are preserved, and harvests and substrate return to the shared cycle. Seasonal hunger is overcome.",
+    "ru": "Циклическая ферма открыта. Партии плодоносят по очереди, питательные и целебные культуры сохранены, урожай и субстрат возвращаются в общий цикл. Сезонный голод преодолён.",
+    "group": "mirro-finalResult"
+  },
+  {
+    "id": 487,
+    "en": "Mirro lived a long life beside the farm and passed his knowledge of fungal cycles to future cultivators. Harvests continued to sustain the community after his natural death; the guardian preserved Mirro's soul beyond the Veil. This is neither defeat nor accidental death.",
+    "ru": "Мирро прожил долгую жизнь рядом с фермой и передал знания о грибных циклах будущим земледельцам. Урожай продолжал кормить общину и после его естественной смерти; хранитель сохранил душу Мирро за Завесой. Это не поражение и не случайная гибель.",
+    "group": "mirro-epilogue"
+  },
+  {
+    "id": 488,
+    "en": "Capshade Court",
+    "ru": "Подшляпный двор",
+    "group": "mirro-stop"
+  },
+  {
+    "id": 489,
+    "en": "Mirro's home and farm buildings beneath giant luminous caps.",
+    "ru": "Дом Мирро и сельские помещения под гигантскими светящимися шляпками.",
+    "group": "mirro-stop"
+  },
+  {
+    "id": 490,
+    "en": "Spore Galleries",
+    "ru": "Споровые галереи",
+    "group": "mirro-stop"
+  },
+  {
+    "id": 491,
+    "en": "Cave galleries with mature fungal towers and drifting spores.",
+    "ru": "Пещерные галереи со зрелыми грибными башнями и споровыми потоками.",
+    "group": "mirro-stop"
+  },
+  {
+    "id": 492,
+    "en": "Humus Hollows",
+    "ru": "Перегнойные ложбины",
+    "group": "mirro-stop"
+  },
+  {
+    "id": 493,
+    "en": "Dark hollows with depleted substrate and organic remains.",
+    "ru": "Тёмные ложбины с истощённой почвой и органическими остатками.",
+    "group": "mirro-stop"
+  },
+  {
+    "id": 494,
+    "en": "Mycelium Maze",
+    "ru": "Грибничный лабиринт",
+    "group": "mirro-stop"
+  },
+  {
+    "id": 495,
+    "en": "Damp chambers of branching bioluminescent mycelium.",
+    "ru": "Влажные камеры с разветвлёнными биолюминесцентными грибницами.",
+    "group": "mirro-stop"
+  },
+  {
+    "id": 496,
+    "en": "Harvest Vault",
+    "ru": "Урожайный свод",
+    "group": "mirro-stop"
+  },
+  {
+    "id": 497,
+    "en": "Natural vault with rotating fungal batches and storage.",
+    "ru": "Естественный свод со сменяемыми партиями грибных культур и хранилищем.",
+    "group": "mirro-stop"
+  },
+  {
+    "id": 498,
+    "en": "Sustainable complex for cultivation, maturation, storage and substrate reuse.",
+    "ru": "Устойчивый комплекс выращивания, созревания, хранения и повторной подготовки субстрата.",
+    "group": "mirro-stop"
+  },
+  {
+    "id": 499,
+    "en": "Viable Spores",
+    "ru": "Жизнеспособные споры",
+    "group": "mirro-chapter"
+  },
+  {
+    "id": 500,
+    "en": "Inspect culture reserves",
+    "ru": "Проверить запасы культур",
+    "group": "mirro-work"
+  },
+  {
+    "id": 501,
+    "en": "Separate viable batches from exhausted ones.",
+    "ru": "Отделить пригодные и утратившие жизненную силу партии.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 502,
+    "en": "Culture reserves inspected.",
+    "ru": "Запасы культур проверены.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 503,
+    "en": "Record growth cycles",
+    "ru": "Записать циклы роста",
+    "group": "mirro-work"
+  },
+  {
+    "id": 504,
+    "en": "Compile observations of fungal maturation times.",
+    "ru": "Свести наблюдения за длительностью созревания грибов.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 505,
+    "en": "Growth cycles recorded.",
+    "ru": "Циклы роста записаны.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 506,
+    "en": "Collect three spore batches",
+    "ru": "Собрать три партии спор",
+    "group": "mirro-task"
+  },
+  {
+    "id": 507,
+    "en": "Collect fictional food and medicinal fungal cultures.",
+    "ru": "Собрать игровые культуры пищевых и целебных грибов.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 508,
+    "en": "Three spore batches collected.",
+    "ru": "Три партии спор собраны.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 509,
+    "en": "Select healthy cultures",
+    "ru": "Отобрать здоровые культуры",
+    "group": "mirro-task"
+  },
+  {
+    "id": 510,
+    "en": "Separate viable cultures by purpose.",
+    "ru": "Разделить жизнеспособные культуры по назначению.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 511,
+    "en": "Healthy cultures selected.",
+    "ru": "Здоровые культуры отобраны.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 512,
+    "en": "Start trial batches",
+    "ru": "Заложить пробные партии",
+    "group": "mirro-task"
+  },
+  {
+    "id": 513,
+    "en": "Prepare separate trial chambers for observation.",
+    "ru": "Подготовить отдельные пробные камеры для наблюдения.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 514,
+    "en": "Trial batches started.",
+    "ru": "Пробные партии заложены.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 515,
+    "en": "Restore the Substrate",
+    "ru": "Возвращение плодородия",
+    "group": "mirro-chapter"
+  },
+  {
+    "id": 516,
+    "en": "Inspect depleted hollows",
+    "ru": "Обследовать истощённые ложбины",
+    "group": "mirro-work"
+  },
+  {
+    "id": 517,
+    "en": "Find areas where old substrate stopped supporting mycelium.",
+    "ru": "Определить участки, где старый субстрат перестал питать грибницы.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 518,
+    "en": "Depleted areas located.",
+    "ru": "Истощённые участки найдены.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 519,
+    "en": "Sort organic remains",
+    "ru": "Отобрать органические остатки",
+    "group": "mirro-task"
+  },
+  {
+    "id": 520,
+    "en": "Separate reusable fictional organic materials from spoiled ones.",
+    "ru": "Отделить пригодные игровые органические материалы от испорченных.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 521,
+    "en": "Organic materials sorted.",
+    "ru": "Органические материалы отобраны.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 522,
+    "en": "Restore substrate",
+    "ru": "Восстановить субстрат",
+    "group": "mirro-task"
+  },
+  {
+    "id": 523,
+    "en": "Renew depleted areas through Sporedeep's natural cycle.",
+    "ru": "Обновить истощённые участки с помощью природного цикла Споровья.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 524,
+    "en": "Nourishing substrate restored.",
+    "ru": "Питательный субстрат восстановлен.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 525,
+    "en": "Verify trial batches",
+    "ru": "Проверить пробные партии",
+    "group": "mirro-task"
+  },
+  {
+    "id": 526,
+    "en": "Compare culture health on restored substrate.",
+    "ru": "Сравнить состояние культур на восстановленном субстрате.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 527,
+    "en": "Trial batches are growing.",
+    "ru": "Пробные партии развиваются.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 528,
+    "en": "The Living Network",
+    "ru": "Живая сеть",
+    "group": "mirro-chapter"
+  },
+  {
+    "id": 529,
+    "en": "Locate the shared mycelium",
+    "ru": "Найти общую грибницу",
+    "group": "mirro-work"
+  },
+  {
+    "id": 530,
+    "en": "Map the major branches of the mycelial network.",
+    "ru": "Отметить главные ветви грибничной сети.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 531,
+    "en": "Main branches mapped.",
+    "ru": "Главные ветви нанесены на карту.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 532,
+    "en": "Inspect damp chambers",
+    "ru": "Осмотреть влажные камеры",
+    "group": "mirro-work"
+  },
+  {
+    "id": 533,
+    "en": "Check the condition of mycelia in natural chambers.",
+    "ru": "Проверить состояние грибниц в естественных полостях.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 534,
+    "en": "Chambers surveyed.",
+    "ru": "Камеры обследованы.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 535,
+    "en": "Mark damaged branches",
+    "ru": "Отметить повреждённые ветви",
+    "group": "mirro-work"
+  },
+  {
+    "id": 536,
+    "en": "Find weakened areas of the living network.",
+    "ru": "Найти ослабленные участки живой сети.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 537,
+    "en": "Weakened branches marked.",
+    "ru": "Ослабленные ветви отмечены.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 538,
+    "en": "Restore weakened mycelia",
+    "ru": "Восстановить ослабленные грибницы",
+    "group": "mirro-task"
+  },
+  {
+    "id": 539,
+    "en": "Tend parts of the network that lost vitality.",
+    "ru": "Ухаживать за участками сети, утратившими жизнеспособность.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 540,
+    "en": "Mycelia restored.",
+    "ru": "Грибницы восстановлены.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 541,
+    "en": "Prepare five growth chambers",
+    "ru": "Подготовить пять ростовых камер",
+    "group": "mirro-task"
+  },
+  {
+    "id": 542,
+    "en": "Divide healthy cultures among separate maturation areas.",
+    "ru": "Разделить здоровые культуры по отдельным зонам созревания.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 543,
+    "en": "Five growth chambers ready.",
+    "ru": "Пять ростовых камер готовы.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 544,
+    "en": "Verify sustained growth",
+    "ru": "Проверить устойчивый рост",
+    "group": "mirro-task"
+  },
+  {
+    "id": 545,
+    "en": "Verify independent batch growth in five chambers.",
+    "ru": "Проверить независимое развитие партий в пяти камерах.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 546,
+    "en": "Sustained growth verified.",
+    "ru": "Устойчивый цикл роста подтверждён.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 547,
+    "en": "Harvests Between Seasons",
+    "ru": "Урожай между сезонами",
+    "group": "mirro-chapter"
+  },
+  {
+    "id": 548,
+    "en": "Inspect harvest chambers",
+    "ru": "Проверить камеры урожая",
+    "group": "mirro-work"
+  },
+  {
+    "id": 549,
+    "en": "Identify mature batches and storage areas.",
+    "ru": "Отметить зрелые партии и места хранения.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 550,
+    "en": "Mature batches identified.",
+    "ru": "Зрелые партии определены.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 551,
+    "en": "Collect food harvest",
+    "ru": "Собрать пищевой урожай",
+    "group": "mirro-task"
+  },
+  {
+    "id": 552,
+    "en": "Collect mature fictional nutritious fungi.",
+    "ru": "Собрать зрелые игровые питательные грибы.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 553,
+    "en": "Food harvest gathered.",
+    "ru": "Пищевой урожай собран.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 554,
+    "en": "Preserve medicinal cultures",
+    "ru": "Заготовить целебные культуры",
+    "group": "mirro-task"
+  },
+  {
+    "id": 555,
+    "en": "Separate fictional medicinal fungi and preserve the batches.",
+    "ru": "Разделить игровые целебные культуры и сохранить партии.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 556,
+    "en": "Medicinal cultures preserved.",
+    "ru": "Целебные культуры сохранены.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 557,
+    "en": "Stock the reserve",
+    "ru": "Пополнить резерв",
+    "group": "mirro-task"
+  },
+  {
+    "id": 558,
+    "en": "Store food batches for the gap between harvests.",
+    "ru": "Уложить пищевые партии в хранилище на промежуток между урожаями.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 559,
+    "en": "Food reserve ready.",
+    "ru": "Пищевой резерв готов.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 560,
+    "en": "A Cycle Without Hunger",
+    "ru": "Цикл без голода",
+    "group": "mirro-chapter"
+  },
+  {
+    "id": 561,
+    "en": "Plan batch rotation",
+    "ru": "Составить график партий",
+    "group": "mirro-work"
+  },
+  {
+    "id": 562,
+    "en": "Stagger the maturation of the five chambers.",
+    "ru": "Распределить пять камер по очередности созревания.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 563,
+    "en": "Batch rotation planned.",
+    "ru": "График партий готов.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 564,
+    "en": "Prepare spore reserves",
+    "ru": "Подготовить запас спор",
+    "group": "mirro-work"
+  },
+  {
+    "id": 565,
+    "en": "Preserve separate batches for renewing cultures.",
+    "ru": "Сохранить отдельные партии для обновления культур.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 566,
+    "en": "Spore reserve ready.",
+    "ru": "Резерв спор готов.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 567,
+    "en": "Prepare the reuse cycle",
+    "ru": "Подготовить повторный цикл",
+    "group": "mirro-work"
+  },
+  {
+    "id": 568,
+    "en": "Map organic leftovers back to substrate renewal.",
+    "ru": "Отметить путь органических остатков обратно к субстрату.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 569,
+    "en": "Reuse cycle ready.",
+    "ru": "Цикл повторного использования готов.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 570,
+    "en": "Check food reserves",
+    "ru": "Проверить пищевые запасы",
+    "group": "mirro-work"
+  },
+  {
+    "id": 571,
+    "en": "Compare stored harvests with needs between seasons.",
+    "ru": "Сопоставить готовый урожай с потребностью между сезонами.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 572,
+    "en": "Off-season reserves verified.",
+    "ru": "Запас на межсезонье проверен.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 573,
+    "en": "Prepare cultivation records",
+    "ru": "Подготовить записи земледельца",
+    "group": "mirro-work"
+  },
+  {
+    "id": 574,
+    "en": "Compile notes on mycelia, batches, reserves and cycles.",
+    "ru": "Собрать сведения о грибницах, партиях, резервах и циклах.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 575,
+    "en": "Cultivation records ready.",
+    "ru": "Записи подготовлены.",
+    "group": "mirro-work"
+  },
+  {
+    "id": 576,
+    "en": "Verify harvest rotation",
+    "ru": "Проверить смену урожайных партий",
+    "group": "mirro-task"
+  },
+  {
+    "id": 577,
+    "en": "Verify the next batch matures before reserves run out.",
+    "ru": "Проверить, что следующая партия созревает до исчерпания резерва.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 578,
+    "en": "Batch rotation verified.",
+    "ru": "Смена партий подтверждена.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 579,
+    "en": "Verify the full farm cycle",
+    "ru": "Проверить полный цикл фермы",
+    "group": "mirro-task"
+  },
+  {
+    "id": 580,
+    "en": "Confirm growth, harvest, spore reserve and substrate reuse.",
+    "ru": "Подтвердить рост, сбор, запас спор и возвращение субстрата.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 581,
+    "en": "Full cycle verified.",
+    "ru": "Полный цикл подтверждён.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 582,
+    "en": "Open the Cycle Farm",
+    "ru": "Открыть Циклическую ферму",
+    "group": "mirro-task"
+  },
+  {
+    "id": 583,
+    "en": "Verify readiness for a steady harvest supply.",
+    "ru": "Проверить готовность комплекса к устойчивой выдаче урожая.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 584,
+    "en": "Cycle Farm open.",
+    "ru": "Циклическая ферма открыта.",
+    "group": "mirro-task"
+  },
+  {
+    "id": 585,
+    "en": "Kald is a sapient salamanderfolk smith. He studies the magical warmth of his volcanic world and wants workshops in even the remotest districts to work reliably.",
+    "ru": "Кальд — разумный саламандр-кузнец. Он учится удерживать волшебное тепло вулканического мира и хочет, чтобы даже мастерские в самых отдалённых кварталах могли работать без перебоев.",
+    "group": "kald-biography"
+  },
+  {
+    "id": 586,
+    "en": "Coalbreath is an artisan settlement on basalt terraces. Copper arches, workshops and amber crystals connect the districts. Ancient magical heat routes are slowly fading.",
+    "ru": "Зольные поля — поселение ремесленников на базальтовых террасах. Медные арки, кузницы и янтарные кристаллы связывают кварталы. Старые магические пути тепла постепенно гаснут.",
+    "group": "kald-worldDescription"
+  },
+  {
+    "id": 587,
+    "en": "Restore the magical hearth network and open the Common Hearth to provide reliable warmth for craft and daily life in every district.",
+    "ru": "Восстановить сеть волшебных очагов и открыть Общий очаг, чтобы каждый квартал получал стабильное тепло для ремесла и повседневной жизни.",
+    "group": "kald-lifeGoal"
+  },
+  {
+    "id": 588,
+    "en": "Common Hearth",
+    "ru": "Общий очаг",
+    "group": "kald-finalTitle"
+  },
+  {
+    "id": 589,
+    "en": "The Common Hearth is open. All districts receive warmth from magical crystals; craft and daily life no longer depend on one hearth.",
+    "ru": "Общий очаг открыт. Все кварталы получают тепло от волшебных кристаллов; ремесло и повседневная жизнь больше не зависят от одного очага.",
+    "group": "kald-finalResult"
+  },
+  {
+    "id": 590,
+    "en": "Kald lived a long life teaching young smiths and tending the Common Hearth. When his life naturally ended, his guardian preserved his soul beyond the Veil. The warmth remained with the people.",
+    "ru": "Кальд прожил долгую жизнь, обучая молодых кузнецов и следя за Общим очагом. Когда его путь естественно завершился, хранитель сохранил его душу за Завесой. Тепло осталось с жителями.",
+    "group": "kald-epilogue"
+  },
+  {
+    "id": 591,
+    "en": "Forge Court",
+    "ru": "Кузнечный двор",
+    "group": "kald-stop"
+  },
+  {
+    "id": 592,
+    "en": "Kald’s home and artisan workshops around a shared courtyard.",
+    "ru": "Дом Кальда и ремесленные мастерские вокруг общего двора.",
+    "group": "kald-stop"
+  },
+  {
+    "id": 593,
+    "en": "Ember Quarry",
+    "ru": "Угольный карьер",
+    "group": "kald-stop"
+  },
+  {
+    "id": 594,
+    "en": "Terraces where magical amber crystals are found.",
+    "ru": "Террасы, где находят волшебные янтарные кристаллы.",
+    "group": "kald-stop"
+  },
+  {
+    "id": 595,
+    "en": "Silent Galleries",
+    "ru": "Тихие галереи",
+    "group": "kald-stop"
+  },
+  {
+    "id": 596,
+    "en": "Old silent routes of light and warmth between districts.",
+    "ru": "Старые угасшие пути света и тепла между кварталами.",
+    "group": "kald-stop"
+  },
+  {
+    "id": 597,
+    "en": "Copper Ways",
+    "ru": "Медные пути",
+    "group": "kald-stop"
+  },
+  {
+    "id": 598,
+    "en": "Arches and bridges linking workshops in the valley.",
+    "ru": "Арки и мосты, связывающие мастерские в глубине долины.",
+    "group": "kald-stop"
+  },
+  {
+    "id": 599,
+    "en": "Ember Vault",
+    "ru": "Кристальный свод",
+    "group": "kald-stop"
+  },
+  {
+    "id": 600,
+    "en": "A magical warmth reserve and artisan hall.",
+    "ru": "Хранилище запаса волшебного тепла и ремесленный зал.",
+    "group": "kald-stop"
+  },
+  {
+    "id": 601,
+    "en": "A communal hearth serving every district and workshop.",
+    "ru": "Общий центр тепла для всех кварталов и мастерских.",
+    "group": "kald-stop"
+  },
+  {
+    "id": 602,
+    "en": "First Warmth",
+    "ru": "Первое тепло",
+    "group": "kald-chapter"
+  },
+  {
+    "id": 603,
+    "en": "Inspect ember reserves",
+    "ru": "Проверить запасы угольков",
+    "group": "kald-work"
+  },
+  {
+    "id": 604,
+    "en": "Kald records which magical crystals the workshops lack.",
+    "ru": "Кальд отмечает, каких волшебных кристаллов не хватает мастерским.",
+    "group": "kald-work"
+  },
+  {
+    "id": 605,
+    "en": "Reserves recorded.",
+    "ru": "Запасы отмечены.",
+    "group": "kald-work"
+  },
+  {
+    "id": 606,
+    "en": "Study the old ledger",
+    "ru": "Изучить старый журнал",
+    "group": "kald-work"
+  },
+  {
+    "id": 607,
+    "en": "Compare artisan notes about fading hearths.",
+    "ru": "Сопоставляет записи мастеров о затухающих очагах.",
+    "group": "kald-work"
+  },
+  {
+    "id": 608,
+    "en": "Ledger studied.",
+    "ru": "Журнал изучен.",
+    "group": "kald-work"
+  },
+  {
+    "id": 609,
+    "en": "Collect three amber crystals",
+    "ru": "Собрать три янтарных кристалла",
+    "group": "kald-task"
+  },
+  {
+    "id": 610,
+    "en": "Find glowing crystals on the fictional terraces.",
+    "ru": "На игровых террасах выбирает светящиеся кристаллы.",
+    "group": "kald-task"
+  },
+  {
+    "id": 611,
+    "en": "Three crystals collected.",
+    "ru": "Три кристалла собраны.",
+    "group": "kald-task"
+  },
+  {
+    "id": 612,
+    "en": "Select hearth crystals",
+    "ru": "Отобрать кристаллы для очагов",
+    "group": "kald-task"
+  },
+  {
+    "id": 613,
+    "en": "Identify crystals that retain magical warmth.",
+    "ru": "Определяет, какие кристаллы сохраняют волшебное тепло.",
+    "group": "kald-task"
+  },
+  {
+    "id": 614,
+    "en": "Crystals selected.",
+    "ru": "Кристаллы отобраны.",
+    "group": "kald-task"
+  },
+  {
+    "id": 615,
+    "en": "Check the first hearth",
+    "ru": "Проверить первый очаг",
+    "group": "kald-task"
+  },
+  {
+    "id": 616,
+    "en": "Observe a crystal sustaining light in a workshop.",
+    "ru": "Наблюдает, как новый кристалл поддерживает свет в мастерской.",
+    "group": "kald-task"
+  },
+  {
+    "id": 617,
+    "en": "First hearth restored.",
+    "ru": "Первый очаг снова горит.",
+    "group": "kald-task"
+  },
+  {
+    "id": 618,
+    "en": "List fading hearths",
+    "ru": "Составить список угасших очагов",
+    "group": "kald-work"
+  },
+  {
+    "id": 619,
+    "en": "Mark districts with insufficient magical warmth.",
+    "ru": "Отмечает кварталы, которым перестало хватать волшебного тепла.",
+    "group": "kald-work"
+  },
+  {
+    "id": 620,
+    "en": "Districts marked.",
+    "ru": "Кварталы отмечены.",
+    "group": "kald-work"
+  },
+  {
+    "id": 621,
+    "en": "Explore the silent galleries",
+    "ru": "Исследовать тихие галереи",
+    "group": "kald-task"
+  },
+  {
+    "id": 622,
+    "en": "Mark fading magical pathways on the map.",
+    "ru": "Отмечает угасшие магические дорожки на карте.",
+    "group": "kald-task"
+  },
+  {
+    "id": 623,
+    "en": "Galleries surveyed.",
+    "ru": "Галереи исследованы.",
+    "group": "kald-task"
+  },
+  {
+    "id": 624,
+    "en": "Restore light to the gallery",
+    "ru": "Возвратить свет в галерею",
+    "group": "kald-task"
+  },
+  {
+    "id": 625,
+    "en": "Kald restores light to a forgotten passage with a magical crystal.",
+    "ru": "Кальд возвращает свет в забытый проход волшебным кристаллом.",
+    "group": "kald-task"
+  },
+  {
+    "id": 626,
+    "en": "Gallery illuminated.",
+    "ru": "Галерея освещена.",
+    "group": "kald-task"
+  },
+  {
+    "id": 627,
+    "en": "Verify the two courtyards",
+    "ru": "Проверить связь двух дворов",
+    "group": "kald-task"
+  },
+  {
+    "id": 628,
+    "en": "Confirm that the neighboring courts are connected again.",
+    "ru": "Подтверждает, что соседние дворы снова связаны.",
+    "group": "kald-task"
+  },
+  {
+    "id": 629,
+    "en": "Two courts connected.",
+    "ru": "Два двора связаны.",
+    "group": "kald-task"
+  },
+  {
+    "id": 630,
+    "en": "Gather old route plans",
+    "ru": "Собрать схемы старых путей",
+    "group": "kald-work"
+  },
+  {
+    "id": 631,
+    "en": "Compare archived plans of magical arches.",
+    "ru": "Сверяет архивные чертежи магических арок.",
+    "group": "kald-work"
+  },
+  {
+    "id": 632,
+    "en": "Plans gathered.",
+    "ru": "Схемы собраны.",
+    "group": "kald-work"
+  },
+  {
+    "id": 633,
+    "en": "Visit abandoned courts",
+    "ru": "Обойти заброшенные дворы",
+    "group": "kald-work"
+  },
+  {
+    "id": 634,
+    "en": "Find workshops awaiting restoration.",
+    "ru": "Находит мастерские, ожидающие восстановления.",
+    "group": "kald-work"
+  },
+  {
+    "id": 635,
+    "en": "Courts surveyed.",
+    "ru": "Дворы осмотрены.",
+    "group": "kald-work"
+  },
+  {
+    "id": 636,
+    "en": "Prepare route markers",
+    "ru": "Подготовить метки путей",
+    "group": "kald-work"
+  },
+  {
+    "id": 637,
+    "en": "Mark future connections on the map.",
+    "ru": "Размечает на карте будущую связь кварталов.",
+    "group": "kald-work"
+  },
+  {
+    "id": 638,
+    "en": "Markers prepared.",
+    "ru": "Метки подготовлены.",
+    "group": "kald-work"
+  },
+  {
+    "id": 639,
+    "en": "Restore the copper arches",
+    "ru": "Восстановить медные арки",
+    "group": "kald-task"
+  },
+  {
+    "id": 640,
+    "en": "Restore the ancient arches’ ability to carry magical warmth.",
+    "ru": "Возвращает древним аркам способность передавать волшебное тепло.",
+    "group": "kald-task"
+  },
+  {
+    "id": 641,
+    "en": "Arches restored.",
+    "ru": "Арки восстановлены.",
+    "group": "kald-task"
+  },
+  {
+    "id": 642,
+    "en": "Connect the districts",
+    "ru": "Связать кварталы",
+    "group": "kald-task"
+  },
+  {
+    "id": 643,
+    "en": "Kald marks restored routes across the valley.",
+    "ru": "Кальд отмечает восстановленные пути от одного края долины до другого.",
+    "group": "kald-task"
+  },
+  {
+    "id": 644,
+    "en": "Districts connected.",
+    "ru": "Кварталы связаны.",
+    "group": "kald-task"
+  },
+  {
+    "id": 645,
+    "en": "Verify all routes",
+    "ru": "Проверить все пути",
+    "group": "kald-task"
+  },
+  {
+    "id": 646,
+    "en": "Verify every segment of the magical network.",
+    "ru": "Сверяет состояние каждого участка волшебной сети.",
+    "group": "kald-task"
+  },
+  {
+    "id": 647,
+    "en": "Network verified.",
+    "ru": "Сеть проверена.",
+    "group": "kald-task"
+  },
+  {
+    "id": 648,
+    "en": "Crystal Reserve",
+    "ru": "Резерв кристаллов",
+    "group": "kald-chapter"
+  },
+  {
+    "id": 649,
+    "en": "Review artisan needs",
+    "ru": "Сверить потребности ремесленников",
+    "group": "kald-work"
+  },
+  {
+    "id": 650,
+    "en": "Identify which districts need warmth first.",
+    "ru": "Уточняет, какие кварталы должны получить тепло первыми.",
+    "group": "kald-work"
+  },
+  {
+    "id": 651,
+    "en": "Needs recorded.",
+    "ru": "Список готов.",
+    "group": "kald-work"
+  },
+  {
+    "id": 652,
+    "en": "Gather crystal reserves",
+    "ru": "Собрать запас кристаллов",
+    "group": "kald-task"
+  },
+  {
+    "id": 653,
+    "en": "Fill the shared vault with fictional crystals.",
+    "ru": "Наполняет общий свод игровыми кристаллами.",
+    "group": "kald-task"
+  },
+  {
+    "id": 654,
+    "en": "Reserve gathered.",
+    "ru": "Запас собран.",
+    "group": "kald-task"
+  },
+  {
+    "id": 655,
+    "en": "Prepare remote reserves",
+    "ru": "Подготовить запас для окраин",
+    "group": "kald-task"
+  },
+  {
+    "id": 656,
+    "en": "Set aside reserves for remote districts.",
+    "ru": "Закрепляет долю запаса за отдалёнными кварталами.",
+    "group": "kald-task"
+  },
+  {
+    "id": 657,
+    "en": "Remote districts supplied.",
+    "ru": "Окраины обеспечены.",
+    "group": "kald-task"
+  },
+  {
+    "id": 658,
+    "en": "Verify reserve reliability",
+    "ru": "Проверить устойчивость запаса",
+    "group": "kald-task"
+  },
+  {
+    "id": 659,
+    "en": "Kald confirms the community no longer depends on one workshop.",
+    "ru": "Кальд подтверждает, что община больше не зависит от одной мастерской.",
+    "group": "kald-task"
+  },
+  {
+    "id": 660,
+    "en": "Reserve verified.",
+    "ru": "Запас подтверждён.",
+    "group": "kald-task"
+  },
+  {
+    "id": 661,
+    "en": "Check shared storage",
+    "ru": "Проверить общий склад",
+    "group": "kald-work"
+  },
+  {
+    "id": 662,
+    "en": "Kald checks the stock of magical crystals.",
+    "ru": "Кальд сверяет запас волшебных кристаллов.",
+    "group": "kald-work"
+  },
+  {
+    "id": 663,
+    "en": "Storage checked.",
+    "ru": "Склад проверен.",
+    "group": "kald-work"
+  },
+  {
+    "id": 664,
+    "en": "Record workshop needs",
+    "ru": "Записать работу мастерских",
+    "group": "kald-work"
+  },
+  {
+    "id": 665,
+    "en": "Review hearth access in every district.",
+    "ru": "Уточняет, хватает ли каждому кварталу времени у очага.",
+    "group": "kald-work"
+  },
+  {
+    "id": 666,
+    "en": "Workshop needs recorded.",
+    "ru": "Потребности записаны.",
+    "group": "kald-work"
+  },
+  {
+    "id": 667,
+    "en": "Prepare the Hearth emblem",
+    "ru": "Подготовить знак Общего очага",
+    "group": "kald-work"
+  },
+  {
+    "id": 668,
+    "en": "Craft the symbol of the artisans’ unity.",
+    "ru": "Изготавливает символ единства ремесленников.",
+    "group": "kald-work"
+  },
+  {
+    "id": 669,
+    "en": "Emblem ready.",
+    "ru": "Знак готов.",
+    "group": "kald-work"
+  },
+  {
+    "id": 670,
+    "en": "Gather network records",
+    "ru": "Собрать записи о связи",
+    "group": "kald-work"
+  },
+  {
+    "id": 671,
+    "en": "Compile reports on magical routes and reserves.",
+    "ru": "Объединяет отчёты по волшебным путям и запасам.",
+    "group": "kald-work"
+  },
+  {
+    "id": 672,
+    "en": "Records gathered.",
+    "ru": "Записи собраны.",
+    "group": "kald-work"
+  },
+  {
+    "id": 673,
+    "en": "Prepare the hall",
+    "ru": "Подготовить зал",
+    "group": "kald-work"
+  },
+  {
+    "id": 674,
+    "en": "Prepare the communal hall for all residents.",
+    "ru": "Обустройство общего зала для всех жителей.",
+    "group": "kald-work"
+  },
+  {
+    "id": 675,
+    "en": "Hall ready.",
+    "ru": "Зал готов.",
+    "group": "kald-work"
+  },
+  {
+    "id": 676,
+    "en": "Connect the hearths",
+    "ru": "Соединить очаги",
+    "group": "kald-task"
+  },
+  {
+    "id": 677,
+    "en": "Bring every district’s magical connection into one shared node.",
+    "ru": "Собирает магические связи всех кварталов в общий узел.",
+    "group": "kald-task"
+  },
+  {
+    "id": 678,
+    "en": "Hearths connected.",
+    "ru": "Очаги связаны.",
+    "group": "kald-task"
+  },
+  {
+    "id": 679,
+    "en": "Verify the Common Hearth",
+    "ru": "Подтвердить готовность Общего очага",
+    "group": "kald-task"
+  },
+  {
+    "id": 680,
+    "en": "Verify that every district receives its share of magical warmth.",
+    "ru": "Проверяет, что каждый квартал получает свою долю волшебного тепла.",
+    "group": "kald-task"
+  },
+  {
+    "id": 681,
+    "en": "Readiness verified.",
+    "ru": "Готовность подтверждена.",
+    "group": "kald-task"
+  },
+  {
+    "id": 682,
+    "en": "Open the Common Hearth",
+    "ru": "Открыть Общий очаг",
+    "group": "kald-task"
+  },
+  {
+    "id": 683,
+    "en": "Kald completes his life goal by opening the hall to all residents.",
+    "ru": "Кальд завершает дело жизни: открывает зал для всех жителей.",
+    "group": "kald-task"
+  },
+  {
+    "id": 684,
+    "en": "Common Hearth opened.",
+    "ru": "Общий очаг открыт.",
+    "group": "kald-task"
+  },
+  {
+    "id": 685,
+    "en": "Tank / protection",
+    "ru": "Танк / защита",
+    "group": "brief-granite"
+  },
+  {
+    "id": 686,
+    "en": "Mountain gorges, stone settlements and ancient caravan routes. A storm destroyed the crossing between two populated valleys.",
+    "ru": "Каменные ущелья, горные поселения и старые караванные пути. Завал после бури отрезал две долины друг от друга.",
+    "group": "brief-granite"
+  },
+  {
+    "id": 687,
+    "en": "Restore the Great Stone Bridge, reconnect the isolated valleys and become Keeper of the Pass.",
+    "ru": "Восстановить Великий каменный мост, соединить две отрезанные долины и стать Смотрителем Перевала.",
+    "group": "brief-granite"
+  },
+  {
+    "id": 688,
+    "en": "Survey the Lower Mine, shore the passage and rescue workers",
+    "ru": "Разведать Нижнюю штольню, укрепить проход и вывести рабочих",
+    "group": "brief-granite"
+  },
+  {
+    "id": 689,
+    "en": "map a detour, escort a caravan and recover three foundation stones",
+    "ru": "найти обход, провести караван, доставить три опорных камня",
+    "group": "brief-granite"
+  },
+  {
+    "id": 690,
+    "en": "recover the plans, clear drainage and guide the Stonegnawer to its cavern",
+    "ru": "восстановить чертежи, расчистить водоотвод, направить Камнегрыза в пещеру",
+    "group": "brief-granite"
+  },
+  {
+    "id": 691,
+    "en": "supply, build and test seven supports",
+    "ru": "доставить материалы, установить и испытать семь опор",
+    "group": "brief-granite"
+  },
+  {
+    "id": 692,
+    "en": "complete the span, inspect it and escort the first caravan",
+    "ru": "соединить пролёт, проверить переправу, провести первый караван",
+    "group": "brief-granite"
+  },
+  {
+    "id": 693,
+    "en": "Non-combat role",
+    "ru": "Небоевая роль",
+    "group": "brief-forest-hare"
+  },
+  {
+    "id": 694,
+    "en": "A forest of giant ferns, gardens and settlements woven into roots. Lior tends a seed garden.",
+    "ru": "Лес гигантских папоротников, садов и поселений на живых корнях. Лиор ведёт собственный семенной сад.",
+    "group": "brief-forest-hare"
+  },
+  {
+    "id": 695,
+    "en": "Restore seven lost plant species and establish a sustainable communal garden that feeds the forest.",
+    "ru": "Вернуть семь утраченных видов растений и создать устойчивый общественный сад, который прокормит жителей.",
+    "group": "brief-forest-hare"
+  },
+  {
+    "id": 696,
+    "en": "Search for living seeds",
+    "ru": "Искать живые семена",
+    "group": "brief-forest-hare"
+  },
+  {
+    "id": 697,
+    "en": "restore soil",
+    "ru": "восстанавливать почву",
+    "group": "brief-forest-hare"
+  },
+  {
+    "id": 698,
+    "en": "cultivate rare plants",
+    "ru": "выращивать редкие растения",
+    "group": "brief-forest-hare"
+  },
+  {
+    "id": 699,
+    "en": "prepare planting calendars",
+    "ru": "составлять календарь посадок",
+    "group": "brief-forest-hare"
+  },
+  {
+    "id": 700,
+    "en": "Melee damage",
+    "ru": "Ближний урон",
+    "group": "brief-sand-lizard"
+  },
+  {
+    "id": 701,
+    "en": "Shifting dunes, scattered oases and nomadic craft settlements. Saar reads the stars and sand.",
+    "ru": "Подвижные барханы, рассеянные оазисы и поселения кочевых ремесленников. Саар знает путь по звёздам и песку.",
+    "group": "brief-sand-lizard"
+  },
+  {
+    "id": 702,
+    "en": "Find a dependable water source and free communities from their reliance on failing wells.",
+    "ru": "Найти надёжный источник воды и вернуть общинам независимость от исчезающих колодцев.",
+    "group": "brief-sand-lizard"
+  },
+  {
+    "id": 703,
+    "en": "Study routes",
+    "ru": "Изучать маршруты",
+    "group": "brief-sand-lizard"
+  },
+  {
+    "id": 704,
+    "en": "inspect old wells",
+    "ru": "обследовать старые колодцы",
+    "group": "brief-sand-lizard"
+  },
+  {
+    "id": 705,
+    "en": "mark safe paths",
+    "ru": "отмечать безопасные тропы",
+    "group": "brief-sand-lizard"
+  },
+  {
+    "id": 706,
+    "en": "escort water caravans",
+    "ru": "сопровождать водные караваны",
+    "group": "brief-sand-lizard"
+  },
+  {
+    "id": 707,
+    "en": "Healer / healing",
+    "ru": "Целитель / лечение",
+    "group": "brief-river-spirit"
+  },
+  {
+    "id": 708,
+    "en": "A world of rivers and watery terraces where settlements depend on healthy currents. Naya understands water and healing plants.",
+    "ru": "Мир рек и водяных террас, где поселения зависят от здоровья течений. Найя понимает свойства воды и лечебных растений.",
+    "group": "brief-river-spirit"
+  },
+  {
+    "id": 709,
+    "en": "Survey tributaries",
+    "ru": "Исследовать притоки",
+    "group": "brief-river-spirit"
+  },
+  {
+    "id": 710,
+    "en": "cleanse polluted stretches",
+    "ru": "очищать загрязнённые участки",
+    "group": "brief-river-spirit"
+  },
+  {
+    "id": 711,
+    "en": "gather medicinal plants",
+    "ru": "собирать лекарственные растения",
+    "group": "brief-river-spirit"
+  },
+  {
+    "id": 712,
+    "en": "prepare remedies and tend the pool",
+    "ru": "готовить средства и ухаживать за заводью",
+    "group": "brief-river-spirit"
+  },
+  {
+    "id": 713,
+    "en": "Underground fungal forests, luminous caps and farming settlements. Mirro studies fungal growth cycles.",
+    "ru": "Подземные грибные леса, светящиеся шляпки и общины, живущие земледелием. Мирро знает циклы грибного роста.",
+    "group": "brief-mushroom-guardian"
+  },
+  {
+    "id": 714,
+    "en": "Study spores",
+    "ru": "Исследовать споры",
+    "group": "brief-mushroom-guardian"
+  },
+  {
+    "id": 715,
+    "en": "cultivate useful fungi",
+    "ru": "разводить полезные культуры",
+    "group": "brief-mushroom-guardian"
+  },
+  {
+    "id": 716,
+    "en": "restore soil and mycelium",
+    "ru": "восстанавливать почву и грибницы",
+    "group": "brief-mushroom-guardian"
+  },
+  {
+    "id": 717,
+    "en": "preserve harvests",
+    "ru": "заготавливать урожай",
+    "group": "brief-mushroom-guardian"
+  },
+  {
+    "id": 718,
+    "en": "Ranged damage",
+    "ru": "Дальний урон",
+    "group": "brief-coal-salamander"
+  },
+  {
+    "id": 719,
+    "en": "Volcanic plains, hot fissures, workshops and forges. Kald learns to direct heat without harming settlements.",
+    "ru": "Вулканические поля, горячие разломы, мастерские и кузни. Кальд учится направлять тепло, не разрушая поселения.",
+    "group": "brief-coal-salamander"
+  },
+  {
+    "id": 720,
+    "en": "Master safe heating for craft communities and establish furnaces future makers can trust.",
+    "ru": "Освоить безопасный обогрев ремесленных общин и создать печи, которым могут доверять следующие мастера.",
+    "group": "brief-coal-salamander"
+  },
+  {
+    "id": 721,
+    "en": "Measure heat",
+    "ru": "Измерять жар",
+    "group": "brief-coal-salamander"
+  },
+  {
+    "id": 722,
+    "en": "test fire-resistant materials",
+    "ru": "испытывать огнестойкие материалы",
+    "group": "brief-coal-salamander"
+  },
+  {
+    "id": 723,
+    "en": "maintain heat channels",
+    "ru": "обслуживать теплоотводы",
+    "group": "brief-coal-salamander"
+  },
+  {
+    "id": 724,
+    "en": "set up forges",
+    "ru": "налаживать кузнечные печи",
+    "group": "brief-coal-salamander"
+  },
+  {
+    "id": 725,
+    "en": "Life goal",
+    "ru": "Цель спутника",
+    "group": "draft-label"
+  },
+  {
+    "id": 726,
+    "en": "Planned assignments",
+    "ru": "Будущие занятия",
+    "group": "draft-label"
+  },
+  {
+    "id": 727,
+    "en": "Story and assignments are in development.",
+    "ru": "Сюжет и задания в разработке.",
+    "group": "draft-label"
+  }
+]

@@ -69,3 +69,30 @@ export const btvBoostReceipts=pgTable('btv_boost_receipts',{
  check('btv_boost_receipts_block_time_check',sql`${t.blockTime}>0`),
  check('btv_boost_receipts_status_check',sql`${t.status} IN ('applied','review_required')`)
 ]);
+export const btvLinkRequests=pgTable('btv_link_requests',{
+ id:uuid('id').primaryKey(),accountId:uuid('account_id').notNull().references(()=>btvAccounts.id),pairCodeHash:varchar('pair_code_hash',{length:64}).notNull().unique(),
+ siteUserId:uuid('site_user_id').notNull().references(()=>users.id),wallet:varchar('wallet',{length:44}).notNull(),matchCode:varchar('match_code',{length:6}).notNull(),
+ status:varchar('status',{length:12}).notNull().default('pending'),createdAt:timestamp('created_at',{withTimezone:true}).notNull().defaultNow(),expiresAt:timestamp('expires_at',{withTimezone:true}).notNull(),
+ resolvedAt:timestamp('resolved_at',{withTimezone:true}),claimedAt:timestamp('claimed_at',{withTimezone:true})
+},t=>[
+ index('btv_link_requests_account').on(t.accountId,t.expiresAt),
+ check('btv_link_requests_pair_code_hash_check',sql`${t.pairCodeHash} ~ '^[a-f0-9]{64}$'`),
+ check('btv_link_requests_match_code_check',sql`${t.matchCode} ~ '^[0-9]{6}$'`),
+ check('btv_link_requests_status_check',sql`${t.status} IN ('pending','confirmed','rejected','claimed')`),
+ check('btv_link_requests_check',sql`${t.expiresAt}>${t.createdAt} AND ${t.expiresAt}<=${t.createdAt}+interval '10 minutes'`)
+]);
+export const btvBoostSignings=pgTable('btv_boost_signings',{
+ intentId:uuid('intent_id').primaryKey(),accountId:uuid('account_id').notNull(),leaseId:uuid('lease_id').notNull().unique(),
+ deviceHash:varchar('device_hash',{length:64}).notNull(),signature:varchar('signature',{length:88}).unique(),
+ state:varchar('state',{length:20}).notNull().default('signing'),createdAt:timestamp('created_at',{withTimezone:true}).notNull().defaultNow(),
+ expiresAt:timestamp('expires_at',{withTimezone:true}).notNull(),submittedAt:timestamp('submitted_at',{withTimezone:true}),updatedAt:timestamp('updated_at',{withTimezone:true}).notNull().defaultNow()
+},t=>[
+ foreignKey({columns:[t.accountId,t.intentId],foreignColumns:[btvBoostIntents.accountId,btvBoostIntents.id]}),
+ uniqueIndex('btv_boost_one_signing').on(t.accountId).where(sql`${t.state} IN ('signing','submitted')`),
+ index('btv_boost_signing_account_time').on(t.accountId,t.createdAt),
+ check('btv_boost_signings_device_hash_check',sql`${t.deviceHash} ~ '^[a-f0-9]{64}$'`),
+ check('btv_boost_signings_signature_check',sql`${t.signature} ~ '^[1-9A-HJ-NP-Za-km-z]{80,88}$'`),
+ check('btv_boost_signings_state_check',sql`${t.state} IN ('signing','submitted','late_submitted','cancelled','expired','resolved')`),
+ check('btv_boost_signings_check',sql`${t.expiresAt}=${t.createdAt}+interval '5 minutes'`),
+ check('btv_boost_signings_check1',sql`(${t.state} IN ('submitted','late_submitted') AND ${t.signature} IS NOT NULL AND ${t.submittedAt} IS NOT NULL) OR (${t.state} IN ('signing','cancelled','expired') AND ${t.signature} IS NULL AND ${t.submittedAt} IS NULL) OR ${t.state}='resolved'`)
+]);

@@ -304,8 +304,8 @@ export function applyVerifiedBoost(s,intent,proof,now){
  const a=s.activity;
  if(!a||isDailyTask(a.kind)||a.id!==intent.activity_id||a.idleRule!==9||a.boosted||a.endsAt<=now)throw fail('boost_unavailable');
  if(!['half','instant'].includes(intent.action))throw fail('invalid_request',400);
- const oldEndsAt=a.endsAt,newEndsAt=intent.action==='instant'?now:now+Math.ceil((oldEndsAt-now)/2);
+ const oldEndsAt=a.endsAt,paidAt=Number.isSafeInteger(proof.blockTime)?Math.min(now,Math.max(a.startedAt,proof.blockTime*1000)):now,newEndsAt=intent.action==='instant'?paidAt:paidAt+Math.ceil((oldEndsAt-paidAt)/2);
  a.endsAt=newEndsAt;a.boosted=true;
- event(s,'activity_boosted',now,{activityId:a.id,mission:a.kind,boostKind:intent.action,quoteId:intent.id,signature:proof.signature,amountAtomic:proof.amountAtomic,recipient:intent.recipient,oldEndsAt,newEndsAt,mock:false});touch(s);
+ event(s,'activity_boosted',now,{activityId:a.id,mission:a.kind,boostKind:intent.action,quoteId:intent.id,signature:proof.signature,amountAtomic:proof.amountAtomic,recipient:intent.recipient,oldEndsAt,newEndsAt,paidAt,mock:false});touch(s);
  settle(s,now);
 }

@@ -1009,3 +1009,5 @@ html[data-world="coal-salamander"] .waypoint strong,html[data-world="coal-salama
  html[data-world="coal-salamander"] .waypoint:nth-child(7){--x:69%;--y:12%}
 }
 .boost-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.boost-actions button{flex:1;min-width:100px}
+
+@media(max-width:999px){.site-header .brand{min-width:0;flex:1;gap:4px}.site-header .brand b{white-space:normal;line-height:1.1;font-size:clamp(.9rem,3.5vw,1.15rem);overflow-wrap:anywhere}.header-tools{min-width:0;gap:4px}.header-tools select{width:clamp(55px,21vw,106px);padding:0 4px;min-width:0;text-overflow:ellipsis}.header-tools .quiet{min-width:0;max-width:94px;padding:6px;white-space:normal;overflow-wrap:anywhere;font-size:.8rem}.site-header .primary-nav .nav-item{min-width:0;overflow-wrap:anywhere;word-break:break-word}.modal{max-width:calc(100vw - 24px);overflow-wrap:anywhere}.modal-actions{flex-wrap:wrap}.modal-actions button{min-width:0;white-space:normal;overflow-wrap:anywhere}}
