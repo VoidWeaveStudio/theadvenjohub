@@ -4,14 +4,16 @@ import {readFile,stat} from 'node:fs/promises';
 import {createGateway} from '../src/features/beyond-the-veil/server/gateway.mjs';
 import {assets} from '../src/features/beyond-the-veil/server/asset-manifest.mjs';
 const gateway=createGateway({gate:r=>{if(!r.cookies.get('fixture'))throw Object.assign(Error('beta_required'),{status:403})},gateCredential:()=>null,enabled:()=>false});
-const videos=Object.keys(assets).filter(k=>(k.startsWith('assets/tempestwild/')||k.startsWith('assets/everwold/'))&&k.endsWith('.webm'));
+const videos=Object.keys(assets).filter(k=>(k.startsWith('assets/tempestwild/')||k.startsWith('assets/everwold/')||k.startsWith('assets/pelagor/'))&&k.endsWith('.webm'));
 const request=(key,range,authorized=true,headers={})=>{const r=new Request('http://localhost/api/beyond-the-veil/static/'+key,{headers:{...(range?{range}:{}),...headers}});r.cookies={get:n=>authorized&&n==='fixture'?{value:'test'}:undefined};return gateway(r,['static',...key.split('/')])};
-test('Kairen and Elvar desktop 30FPS/mobile 60FPS video assets are authenticated streams with exact full and range bytes',async()=>{
- assert.equal(videos.length,14);
+test('Kairen, Elvar and Morvein desktop 30FPS/mobile 60FPS video assets are authenticated streams with exact full and range bytes',async()=>{
+ assert.equal(videos.length,22);
  assert.equal(videos.filter(k=>k.endsWith('-desktop-30.webm')).length,3);
  assert.equal(videos.filter(k=>k.endsWith('-mobile-60.webm')).length,3);
  assert.equal(videos.filter(k=>k.startsWith('assets/everwold/')&&k.endsWith('-desktop.webm')).length,4);
  assert.equal(videos.filter(k=>k.startsWith('assets/everwold/')&&k.endsWith('-mobile.webm')).length,4);
+ assert.equal(videos.filter(k=>k.startsWith('assets/pelagor/')&&k.endsWith('-desktop.webm')).length,4);
+ assert.equal(videos.filter(k=>k.startsWith('assets/pelagor/')&&k.endsWith('-mobile.webm')).length,4);
  for(const key of videos){
   const p=new URL('../src/features/beyond-the-veil/runtime/'+assets[key],import.meta.url);
   const bytes=await readFile(p),size=(await stat(p)).size;

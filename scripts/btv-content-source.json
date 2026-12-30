@@ -11440,5 +11440,485 @@
     "en": "Elvar opens the school to every grove and passes on the knowledge needed by future generations.",
     "ru": "Элвар открывает школу для всех рощ и передаёт ученикам знания, необходимые для будущих поколений.",
     "group": "elvar"
+  },
+  {
+    "id": 1907,
+    "en": "Pelagor",
+    "ru": "Безбрежный океан",
+    "group": "morvein"
+  },
+  {
+    "id": 1908,
+    "en": "Sea",
+    "ru": "Море",
+    "group": "morvein"
+  },
+  {
+    "id": 1909,
+    "en": "Sea leviathan",
+    "ru": "Морской левиафан",
+    "group": "morvein"
+  },
+  {
+    "id": 1910,
+    "en": "A protector of a coral civilization and its migration routes.",
+    "ru": "Защитник коралловой цивилизации и её путей переселения.",
+    "group": "morvein"
+  },
+  {
+    "id": 1911,
+    "en": "Morvein is a sapient sea leviathan and protector of coral cities. He senses shifts in the currents and seeks to restore migration routes so the communities of Pelagor can safely support one another.",
+    "ru": "Морвейн — разумный морской левиафан и защитник коралловых городов. Он чувствует изменения течений и стремится восстановить пути переселения, чтобы общины Пелагора могли безопасно поддерживать друг друга.",
+    "group": "morvein"
+  },
+  {
+    "id": 1912,
+    "en": "Pelagor is a world of coral cities, deepwater currents and luminous underwater paths. Disrupted currents have cut off reefs and migration sites; communities have lost contact.",
+    "ru": "Безбрежный океан — мир коралловых городов, глубоководных течений и светящихся подводных путей. Нарушенные течения отрезали рифы и места переселения; общины потеряли связь.",
+    "group": "morvein"
+  },
+  {
+    "id": 1913,
+    "en": "Restore safe migration routes and protect the coral civilization by passing knowledge of living currents to its communities.",
+    "ru": "Восстановить безопасные пути переселения и защитить коралловую цивилизацию, передав общинам знания о живых течениях.",
+    "group": "morvein"
+  },
+  {
+    "id": 1914,
+    "en": "Safe Ocean",
+    "ru": "Безопасный океан",
+    "group": "morvein"
+  },
+  {
+    "id": 1915,
+    "en": "The Safe Ocean is restored. Coral cities and reefs are connected by verified corridors; communities maintain the beacons and migration routes themselves.",
+    "ru": "Безопасный океан восстановлен. Коралловые города и рифы связаны проверенными коридорами; общины сами поддерживают маяки и пути переселения.",
+    "group": "morvein"
+  },
+  {
+    "id": 1916,
+    "en": "Morvein guarded underwater routes and trained new guides for many years. When his natural life ended, the guardian preserved his soul beyond the Veil. Communities continued caring for the ocean and its inhabitants.",
+    "ru": "Морвейн долгие годы охранял подводные пути и обучал новых проводников. Когда его естественная жизнь завершилась, хранитель сохранил его душу за Завесой. Общины продолжили заботиться об океане и его обитателях.",
+    "group": "morvein"
+  },
+  {
+    "id": 1917,
+    "en": "Coral City",
+    "ru": "Коралловый город",
+    "group": "morvein"
+  },
+  {
+    "id": 1918,
+    "en": "Morvein’s home among coral towers and inhabited reefs.",
+    "ru": "Дом Морвейна среди коралловых башен и обитаемых рифов.",
+    "group": "morvein"
+  },
+  {
+    "id": 1919,
+    "en": "Breathing Reef",
+    "ru": "Дышащий риф",
+    "group": "morvein"
+  },
+  {
+    "id": 1920,
+    "en": "A living reef whose currents nourish many sea creatures.",
+    "ru": "Живой риф, потоки которого питают множество морских существ.",
+    "group": "morvein"
+  },
+  {
+    "id": 1921,
+    "en": "Current Confluence",
+    "ru": "Слияние течений",
+    "group": "morvein"
+  },
+  {
+    "id": 1922,
+    "en": "A meeting point of deepwater currents where old routes have become unstable.",
+    "ru": "Место встречи глубоководных течений, где старые пути потеряли устойчивость.",
+    "group": "morvein"
+  },
+  {
+    "id": 1923,
+    "en": "Migrant Crossing",
+    "ru": "Переправа переселенцев",
+    "group": "morvein"
+  },
+  {
+    "id": 1924,
+    "en": "A crossing between coral cities vital to marine migrants.",
+    "ru": "Переход между коралловыми городами, важный для морских переселенцев.",
+    "group": "morvein"
+  },
+  {
+    "id": 1925,
+    "en": "Deepwater Beacon",
+    "ru": "Глубоководный маяк",
+    "group": "morvein"
+  },
+  {
+    "id": 1926,
+    "en": "An ancient beacon guiding travellers through dark waters.",
+    "ru": "Древний маяк, направляющий путников через тёмную воду.",
+    "group": "morvein"
+  },
+  {
+    "id": 1927,
+    "en": "Safe Corridor",
+    "ru": "Безопасный коридор",
+    "group": "morvein"
+  },
+  {
+    "id": 1928,
+    "en": "A shared underwater route connecting cities, reefs and migration sites.",
+    "ru": "Общий подводный путь, связывающий города, рифы и места переселения.",
+    "group": "morvein"
+  },
+  {
+    "id": 1929,
+    "en": "Troubled Currents",
+    "ru": "Тревожные течения",
+    "group": "morvein"
+  },
+  {
+    "id": 1930,
+    "en": "Compare current charts",
+    "ru": "Сверить карты течений",
+    "group": "morvein"
+  },
+  {
+    "id": 1931,
+    "en": "Morvein compares old Coral City charts with new signs of unstable currents.",
+    "ru": "Морвейн сравнивает старые карты кораллового города с новыми признаками нестабильных течений.",
+    "group": "morvein"
+  },
+  {
+    "id": 1932,
+    "en": "Prepare underwater markers",
+    "ru": "Подготовить подводные метки",
+    "group": "morvein"
+  },
+  {
+    "id": 1933,
+    "en": "Gather magical markers that do not disturb marine inhabitants.",
+    "ru": "Собери волшебные метки, которые не тревожат морских обитателей.",
+    "group": "morvein"
+  },
+  {
+    "id": 1934,
+    "en": "Survey three reef branches",
+    "ru": "Обследовать три ответвления рифа",
+    "group": "morvein"
+  },
+  {
+    "id": 1935,
+    "en": "Follow three branches of Breathing Reef and mark sections with weak currents.",
+    "ru": "Проследи три ответвления Дышащего рифа и отметь участки со слабым течением.",
+    "group": "morvein"
+  },
+  {
+    "id": 1936,
+    "en": "Mark calm waters",
+    "ru": "Отметить тихие воды",
+    "group": "morvein"
+  },
+  {
+    "id": 1937,
+    "en": "Morvein marks natural shelters and places where reef inhabitants can rest.",
+    "ru": "Морвейн отмечает естественные укрытия и места, где обитатели рифа могут отдыхать.",
+    "group": "morvein"
+  },
+  {
+    "id": 1938,
+    "en": "Find the confluence route",
+    "ru": "Найти путь к слиянию",
+    "group": "morvein"
+  },
+  {
+    "id": 1939,
+    "en": "Chart a calm underwater route to Current Confluence.",
+    "ru": "Нанеси на карту спокойный подводный путь к Слиянию течений.",
+    "group": "morvein"
+  },
+  {
+    "id": 1940,
+    "en": "Breathing Reefs",
+    "ru": "Дышащие рифы",
+    "group": "morvein"
+  },
+  {
+    "id": 1941,
+    "en": "Gather reef observations",
+    "ru": "Собрать наблюдения о рифах",
+    "group": "morvein"
+  },
+  {
+    "id": 1942,
+    "en": "Compare records of living coral health and water movement.",
+    "ru": "Сравни записи о состоянии живых кораллов и движении воды.",
+    "group": "morvein"
+  },
+  {
+    "id": 1943,
+    "en": "Locate three living corals",
+    "ru": "Найти три живых коралла",
+    "group": "morvein"
+  },
+  {
+    "id": 1944,
+    "en": "Morvein locates three surviving coral patches near the confluence.",
+    "ru": "Морвейн ищет три уцелевших коралловых участка на подходе к слиянию.",
+    "group": "morvein"
+  },
+  {
+    "id": 1945,
+    "en": "Restore gentle currents",
+    "ru": "Восстановить мягкое течение",
+    "group": "morvein"
+  },
+  {
+    "id": 1946,
+    "en": "Restore gentle movement to the reef’s fictional magical currents without disturbing its inhabitants.",
+    "ru": "Верни вымышленным волшебным потокам рифа спокойное движение, не тревожа его обитателей.",
+    "group": "morvein"
+  },
+  {
+    "id": 1947,
+    "en": "Verify the reef’s flow",
+    "ru": "Проверить дыхание рифа",
+    "group": "morvein"
+  },
+  {
+    "id": 1948,
+    "en": "Confirm that currents reach the corals again and marine life around them remains undisturbed.",
+    "ru": "Убедись, что течения вновь достигают кораллов и вокруг них сохраняется морская жизнь.",
+    "group": "morvein"
+  },
+  {
+    "id": 1949,
+    "en": "The Migration Route",
+    "ru": "Путь переселенцев",
+    "group": "morvein"
+  },
+  {
+    "id": 1950,
+    "en": "Gather old migration routes",
+    "ru": "Собрать старые маршруты переселения",
+    "group": "morvein"
+  },
+  {
+    "id": 1951,
+    "en": "Find records of underwater routes and resting places for migrants.",
+    "ru": "Найди записи о подводных путях и местах отдыха переселенцев.",
+    "group": "morvein"
+  },
+  {
+    "id": 1952,
+    "en": "Prepare crossing markers",
+    "ru": "Подготовить знаки переправы",
+    "group": "morvein"
+  },
+  {
+    "id": 1953,
+    "en": "Select fictional magical landmarks for safe passage points.",
+    "ru": "Выбери вымышленные волшебные ориентиры для безопасных мест прохода.",
+    "group": "morvein"
+  },
+  {
+    "id": 1954,
+    "en": "Review community needs",
+    "ru": "Уточнить потребности общин",
+    "group": "morvein"
+  },
+  {
+    "id": 1955,
+    "en": "Record which coral communities have lost access to familiar migration routes.",
+    "ru": "Запиши, какие коралловые общины потеряли доступ к привычным путям переселения.",
+    "group": "morvein"
+  },
+  {
+    "id": 1956,
+    "en": "Restore the Migrant Crossing",
+    "ru": "Восстановить переправу переселенцев",
+    "group": "morvein"
+  },
+  {
+    "id": 1957,
+    "en": "Morvein restores the gentle glow of the crossing’s old underwater landmarks.",
+    "ru": "Морвейн возвращает мягкое сияние старым подводным ориентирам переправы.",
+    "group": "morvein"
+  },
+  {
+    "id": 1958,
+    "en": "Mark three resting sites",
+    "ru": "Отметить три места отдыха",
+    "group": "morvein"
+  },
+  {
+    "id": 1959,
+    "en": "Find three calm-water areas and keep them accessible to marine migrants.",
+    "ru": "Найди тихие участки воды и оставь их доступными для морских переселенцев.",
+    "group": "morvein"
+  },
+  {
+    "id": 1960,
+    "en": "Verify the migration route",
+    "ru": "Проверить путь переселения",
+    "group": "morvein"
+  },
+  {
+    "id": 1961,
+    "en": "Follow the restored route between communities while leaving the living reef undisturbed.",
+    "ru": "Проследи восстановленный путь между общинами, сохраняя живой риф нетронутым.",
+    "group": "morvein"
+  },
+  {
+    "id": 1962,
+    "en": "Underwater Corridors",
+    "ru": "Подводные коридоры",
+    "group": "morvein"
+  },
+  {
+    "id": 1963,
+    "en": "Study beacon records",
+    "ru": "Изучить записи маяка",
+    "group": "morvein"
+  },
+  {
+    "id": 1964,
+    "en": "Compare old depth charts with records of the magical light of underwater landmarks.",
+    "ru": "Сравни старые карты глубин и записи о волшебном свете подводных ориентиров.",
+    "group": "morvein"
+  },
+  {
+    "id": 1965,
+    "en": "Restore the Deepwater Beacon",
+    "ru": "Восстановить глубоководный маяк",
+    "group": "morvein"
+  },
+  {
+    "id": 1966,
+    "en": "Morvein restores the ancient beacon’s fictional magical radiance.",
+    "ru": "Морвейн возвращает древнему маяку вымышленное волшебное сияние.",
+    "group": "morvein"
+  },
+  {
+    "id": 1967,
+    "en": "Connect underwater corridors",
+    "ru": "Соединить подводные коридоры",
+    "group": "morvein"
+  },
+  {
+    "id": 1968,
+    "en": "Connect the beacon’s light to verified routes between coral cities.",
+    "ru": "Свяжи свет маяка с проверенными путями между коралловыми городами.",
+    "group": "morvein"
+  },
+  {
+    "id": 1969,
+    "en": "Verify alternate routes",
+    "ru": "Проверить обходные маршруты",
+    "group": "morvein"
+  },
+  {
+    "id": 1970,
+    "en": "Confirm that communities can use safe detours without disturbing reef life.",
+    "ru": "Подтверди, что общины могут пользоваться безопасными обходами, не нарушая жизнь рифов.",
+    "group": "morvein"
+  },
+  {
+    "id": 1971,
+    "en": "Unite the underwater charts",
+    "ru": "Объединить карты подводных путей",
+    "group": "morvein"
+  },
+  {
+    "id": 1972,
+    "en": "Gather the reef, crossing and beacon charts into a single plan.",
+    "ru": "Собери карты рифов, переправ и маяка в единый план.",
+    "group": "morvein"
+  },
+  {
+    "id": 1973,
+    "en": "Check remote communities",
+    "ru": "Проверить удалённые общины",
+    "group": "morvein"
+  },
+  {
+    "id": 1974,
+    "en": "Check that route and resting-site information is available to distant communities.",
+    "ru": "Убедись, что сведения о путях и местах отдыха доступны отдалённым общинам.",
+    "group": "morvein"
+  },
+  {
+    "id": 1975,
+    "en": "Prepare the Safe Ocean emblem",
+    "ru": "Подготовить знак безопасного океана",
+    "group": "morvein"
+  },
+  {
+    "id": 1976,
+    "en": "Create a symbol of shared care for coral cities and marine life.",
+    "ru": "Создай символ совместной заботы о коралловых городах и морской жизни.",
+    "group": "morvein"
+  },
+  {
+    "id": 1977,
+    "en": "Preserve the guides’ atlas",
+    "ru": "Сохранить атлас проводников",
+    "group": "morvein"
+  },
+  {
+    "id": 1978,
+    "en": "Compile verified information about currents, reefs and corridors for future guides.",
+    "ru": "Собери проверенные сведения о течениях, рифах и коридорах для будущих проводников.",
+    "group": "morvein"
+  },
+  {
+    "id": 1979,
+    "en": "Prepare the communal route centre",
+    "ru": "Подготовить общий центр путей",
+    "group": "morvein"
+  },
+  {
+    "id": 1980,
+    "en": "Prepare a place where communities can study the atlas and maintain the beacons together.",
+    "ru": "Подготовь место, где общины смогут вместе изучать атлас и поддерживать маяки.",
+    "group": "morvein"
+  },
+  {
+    "id": 1981,
+    "en": "Unite the safe corridors",
+    "ru": "Объединить безопасные коридоры",
+    "group": "morvein"
+  },
+  {
+    "id": 1982,
+    "en": "Link all restored routes into a shared network of underwater paths.",
+    "ru": "Свяжи все восстановленные маршруты в общую сеть подводных путей.",
+    "group": "morvein"
+  },
+  {
+    "id": 1983,
+    "en": "Entrust ocean care to the communities",
+    "ru": "Передать заботу об океане общинам",
+    "group": "morvein"
+  },
+  {
+    "id": 1984,
+    "en": "Morvein entrusts the communities with charts and responsibility for safe routes while preserving their independence.",
+    "ru": "Морвейн передаёт общинам карты и обязанности по поддержанию безопасных путей, сохраняя их самостоятельность.",
+    "group": "morvein"
+  },
+  {
+    "id": 1985,
+    "en": "Open the Safe Corridor",
+    "ru": "Открыть безопасный коридор",
+    "group": "morvein"
+  },
+  {
+    "id": 1986,
+    "en": "Morvein opens the shared underwater route and fulfils his life goal.",
+    "ru": "Морвейн открывает общий подводный путь, исполняя цель своей жизни.",
+    "group": "morvein"
   }
 ]
