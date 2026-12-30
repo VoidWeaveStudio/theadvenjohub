@@ -79,7 +79,7 @@ function mountKairenMotion(){
  const planned=()=>active?.dataset.clip==='Idle'?(queued||idleRuns>=2?nextAction():'Idle'):'Idle';
  function prepare(v,clip){
   if(v.dataset.clip===clip&&v.readyState>=1)return;
-  v.pause();v.dataset.clip=clip;v.src=kairenAssets+'Kairen-'+clip+'-'+variant+'-60.webm';v.load();
+  v.pause();v.dataset.clip=clip;v.src=kairenAssets+'Kairen-'+clip+'-'+variant+'-'+(variant==='desktop'?30:60)+'.webm';v.load();
  }
  function prefetch(){
   if(!disposed&&!switching&&standby&&standby!==active)prepare(standby,planned());

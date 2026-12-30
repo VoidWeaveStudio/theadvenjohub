@@ -62,9 +62,11 @@ try{
   const expression='document.querySelector(".kairen-media")?.dataset.variant==='+JSON.stringify(variant)+'&&!!document.querySelector(".kairen-media video.ready")&&document.querySelector(".kairen-media video.ready").currentTime>0.05';
   let played=false;for(let i=0;i<200;i++){if(await ev(expression)){played=true;break}await sleep(100)}assert(played,variant+' Kairen did not decode and play through protected gateway');
   const info=await ev('(()=>{const v=document.querySelector(".kairen-media video.ready");return {width:v.videoWidth,height:v.videoHeight,ready:v.readyState,current:v.currentTime,paused:v.paused,src:v.currentSrc}})()');
-  assert(info.width>0&&info.height>0&&info.ready>=2&&!info.paused&&info.src.includes(variant+'-60.webm'),JSON.stringify(info));
+  assert(info.width>0&&info.height>0&&info.ready>=2&&!info.paused&&info.src.includes(variant+'-'+(variant==='desktop'?30:60)+'.webm'),JSON.stringify(info));
+  const transitions=await ev(`(async()=>{const media=document.querySelector('.kairen-media');let seen=[],blank=0;const start=performance.now();media.querySelector('video.ready').click();return await new Promise(resolve=>{function frame(){const active=[...media.querySelectorAll('video.ready')];if(active.length!==1)blank++;const clip=active[0]?.dataset.clip;if(clip&&seen.at(-1)!==clip)seen.push(clip);if(seen.join(',')==='Idle,Stormglass,Idle'||performance.now()-start>25000)resolve({seen,blank});else requestAnimationFrame(frame)}frame()})})()`);
+  assert.deepEqual(transitions,{seen:['Idle','Stormglass','Idle'],blank:0},variant+' animation handoff');
   for(const clip of ['Idle','Stormglass','Vortex']){
-   const src='/api/beyond-the-veil/static/assets/tempestwild/Kairen-'+clip+'-'+variant+'-60.webm';
+   const src='/api/beyond-the-veil/static/assets/tempestwild/Kairen-'+clip+'-'+variant+'-'+(variant==='desktop'?30:60)+'.webm';
    const decoded=await ev('(async()=>{const v=document.createElement("video");v.muted=true;v.preload="auto";v.src='+JSON.stringify(src)+';return await new Promise(resolve=>{const timer=setTimeout(()=>resolve(null),15000);v.onloadeddata=()=>{clearTimeout(timer);const r={width:v.videoWidth,height:v.videoHeight,duration:v.duration};v.removeAttribute("src");v.load();resolve(r)};v.onerror=()=>{clearTimeout(timer);resolve(null)};v.load()})})()');assert(decoded&&decoded.width>0&&decoded.height>0&&decoded.duration>0,variant+' '+clip+' failed decode');
   }
  }
