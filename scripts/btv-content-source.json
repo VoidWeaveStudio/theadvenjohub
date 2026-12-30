@@ -11920,5 +11920,959 @@
     "en": "Morvein opens the shared underwater route and fulfils his life goal.",
     "ru": "Морвейн открывает общий подводный путь, исполняя цель своей жизни.",
     "group": "morvein"
+  },
+  {
+    "id": 1987,
+    "en": "Chronopolis",
+    "ru": "Хронополис",
+    "group": "telis"
+  },
+  {
+    "id": 1988,
+    "en": "Time",
+    "ru": "Время",
+    "group": "telis"
+  },
+  {
+    "id": 1989,
+    "en": "Time weaver",
+    "ru": "Ткач времени",
+    "group": "telis"
+  },
+  {
+    "id": 1990,
+    "en": "A clockmaker seeking to reconnect districts separated in time.",
+    "ru": "Часовой мастер, стремящийся соединить разделённые временем районы.",
+    "group": "telis"
+  },
+  {
+    "id": 1991,
+    "en": "Telis is a sapient clockmaker and time weaver of Chronopolis. He notices that neighbouring districts’ clocks no longer agree and seeks to reconnect them without taking away anyone’s own rhythm of life.",
+    "ru": "Тэлис — разумный часовщик и ткач времени Хронополиса. Он замечает, что часы соседних кварталов больше не совпадают, и мечтает восстановить связь между ними, не лишая жителей права на собственный ритм жизни.",
+    "group": "telis"
+  },
+  {
+    "id": 1992,
+    "en": "Chronopolis is a world of clock towers, workshops and bridges linking districts with different flows of time. The ancient transmission has failed and part of its archive is lost. Districts are growing increasingly disconnected.",
+    "ru": "Хронополис — мир часовых башен, мастерских и мостов, соединяющих районы с разным течением времени. Древняя передача перестала работать, а часть архивов потерялась. Кварталы всё сильнее отдаляются друг от друга.",
+    "group": "telis"
+  },
+  {
+    "id": 1993,
+    "en": "Restore the transmission between districts, reconnect severed routes and entrust the communities with knowledge of safe time coordination.",
+    "ru": "Восстановить передачу между кварталами, соединить разорванные пути и передать общинам знания о безопасном согласовании времени.",
+    "group": "telis"
+  },
+  {
+    "id": 1994,
+    "en": "Central Balance",
+    "ru": "Центральный баланс",
+    "group": "telis"
+  },
+  {
+    "id": 1995,
+    "en": "Central Balance is restored. Districts are connected again by safe bridges and a shared crossing calendar while keeping their own rhythms. Custodians maintain the transmission independently.",
+    "ru": "Центральный баланс восстановлен. Кварталы снова связаны безопасными мостами и общим календарём переходов, сохраняя свои ритмы. Хранители самостоятельно поддерживают передачу.",
+    "group": "telis"
+  },
+  {
+    "id": 1996,
+    "en": "Telis taught young clockmakers and helped custodians coordinate crossings for many years. When his natural life ended, the guardian preserved his soul beyond the Veil. The residents of Chronopolis continued maintaining connections between districts.",
+    "ru": "Тэлис долгие годы обучал новых часовщиков и помогал хранителям согласовывать переходы. Когда его естественная жизнь завершилась, хранитель сохранил его душу за Завесой. Жители Хронополиса продолжали поддерживать связь между кварталами.",
+    "group": "telis"
+  },
+  {
+    "id": 1997,
+    "en": "Workshop",
+    "ru": "Мастерская",
+    "group": "telis"
+  },
+  {
+    "id": 1998,
+    "en": "Telis’s home, old clocks and records of district rhythms.",
+    "ru": "Дом Тэлиса, старые часы и записи о ритмах кварталов.",
+    "group": "telis"
+  },
+  {
+    "id": 1999,
+    "en": "Clockwork Quarter",
+    "ru": "Часовой квартал",
+    "group": "telis"
+  },
+  {
+    "id": 2000,
+    "en": "A district of towers and magical mechanisms whose clocks show different times.",
+    "ru": "Район башен и волшебных механизмов, часы которых показывают разное время.",
+    "group": "telis"
+  },
+  {
+    "id": 2001,
+    "en": "Lost Archive",
+    "ru": "Утерянный архив",
+    "group": "telis"
+  },
+  {
+    "id": 2002,
+    "en": "Halls holding surviving records of the transmission and crossing rules.",
+    "ru": "Залы с уцелевшими записями о передаче и правилах переходов.",
+    "group": "telis"
+  },
+  {
+    "id": 2003,
+    "en": "Time Bridge",
+    "ru": "Мост времени",
+    "group": "telis"
+  },
+  {
+    "id": 2004,
+    "en": "An ancient crossing linking districts when their time rhythms align.",
+    "ru": "Древний переход, связывающий кварталы при согласованных временных ритмах.",
+    "group": "telis"
+  },
+  {
+    "id": 2005,
+    "en": "Great Transmission",
+    "ru": "Великая передача",
+    "group": "telis"
+  },
+  {
+    "id": 2006,
+    "en": "A shared magical node distributing coordinated signals between districts.",
+    "ru": "Общий волшебный узел, распределяющий согласованные сигналы между районами.",
+    "group": "telis"
+  },
+  {
+    "id": 2007,
+    "en": "Balance Tower",
+    "ru": "Башня баланса",
+    "group": "telis"
+  },
+  {
+    "id": 2008,
+    "en": "A place where custodians coordinate safe crossings while preserving the districts’ different paces of life.",
+    "ru": "Место, где хранители согласуют безопасные переходы, сохраняя разный темп жизни кварталов.",
+    "group": "telis"
+  },
+  {
+    "id": 2009,
+    "en": "Different Clocks",
+    "ru": "Разные часы",
+    "group": "telis"
+  },
+  {
+    "id": 2010,
+    "en": "Compare old clock records",
+    "ru": "Сверить старые часовые записи",
+    "group": "telis"
+  },
+  {
+    "id": 2011,
+    "en": "Telis compares former district signals with their current readings.",
+    "ru": "Тэлис сравнивает прежние сигналы кварталов с их нынешними показаниями.",
+    "group": "telis"
+  },
+  {
+    "id": 2012,
+    "en": "Prepare time markers",
+    "ru": "Подготовить метки времени",
+    "group": "telis"
+  },
+  {
+    "id": 2013,
+    "en": "Select fictional magical markers for observing local rhythms.",
+    "ru": "Подбери вымышленные волшебные метки для наблюдения за местными ритмами.",
+    "group": "telis"
+  },
+  {
+    "id": 2014,
+    "en": "Measure three clock rhythms",
+    "ru": "Измерить три часовых ритма",
+    "group": "telis"
+  },
+  {
+    "id": 2015,
+    "en": "Record signals from three towers of the Clockwork Quarter without changing their pace.",
+    "ru": "Отметь сигналы трёх башен Часового квартала, не изменяя их ход.",
+    "group": "telis"
+  },
+  {
+    "id": 2016,
+    "en": "Identify signal mismatches",
+    "ru": "Найти несовпадения сигналов",
+    "group": "telis"
+  },
+  {
+    "id": 2017,
+    "en": "Compare the markers and find places where the connection between clocks has broken.",
+    "ru": "Сравни отметки и найди участки, где связь между часами прервалась.",
+    "group": "telis"
+  },
+  {
+    "id": 2018,
+    "en": "Create the first rhythm chart",
+    "ru": "Составить первую карту ритмов",
+    "group": "telis"
+  },
+  {
+    "id": 2019,
+    "en": "Telis records local rhythms on a shared chart while preserving their differences.",
+    "ru": "Тэлис наносит местные ритмы на общую карту, сохраняя их различия.",
+    "group": "telis"
+  },
+  {
+    "id": 2020,
+    "en": "Broken Transmission",
+    "ru": "Сломанная передача",
+    "group": "telis"
+  },
+  {
+    "id": 2021,
+    "en": "Study the transmission diagram",
+    "ru": "Изучить схему передачи",
+    "group": "telis"
+  },
+  {
+    "id": 2022,
+    "en": "Compare the clock rhythm chart with surviving diagrams of magical connections.",
+    "ru": "Сверь карту часовых ритмов с уцелевшими схемами волшебных связей.",
+    "group": "telis"
+  },
+  {
+    "id": 2023,
+    "en": "Locate three broken links",
+    "ru": "Найти три разорванных звена",
+    "group": "telis"
+  },
+  {
+    "id": 2024,
+    "en": "Telis marks three faded connections on the route to the archive.",
+    "ru": "Тэлис отмечает три угасших соединения на пути к архиву.",
+    "group": "telis"
+  },
+  {
+    "id": 2025,
+    "en": "Restore the signal link",
+    "ru": "Восстановить сигнальное звено",
+    "group": "telis"
+  },
+  {
+    "id": 2026,
+    "en": "Restore the fictional magical link’s ability to carry signals between districts.",
+    "ru": "Верни вымышленному волшебному звену способность передавать сигналы между кварталами.",
+    "group": "telis"
+  },
+  {
+    "id": 2027,
+    "en": "Verify the archive route",
+    "ru": "Проверить путь к архиву",
+    "group": "telis"
+  },
+  {
+    "id": 2028,
+    "en": "Confirm that restored signals provide safe access to the Lost Archive.",
+    "ru": "Убедись, что восстановленные сигналы позволяют безопасно достигнуть Утерянного архива.",
+    "group": "telis"
+  },
+  {
+    "id": 2029,
+    "en": "The Lost Archive",
+    "ru": "Утерянный архив",
+    "group": "telis"
+  },
+  {
+    "id": 2030,
+    "en": "Collect archive markers",
+    "ru": "Собрать архивные указатели",
+    "group": "telis"
+  },
+  {
+    "id": 2031,
+    "en": "Find markers for the old halls where crossing records were kept.",
+    "ru": "Найди отметки старых залов, где хранились записи о переходах.",
+    "group": "telis"
+  },
+  {
+    "id": 2032,
+    "en": "Prepare comparison sheets",
+    "ru": "Подготовить листы сверки",
+    "group": "telis"
+  },
+  {
+    "id": 2033,
+    "en": "Prepare records to compare former and current time signals.",
+    "ru": "Подготовь записи для сопоставления прежних и нынешних временных сигналов.",
+    "group": "telis"
+  },
+  {
+    "id": 2034,
+    "en": "Review district needs",
+    "ru": "Выяснить нужды кварталов",
+    "group": "telis"
+  },
+  {
+    "id": 2035,
+    "en": "Identify districts that most need connections to their neighbours.",
+    "ru": "Отметь районы, которым особенно нужна связь с соседними кварталами.",
+    "group": "telis"
+  },
+  {
+    "id": 2036,
+    "en": "Recover three archive records",
+    "ru": "Восстановить три архивных записи",
+    "group": "telis"
+  },
+  {
+    "id": 2037,
+    "en": "Telis gathers surviving information about safe crossing intervals.",
+    "ru": "Тэлис собирает уцелевшие сведения о безопасных интервалах перехода.",
+    "group": "telis"
+  },
+  {
+    "id": 2038,
+    "en": "Create a crossing calendar",
+    "ru": "Составить календарь переходов",
+    "group": "telis"
+  },
+  {
+    "id": 2039,
+    "en": "Compare archive records with current district rhythms without imposing a single time.",
+    "ru": "Сопоставь архивные записи с текущими ритмами кварталов, не подчиняя их одному времени.",
+    "group": "telis"
+  },
+  {
+    "id": 2040,
+    "en": "Verify the Time Bridge",
+    "ru": "Проверить мост времени",
+    "group": "telis"
+  },
+  {
+    "id": 2041,
+    "en": "Confirm that coordinated signals mark safe crossing intervals.",
+    "ru": "Убедись, что согласованные сигналы отмечают безопасные интервалы перехода.",
+    "group": "telis"
+  },
+  {
+    "id": 2042,
+    "en": "Shared Time",
+    "ru": "Общее время",
+    "group": "telis"
+  },
+  {
+    "id": 2043,
+    "en": "Compare transmission signals",
+    "ru": "Сверить сигналы передачи",
+    "group": "telis"
+  },
+  {
+    "id": 2044,
+    "en": "Compare Time Bridge signals with records of the Great Transmission.",
+    "ru": "Сопоставь сигналы Моста времени с записями Великой передачи.",
+    "group": "telis"
+  },
+  {
+    "id": 2045,
+    "en": "Restore the Great Transmission",
+    "ru": "Восстановить Великую передачу",
+    "group": "telis"
+  },
+  {
+    "id": 2046,
+    "en": "Telis restores gentle magical radiance to the shared transmission node.",
+    "ru": "Тэлис возвращает мягкое волшебное сияние общему узлу передачи.",
+    "group": "telis"
+  },
+  {
+    "id": 2047,
+    "en": "Connect district signals",
+    "ru": "Соединить сигналы кварталов",
+    "group": "telis"
+  },
+  {
+    "id": 2048,
+    "en": "Connect local clocks to the shared crossing-coordination system while preserving their own pace.",
+    "ru": "Свяжи местные часы с общей системой согласования переходов, сохраняя их собственный ход.",
+    "group": "telis"
+  },
+  {
+    "id": 2049,
+    "en": "Verify the shared calendar",
+    "ru": "Проверить общий календарь",
+    "group": "telis"
+  },
+  {
+    "id": 2050,
+    "en": "Confirm that every district can identify a safe crossing in its own rhythm.",
+    "ru": "Подтверди, что каждый квартал может определить безопасный переход в своём ритме.",
+    "group": "telis"
+  },
+  {
+    "id": 2051,
+    "en": "Unite the crossing charts",
+    "ru": "Объединить карты переходов",
+    "group": "telis"
+  },
+  {
+    "id": 2052,
+    "en": "Gather bridge, archive and transmission charts into a shared plan of safe connections.",
+    "ru": "Собери карты мостов, архива и передачи в общий план безопасных связей.",
+    "group": "telis"
+  },
+  {
+    "id": 2053,
+    "en": "Check distant districts",
+    "ru": "Проверить отдалённые кварталы",
+    "group": "telis"
+  },
+  {
+    "id": 2054,
+    "en": "Check that safe-crossing records are available to every district.",
+    "ru": "Убедись, что записи о безопасных переходах доступны всем районам.",
+    "group": "telis"
+  },
+  {
+    "id": 2055,
+    "en": "Prepare the Shared Time emblem",
+    "ru": "Подготовить знак общего времени",
+    "group": "telis"
+  },
+  {
+    "id": 2056,
+    "en": "Create a symbol of voluntary cooperation between clockmakers and residents.",
+    "ru": "Создай символ добровольного сотрудничества часовщиков и жителей.",
+    "group": "telis"
+  },
+  {
+    "id": 2057,
+    "en": "Preserve clockmakers’ knowledge",
+    "ru": "Сохранить знания часовщиков",
+    "group": "telis"
+  },
+  {
+    "id": 2058,
+    "en": "Compile verified records about local rhythms and crossings for future custodians.",
+    "ru": "Собери проверенные записи о местных ритмах и переходах для будущих хранителей.",
+    "group": "telis"
+  },
+  {
+    "id": 2059,
+    "en": "Prepare the Balance Tower",
+    "ru": "Подготовить Башню баланса",
+    "group": "telis"
+  },
+  {
+    "id": 2060,
+    "en": "Prepare a shared hall where district representatives can compare the calendar.",
+    "ru": "Подготовь общий зал, где представители кварталов смогут сверять календарь.",
+    "group": "telis"
+  },
+  {
+    "id": 2061,
+    "en": "Unite all time routes",
+    "ru": "Соединить все временные пути",
+    "group": "telis"
+  },
+  {
+    "id": 2062,
+    "en": "Link restored crossings and signals into a shared voluntary network.",
+    "ru": "Свяжи восстановленные переходы и сигналы в общую добровольную сеть.",
+    "group": "telis"
+  },
+  {
+    "id": 2063,
+    "en": "Entrust the transmission to custodians",
+    "ru": "Передать заботу о передаче хранителям",
+    "group": "telis"
+  },
+  {
+    "id": 2064,
+    "en": "Telis entrusts the charts and knowledge to custodians so they can coordinate crossings independently.",
+    "ru": "Тэлис передаёт хранителям карты и знания, чтобы они самостоятельно согласовывали переходы.",
+    "group": "telis"
+  },
+  {
+    "id": 2065,
+    "en": "Restore Central Balance",
+    "ru": "Восстановить Центральный баланс",
+    "group": "telis"
+  },
+  {
+    "id": 2066,
+    "en": "Telis opens the Balance Tower’s shared hall and fulfils his life goal.",
+    "ru": "Тэлис открывает общий зал Башни баланса и исполняет цель своей жизни.",
+    "group": "telis"
+  },
+  {
+    "id": 2067,
+    "en": "Solterra",
+    "ru": "Солнечная долина",
+    "group": "soren"
+  },
+  {
+    "id": 2068,
+    "en": "Sun",
+    "ru": "Солнце",
+    "group": "soren"
+  },
+  {
+    "id": 2069,
+    "en": "Solar lionfolk",
+    "ru": "Солнечный львиный народ",
+    "group": "soren"
+  },
+  {
+    "id": 2070,
+    "en": "A warrior who wants to train the protectors of his homeland.",
+    "ru": "Воин, желающий обучить защитников родной земли.",
+    "group": "soren"
+  },
+  {
+    "id": 2071,
+    "en": "Soren is a solar lionfolk guardian of the valley. He knows strength is measured not by victories, but by how many people can protect themselves and their homes.",
+    "ru": "Сорен — солнечный львинолюд, хранитель долины. Он знает, что силу измеряют не победами, а тем, сколько людей способны защитить себя и свой дом.",
+    "group": "soren"
+  },
+  {
+    "id": 2072,
+    "en": "Solterra thrives on solar mirrors, warm stone and communal effort. After a prolonged heatwave, its old routes and systems need restoration.",
+    "ru": "Сольтерра живёт благодаря солнечным зеркалам, тёплым камням и общим усилиям жителей. После долгого зноя старые пути и системы нуждаются в восстановлении.",
+    "group": "soren"
+  },
+  {
+    "id": 2073,
+    "en": "Create a network of safe routes and train independent guardians of Solterra.",
+    "ru": "Создать сеть безопасных путей и обучить самостоятельных защитников Сольтерры.",
+    "group": "soren"
+  },
+  {
+    "id": 2074,
+    "en": "Guardians of Solterra",
+    "ru": "Защитники Сольтерры",
+    "group": "soren"
+  },
+  {
+    "id": 2075,
+    "en": "The valley is protected, its solar systems are working, and new guardians independently maintain routes and train apprentices.",
+    "ru": "Долина защищена, солнечные системы работают, а новые хранители самостоятельно поддерживают пути и готовят учеников.",
+    "group": "soren"
+  },
+  {
+    "id": 2076,
+    "en": "Soren lived a long life, watching his apprentices become mentors. When his time naturally ended, his soul remained beyond the Veil, preserving his bond with the summoner.",
+    "ru": "Сорен прожил долгую жизнь, наблюдая, как его ученики становятся наставниками. Когда пришёл естественный конец его времени, душа Сорена осталась за Завесой, сохранив связь с призывателем.",
+    "group": "soren"
+  },
+  {
+    "id": 2077,
+    "en": "Solar Mirrors",
+    "ru": "Солнечные зеркала",
+    "group": "soren"
+  },
+  {
+    "id": 2078,
+    "en": "Soren's home and the mirror array that powers the valley.",
+    "ru": "Дом Сорена и сеть зеркал, питающих долину.",
+    "group": "soren"
+  },
+  {
+    "id": 2079,
+    "en": "Sunstone Canyon",
+    "ru": "Каньон солнечного камня",
+    "group": "soren"
+  },
+  {
+    "id": 2080,
+    "en": "Stone paths where shade matters more than speed.",
+    "ru": "Каменные тропы, где тень важнее скорости.",
+    "group": "soren"
+  },
+  {
+    "id": 2081,
+    "en": "Guardian Camp",
+    "ru": "Лагерь хранителей",
+    "group": "soren"
+  },
+  {
+    "id": 2082,
+    "en": "A place for guardians to rest, prepare and recover.",
+    "ru": "Место отдыха, подготовки и восстановления защитников.",
+    "group": "soren"
+  },
+  {
+    "id": 2083,
+    "en": "Valley Settlement",
+    "ru": "Поселение долины",
+    "group": "soren"
+  },
+  {
+    "id": 2084,
+    "en": "Solterra's homes and shared services.",
+    "ru": "Жилые дворы и общие службы Сольтерры.",
+    "group": "soren"
+  },
+  {
+    "id": 2085,
+    "en": "Training Ring",
+    "ru": "Учебный круг",
+    "group": "soren"
+  },
+  {
+    "id": 2086,
+    "en": "A ground for safe guardian training.",
+    "ru": "Площадка для безопасной подготовки хранителей.",
+    "group": "soren"
+  },
+  {
+    "id": 2087,
+    "en": "Sun Temple",
+    "ru": "Храм солнца",
+    "group": "soren"
+  },
+  {
+    "id": 2088,
+    "en": "The center of the valley's shared protection network.",
+    "ru": "Центр общей сети защиты долины.",
+    "group": "soren"
+  },
+  {
+    "id": 2089,
+    "en": "Trial of Strength",
+    "ru": "Проверка силы",
+    "group": "soren"
+  },
+  {
+    "id": 2090,
+    "en": "Inspect the mirrors",
+    "ru": "Осмотреть зеркала",
+    "group": "soren"
+  },
+  {
+    "id": 2091,
+    "en": "Check supports and mark damaged reflectors.",
+    "ru": "Проверить опоры и отметить повреждённые отражатели.",
+    "group": "soren"
+  },
+  {
+    "id": 2092,
+    "en": "Stock water",
+    "ru": "Запасти воду",
+    "group": "soren"
+  },
+  {
+    "id": 2093,
+    "en": "Prepare water for a safe passage through the canyon.",
+    "ru": "Подготовить воду для безопасного пути через каньон.",
+    "group": "soren"
+  },
+  {
+    "id": 2094,
+    "en": "Align a mirror",
+    "ru": "Выровнять зеркало",
+    "group": "soren"
+  },
+  {
+    "id": 2095,
+    "en": "Adjust a beam so it does not overheat residential paths.",
+    "ru": "Настроить луч так, чтобы он не перегревал жилые тропы.",
+    "group": "soren"
+  },
+  {
+    "id": 2096,
+    "en": "Mark shaded paths",
+    "ru": "Разметить тень",
+    "group": "soren"
+  },
+  {
+    "id": 2097,
+    "en": "Mark cool resting spots along the route.",
+    "ru": "Отметить прохладные места для отдыха на пути.",
+    "group": "soren"
+  },
+  {
+    "id": 2098,
+    "en": "Open the canyon passage",
+    "ru": "Открыть проход каньона",
+    "group": "soren"
+  },
+  {
+    "id": 2099,
+    "en": "Check the safe route and share its markings with guardians.",
+    "ru": "Проверить безопасный путь и передать разметку хранителям.",
+    "group": "soren"
+  },
+  {
+    "id": 2100,
+    "en": "Sun and Patience",
+    "ru": "Солнце и терпение",
+    "group": "soren"
+  },
+  {
+    "id": 2101,
+    "en": "Prepare shade shelters",
+    "ru": "Подготовить навесы",
+    "group": "soren"
+  },
+  {
+    "id": 2102,
+    "en": "Assemble fastenings for shelters in hot areas.",
+    "ru": "Собрать крепления для навесов в горячих местах.",
+    "group": "soren"
+  },
+  {
+    "id": 2103,
+    "en": "Stabilize the trail",
+    "ru": "Укрепить тропу",
+    "group": "soren"
+  },
+  {
+    "id": 2104,
+    "en": "Clear loose stones and secure stone steps.",
+    "ru": "Убрать осыпи и закрепить каменные ступени.",
+    "group": "soren"
+  },
+  {
+    "id": 2105,
+    "en": "Restore the water station",
+    "ru": "Восстановить источник",
+    "group": "soren"
+  },
+  {
+    "id": 2106,
+    "en": "Clean the reservoir and restore the water supply.",
+    "ru": "Очистить ёмкость и восстановить подачу воды.",
+    "group": "soren"
+  },
+  {
+    "id": 2107,
+    "en": "Connect the camp to the canyon",
+    "ru": "Связать лагерь с каньоном",
+    "group": "soren"
+  },
+  {
+    "id": 2108,
+    "en": "Open a route between the camp and cool resting points.",
+    "ru": "Открыть маршрут между лагерем и прохладными остановками.",
+    "group": "soren"
+  },
+  {
+    "id": 2109,
+    "en": "People of the Valley",
+    "ru": "Люди долины",
+    "group": "soren"
+  },
+  {
+    "id": 2110,
+    "en": "Inspect communal services",
+    "ru": "Проверить службы",
+    "group": "soren"
+  },
+  {
+    "id": 2111,
+    "en": "Assess the settlement's water, shade and paths.",
+    "ru": "Оценить состояние воды, тени и путей поселения.",
+    "group": "soren"
+  },
+  {
+    "id": 2112,
+    "en": "Assemble a repair kit",
+    "ru": "Собрать ремонтный набор",
+    "group": "soren"
+  },
+  {
+    "id": 2113,
+    "en": "Prepare materials for communal courtyards.",
+    "ru": "Подготовить материалы для общих дворов.",
+    "group": "soren"
+  },
+  {
+    "id": 2114,
+    "en": "Map patrol routes",
+    "ru": "Составить карту обходов",
+    "group": "soren"
+  },
+  {
+    "id": 2115,
+    "en": "Connect safe paths between homes.",
+    "ru": "Соединить безопасные дорожки между домами.",
+    "group": "soren"
+  },
+  {
+    "id": 2116,
+    "en": "Restore a communal courtyard",
+    "ru": "Восстановить двор",
+    "group": "soren"
+  },
+  {
+    "id": 2117,
+    "en": "Repair shelters and reopen a resting area for residents.",
+    "ru": "Починить укрытия и открыть место для отдыха жителей.",
+    "group": "soren"
+  },
+  {
+    "id": 2118,
+    "en": "Set up signals",
+    "ru": "Настроить сигналы",
+    "group": "soren"
+  },
+  {
+    "id": 2119,
+    "en": "Install clear light signals for heat and closed routes.",
+    "ru": "Установить понятные световые знаки о жаре и закрытых путях.",
+    "group": "soren"
+  },
+  {
+    "id": 2120,
+    "en": "Share the map with the settlement",
+    "ru": "Передать карту поселению",
+    "group": "soren"
+  },
+  {
+    "id": 2121,
+    "en": "Give residents ways to check their routes independently.",
+    "ru": "Оставить жителям способы самостоятельно проверять маршруты.",
+    "group": "soren"
+  },
+  {
+    "id": 2122,
+    "en": "Prepare the ring",
+    "ru": "Подготовить круг",
+    "group": "soren"
+  },
+  {
+    "id": 2123,
+    "en": "Check the training ground surface and protective barriers.",
+    "ru": "Проверить покрытие и защитные ограждения учебной площадки.",
+    "group": "soren"
+  },
+  {
+    "id": 2124,
+    "en": "Mark training exercises",
+    "ru": "Разметить упражнения",
+    "group": "soren"
+  },
+  {
+    "id": 2125,
+    "en": "Prepare safe endurance and coordination exercises.",
+    "ru": "Подготовить безопасные задания на выносливость и координацию.",
+    "group": "soren"
+  },
+  {
+    "id": 2126,
+    "en": "Check the aid procedure",
+    "ru": "Проверить порядок помощи",
+    "group": "soren"
+  },
+  {
+    "id": 2127,
+    "en": "Practice resting, carrying water and mutual aid without combat.",
+    "ru": "Отработать отдых, перенос воды и взаимопомощь без боя.",
+    "group": "soren"
+  },
+  {
+    "id": 2128,
+    "en": "Open guardian training",
+    "ru": "Открыть обучение хранителей",
+    "group": "soren"
+  },
+  {
+    "id": 2129,
+    "en": "Hand the exercise program over to local mentors.",
+    "ru": "Передать программу упражнений местным наставникам.",
+    "group": "soren"
+  },
+  {
+    "id": 2130,
+    "en": "Inspect temple reflectors",
+    "ru": "Проверить отражатели храма",
+    "group": "soren"
+  },
+  {
+    "id": 2131,
+    "en": "Assess the mirrors in the shared protection network.",
+    "ru": "Оценить состояние зеркал общей сети защиты.",
+    "group": "soren"
+  },
+  {
+    "id": 2132,
+    "en": "Stock protective materials",
+    "ru": "Запасти материалы",
+    "group": "soren"
+  },
+  {
+    "id": 2133,
+    "en": "Place spare fastenings and tools in accessible locations.",
+    "ru": "Разместить запас креплений и инструментов в доступных местах.",
+    "group": "soren"
+  },
+  {
+    "id": 2134,
+    "en": "Check the signal network",
+    "ru": "Проверить сигнальную сеть",
+    "group": "soren"
+  },
+  {
+    "id": 2135,
+    "en": "Ensure light warnings are understood in every district.",
+    "ru": "Убедиться, что световые предупреждения понятны во всех районах.",
+    "group": "soren"
+  },
+  {
+    "id": 2136,
+    "en": "Prepare a duty schedule",
+    "ru": "Подготовить план дежурств",
+    "group": "soren"
+  },
+  {
+    "id": 2137,
+    "en": "Plan patrols, rest periods and guardian shifts.",
+    "ru": "Составить порядок обходов, отдыха и смены хранителей.",
+    "group": "soren"
+  },
+  {
+    "id": 2138,
+    "en": "Collect training records",
+    "ru": "Собрать учебные записи",
+    "group": "soren"
+  },
+  {
+    "id": 2139,
+    "en": "Leave clear instructions for maintaining paths and mirrors.",
+    "ru": "Оставить ясные инструкции по уходу за путями и зеркалами.",
+    "group": "soren"
+  },
+  {
+    "id": 2140,
+    "en": "Connect the solar network",
+    "ru": "Соединить солнечную сеть",
+    "group": "soren"
+  },
+  {
+    "id": 2141,
+    "en": "Coordinate the valley's mirrors, shelters and signals.",
+    "ru": "Согласовать работу зеркал, убежищ и сигналов долины.",
+    "group": "soren"
+  },
+  {
+    "id": 2142,
+    "en": "Verify guardian readiness",
+    "ru": "Проверить готовность хранителей",
+    "group": "soren"
+  },
+  {
+    "id": 2143,
+    "en": "Ensure local guardians can maintain the network without Soren's help.",
+    "ru": "Убедиться, что местные хранители могут поддерживать сеть без помощи Сорена.",
+    "group": "soren"
+  },
+  {
+    "id": 2144,
+    "en": "Entrust the Sun Temple",
+    "ru": "Передать храм солнца",
+    "group": "soren"
+  },
+  {
+    "id": 2145,
+    "en": "Entrust the shared network to Solterra's independent guardians.",
+    "ru": "Передать общую сеть самостоятельным хранителям Сольтерры.",
+    "group": "soren"
   }
 ]

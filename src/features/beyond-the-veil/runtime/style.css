@@ -3677,3 +3677,364 @@ html[data-world="sea-leviathan"] .morvein-media img,html[data-world="sea-leviath
 html[data-world="sea-leviathan"] .morvein-media video{opacity:0;pointer-events:none}
 html[data-world="sea-leviathan"] .morvein-media video.ready{opacity:1;pointer-events:auto}
 html[data-world="sea-leviathan"] .morvein-media:has(video.ready) img{visibility:hidden}
+
+html[data-world="time-weaver"]{
+ --ch-home:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-home-desktop.webp');
+ --ch-map:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-map-desktop.webp');
+ --ch-panel:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-panel-large.webp');
+ --ch-small:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-panel-small.webp');
+ --ch-texture:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-panel-texture.webp');
+ --ch-button:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-button.webp');
+ --ch-rail:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-divider-horizontal.webp');
+ --ch-tl:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-corner-top-left.webp');
+ --ch-tr:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-corner-top-right.webp');
+ --ch-bl:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-corner-bottom-left.webp');
+ --ch-br:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-corner-bottom-right.webp');
+ --ch-divider:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-divider-horizontal.webp');
+ --ch-vertical:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-divider-vertical.webp');
+ --ch-crest:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-icon-crest.webp');
+ --ch-map-icon:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-icon-map.webp');
+ --ch-world:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-icon-crest.webp');
+ --ch-frame:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-icon-frame.webp');
+ --ch-fin-left:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-divider-vertical.webp');
+ --ch-fin-right:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-divider-vertical.webp');
+ --ch-energy:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-icon-energy.webp');
+ --ch-pearl:#eee0c6;--ch-metal:#c6a36e;--ch-brass:#ba9a68;--ch-dark:#15142b;--ch-corner:37px;
+ --text:#f4e9d0;--muted:#bcb2cf;--accent:#e5c68d;--gold:#f0d4a2;--panel:#221c36;--line:#9a784e;
+}
+html[data-world="time-weaver"] body{background:radial-gradient(ellipse at 45% -8%,#46365e,#24203e 49%,#131222 100%);color:var(--text)}
+html[data-world="time-weaver"] .site-header{position:relative;background:linear-gradient(100deg,#201d37ee,#49375ca6,#231c32e8),var(--ch-texture) center/cover;border:1px solid #bba078;border-radius:12px;box-shadow:0 4px 24px #100b1da6,inset 0 0 15px #be9b6333}
+html[data-world="time-weaver"] .site-header::after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);width:160px;height:24px;pointer-events:none;background:var(--ch-divider) center/contain no-repeat;z-index:3}
+html[data-world="time-weaver"] :is(.brand span,.world-emblem){color:transparent;font-size:0;background:var(--ch-crest) center/contain no-repeat;border:0;box-shadow:none;text-shadow:none;border-radius:0;transform:none}
+html[data-world="time-weaver"] .brand span{width:43px;height:46px}
+html[data-world="time-weaver"] .world-emblem{width:74px;height:74px}
+html[data-world="time-weaver"] :is(.brand b,.side-world h2){color:var(--ch-pearl);text-shadow:0 2px 6px #171323;letter-spacing:.015em}
+html[data-world="time-weaver"] :is(.game-main,.game-sidebar>section,.game-status>section,.game-status>details,.modal){
+ position:relative;isolation:isolate;border:1px solid #a98a5f;border-radius:11px;background:linear-gradient(145deg,#272039e8,#211a33e3),var(--ch-texture) center/cover;box-shadow:0 5px 18px #130d22b0,inset 0 0 13px #f1cf9417
+}
+html[data-world="time-weaver"] :is(.game-sidebar>section,.game-status>section,.game-status>details)::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--ch-tl) left top/var(--ch-corner) var(--ch-corner) no-repeat,var(--ch-tr) right top/var(--ch-corner) var(--ch-corner) no-repeat,var(--ch-bl) left bottom/var(--ch-corner) var(--ch-corner) no-repeat,var(--ch-br) right bottom/var(--ch-corner) var(--ch-corner) no-repeat}
+html[data-world="time-weaver"] :is(.game-sidebar>section>*,.game-status>section>*,.game-status>details>*){position:relative;z-index:1}
+html[data-world="time-weaver"]:not([data-world=""]):not([data-world="granite"]) .side-world{background:linear-gradient(180deg,#3c305690,#231d37d9 64%,#1e182ced),var(--ch-home) center/cover!important;border-color:#bca16d}
+html[data-world="time-weaver"] .side-divider{height:26px;margin:4px 0;background:var(--ch-divider) center/contain no-repeat}
+html[data-world="time-weaver"] :is(.primary-nav .nav-item span,.side-link span){display:inline-block;color:transparent;font-size:0;width:33px;height:35px;flex:none;background-position:center;background-repeat:no-repeat;background-size:contain}
+html[data-world="time-weaver"] [data-tab="home"] span{background-image:var(--ch-world)}
+html[data-world="time-weaver"] [data-tab="map"] span{background-image:var(--ch-map-icon)}
+html[data-world="time-weaver"] :is(.nav-item,.side-link)[data-tab="daily"] span{display:grid;place-items:center;background-image:var(--ch-frame);color:#f5dfb2;font-size:17px;text-shadow:0 1px 3px #21172b}
+html[data-world="time-weaver"] :is(.nav-item,.side-link)[data-tab="collection"] span{display:grid;place-items:center;background-image:var(--ch-frame);color:#f5dfb2;font-size:17px;text-shadow:0 1px 3px #21172b}
+html[data-world="time-weaver"] :is(.nav-item,.side-link)[data-tab="about"] span{display:grid;place-items:center;background-image:var(--ch-frame);color:#f5dfb2;font-size:17px;text-shadow:0 1px 3px #21172b}
+html[data-world="time-weaver"] :is(.nav-item.active,.side-link.selected){color:#fff0cc;background:radial-gradient(ellipse at center,#594561,#34283f);border:1px solid #d1ae76;box-shadow:inset 0 0 13px #f1ca8a33}
+html[data-world="time-weaver"] :is(.secondary,.quiet){background:#3a2c48;border-color:#b18c61;color:#f4e4c7}
+html[data-world="time-weaver"] button.primary{background:var(--ch-button) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;color:#ffedc4!important;text-shadow:0 1px 3px #1b1329!important;min-height:46px;padding:12px 24px;overflow-wrap:anywhere;max-width:100%}
+html[data-world="time-weaver"] .scene-main{padding:0;overflow:hidden}
+html[data-world="time-weaver"] .world-stage.clean-stage{position:relative;isolation:isolate;overflow:hidden;min-height:580px;border-radius:10px;background:var(--ch-home) center 52%/cover no-repeat!important}
+html[data-world="time-weaver"] .world-stage:before{content:none!important;display:none!important}
+html[data-world="time-weaver"] .world-stage:after{background:linear-gradient(0deg,#1b143660,transparent 30%,transparent 85%,#66518c25)!important}
+html[data-world="time-weaver"] .clean-stage .scene-character{position:absolute;inset:9% 7% 8%;z-index:3;display:flex;align-items:center;justify-content:center}
+html[data-world="time-weaver"] .clean-stage .scene-character img{max-width:100%;max-height:100%;object-fit:contain;object-position:center 58%;filter:drop-shadow(0 9px 15px #150f29bc)}
+html[data-world="time-weaver"] .stage-ground{display:none}
+html[data-world="time-weaver"] .map-banner{position:relative;min-height:215px;padding:58px 42px 40px;align-content:center;background:var(--ch-panel) center/100% 100% no-repeat!important;border:0;color:#f1e4c9;box-shadow:none}
+html[data-world="time-weaver"] .map-banner h2{font-size:clamp(1.1rem,2vw,1.7rem);color:#fff0ce;text-shadow:0 2px 5px #20182e}
+html[data-world="time-weaver"] .map-banner .milestones{width:87%;justify-self:center;z-index:2;margin:0 auto;padding:0 4px;gap:3px}
+html[data-world="time-weaver"] .map-banner .milestones span{color:#f5e5c9;background:#2d243ee7;border-radius:5px;padding:2px 4px}
+html[data-world="time-weaver"] .map-banner .progress{width:88%;justify-self:center}
+html[data-world="time-weaver"] :is(.progress,.status-hero .progress){background:var(--ch-rail) center/100% 100% no-repeat;height:22px;padding:6px 13px;border:0;box-shadow:none}
+html[data-world="time-weaver"] .progress i{height:100%;border-radius:8px;background:linear-gradient(90deg,#7a65b1,#bb91cd,#f0d5a0);box-shadow:0 0 7px #d9b77ea0}
+html[data-world="time-weaver"] .status-resources>small:before{content:"";display:inline-block;vertical-align:middle;width:26px;height:26px;margin-right:6px;background:var(--ch-energy) center/contain no-repeat}
+html[data-world="time-weaver"] :is(.stat-bond,.resource-progress b){color:#f0dbc0}
+html[data-world="time-weaver"]:not([data-world=""]):not([data-world="granite"]) .game-main:not(.scene-main){background:linear-gradient(160deg,#2f2444df,#21192fe7),var(--ch-texture) center/cover}
+html[data-world="time-weaver"]:not([data-world=""]):not([data-world="granite"]) .game-main:not(.scene-main):has(.world-route){background:linear-gradient(#302643d0,#1f192fed),var(--ch-map) center/cover!important}
+html[data-world="time-weaver"] .world-route{background:linear-gradient(145deg,#392c4ae8,#271e39e8),var(--ch-texture) center/cover!important;border:1px solid #b39a6d;border-radius:9px}
+html[data-world="time-weaver"] .world-route summary{color:#f4e4c5}
+html[data-world="time-weaver"] .route-art{display:block;position:relative;padding:0;min-height:0;overflow:hidden;background:var(--ch-map) center/100% 100% no-repeat!important;aspect-ratio:814/531;border:1px solid #b59a66;border-radius:9px;box-shadow:0 0 13px #a487d34a}
+html[data-world="time-weaver"] .route-line{display:none}
+html[data-world="time-weaver"] .waypoint{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-17px);width:106px;gap:2px;z-index:1;opacity:1}
+html[data-world="time-weaver"] .waypoint-mark{width:34px;height:34px;border:2px solid #d4b77f;background:#33283ce7;color:#f4e9c7;box-shadow:0 2px 10px #1d152bdd;font-size:1rem}
+html[data-world="time-weaver"] .waypoint.current .waypoint-mark{background:#e8cca1;color:#372749;border-color:#f5ddb0;box-shadow:0 0 15px #d2afe0}
+html[data-world="time-weaver"] .waypoint strong{background:#251d38e8;color:#f6e4c9;border:1px solid #aa8c61;padding:3px 5px;border-radius:5px;white-space:normal;font-size:.72rem;line-height:1.1}
+html[data-world="time-weaver"] .waypoint small{background:#2a2140e8;color:#f1ddbc;font-size:.65rem;padding:2px 4px;border-radius:4px}
+html[data-world="time-weaver"] :is(.region-chip,.map-region,.current-region){background:#352844;border-color:#c2a36f;color:#f3e3c4}
+html[data-world="time-weaver"] :is(.game-main .section .activity-card,.game-main .section .daily-card,.game-main .section .chapter-work,.game-main .section .empty-card,.game-main .section .guardian-prompt,.game-main .section .about-bio,.game-main .section .about-world,.game-main .section .about-route,.game-main .collection-resources>div,.game-main .active-card,.game-status .active-card){background:linear-gradient(145deg,#453451e6,#2b2039ed),var(--ch-texture) center/cover!important;border-color:#b39a72!important;color:#f6e7ce}
+html[data-world="time-weaver"] :is(.activity-icon,.daily-icon){background:#433255!important;border-color:#bd9d71!important;color:#e9d3b3!important}
+html[data-world="time-weaver"] .header-tools select{background:#32253f;color:#f6e9d1;border-color:#c8a97b}
+html[data-world="time-weaver"] .boost{background:linear-gradient(145deg,#59436a,#312442);border-color:#c3a57a;color:#f3e3c7}
+html[data-world="time-weaver"] :is(.map-banner small,.side-objective small,.status-hero small){color:#cfc2cc}
+@media(max-width:999px){
+ html[data-world="time-weaver"]{--ch-home:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-home-mobile.webp');--ch-map:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-map-mobile.webp');--ch-corner:27px}
+ html[data-world="time-weaver"] .brand span{width:31px;height:33px}
+ html[data-world="time-weaver"] .site-header::after{width:108px;height:18px;bottom:-8px}
+ html[data-world="time-weaver"] .primary-nav{background:linear-gradient(#392c4dee,#241b35f0),var(--ch-texture) center/cover;border-top:1px solid #b69b6e}
+ html[data-world="time-weaver"] .primary-nav .nav-item{padding:4px 2px;min-width:0}
+ html[data-world="time-weaver"] .primary-nav .nav-item span{width:30px;height:30px}
+ html[data-world="time-weaver"] .world-stage.clean-stage{height:clamp(400px,113vw,550px);min-height:400px;aspect-ratio:286/411;background-position:center 52%!important}
+ html[data-world="time-weaver"] .clean-stage .scene-character{inset:8% 4% 5%}
+   html[data-world="time-weaver"] .map-banner{min-height:212px;padding:65px 26px 35px}
+ html[data-world="time-weaver"] .map-banner .milestones{width:100%;padding:0}
+ html[data-world="time-weaver"] .map-banner .milestones span{font-size:.55rem;padding:2px 3px}
+ html[data-world="time-weaver"] :is(.progress,.status-hero .progress){height:19px;padding:5px 12px}
+ html[data-world="time-weaver"] .route-art{aspect-ratio:286/531}
+ html[data-world="time-weaver"] .waypoint{width:77px;gap:1px;transform:translate(-50%,-12.5px)}
+ html[data-world="time-weaver"] .waypoint-mark{width:25px;height:25px;font-size:.78rem}
+ html[data-world="time-weaver"] .waypoint strong{font-size:.61rem;line-height:1.08;padding:2px 3px}
+ html[data-world="time-weaver"] .waypoint small{font-size:.58rem;padding:1px 2px}
+}
+
+@media(max-width:999px){
+}
+
+@media(min-width:1000px){
+}
+
+
+html[data-world="time-weaver"] .game-main.scene-main{align-self:start;width:100%;min-height:0}
+@media(min-width:1000px){html[data-world="time-weaver"] .world-stage.clean-stage{height:clamp(580px,78vh,750px);min-height:0;width:100%}}
+@media(max-width:999px){html[data-world="time-weaver"] .world-stage.clean-stage{height:auto;width:100%;min-height:400px;max-height:550px;aspect-ratio:286/411}}
+
+
+
+html[data-world="time-weaver"] .site-header{border-radius:5px 13px 5px 13px}
+html[data-world="time-weaver"] :is(.game-sidebar>section,.game-status>section,.game-status>details,.world-route){border-radius:5px 11px 5px 11px}
+html[data-world="time-weaver"] .map-banner h2{letter-spacing:.025em}
+html[data-world="time-weaver"] .route-art{border-radius:3px 9px 3px 9px}
+html[data-world="time-weaver"] .waypoint-mark{border-radius:50%;box-shadow:0 0 0 2px #201a35,0 0 10px #ab8bc6aa}
+html[data-world="time-weaver"] .waypoint strong{border-radius:2px 6px 2px 6px}
+
+@media(min-width:1000px){
+html[data-world="time-weaver"] .waypoint:nth-child(2){--x:21.62%;--y:88.14%}
+html[data-world="time-weaver"] .waypoint:nth-child(2){flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 17px))}
+html[data-world="time-weaver"] .waypoint:nth-child(3){--x:19.66%;--y:49.91%}
+html[data-world="time-weaver"] .waypoint:nth-child(4){--x:57%;--y:56.87%}
+html[data-world="time-weaver"] .waypoint:nth-child(5){--x:57.74%;--y:26.37%}
+html[data-world="time-weaver"] .waypoint:nth-child(6){--x:90.91%;--y:45.01%}
+html[data-world="time-weaver"] .waypoint:nth-child(6) :is(strong,small){position:relative;left:-15.819999999999993px}
+html[data-world="time-weaver"] .waypoint:nth-child(7){--x:90.42%;--y:18.08%}
+html[data-world="time-weaver"] .waypoint:nth-child(7) :is(strong,small){position:relative;left:-14.840000000000003px}
+}
+
+@media(max-width:999px){
+html[data-world="time-weaver"] .waypoint:nth-child(2){--x:51.75%;--y:90.02%}
+html[data-world="time-weaver"] .waypoint:nth-child(2){flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 12.5px))}
+html[data-world="time-weaver"] .waypoint:nth-child(3){--x:17.13%;--y:62.34%}
+html[data-world="time-weaver"] .waypoint:nth-child(4){--x:76.57%;--y:59.89%}
+html[data-world="time-weaver"] .waypoint:nth-child(5){--x:30.07%;--y:33.52%}
+html[data-world="time-weaver"] .waypoint:nth-child(6){--x:81.47%;--y:36.72%}
+html[data-world="time-weaver"] .waypoint:nth-child(7){--x:62.24%;--y:15.63%}
+}
+
+html[data-world="time-weaver"] .chrono-frame{position:absolute;inset:0;z-index:7;pointer-events:none;background:var(--ch-tl) top left/76px 76px no-repeat,var(--ch-tr) top right/76px 76px no-repeat,var(--ch-bl) bottom left/76px 76px no-repeat,var(--ch-br) bottom right/76px 76px no-repeat;box-shadow:inset 0 0 0 2px #a88f60,inset 0 0 24px #b7884b40}
+html[data-world="time-weaver"] .chrono-clockwork,html[data-world="time-weaver"] .chrono-motes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+html[data-world="time-weaver"] .chrono-clockwork{z-index:2;opacity:.72}
+html[data-world="time-weaver"] .chrono-gear{position:absolute;display:grid;place-items:center;width:clamp(58px,8vw,126px);aspect-ratio:1;top:8%;left:77%;border-radius:50%;background:var(--ch-gear) center/contain no-repeat;animation:chronoRotate 44s linear infinite;will-change:transform;filter:drop-shadow(0 2px 3px #191728)}
+html[data-world="time-weaver"] .chrono-gear:nth-child(2){width:clamp(42px,5vw,86px);left:auto;right:7%;top:32%;animation-duration:31s;animation-direction:reverse;opacity:.8}
+html[data-world="time-weaver"] .chrono-gear:nth-child(3){width:clamp(34px,4vw,62px);left:5%;top:54%;animation-duration:23s;animation-direction:reverse;opacity:.68}
+html[data-world="time-weaver"] .chrono-pendulum{position:absolute;top:9%;right:4%;height:34%;width:26px;background:var(--ch-hand-long) center/contain no-repeat;transform-origin:50% 12%;animation:chronoPendulum 5.5s ease-in-out infinite alternate;filter:drop-shadow(0 2px 3px #171427)}
+html[data-world="time-weaver"] .chrono-motes{z-index:4}
+html[data-world="time-weaver"] .chrono-motes i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);background:#eecd9a;border-radius:50%;box-shadow:0 0 9px #b49fee,0 0 4px #edd5a5;opacity:.25;animation:chronoDrift calc(8s + var(--i)*.5s) ease-in-out infinite alternate;animation-delay:calc(-.7s*var(--i));will-change:transform}
+html[data-world="time-weaver"] .chrono-sweep{position:absolute;inset:-40%;z-index:1;background:conic-gradient(from 0deg at 50% 40%,transparent 0deg 65deg,#a9a4e631 70deg,#f4d1a01f 92deg,transparent 107deg);opacity:.45;animation:chronoRotate 50s linear infinite;mix-blend-mode:screen;pointer-events:none}
+@keyframes chronoRotate{to{transform:rotate(360deg)}}
+@keyframes chronoPendulum{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes chronoDrift{from{transform:translate(-6px,7px);opacity:.13}to{transform:translate(14px,-22px);opacity:.72}}
+html[data-world="time-weaver"][data-motion-paused="true"] :is(.chrono-gear,.chrono-pendulum,.chrono-sweep,.chrono-motes i){animation-play-state:paused}
+@media(max-width:999px){html[data-world="time-weaver"] .chrono-frame{background-size:48px 48px,48px 48px,48px 48px,48px 48px}html[data-world="time-weaver"] .chrono-motes i:nth-child(n+9),html[data-world="time-weaver"] .chrono-gear:nth-child(3){display:none}html[data-world="time-weaver"] .chrono-pendulum{right:-1%;height:25%}}
+@media(prefers-reduced-motion:reduce){html[data-world="time-weaver"] :is(.chrono-gear,.chrono-pendulum,.chrono-sweep){animation:none}html[data-world="time-weaver"] .chrono-motes{display:none}}
+
+html[data-world="time-weaver"] .chrono-short-hand{position:absolute;top:2%;left:48%;height:13%;width:30px;background:var(--ch-hand-short) center/contain no-repeat;transform-origin:50% 80%;animation:chronoRotate 25s linear infinite;opacity:.8}
+html[data-world="time-weaver"][data-motion-paused="true"] .chrono-short-hand{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){html[data-world="time-weaver"] .chrono-short-hand{animation:none}}
+
+html[data-world="time-weaver"]{--ch-gear:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-gear.webp');--ch-hand-long:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-clock-hand-long.webp');--ch-hand-short:url('/api/beyond-the-veil/static/assets/chronopolis/chronopolis-ui-clock-hand-short.webp')}
+@media(min-width:1000px){html[data-world="time-weaver"] .world-stage.clean-stage{height:clamp(360px,55vh,520px);min-height:0;background-position:center center!important}}
+@media(max-width:999px){html[data-world="time-weaver"] .chrono-gear{left:82%;top:12%;width:70px}html[data-world="time-weaver"] .chrono-gear:nth-child(2){left:auto;right:-7%;top:34%;width:50px}html[data-world="time-weaver"] .chrono-short-hand{left:46%;top:1%;height:15%}}
+
+@media(min-width:1000px){html[data-world="time-weaver"] :is(.waypoint:nth-child(6),.waypoint:nth-child(7)) :is(strong,small){left:-28px}}
+
+/* Temporary canonical portrait idle; model video may be enabled later without inheriting this animation. */
+html[data-world="time-weaver"] .scene-character>img[src$="/time-weaver.webp"]{transform-origin:center 92%;animation:telisPortraitIdle 7.4s ease-in-out infinite;will-change:transform}
+@keyframes telisPortraitIdle{0%,100%{transform:scale(1,1);filter:drop-shadow(0 9px 15px #150f29bc)}50%{transform:scale(1.008,1.014);filter:drop-shadow(0 9px 16px #33254cbd)}}
+html[data-world="time-weaver"] .chrono-clockwork::before{content:"";position:absolute;top:5%;left:43%;width:14%;height:17%;border-radius:50%;background:radial-gradient(ellipse at center,#f4d19d63,#c2a4ed27 39%,transparent 72%);mix-blend-mode:screen;pointer-events:none;animation:telisClockGlow 7.4s ease-in-out infinite;will-change:opacity}
+@keyframes telisClockGlow{0%,100%{opacity:.24}50%{opacity:.72}}
+html[data-world="time-weaver"][data-motion-paused="true"] .scene-character>img[src$="/time-weaver.webp"],html[data-world="time-weaver"][data-motion-paused="true"] .chrono-clockwork::before{animation-play-state:paused}
+@media(max-width:999px){html[data-world="time-weaver"] .chrono-clockwork::before{top:4%;left:40%;width:22%;height:19%}}
+@media(prefers-reduced-motion:reduce){html[data-world="time-weaver"] .scene-character>img[src$="/time-weaver.webp"],html[data-world="time-weaver"] .chrono-clockwork::before{animation:none;will-change:auto}html[data-world="time-weaver"] .chrono-clockwork::before{opacity:.24}}
+
+html[data-world="solar-lion"]{--text:#fff1d4;--muted:#dec19b;--accent:#f3cc91;--gold:#ffd18e;--panel:#492820;--line:#b78c50;--so-ink:#3f251d;--so-metal:#c79854;--so-gold:#f4c784;--so-brick:#724530;--so-matte:#523027}
+html[data-world="solar-lion"] body{background:radial-gradient(ellipse at 50% -12%,#a26a46,#663c2c 47%,#2d1a17 100%);color:var(--text)}
+html[data-world="solar-lion"] .site-header{position:relative;background:linear-gradient(112deg,#4b281e,#794a30,#45271f);border:1px solid #d4a35d;border-radius:6px 6px 13px 13px;box-shadow:0 4px 18px #28140b8c}
+html[data-world="solar-lion"] .site-header::after{content:"";position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);width:150px;height:5px;background:linear-gradient(90deg,transparent,#d9a963, #ffdfaa,#d9a963,transparent);pointer-events:none}
+html[data-world="solar-lion"] :is(.brand b,.side-world h2){color:#fce2b4;text-shadow:0 2px 5px #351b17}
+html[data-world="solar-lion"] :is(.brand span,.world-emblem){color:#ffd58f;background:radial-gradient(circle,#9d6c39,#6b3c27);border:1px solid #e8b86f;box-shadow:inset 0 0 0 2px #5b3227,0 0 6px #e5a75d66;transform:none}
+html[data-world="solar-lion"] :is(.game-main,.game-sidebar>section,.game-status>section,.game-status>details,.modal){position:relative;isolation:isolate;border:1px solid #c99d60;border-radius:6px 6px 13px 13px;background:linear-gradient(150deg,#70452fe8,#492b23f5);box-shadow:0 5px 15px #2a191499,inset 0 0 0 2px #5d392a}
+html[data-world="solar-lion"] :is(.game-sidebar>section,.game-status>section,.game-status>details)::before{content:"";position:absolute;inset:4px;border:1px solid #dfb17864;border-radius:3px 3px 10px 10px;pointer-events:none;z-index:0}
+html[data-world="solar-lion"] :is(.game-sidebar>section>*,.game-status>section>*,.game-status>details>*){position:relative;z-index:1}
+html[data-world="solar-lion"] .side-divider{height:10px;margin:7px 0;background:linear-gradient(90deg,transparent,#d5a36c,transparent);border:0}
+html[data-world="solar-lion"] :is(.primary-nav .nav-item span,.side-link span){display:grid;place-items:center;width:33px;height:35px;flex:none;color:#ffdea2;font-size:17px;background:#75482d;border:1px solid #cd9b5b;border-radius:6px;box-shadow:inset 0 0 0 2px #553228}
+html[data-world="solar-lion"] :is(.nav-item.active,.side-link.selected){color:#fff1ca;background:radial-gradient(ellipse at center,#9d6839,#6b3e29);border:1px solid #ecc979;box-shadow:inset 0 0 10px #f8ce8550}
+html[data-world="solar-lion"] :is(.secondary,.quiet){background:#653e2b;border-color:#d3a66d;color:#ffedcf}
+html[data-world="solar-lion"] button.primary{background:linear-gradient(180deg,#a06c3e,#8a502e 48%,#694026)!important;border:1px solid #f1c78a!important;border-radius:7px!important;box-shadow:inset 0 0 0 2px #694024!important;color:#fff1d0!important;text-shadow:0 1px 3px #2b150c!important;min-height:46px;padding:12px 24px;overflow-wrap:anywhere;max-width:100%}
+html[data-world="solar-lion"] .game-main.scene-main{padding:0;align-self:start;width:100%;min-height:0;overflow:hidden}
+html[data-world="solar-lion"] .world-stage.clean-stage{position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:0;height:clamp(380px,58vh,560px);border-radius:6px;background:radial-gradient(ellipse at 54% 5%,#b57d48,#83502f 53%,#583526 100%)!important}
+html[data-world="solar-lion"] .world-stage:before{content:none!important;display:none!important}
+html[data-world="solar-lion"] .world-stage:after{background:linear-gradient(0deg,#4e301d85,transparent 25%,transparent 85%,#f1bc6530)!important}
+html[data-world="solar-lion"] .clean-stage .scene-character{position:absolute;inset:9% 7% 8%;z-index:3;display:flex;align-items:center;justify-content:center}
+html[data-world="solar-lion"] .clean-stage .scene-character img{max-width:100%;max-height:100%;object-fit:contain;object-position:center 58%;filter:drop-shadow(0 9px 15px #3b221bbf)}
+html[data-world="solar-lion"] .stage-ground{display:none}
+html[data-world="solar-lion"] .map-banner{position:relative;min-height:190px;padding:35px 30px;align-content:center;background:linear-gradient(145deg,#a16b45ee,#704730dc)!important;border:1px solid #dcb272;color:#fff1d4;box-shadow:inset 0 0 0 3px #573326}
+html[data-world="solar-lion"] .map-banner h2{font-size:clamp(1.1rem,2vw,1.7rem);color:#fff2d7;text-shadow:0 2px 5px #3e1e16}
+html[data-world="solar-lion"] .map-banner .milestones{width:90%;justify-self:center;z-index:2;margin:0 auto;padding:0 4px;gap:3px}
+html[data-world="solar-lion"] .map-banner .milestones span{color:#ffefcb;background:#78462de7;border-radius:5px;padding:2px 4px}
+html[data-world="solar-lion"] .map-banner .progress{width:90%;justify-self:center}
+html[data-world="solar-lion"] :is(.progress,.status-hero .progress){background:#67432a;height:15px;padding:2px;border:1px solid #d6a96b;box-shadow:inset 0 0 0 1px #3f2219}
+html[data-world="solar-lion"] .progress i{height:100%;border-radius:8px;background:linear-gradient(90deg,#b98141,#f3be73,#ffedac);box-shadow:0 0 7px #e9be7da0}
+html[data-world="solar-lion"] :is(.stat-bond,.resource-progress b){color:#ffe1aa}
+html[data-world="solar-lion"]:not([data-world=""]):not([data-world="granite"]) .game-main:not(.scene-main){background:linear-gradient(160deg,#70462ee8,#472e24ed)!important}
+html[data-world="solar-lion"] .world-route{background:linear-gradient(150deg,#815234ed,#5f3a2aee)!important;border:1px solid #d2a970;border-radius:6px}
+html[data-world="solar-lion"] .world-route summary{color:#fff0d1}
+html[data-world="solar-lion"] .route-art{display:block;position:relative;padding:0;min-height:0;overflow:hidden;background:linear-gradient(135deg,#b4804a,#80502e)!important;aspect-ratio:814/531;border:1px solid #d6a66e;border-radius:6px;box-shadow:inset 0 0 12px #62341c66}
+html[data-world="solar-lion"] .route-line{display:none}
+html[data-world="solar-lion"] .waypoint{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-17px);width:106px;gap:2px;z-index:1;opacity:1}
+html[data-world="solar-lion"] .waypoint-mark{width:34px;height:34px;border:2px solid #ebc586;background:#68412be7;color:#ffefc8;box-shadow:0 2px 10px #4c2a1cdd;font-size:1rem}
+html[data-world="solar-lion"] .waypoint.current .waypoint-mark{background:#ffe2ad;color:#704020;border-color:#fff0bf;box-shadow:0 0 15px #eebd75}
+html[data-world="solar-lion"] .waypoint strong{background:#532f21ed;color:#fff1d7;border:1px solid #d7ad76;padding:3px 5px;border-radius:5px;white-space:normal;font-size:.72rem;line-height:1.1}
+html[data-world="solar-lion"] .waypoint small{background:#5b3828ed;color:#ffe1b2;font-size:.65rem;padding:2px 4px;border-radius:4px}
+html[data-world="solar-lion"] :is(.region-chip,.map-region,.current-region){background:#6d4631;border-color:#dcaf75;color:#fff1d4}
+html[data-world="solar-lion"] :is(.game-main .section .activity-card,.game-main .section .daily-card,.game-main .section .chapter-work,.game-main .section .empty-card,.game-main .section .guardian-prompt,.game-main .section .about-bio,.game-main .section .about-world,.game-main .section .about-route,.game-main .collection-resources>div,.game-main .active-card,.game-status .active-card){background:linear-gradient(145deg,#815133ee,#523326f5)!important;border-color:#d3a66d!important;color:#fff2d4}
+html[data-world="solar-lion"] :is(.activity-icon,.daily-icon){background:#805036!important;border-color:#dcb37b!important;color:#ffe4b3!important}
+html[data-world="solar-lion"] .header-tools select{background:#603a2a;color:#fff1d1;border-color:#d6ab72}
+html[data-world="solar-lion"] .boost{background:linear-gradient(145deg,#935d3a,#663b28);border-color:#d9ad73;color:#fff1d3}
+html[data-world="solar-lion"] :is(.map-banner small,.side-objective small,.status-hero small){color:#f1d3aa}
+@media(max-width:999px){
+ html[data-world="solar-lion"] .brand span{width:31px;height:33px}
+ html[data-world="solar-lion"] .site-header::after{width:108px}
+ html[data-world="solar-lion"] .primary-nav{background:linear-gradient(#704630ee,#422920f0);border-top:1px solid #d5a971}
+ html[data-world="solar-lion"] .primary-nav .nav-item{padding:4px 2px;min-width:0}
+ html[data-world="solar-lion"] .primary-nav .nav-item span{width:30px;height:30px}
+ html[data-world="solar-lion"] .world-stage.clean-stage{height:auto;width:100%;min-height:400px;max-height:550px;aspect-ratio:286/411}
+ html[data-world="solar-lion"] .clean-stage .scene-character{inset:8% 4% 5%}
+ html[data-world="solar-lion"] .map-banner{min-height:158px;padding:30px 18px}
+ html[data-world="solar-lion"] .map-banner .milestones{width:100%;padding:0}
+ html[data-world="solar-lion"] .map-banner .milestones span{font-size:.55rem;padding:2px 3px}
+ html[data-world="solar-lion"] .route-art{aspect-ratio:286/531}
+ html[data-world="solar-lion"] .waypoint{width:77px;gap:1px;transform:translate(-50%,-12.5px)}
+ html[data-world="solar-lion"] .waypoint-mark{width:25px;height:25px;font-size:.78rem}
+ html[data-world="solar-lion"] .waypoint strong{font-size:.61rem;line-height:1.08;padding:2px 3px}
+ html[data-world="solar-lion"] .waypoint small{font-size:.58rem;padding:1px 2px}
+}
+
+html[data-world="solar-lion"] .sol-frame{position:absolute;inset:0;z-index:7;pointer-events:none;background:none;border:2px solid #d6a65a;border-radius:6px;box-shadow:inset 0 0 0 2px #d6a65a,inset 0 0 24px #e3b25248}
+html[data-world="solar-lion"] :is(.sol-dust,.sol-banners,.sol-thermal){position:absolute;inset:0;pointer-events:none;overflow:hidden}
+html[data-world="solar-lion"] .sol-thermal{z-index:1;background:repeating-conic-gradient(from -12deg at 55% -20%,transparent 0deg 7deg,#fbd18f2a 8deg 11deg,transparent 14deg 21deg);mix-blend-mode:screen;opacity:.45;animation:solThermal 10s ease-in-out infinite alternate;will-change:transform}
+html[data-world="solar-lion"] .sol-dust{z-index:4}
+html[data-world="solar-lion"] .sol-dust i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:#f8c674;box-shadow:0 0 4px #ffdf96,0 0 9px #d89446;opacity:.23;animation:solDust calc(8s + var(--i)*.5s) ease-in-out infinite alternate;animation-delay:calc(-.6s*var(--i));will-change:transform}
+html[data-world="solar-lion"] .sol-sweep{position:absolute;inset:-25%;z-index:2;background:linear-gradient(116deg,transparent 28%,#ffdc9245 37%,#ffe2bc12 42%,transparent 54%);mix-blend-mode:screen;opacity:.35;animation:solSweep 20s ease-in-out infinite alternate;pointer-events:none}
+html[data-world="solar-lion"] .sol-banners{z-index:2}
+@keyframes solThermal{from{transform:translateX(-2%) skewX(-2deg);opacity:.28}to{transform:translateX(3%) skewX(2deg);opacity:.46}}
+@keyframes solDust{from{transform:translate(-7px,10px);opacity:.13}to{transform:translate(12px,-25px);opacity:.7}}
+@keyframes solSweep{from{transform:translateX(-12%);opacity:.22}to{transform:translateX(14%);opacity:.43}}
+
+html[data-world="solar-lion"][data-motion-paused="true"] :is(.sol-thermal,.sol-sweep,.sol-dust i,.sol-banners i){animation-play-state:paused}
+@media(max-width:999px){html[data-world="solar-lion"] .sol-frame{background-size:48px 48px,48px 48px,48px 48px,48px 48px}html[data-world="solar-lion"] .sol-dust i:nth-child(n+9),html[data-world="solar-lion"] .sol-banners i:nth-child(n+2){display:none}html[data-world="solar-lion"] .sol-banners i{height:72px;width:22px}}
+@media(prefers-reduced-motion:reduce){html[data-world="solar-lion"] :is(.sol-thermal,.sol-sweep,.sol-banners i){animation:none}html[data-world="solar-lion"] .sol-dust{display:none}}
+
+@media(min-width:1000px){
+}
+
+@media(max-width:999px){
+}
+
+html[data-world="solar-lion"]:not([data-world=""]):not([data-world="granite"]) .side-world{background:linear-gradient(160deg,#7d5338,#533122)!important;border-color:#d1a36f}
+@media(max-width:999px){html[data-world="solar-lion"] .primary-nav{background:linear-gradient(#704630,#422920)!important}}
+
+html[data-world="solar-lion"]{
+ --so-home:url('/api/beyond-the-veil/static/assets/solterra/solterra-home-desktop.webp');
+ --so-map:url('/api/beyond-the-veil/static/assets/solterra/solterra-map-desktop.webp');
+ --so-panel:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-panel-large.webp');
+ --so-small:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-panel-small.webp');
+ --so-texture:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-panel-texture.webp');
+ --so-button:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-button.webp');
+ --so-tl:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-corner-top-left.webp');
+ --so-tr:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-corner-top-right.webp');
+ --so-bl:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-corner-bottom-left.webp');
+ --so-br:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-corner-bottom-right.webp');
+ --so-divider:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-divider-horizontal.webp');
+ --so-vertical:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-divider-vertical.webp');
+ --so-crest:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-icon-crest.webp');
+ --so-map-icon:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-icon-map.webp');
+ --so-frame:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-icon-frame.webp');
+ --so-energy:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-icon-energy.webp');
+ --so-sunburst:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-sunburst.webp');
+ --so-banner-left:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-banner-left.webp');
+ --so-banner-right:url('/api/beyond-the-veil/static/assets/solterra/solterra-ui-banner-right.webp');
+ --so-corner:40px
+}
+html[data-world="solar-lion"] .site-header{background:linear-gradient(115deg,#4b281edb,#794a30bc,#45271fea),var(--so-texture) center/cover}
+html[data-world="solar-lion"] .site-header::after{height:24px;width:165px;bottom:-11px;background:var(--so-divider) center/contain no-repeat}
+html[data-world="solar-lion"] :is(.brand span,.world-emblem){color:transparent;font-size:0;background:var(--so-crest) center/contain no-repeat;border:0;box-shadow:none;border-radius:0}
+html[data-world="solar-lion"] .brand span{width:43px;height:46px}
+html[data-world="solar-lion"] .world-emblem{width:74px;height:74px}
+html[data-world="solar-lion"] :is(.game-main,.game-sidebar>section,.game-status>section,.game-status>details,.modal){background:linear-gradient(150deg,#70452fe9,#492b23f3),var(--so-texture) center/cover}
+html[data-world="solar-lion"] :is(.game-sidebar>section,.game-status>section,.game-status>details)::before{inset:0;border:0;background:var(--so-tl) left top/var(--so-corner) var(--so-corner) no-repeat,var(--so-tr) right top/var(--so-corner) var(--so-corner) no-repeat,var(--so-bl) left bottom/var(--so-corner) var(--so-corner) no-repeat,var(--so-br) right bottom/var(--so-corner) var(--so-corner) no-repeat}
+html[data-world="solar-lion"]:not([data-world=""]):not([data-world="granite"]) .side-world{background:linear-gradient(160deg,#7d53385e,#533122e8),var(--so-home) center/cover!important;border-color:#d1a36f}
+html[data-world="solar-lion"] .side-divider{background:var(--so-divider) center/contain no-repeat;height:25px;margin:4px 0}
+html[data-world="solar-lion"] :is(.primary-nav .nav-item span,.side-link span){background:var(--so-frame) center/contain no-repeat;border:0;box-shadow:none}
+html[data-world="solar-lion"] :is(.nav-item,.side-link)[data-tab="home"] span{color:transparent;font-size:0;background-image:var(--so-sunburst)}
+html[data-world="solar-lion"] :is(.nav-item,.side-link)[data-tab="map"] span{color:transparent;font-size:0;background-image:var(--so-map-icon)}
+html[data-world="solar-lion"] button.primary{background:var(--so-button) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important}
+html[data-world="solar-lion"] button.secondary{background:var(--so-small) center/100% 100% no-repeat;color:#fff1cc;text-shadow:0 1px 4px #391c12}
+html[data-world="solar-lion"] .world-stage.clean-stage{background:var(--so-home) center/cover no-repeat!important}
+html[data-world="solar-lion"] .sol-frame{border:0;background:var(--so-tl) top left/76px 76px no-repeat,var(--so-tr) top right/76px 76px no-repeat,var(--so-bl) bottom left/76px 76px no-repeat,var(--so-br) bottom right/76px 76px no-repeat;box-shadow:inset 0 0 0 2px #d6a65a,inset 0 0 24px #e3b25248}
+html[data-world="solar-lion"] .sol-frame::before,html[data-world="solar-lion"] .sol-frame::after{content:"";position:absolute;top:26%;bottom:26%;width:20px;background:var(--so-vertical) center/contain no-repeat}
+html[data-world="solar-lion"] .sol-frame::before{left:0}html[data-world="solar-lion"] .sol-frame::after{right:0}
+html[data-world="solar-lion"] .map-banner{min-height:214px;padding:58px 38px 38px;background:var(--so-panel) center/100% 100% no-repeat!important;border:0;box-shadow:none}
+html[data-world="solar-lion"] :is(.progress,.status-hero .progress){height:22px;padding:6px 13px;background:var(--so-divider) center/100% 100% no-repeat;border:0;box-shadow:none}
+html[data-world="solar-lion"] .status-resources>small::before{content:"";display:inline-block;vertical-align:middle;width:26px;height:26px;margin-right:6px;background:var(--so-energy) center/contain no-repeat}
+html[data-world="solar-lion"]:not([data-world=""]):not([data-world="granite"]) .game-main:not(.scene-main):has(.world-route){background:linear-gradient(#70462ed0,#472e24ed),var(--so-map) center/cover!important}
+html[data-world="solar-lion"] .world-route{background:linear-gradient(150deg,#815234ed,#5f3a2aee),var(--so-texture) center/cover!important}
+html[data-world="solar-lion"] .route-art{background:var(--so-map) center/100% 100% no-repeat!important;aspect-ratio:868/542}
+html[data-world="solar-lion"] .sol-banners{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+html[data-world="solar-lion"] .sol-banners i{position:absolute;left:var(--x);top:var(--y);width:68px;height:68px;background:var(--so-banner-left) center/contain no-repeat;transform-origin:top center;animation:solCloth 5.8s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.4s);opacity:.86}
+html[data-world="solar-lion"] .sol-banners i:nth-child(2){background-image:var(--so-banner-right)}
+@keyframes solCloth{from{transform:skewX(-4deg) scaleX(.93)}to{transform:skewX(6deg) scaleX(1)}}
+@media(max-width:999px){
+ html[data-world="solar-lion"]{--so-home:url('/api/beyond-the-veil/static/assets/solterra/solterra-home-mobile.webp');--so-map:url('/api/beyond-the-veil/static/assets/solterra/solterra-map-mobile.webp');--so-corner:27px}
+ html[data-world="solar-lion"] .brand span{width:31px;height:33px}
+ html[data-world="solar-lion"] .site-header::after{width:108px;height:18px;bottom:-8px}
+ html[data-world="solar-lion"] .primary-nav{background:linear-gradient(#704630ee,#422920f0),var(--so-texture) center/cover!important}
+ html[data-world="solar-lion"] .world-stage.clean-stage{aspect-ratio:261/440}
+ html[data-world="solar-lion"] .sol-frame{background-size:48px 48px,48px 48px,48px 48px,48px 48px}
+ html[data-world="solar-lion"] .sol-frame::before,html[data-world="solar-lion"] .sol-frame::after{width:12px}
+ html[data-world="solar-lion"] .map-banner{min-height:195px;padding:56px 22px 32px}
+ html[data-world="solar-lion"] :is(.progress,.status-hero .progress){height:19px;padding:5px 12px}
+ html[data-world="solar-lion"] .route-art{aspect-ratio:261/543}
+ html[data-world="solar-lion"] .sol-banners i{height:47px;width:47px}
+}
+
+@media(min-width:1000px){
+html[data-world="solar-lion"] .waypoint:nth-child(2){--x:19.7%;--y:87.27%}
+html[data-world="solar-lion"] .waypoint:nth-child(2){flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 17px))}
+html[data-world="solar-lion"] .waypoint:nth-child(3){--x:22.0%;--y:46.86%}
+html[data-world="solar-lion"] .waypoint:nth-child(4){--x:58.18%;--y:68.82%}
+html[data-world="solar-lion"] .waypoint:nth-child(5){--x:49.54%;--y:37.08%}
+html[data-world="solar-lion"] .waypoint:nth-child(6){--x:83.41%;--y:48.52%}
+html[data-world="solar-lion"] .waypoint:nth-child(6) :is(strong,small){position:relative;left:-18px}
+html[data-world="solar-lion"] .waypoint:nth-child(7){--x:86.41%;--y:17.53%}
+html[data-world="solar-lion"] .waypoint:nth-child(7) :is(strong,small){position:relative;left:-18px}
+}
+
+@media(max-width:999px){
+html[data-world="solar-lion"] .waypoint:nth-child(2){--x:37.16%;--y:87.66%}
+html[data-world="solar-lion"] .waypoint:nth-child(2){flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 12.5px))}
+html[data-world="solar-lion"] .waypoint:nth-child(3){--x:29.12%;--y:53.41%}
+html[data-world="solar-lion"] .waypoint:nth-child(4){--x:72.03%;--y:66.11%}
+html[data-world="solar-lion"] .waypoint:nth-child(5){--x:51.34%;--y:29.83%}
+html[data-world="solar-lion"] .waypoint:nth-child(6){--x:75.86%;--y:45.12%}
+html[data-world="solar-lion"] .waypoint:nth-child(7){--x:77.78%;--y:14.36%}
+}
+
+@media(max-width:999px){html[data-world="solar-lion"] .sol-banners i{left:1%;top:6%}}
+
+@media(prefers-reduced-motion:reduce){html[data-world="solar-lion"] :is(.sol-thermal,.sol-sweep,.sol-banners i){animation:none}html[data-world="solar-lion"] .sol-dust{display:none}}
+
+html[data-world="solar-lion"] .soren-media{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;pointer-events:auto}
+html[data-world="solar-lion"] .soren-media img,html[data-world="solar-lion"] .soren-media video{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 13px #3b221bbf)}
+html[data-world="solar-lion"] .soren-media video{opacity:0;pointer-events:none}
+html[data-world="solar-lion"] .soren-media video.ready{opacity:1;pointer-events:auto}
+html[data-world="solar-lion"] .soren-media:has(video.ready) img{visibility:hidden}
