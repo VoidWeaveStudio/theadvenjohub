@@ -10966,5 +10966,479 @@
     "en": "Receive the first shared signal of the new union of isles.",
     "ru": "Прими первый общий сигнал нового союза островов.",
     "group": "kairen"
+  },
+  {
+    "id": 1828,
+    "en": "Everwold",
+    "ru": "Веколесье",
+    "group": "elvar"
+  },
+  {
+    "id": 1829,
+    "en": "Nature",
+    "ru": "Природа",
+    "group": "elvar"
+  },
+  {
+    "id": 1830,
+    "en": "Grove guardian",
+    "ru": "Хранитель рощи",
+    "group": "elvar"
+  },
+  {
+    "id": 1831,
+    "en": "A forest healer whose dream is a school for the next generation.",
+    "ru": "Лесной целитель, мечтающий основать школу для нового поколения.",
+    "group": "elvar"
+  },
+  {
+    "id": 1832,
+    "en": "Elvar is a sapient grove guardian and forest healer. He notices signs of withering in the ancient tree and dreams of passing his craft to pupils so Everwold no longer depends on one healer.",
+    "ru": "Элвар — разумный хранитель рощи и лесной целитель. Он различает признаки увядания древнего дерева и мечтает передать своё искусство ученикам, чтобы Веколесье больше не зависело от одного целителя.",
+    "group": "elvar"
+  },
+  {
+    "id": 1833,
+    "en": "Everwold is a world of cities in ancient tree crowns, root halls, living libraries and healing groves. When the oldest grove began to wither, its roots could no longer sustain part of the forest, and records of its former care became scattered.",
+    "ru": "Веколесье — мир городов в кронах древних деревьев, корневых залов, живых библиотек и лечебных рощ. Когда старейшая роща начала увядать, её корни перестали поддерживать часть леса, а знания о прежнем уходе оказались рассеяны.",
+    "group": "elvar"
+  },
+  {
+    "id": 1834,
+    "en": "Heal the withering grove and establish a school of healers, preserving knowledge and living plants for future generations of Everwold.",
+    "ru": "Исцелить увядающую рощу и основать школу целителей, сохранив знания и живые растения для следующих поколений Веколесья.",
+    "group": "elvar"
+  },
+  {
+    "id": 1835,
+    "en": "Everwold School",
+    "ru": "Школа Веколесья",
+    "group": "elvar"
+  },
+  {
+    "id": 1836,
+    "en": "Everwold School is open. The first pupils now care for the healed tree themselves, while living nurseries and the library preserve knowledge for every grove. The forest no longer depends on a single guardian.",
+    "ru": "Школа Веколесья открыта. Первые ученики сами заботятся об исцелённом дереве, а живые питомники и библиотека сохраняют знания для всех рощ. Лес больше не зависит от одного хранителя.",
+    "group": "elvar"
+  },
+  {
+    "id": 1837,
+    "en": "Elvar guided his pupils for many years. When his natural life reached its end, the guardian preserved his soul beyond the Veil. His pupils continued tending the tree and teaching new generations, and the grove bloomed again.",
+    "ru": "Элвар ещё долгие годы сопровождал учеников. Когда его естественная жизнь подошла к концу, хранитель сохранил его душу за Завесой. Ученики продолжили ухаживать за деревом и учили новые поколения, а роща снова цвела.",
+    "group": "elvar"
+  },
+  {
+    "id": 1838,
+    "en": "Crown City",
+    "ru": "Город в кронах",
+    "group": "elvar"
+  },
+  {
+    "id": 1839,
+    "en": "Elvar's home among tree crowns, quiet bridges and forest healers' workshops.",
+    "ru": "Дом Элвара среди крон, тихих мостиков и мастерских лесных целителей.",
+    "group": "elvar"
+  },
+  {
+    "id": 1840,
+    "en": "Withered Grove",
+    "ru": "Увядшая роща",
+    "group": "elvar"
+  },
+  {
+    "id": 1841,
+    "en": "Everwold's oldest grove with fading leaves and living but weakened roots.",
+    "ru": "Старейшая роща Веколесья с потускневшими листьями и живыми, но ослабленными корнями.",
+    "group": "elvar"
+  },
+  {
+    "id": 1842,
+    "en": "Root Hollows",
+    "ru": "Корневые залы",
+    "group": "elvar"
+  },
+  {
+    "id": 1843,
+    "en": "Sheltered halls beneath the ancient tree with living roots and surviving shoots.",
+    "ru": "Укрытые под древним деревом залы с живыми корнями и уцелевшими побегами.",
+    "group": "elvar"
+  },
+  {
+    "id": 1844,
+    "en": "Living Library",
+    "ru": "Живая библиотека",
+    "group": "elvar"
+  },
+  {
+    "id": 1845,
+    "en": "Halls inside tree trunks holding leaf records of forest care.",
+    "ru": "Залы в стволах деревьев, где хранятся листовые записи о заботе за лесом.",
+    "group": "elvar"
+  },
+  {
+    "id": 1846,
+    "en": "Healing Nursery",
+    "ru": "Лечебный питомник",
+    "group": "elvar"
+  },
+  {
+    "id": 1847,
+    "en": "A teaching garden with young plants, seed reserves and practice beds.",
+    "ru": "Созданный для обучения сад с молодыми растениями, семенными запасами и учебными клумбами.",
+    "group": "elvar"
+  },
+  {
+    "id": 1848,
+    "en": "An open school surrounding the healed tree where pupils preserve the craft of forest healing.",
+    "ru": "Открытая школа вокруг исцелённого дерева, где ученики сохраняют искусство лесного целительства.",
+    "group": "elvar"
+  },
+  {
+    "id": 1849,
+    "en": "Withering",
+    "ru": "Увядание",
+    "group": "elvar"
+  },
+  {
+    "id": 1850,
+    "en": "Review the healers' records",
+    "ru": "Сверить записи целителей",
+    "group": "elvar"
+  },
+  {
+    "id": 1851,
+    "en": "Compare earlier observations of the grove with its present signs of withering.",
+    "ru": "Сравни прежние наблюдения за рощей с нынешними признаками увядания.",
+    "group": "elvar"
+  },
+  {
+    "id": 1852,
+    "en": "Prepare an observation kit",
+    "ru": "Подготовить набор для наблюдений",
+    "group": "elvar"
+  },
+  {
+    "id": 1853,
+    "en": "Gather fictional garden tools, leaf markers and an observation journal.",
+    "ru": "Собери вымышленные садовые инструменты, листовые метки и журнал.",
+    "group": "elvar"
+  },
+  {
+    "id": 1854,
+    "en": "Mark three withered plots",
+    "ru": "Отметить три увядших участка",
+    "group": "elvar"
+  },
+  {
+    "id": 1855,
+    "en": "Locate three plots where the leaves have lost their glow and the roots have weakened.",
+    "ru": "Найди три участка рощи, где листья утратили сияние, а корни ослабли.",
+    "group": "elvar"
+  },
+  {
+    "id": 1856,
+    "en": "Locate the surviving shoots",
+    "ru": "Найти живые побеги",
+    "group": "elvar"
+  },
+  {
+    "id": 1857,
+    "en": "Mark surviving plants without damaging them or disturbing forest inhabitants.",
+    "ru": "Отметь уцелевшие растения, не повреждая их и не тревожа обитателей леса.",
+    "group": "elvar"
+  },
+  {
+    "id": 1858,
+    "en": "Trace the withering to the roots",
+    "ru": "Проследить увядание до корней",
+    "group": "elvar"
+  },
+  {
+    "id": 1859,
+    "en": "Compare leaf and root conditions and mark the path to the underground halls.",
+    "ru": "Сопоставь состояние листьев и корней и отметь путь к подземным залам.",
+    "group": "elvar"
+  },
+  {
+    "id": 1860,
+    "en": "Memory of the Forest",
+    "ru": "Память леса",
+    "group": "elvar"
+  },
+  {
+    "id": 1861,
+    "en": "Chart the root hollows",
+    "ru": "Составить карту корневых залов",
+    "group": "elvar"
+  },
+  {
+    "id": 1862,
+    "en": "Mark living root sections and safe passages beside them.",
+    "ru": "Отметь живые участки корней и безопасные проходы рядом с ними.",
+    "group": "elvar"
+  },
+  {
+    "id": 1863,
+    "en": "Examine three root nodes",
+    "ru": "Исследовать три корневых узла",
+    "group": "elvar"
+  },
+  {
+    "id": 1864,
+    "en": "Locate three surviving nodes where the tree's magical glow remains visible.",
+    "ru": "Найди три уцелевших узла, где ещё заметно магическое сияние дерева.",
+    "group": "elvar"
+  },
+  {
+    "id": 1865,
+    "en": "Restore the roots' gentle light",
+    "ru": "Восстановить мягкий свет корней",
+    "group": "elvar"
+  },
+  {
+    "id": 1866,
+    "en": "Restore the fictional living roots' natural magical glow without disturbing surrounding life.",
+    "ru": "Верни вымышленным живым корням естественное магическое сияние, не нарушая окружающую жизнь.",
+    "group": "elvar"
+  },
+  {
+    "id": 1867,
+    "en": "Preserve the leaf records",
+    "ru": "Сохранить листовые записи",
+    "group": "elvar"
+  },
+  {
+    "id": 1868,
+    "en": "Gather surviving records of former flowering and tree care for the library.",
+    "ru": "Собери сохранившиеся сведения о прежнем цветении и уходе за деревом для библиотеки.",
+    "group": "elvar"
+  },
+  {
+    "id": 1869,
+    "en": "Healing Groves",
+    "ru": "Лечебные рощи",
+    "group": "elvar"
+  },
+  {
+    "id": 1870,
+    "en": "Collect flowering records",
+    "ru": "Собрать записи о цветении",
+    "group": "elvar"
+  },
+  {
+    "id": 1871,
+    "en": "Combine records of roots, shoots and cycles of the ancient tree.",
+    "ru": "Объедини записи о корнях, побегах и циклах древнего дерева.",
+    "group": "elvar"
+  },
+  {
+    "id": 1872,
+    "en": "Prepare teaching specimens",
+    "ru": "Подготовить учебные образцы",
+    "group": "elvar"
+  },
+  {
+    "id": 1873,
+    "en": "Select fictional healthy leaf and seed specimens without harming the living grove.",
+    "ru": "Подбери вымышленные образцы здоровых листьев и семян без ущерба живой роще.",
+    "group": "elvar"
+  },
+  {
+    "id": 1874,
+    "en": "Arrange quiet care plots",
+    "ru": "Устроить тихие участки ухода",
+    "group": "elvar"
+  },
+  {
+    "id": 1875,
+    "en": "Mark places for observation and future beds without disrupting forest trails.",
+    "ru": "Отметь места для наблюдений и будущих клумб без нарушения лесных троп.",
+    "group": "elvar"
+  },
+  {
+    "id": 1876,
+    "en": "Restore the library garden",
+    "ru": "Восстановить библиотечный сад",
+    "group": "elvar"
+  },
+  {
+    "id": 1877,
+    "en": "Restore the natural radiance of the living beds beside the library.",
+    "ru": "Верни живым клумбам у библиотеки их естественное сияние.",
+    "group": "elvar"
+  },
+  {
+    "id": 1878,
+    "en": "Reconcile the grove's records",
+    "ru": "Согласовать знания о роще",
+    "group": "elvar"
+  },
+  {
+    "id": 1879,
+    "en": "Combine scattered leaf records into a clear guide to caring for the ancient tree.",
+    "ru": "Собери разрозненные листовые записи в понятный свод по уходу за древним деревом.",
+    "group": "elvar"
+  },
+  {
+    "id": 1880,
+    "en": "Verify the grove's recovery",
+    "ru": "Проверить восстановление рощи",
+    "group": "elvar"
+  },
+  {
+    "id": 1881,
+    "en": "Confirm the roots sustain young plants and new leaves emerge without forcing growth.",
+    "ru": "Убедись, что корни поддерживают молодые растения и новые листья появляются без принуждения к росту.",
+    "group": "elvar"
+  },
+  {
+    "id": 1882,
+    "en": "Guardian's Pupils",
+    "ru": "Ученики хранителя",
+    "group": "elvar"
+  },
+  {
+    "id": 1883,
+    "en": "Lay out the teaching nursery",
+    "ru": "Разметить учебный питомник",
+    "group": "elvar"
+  },
+  {
+    "id": 1884,
+    "en": "Mark separate practice beds and clear paths for future pupils.",
+    "ru": "Отметь отдельные учебные клумбы и свободные проходы для будущих учеников.",
+    "group": "elvar"
+  },
+  {
+    "id": 1885,
+    "en": "Raise three teaching saplings",
+    "ru": "Вырастить три учебных саженца",
+    "group": "elvar"
+  },
+  {
+    "id": 1886,
+    "en": "Care for three fictional saplings for the pupils' independent practice.",
+    "ru": "Ухаживай за тремя вымышленными саженцами для самостоятельной работы учеников.",
+    "group": "elvar"
+  },
+  {
+    "id": 1887,
+    "en": "Share the first lessons with pupils",
+    "ru": "Передать ученикам первые записи",
+    "group": "elvar"
+  },
+  {
+    "id": 1888,
+    "en": "Prepare leaf records about plant observation and gentle care.",
+    "ru": "Подготовь листовые записи о наблюдениях за растениями и бережном уходе.",
+    "group": "elvar"
+  },
+  {
+    "id": 1889,
+    "en": "Verify independent care",
+    "ru": "Проверить самостоятельный уход",
+    "group": "elvar"
+  },
+  {
+    "id": 1890,
+    "en": "Confirm the pupils can tend saplings without Elvar's constant assistance.",
+    "ru": "Убедись, что ученики могут заботиться о саженцах без постоянной помощи Элвара.",
+    "group": "elvar"
+  },
+  {
+    "id": 1891,
+    "en": "Prepare the shared learning hall",
+    "ru": "Подготовить общий учебный зал",
+    "group": "elvar"
+  },
+  {
+    "id": 1892,
+    "en": "Prepare an accessible place where guardians of different groves can learn together.",
+    "ru": "Подготовь доступное место, где хранители разных рощ смогут учиться вместе.",
+    "group": "elvar"
+  },
+  {
+    "id": 1893,
+    "en": "Preserve a living seed reserve",
+    "ru": "Сохранить запас живых семян",
+    "group": "elvar"
+  },
+  {
+    "id": 1894,
+    "en": "Set aside seeds of different species for future nurseries and generations of pupils.",
+    "ru": "Отложи семена разных видов для будущих питомников и поколений учеников.",
+    "group": "elvar"
+  },
+  {
+    "id": 1895,
+    "en": "Create a tree-care calendar",
+    "ru": "Составить календарь ухода за деревом",
+    "group": "elvar"
+  },
+  {
+    "id": 1896,
+    "en": "Record the natural cycles of growth, flowering and observation of the ancient tree.",
+    "ru": "Запиши естественные циклы роста, цветения и наблюдений за древним деревом.",
+    "group": "elvar"
+  },
+  {
+    "id": 1897,
+    "en": "Prepare the school library",
+    "ru": "Подготовить библиотеку школы",
+    "group": "elvar"
+  },
+  {
+    "id": 1898,
+    "en": "Gather verified leaf records and observations from every chapter into a shared archive.",
+    "ru": "Собери проверенные листовые записи и наблюдения всех глав в общий архив.",
+    "group": "elvar"
+  },
+  {
+    "id": 1899,
+    "en": "Check the pupils' readiness",
+    "ru": "Проверить готовность учеников",
+    "group": "elvar"
+  },
+  {
+    "id": 1900,
+    "en": "Confirm the pupils have knowledge, access to the nursery and clear paths to the grove.",
+    "ru": "Убедись, что у учеников есть знания, доступ к питомнику и свободные пути к роще.",
+    "group": "elvar"
+  },
+  {
+    "id": 1901,
+    "en": "Entrust care of the ancient tree",
+    "ru": "Передать уход за древним деревом",
+    "group": "elvar"
+  },
+  {
+    "id": 1902,
+    "en": "Elvar entrusts pupils with independent root observations and helps them compare their records.",
+    "ru": "Элвар доверяет ученикам самостоятельное наблюдение за корнями и помогает им сверить записи.",
+    "group": "elvar"
+  },
+  {
+    "id": 1903,
+    "en": "Confirm renewed flowering",
+    "ru": "Подтвердить новое цветение",
+    "group": "elvar"
+  },
+  {
+    "id": 1904,
+    "en": "Confirm that the pupils sustain the tree's health themselves and the grove is returning to its natural flowering.",
+    "ru": "Убедись, что ученики сами поддерживают здоровье дерева, а роща возвращает своё естественное цветение.",
+    "group": "elvar"
+  },
+  {
+    "id": 1905,
+    "en": "Open Everwold School",
+    "ru": "Открыть Школу Веколесья",
+    "group": "elvar"
+  },
+  {
+    "id": 1906,
+    "en": "Elvar opens the school to every grove and passes on the knowledge needed by future generations.",
+    "ru": "Элвар открывает школу для всех рощ и передаёт ученикам знания, необходимые для будущих поколений.",
+    "group": "elvar"
   }
 ]

@@ -3357,3 +3357,165 @@ html[data-world="thunder-kirin"] .map-banner .milestones span{color:#f7e9fe;back
 html[data-world="thunder-kirin"] .map-banner .progress{width:88%;justify-self:center}
 html[data-world="thunder-kirin"] button.primary{overflow-wrap:anywhere;max-width:100%}
 @media(max-width:999px){html[data-world="thunder-kirin"] .map-banner .milestones{width:100%;padding:0}html[data-world="thunder-kirin"] .map-banner .milestones span{font-size:.55rem;padding:2px 3px}}
+
+/* Everwold: bronze filigree, living wood and the glow of a healing grove. */
+html[data-world="grove-guardian"]{
+ --ev-home:url('/api/beyond-the-veil/static/assets/everwold/everwold-home-desktop.webp');
+ --ev-map:url('/api/beyond-the-veil/static/assets/everwold/everwold-map-desktop.webp');
+ --ev-panel:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-panel-large.webp');
+ --ev-small:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-panel-small.webp');
+ --ev-texture:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-panel-texture.webp');
+ --ev-button:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-button.webp');
+ --ev-rail:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-progress-rail.webp');
+ --ev-tl:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-corner-top-left.webp');
+ --ev-tr:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-corner-top-right.webp');
+ --ev-bl:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-corner-bottom-left.webp');
+ --ev-br:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-corner-bottom-right.webp');
+ --ev-divider:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-divider-horizontal.webp');
+ --ev-vertical:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-divider-vertical.webp');
+ --ev-crest:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-icon-crest.webp');
+ --ev-book:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-icon-book.webp');
+ --ev-mapIcon:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-icon-map.webp');
+ --ev-daily:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-icon-daily.webp');
+ --ev-chest:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-icon-chest.webp');
+ --ev-world:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-icon-world.webp');
+ --ev-portal:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-icon-portal.webp');
+ --ev-energy:url('/api/beyond-the-veil/static/assets/everwold/everwold-ui-icon-energy.webp');
+ --ev-bronze:#c6a469;--ev-leaf:#9bdfaa;--ev-dark:#10251c;--ev-corner:46px;
+ --text:#f0f5df;--muted:#b9d0b8;--accent:#b5e6a7;--panel:#172b20;--line:#806943;
+}
+html[data-world="grove-guardian"] body{background:radial-gradient(ellipse at 48% -15%,#52734a,#1b3829 48%,#0b1b15 100%);color:#eef5e2}
+html[data-world="grove-guardian"] .site-header{position:relative;background:linear-gradient(100deg,#10251fe8,#345139eb,#162a1dec),var(--ev-texture) center/cover;border:1px solid #a88b51;border-radius:8px;box-shadow:0 4px 24px #071a11ab,inset 0 0 14px #a0bd7142}
+html[data-world="grove-guardian"] .site-header::after{content:"";position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);width:160px;height:24px;pointer-events:none;background:var(--ev-divider) center/contain no-repeat;z-index:3}
+html[data-world="grove-guardian"] .brand span,html[data-world="grove-guardian"] .world-emblem{color:transparent;font-size:0;background:var(--ev-crest) center/contain no-repeat;border:0;box-shadow:none;text-shadow:none;border-radius:0;transform:none}
+html[data-world="grove-guardian"] .brand span{width:45px;height:48px}
+html[data-world="grove-guardian"] .world-emblem{width:82px;height:82px}
+html[data-world="grove-guardian"] .brand b,html[data-world="grove-guardian"] .side-world h2{color:#f5eed2;text-shadow:0 2px 5px #112519;letter-spacing:.015em}
+html[data-world="grove-guardian"] .game-main,html[data-world="grove-guardian"] .game-sidebar>section,html[data-world="grove-guardian"] .game-status>section,html[data-world="grove-guardian"] .game-status>details,html[data-world="grove-guardian"] .modal{
+ position:relative;isolation:isolate;border:1px solid var(--ev-bronze);border-radius:8px;background:linear-gradient(160deg,#12261ee3,#1a3023e8),var(--ev-texture) center/cover;box-shadow:0 5px 18px #061710b0,inset 0 0 14px #d3b86a17;
+}
+html[data-world="grove-guardian"] .game-sidebar>section::before,html[data-world="grove-guardian"] .game-status>section::before,html[data-world="grove-guardian"] .game-status>details::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--ev-tl) left top/var(--ev-corner) var(--ev-corner) no-repeat,var(--ev-tr) right top/var(--ev-corner) var(--ev-corner) no-repeat,var(--ev-bl) left bottom/var(--ev-corner) var(--ev-corner) no-repeat,var(--ev-br) right bottom/var(--ev-corner) var(--ev-corner) no-repeat}
+html[data-world="grove-guardian"] .game-sidebar>section>*,html[data-world="grove-guardian"] .game-status>section>*,html[data-world="grove-guardian"] .game-status>details>*{position:relative;z-index:1}
+html[data-world="grove-guardian"] .side-world{background:linear-gradient(180deg,#14291cc9,#193020de 65%,#10251aed),var(--ev-home) center/cover!important}
+html[data-world="grove-guardian"] .side-divider{height:26px;margin:4px 0;background:var(--ev-divider) center/contain no-repeat}
+html[data-world="grove-guardian"] .primary-nav .nav-item span,html[data-world="grove-guardian"] .side-link span{display:inline-block;color:transparent;font-size:0;width:37px;height:38px;flex:none;background-position:center;background-repeat:no-repeat;background-size:contain}
+html[data-world="grove-guardian"] [data-tab="home"] span{background-image:var(--ev-world)}
+html[data-world="grove-guardian"] [data-tab="map"] span{background-image:var(--ev-mapIcon)}
+html[data-world="grove-guardian"] [data-tab="daily"] span{background-image:var(--ev-daily)}
+html[data-world="grove-guardian"] [data-tab="collection"] span{background-image:var(--ev-chest)}
+html[data-world="grove-guardian"] [data-tab="about"] span{background-image:var(--ev-book)}
+html[data-world="grove-guardian"] .nav-item.active,html[data-world="grove-guardian"] .side-link.selected{color:#f3f2d8;background:radial-gradient(ellipse at center,#446a40,#243f28);border:1px solid #c6a469;box-shadow:inset 0 0 13px #aed38a46}
+html[data-world="grove-guardian"] .secondary,html[data-world="grove-guardian"] .quiet{background:#23392c;border-color:#aa9a65;color:#ecf3d9}
+html[data-world="grove-guardian"] button.primary{background:var(--ev-button) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;color:#f5f3dc!important;text-shadow:0 1px 3px #0d1d11!important;min-height:46px;padding:10px 24px;overflow-wrap:anywhere;max-width:100%}
+html[data-world="grove-guardian"] .scene-main{padding:0;overflow:hidden}
+html[data-world="grove-guardian"] .clean-stage{position:relative;isolation:isolate;overflow:hidden;min-height:520px;border-radius:8px;background:var(--ev-home) center 58%/cover no-repeat!important}
+html[data-world="grove-guardian"] .clean-stage .scene-character{position:absolute;inset:8% 8% 5%;z-index:3;display:flex;align-items:flex-end;justify-content:center}
+html[data-world="grove-guardian"] .clean-stage .scene-character img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 12px 16px #102319a0)}
+html[data-world="grove-guardian"] .stage-ground{display:none}
+html[data-world="grove-guardian"] .everwold-frame{position:absolute;inset:0;z-index:7;pointer-events:none;background:var(--ev-tl) top left/76px 76px no-repeat,var(--ev-tr) top right/76px 76px no-repeat,var(--ev-bl) bottom left/76px 76px no-repeat,var(--ev-br) bottom right/76px 76px no-repeat}
+html[data-world="grove-guardian"] .everwold-frame::before,html[data-world="grove-guardian"] .everwold-frame::after{content:"";position:absolute;top:24%;bottom:24%;width:14px;background:var(--ev-vertical) center/contain no-repeat}
+html[data-world="grove-guardian"] .everwold-frame::before{left:0}
+html[data-world="grove-guardian"] .everwold-frame::after{right:0}
+html[data-world="grove-guardian"] .everwold-rays{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.43;background:conic-gradient(from 178deg at 57% -12%,#d8ecac22 0deg,#fff4b337 8deg,transparent 15deg,transparent 25deg,#dae9b428 30deg,transparent 38deg,transparent 360deg);animation:everwoldRay 13s ease-in-out infinite alternate}
+html[data-world="grove-guardian"] .everwold-pollen,html[data-world="grove-guardian"] .everwold-leaves{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+html[data-world="grove-guardian"] .everwold-pollen i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#f6e9a4;box-shadow:0 0 8px 2px #d3e393a8;opacity:0;animation:everwoldPollen calc(8s + var(--i)*.35s) ease-in-out infinite;animation-delay:calc(var(--i)*-.72s)}
+html[data-world="grove-guardian"] .everwold-leaves i{position:absolute;left:var(--x);top:-8%;width:11px;height:6px;border-radius:90% 0 90% 0;background:linear-gradient(30deg,#5f9f58,#c7cb70 72%,#e4eab3);opacity:0;animation:everwoldLeaf calc(14s + var(--i)*1.7s) linear infinite;animation-delay:calc(var(--i)*-3.2s)}
+@keyframes everwoldRay{from{opacity:.28}to{opacity:.52}}
+@keyframes everwoldPollen{0%,100%{transform:translate(-6px,12px);opacity:0}40%{opacity:.8}75%{transform:translate(14px,-18px);opacity:.35}}
+@keyframes everwoldLeaf{0%{transform:translate(0,-20px) rotate(-24deg);opacity:0}12%{opacity:.65}75%{opacity:.38}100%{transform:translate(42px,670px) rotate(210deg);opacity:0}}
+html[data-world="grove-guardian"][data-motion-paused="true"] .everwold-rays,html[data-world="grove-guardian"][data-motion-paused="true"] .everwold-pollen i,html[data-world="grove-guardian"][data-motion-paused="true"] .everwold-leaves i{animation-play-state:paused}
+html[data-world="grove-guardian"] .map-banner{position:relative;min-height:210px;padding:64px 42px 44px;align-content:center;background:var(--ev-panel) center/100% 100% no-repeat!important;border:0;color:#f5f2d9;box-shadow:none}
+html[data-world="grove-guardian"] .map-banner h2{font-size:clamp(1.1rem,2vw,1.7rem);color:#f4efcf}
+html[data-world="grove-guardian"] .map-banner .milestones{width:87%;justify-self:center;z-index:2;margin:0 auto;padding:0 3px;gap:3px}
+html[data-world="grove-guardian"] .map-banner .milestones span{color:#eff6da;background:#132a1ce5;border-radius:5px;padding:2px 4px}
+html[data-world="grove-guardian"] .map-banner .progress{width:88%;justify-self:center}
+html[data-world="grove-guardian"] .progress,html[data-world="grove-guardian"] .status-hero .progress{background:var(--ev-rail) center/100% 100% no-repeat;height:23px;padding:6px 13px;border:0;box-shadow:none}
+html[data-world="grove-guardian"] .progress i{height:100%;border-radius:9px;background:linear-gradient(90deg,#477842,#a7d47b,#fff1ad);box-shadow:0 0 7px #b1d884a0}
+html[data-world="grove-guardian"] .status-resources>small:before{content:"";display:inline-block;vertical-align:middle;width:26px;height:26px;margin-right:6px;background:var(--ev-energy) center/contain no-repeat}
+html[data-world="grove-guardian"] .stat-bond,.resource-progress b{color:#e9d8a8}
+html[data-world="grove-guardian"] .game-main:not(.scene-main):has(.world-route){background:linear-gradient(#172d20df,#15261bed),var(--ev-map) center/cover!important}
+html[data-world="grove-guardian"] .route-art{display:block;position:relative;padding:0;min-height:0;overflow:hidden;background:var(--ev-map) center/100% 100% no-repeat!important;aspect-ratio:814/493;border:1px solid #c1a369;border-radius:8px;box-shadow:0 0 14px #81a75b38}
+html[data-world="grove-guardian"] .route-line{display:none}
+html[data-world="grove-guardian"] .waypoint{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-17px);width:106px;gap:2px;z-index:1;opacity:1}
+html[data-world="grove-guardian"] .waypoint-mark{width:34px;height:34px;border:2px solid #d4bd76;background:#243b2bdf;color:#e0eabd;box-shadow:0 2px 10px #11281fdd;font-size:1rem}
+html[data-world="grove-guardian"] .waypoint.current .waypoint-mark{background:#e0e4a3;color:#263e23;border-color:#f5e6ab;box-shadow:0 0 16px #d8e990}
+html[data-world="grove-guardian"] .waypoint strong{background:#13291eea;color:#f1f3d9;border:1px solid #a89b66;padding:3px 5px;border-radius:5px;white-space:normal;font-size:.72rem;line-height:1.1}
+html[data-world="grove-guardian"] .waypoint small{background:#1b3120df;color:#eff5d1;font-size:.65rem;padding:2px 3px;border-radius:4px}
+html[data-world="grove-guardian"] .waypoint:nth-child(2){--x:18.6%;--y:78.1%}
+html[data-world="grove-guardian"] .waypoint:nth-child(3){--x:13%;--y:44.6%}
+html[data-world="grove-guardian"] .waypoint:nth-child(4){--x:51%;--y:60%}
+html[data-world="grove-guardian"] .waypoint:nth-child(5){--x:42%;--y:27%}
+html[data-world="grove-guardian"] .waypoint:nth-child(6){--x:70%;--y:34%}
+html[data-world="grove-guardian"] .waypoint:nth-child(7){--x:87%;--y:16%}
+html[data-world="grove-guardian"] .activity-card,html[data-world="grove-guardian"] .daily-slot,html[data-world="grove-guardian"] .about-bio,html[data-world="grove-guardian"] .about-world,html[data-world="grove-guardian"] .about-route{border-color:#88794e;background:linear-gradient(145deg,#1c3527e6,#152b21ed),var(--ev-texture) center/cover}
+@media(max-width:999px){
+ html[data-world="grove-guardian"]{--ev-home:url('/api/beyond-the-veil/static/assets/everwold/everwold-home-mobile.webp');--ev-map:url('/api/beyond-the-veil/static/assets/everwold/everwold-map-mobile.webp');--ev-corner:32px}
+ html[data-world="grove-guardian"] .brand span{width:31px;height:35px}
+ html[data-world="grove-guardian"] .site-header::after{width:110px;height:18px;bottom:-8px}
+ html[data-world="grove-guardian"] .primary-nav{background:linear-gradient(#1e3425dd,#13251ceb),var(--ev-texture) center/cover;border-top:1px solid #b69b5b}
+ html[data-world="grove-guardian"] .primary-nav .nav-item{padding:4px 2px;min-width:0}
+ html[data-world="grove-guardian"] .primary-nav .nav-item span{width:30px;height:30px}
+ html[data-world="grove-guardian"] .clean-stage{min-height:0;background-position:center center!important}
+ html[data-world="grove-guardian"] .clean-stage .scene-character{inset:10% 5% 6%}
+ html[data-world="grove-guardian"] .everwold-frame{background-size:48px 48px,48px 48px,48px 48px,48px 48px}
+ html[data-world="grove-guardian"] .everwold-frame::before,html[data-world="grove-guardian"] .everwold-frame::after{width:9px}
+ html[data-world="grove-guardian"] .map-banner{min-height:218px;padding:78px 24px 36px}
+ html[data-world="grove-guardian"] .map-banner .milestones{width:100%;padding:0}
+ html[data-world="grove-guardian"] .map-banner .milestones span{font-size:.55rem;padding:2px 3px}
+ html[data-world="grove-guardian"] .progress,html[data-world="grove-guardian"] .status-hero .progress{height:19px;padding:5px 12px}
+ html[data-world="grove-guardian"] .route-art{aspect-ratio:333/495}
+ html[data-world="grove-guardian"] .waypoint{width:78px;gap:1px;transform:translate(-50%,-12.5px)}
+ html[data-world="grove-guardian"] .waypoint-mark{width:25px;height:25px;font-size:.78rem}
+ html[data-world="grove-guardian"] .waypoint strong{font-size:.61rem;line-height:1.08;padding:2px 3px}
+ html[data-world="grove-guardian"] .waypoint small{font-size:.58rem;padding:1px 2px}
+ html[data-world="grove-guardian"] .waypoint:nth-child(2){--x:64%;--y:88%}
+ html[data-world="grove-guardian"] .waypoint:nth-child(3){--x:30%;--y:68%}
+ html[data-world="grove-guardian"] .waypoint:nth-child(4){--x:71%;--y:58%}
+ html[data-world="grove-guardian"] .waypoint:nth-child(5){--x:24%;--y:39%}
+ html[data-world="grove-guardian"] .waypoint:nth-child(6){--x:81%;--y:32%}
+ html[data-world="grove-guardian"] .waypoint:nth-child(7){--x:72%;--y:14%}
+}
+@media(prefers-reduced-motion:reduce){html[data-world="grove-guardian"] .everwold-rays{animation:none;opacity:.32}html[data-world="grove-guardian"] .everwold-pollen,html[data-world="grove-guardian"] .everwold-leaves{display:none}}
+
+
+/* Everwold overrides the generic unfinished-world fallback without affecting other species. */
+html[data-world="grove-guardian"]:not([data-world=""]):not([data-world="granite"]) .side-world{background:linear-gradient(180deg,#1228199c,#1b3629d9 65%,#10251be9),var(--ev-home) center/cover!important;border-color:#bfa369}
+html[data-world="grove-guardian"]:not([data-world=""]):not([data-world="granite"]) .game-main:not(.scene-main){background:linear-gradient(160deg,#142a1fce,#162b20e7),var(--ev-texture) center/cover}
+html[data-world="grove-guardian"]:not([data-world=""]):not([data-world="granite"]) .game-main:not(.scene-main):has(.world-route){background:linear-gradient(#1e3929c8,#152d1bec),var(--ev-map) center/cover!important}
+html[data-world="grove-guardian"] .world-stage.clean-stage{background:var(--ev-home) center 58%/cover no-repeat!important;min-height:580px}
+html[data-world="grove-guardian"] .world-stage:before{content:none!important;display:none!important}
+html[data-world="grove-guardian"] .world-stage:after{background:linear-gradient(0deg,#10261450,transparent 28%,transparent 85%,#25462822)!important}
+html[data-world="grove-guardian"] .world-route{background:linear-gradient(145deg,#203e2be8,#142b1ce8),var(--ev-texture) center/cover!important;border:1px solid #bda168;border-radius:8px}
+html[data-world="grove-guardian"] .world-route summary{color:#f1d69e}
+html[data-world="grove-guardian"] .scene-character img{object-position:center bottom}
+html[data-world="grove-guardian"] .region-chip,html[data-world="grove-guardian"] .map-region,html[data-world="grove-guardian"] .current-region{background:#25442c;border-color:#b29b63;color:#eaf4d6}
+@media(max-width:999px){
+ html[data-world="grove-guardian"] .world-stage.clean-stage{height:clamp(400px,113vw,550px);min-height:400px;aspect-ratio:333/410;background-position:center 58%!important}
+ html[data-world="grove-guardian"] .clean-stage .scene-character{inset:8% 4% 4%}
+}
+
+
+html[data-world="grove-guardian"] .game-main .section .activity-card,
+html[data-world="grove-guardian"] .game-main .section .daily-card,
+html[data-world="grove-guardian"] .game-main .section .chapter-work,
+html[data-world="grove-guardian"] .game-main .section .empty-card,
+html[data-world="grove-guardian"] .game-main .section .guardian-prompt,
+html[data-world="grove-guardian"] .game-main .section .about-bio,
+html[data-world="grove-guardian"] .game-main .section .about-world,
+html[data-world="grove-guardian"] .game-main .section .about-route,
+html[data-world="grove-guardian"] .game-main .collection-resources>div,
+html[data-world="grove-guardian"] .game-main .active-card,
+html[data-world="grove-guardian"] .game-status .active-card{
+ background:linear-gradient(145deg,#243e2ce6,#152b21ed),var(--ev-texture) center/cover!important;border-color:#a38c58!important;color:#edf3dc;
+}
+html[data-world="grove-guardian"] .activity-icon,html[data-world="grove-guardian"] .daily-icon{background:#294a34!important;border-color:#a28a57!important;color:#cee4a8!important}
+html[data-world="grove-guardian"] .header-tools select{background:#203c2b;color:#f2f1d6;border-color:#c2a96b}
+html[data-world="grove-guardian"] .boost{background:linear-gradient(145deg,#2f4e34,#1b3427);border-color:#ae985d;color:#edf2d8}
+html[data-world="grove-guardian"] .map-banner small,html[data-world="grove-guardian"] .side-objective small,html[data-world="grove-guardian"] .status-hero small{color:#e4c47f}
+
+
+html[data-world="grove-guardian"] .elvar-media{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;pointer-events:auto}
+html[data-world="grove-guardian"] .elvar-media img,html[data-world="grove-guardian"] .elvar-media video{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 13px #10231995)}
+html[data-world="grove-guardian"] .elvar-media video{opacity:0;pointer-events:none}
+html[data-world="grove-guardian"] .elvar-media video.ready{opacity:1;pointer-events:auto}
+html[data-world="grove-guardian"] .elvar-media:has(video.ready) img{visibility:hidden}
