@@ -16,7 +16,7 @@ try{
  await db.query('INSERT INTO users VALUES($1,$2,false),($3,$4,false)',[uid,wallet,uid2,wallet2]);
  assert.equal((await request('state',{cookies:{}})).status,403);
  const fresh=await request('wallet/session',{cookies:{gate:'phantom',token:'signed-session'}});assert.deepEqual(fresh.body,{hasSession:false,hasCookie:false,walletLinked:false,linkRequest:null});assert.equal((await sql(['select id from btv_accounts'])).length,0);assert.equal((await request('wallet/link-current',{method:'POST',cookies:{gate:'phantom',token:'signed-session'}})).body.error,'no_session');
- const phone=await request('state');assert.equal(phone.status,200);assert.equal(phone.body.state.summonPool.length,15);
+ const phone=await request('state');assert.equal(phone.status,200);assert.equal(phone.body.state.summonPool.length,16);
  const cookies={gate:'phone','btv-session':phone.cookie},s=await request('action',{method:'POST',cookies,value:{type:'summon',star:0,revision:0,operationId:randomUUID()}});
  assert.equal(s.status,200);assert.equal(s.body.state.pet,'granite');
  const link=await request('link/start',{method:'POST',cookies});assert.equal(link.status,200);
@@ -66,5 +66,5 @@ try{
  const another=await request('state',{cookies:{gate:'second-phone'}});const secondCookies={gate:'second-phone',token:'second-session','btv-session':another.cookie};const same=await request('wallet/link-current',{method:'POST',cookies:secondCookies});assert.equal(same.status,200);assert.equal(same.body.state.walletLinked,true);
  assert.equal((await request('wallet/link-current',{method:'POST',cookies:{...secondCookies,token:'signed-session'}})).status,409);
  const readyPool=phone.body.state.summonPool;let offset=0;for(const candidate of readyPool){const id=randomUUID(),svc=createService(repo,{draw:()=>offset});assert.ok(await svc.create({owner:id,credential:id.replaceAll('-','').repeat(2),gateDigest:id.replaceAll('-','').split('').reverse().join('').repeat(2)}));const got=await svc.get(id,{type:'summon',star:0,revision:0,operationId:randomUUID()});assert.equal(got.state.pet,candidate.id);offset+=candidate.weightBP;}
- console.log('BTV gateway: persistent guest, ready pool, pair, replay rejection, restore, same phone, payment auth, origin, half/instant settlement, review receipt, all fifteen random weights and same-device linking passed');
+ console.log('BTV gateway: persistent guest, ready pool, pair, replay rejection, restore, same phone, payment auth, origin, half/instant settlement, review receipt, all sixteen random weights and same-device linking passed');
 }finally{await db.close()}

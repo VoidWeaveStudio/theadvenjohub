@@ -3075,3 +3075,285 @@ html[data-world] .collection-screen .owned-card[data-rarity].selected-card{box-s
 html[data-world] .collection-screen .owned-card[data-rarity] h3{color:#f5f7fa}
 html[data-world] .collection-screen .owned-card[data-rarity] small{color:#e1e8ef}
 html[data-world] .collection-screen .owned-card[data-rarity] .owned-rank{align-self:flex-start;max-width:100%;color:var(--rank-color);border:1px solid var(--rank-color);background:var(--rank-deep);border-radius:5px;padding:3px 8px;font-size:.76rem;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+
+
+@property --collection-frame-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+html[data-world] .collection-screen .owned-card[data-rarity="rare"]{--collection-frame:url('/api/beyond-the-veil/static/assets/collection/frame-rare.webp');--frame-fill:url('/api/beyond-the-veil/static/assets/collection/frame-rare-fill.webp');--frame-top:15%;--frame-bottom:14%;--frame-side:14%;--frame-offset-top:-2%;--frame-offset-bottom:-2%;--frame-glow:#62c6ff}
+html[data-world] .collection-screen .owned-card[data-rarity="mythic"]{--collection-frame:url('/api/beyond-the-veil/static/assets/collection/frame-mythic.webp');--frame-fill:url('/api/beyond-the-veil/static/assets/collection/frame-mythic-fill.webp');--frame-top:15%;--frame-bottom:14%;--frame-side:14%;--frame-offset-top:-6.5%;--frame-offset-bottom:-3%;--frame-glow:#c58cff}
+html[data-world] .collection-screen .owned-card[data-rarity="legendary"]{--collection-frame:url('/api/beyond-the-veil/static/assets/collection/frame-legendary.webp');--frame-fill:url('/api/beyond-the-veil/static/assets/collection/frame-legendary-fill.webp');--frame-top:15%;--frame-bottom:14%;--frame-side:14%;--frame-offset-top:-7%;--frame-offset-bottom:-3%;--frame-glow:#ffce61}
+html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"]){position:relative;isolation:isolate;display:grid;grid-template-columns:var(--frame-side) minmax(0,1fr) var(--frame-side);grid-template-rows:var(--frame-top) minmax(0,1fr) var(--frame-bottom);aspect-ratio:0.55;align-self:start;width:100%;max-width:100%;min-width:0;min-height:370px;height:auto;box-sizing:border-box;border:0;outline:none;border-radius:0;overflow:visible;padding:0;gap:0;background:none;box-shadow:none}
+html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"]).selected-card{box-shadow:none}
+html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"])::before,
+html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"])::after{content:"";position:absolute;inset:var(--frame-offset-top) 0 var(--frame-offset-bottom);pointer-events:none;z-index:3}
+html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"])::before{background:var(--collection-frame) center/100% 100% no-repeat}
+html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"])::after{mask:var(--collection-frame) center/100% 100% no-repeat;mask-mode:alpha;mix-blend-mode:screen}
+html[data-world] .collection-screen .owned-card[data-rarity="rare"]::before{animation:collectionRarePulse 5s ease-in-out infinite}
+html[data-world] .collection-screen .owned-card[data-rarity="rare"]::after{background:linear-gradient(145deg,#a9e8ff55,transparent 40%,#85ccff55);animation:collectionRareGleam 5s ease-in-out infinite}
+html[data-world] .collection-screen .owned-card[data-rarity="mythic"]::before{animation:collectionMythicPulse 4.2s ease-in-out infinite}
+html[data-world] .collection-screen .owned-card[data-rarity="mythic"]::after{background:conic-gradient(from var(--collection-frame-angle),transparent 0deg,#b56eff30 28deg,#ead8ffdf 52deg,#a764ff30 76deg,transparent 105deg,transparent 180deg,#ac66ff50 214deg,#f4dcffdf 236deg,#9459e530 260deg,transparent 290deg);opacity:.62;animation:collectionFrameOrbit 6.5s linear infinite}
+html[data-world] .collection-screen .owned-card[data-rarity="legendary"]::before{animation:collectionLegendaryPulse 3.4s ease-in-out infinite}
+html[data-world] .collection-screen .owned-card[data-rarity="legendary"]::after{background:conic-gradient(from var(--collection-frame-angle),#ffce6155 0deg,#fff4bdee 17deg,#ffdf8b77 37deg,#ffbb3322 60deg,#fff0b9ee 115deg,#ffca4f44 145deg,#fff6d2ff 180deg,#ffcb5266 213deg,#ffbb3311 240deg,#fff3c9ee 295deg,#ffdd8266 330deg,#ffce6155 360deg);opacity:.65;animation:collectionFrameOrbit 4s linear infinite}
+@keyframes collectionFrameOrbit{to{--collection-frame-angle:360deg}}
+@keyframes collectionRarePulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18) drop-shadow(0 0 2px #5ab7ff80)}}
+@keyframes collectionRareGleam{0%,100%{opacity:.25}50%{opacity:.65}}
+@keyframes collectionMythicPulse{0%,100%{filter:brightness(1.03) drop-shadow(0 0 1px #a75eff80)}50%{filter:brightness(1.27) drop-shadow(0 0 4px #b67affb0)}}
+@keyframes collectionLegendaryPulse{0%,100%{filter:brightness(1.03) drop-shadow(0 0 2px #ffda8560)}50%{filter:brightness(1.19) drop-shadow(0 0 5px #ffcf6180)}}
+@media(max-width:640px){html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"]){min-height:340px;padding:0;gap:0}html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"]) button{padding-left:4px;padding-right:4px}}
+html[data-motion-paused="true"] .collection-screen .owned-card[data-rarity]::before,html[data-motion-paused="true"] .collection-screen .owned-card[data-rarity]::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"])::before,html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"])::after{animation:none}html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"])::after{opacity:.25}}
+
+
+
+html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"]) .owned-frame-fill{position:absolute;inset:var(--frame-offset-top) 0 var(--frame-offset-bottom);z-index:-1;background:linear-gradient(150deg,var(--rank-tint),var(--rank-deep) 75%);mask:var(--frame-fill) center/100% 100% no-repeat;mask-mode:alpha;pointer-events:none}
+html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"]) .owned-content{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0;position:relative;z-index:1}
+html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"]) .owned-art{flex:1 1 0;position:relative;min-height:55px;height:auto;background:none}
+html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"]) .owned-art img,html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"]) .owned-art .portrait-placeholder{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"]) .owned-content h3,html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"]) .owned-content small{overflow-wrap:anywhere;flex-shrink:0}
+html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"]) .owned-content .owned-rank{flex-shrink:0}
+html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"]) .owned-content button{flex-shrink:0;min-width:0;word-break:normal;overflow-wrap:anywhere;margin-top:0}
+@media(max-width:640px){html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"]) .owned-content{gap:5px}html[data-world] .collection-screen .owned-card[data-rarity]:not([data-rarity="common"]) .owned-content button{padding-top:8px;padding-bottom:8px}}
+
+html[data-world] .collection-screen .owned-grid:has(.owned-card[data-rarity]:not([data-rarity="common"])){row-gap:48px;padding-top:30px;padding-bottom:16px}
+@media(max-width:640px){html[data-world] .collection-screen .owned-grid:has(.owned-card[data-rarity]:not([data-rarity="common"])){row-gap:42px;padding-top:26px;padding-bottom:14px}}
+
+/* Tempestwild: mythic visual tier. Video alpha is rendered over the world art. */
+html[data-world="thunder-kirin"]{
+ --bg:#111326;--panel:#d6c9ed;--border:#8577ac;--gold:#f4d898;--accent:#d2b0ff;--muted:#c1b6dc;--text:#f6efff;
+ --kairen-home:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-home-desktop.webp');
+ --kairen-map:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-map-desktop.webp');
+}
+html[data-world="thunder-kirin"] body{background:radial-gradient(ellipse at 50% -15%,#524674,#222039 47%,#121326 100%);color:var(--text)}
+html[data-world="thunder-kirin"] .site-header{background:linear-gradient(115deg,#16182e,#3e315d 48%,#17172c);border:1px solid #a893d1;box-shadow:0 0 23px #a585ed3b}
+html[data-world="thunder-kirin"] .brand span,html[data-world="thunder-kirin"] .world-emblem{color:#e3c1ff;text-shadow:0 0 16px #c5a6ff;box-shadow:inset 0 0 13px #ae88e477,0 0 16px #8d6de84c;border:1px solid #e1c48a;transform:rotate(0deg);background:radial-gradient(circle,#7160a8,#201c3c)}
+html[data-world="thunder-kirin"] .brand b,html[data-world="thunder-kirin"] .side-world h2{color:#f9eddb;letter-spacing:.02em}
+html[data-world="thunder-kirin"] .game-main,html[data-world="thunder-kirin"] .game-sidebar>section,html[data-world="thunder-kirin"] .game-status>section,html[data-world="thunder-kirin"] .game-status>details,html[data-world="thunder-kirin"] .modal{
+ background:linear-gradient(145deg,#2c2845,#1c1c31 55%,#34304c);border:1px solid #b5a0d1;border-radius:12px;box-shadow:inset 0 0 0 2px #63527e,0 4px 22px #03061162,0 0 14px #ac8be725; color:var(--text)}
+html[data-world="thunder-kirin"] .game-sidebar>section,html[data-world="thunder-kirin"] .game-status>section{position:relative}
+html[data-world="thunder-kirin"] .game-sidebar>section::before,html[data-world="thunder-kirin"] .game-status>section::before{
+ content:"";position:absolute;inset:3px;pointer-events:none;border-radius:9px;background:
+ linear-gradient(135deg,#f4dda0 0 2px,transparent 2px 100%) left top/20px 20px no-repeat,
+ linear-gradient(225deg,#f4dda0 0 2px,transparent 2px 100%) right top/20px 20px no-repeat,
+ linear-gradient(45deg,#f4dda0 0 2px,transparent 2px 100%) left bottom/20px 20px no-repeat,
+ linear-gradient(315deg,#f4dda0 0 2px,transparent 2px 100%) right bottom/20px 20px no-repeat;
+ box-shadow:inset 0 0 15px #c08df313}
+html[data-world="thunder-kirin"] .side-world{background:linear-gradient(#201c35bb,#22203deb),var(--kairen-home) center/cover!important}
+html[data-world="thunder-kirin"] .side-world small,html[data-world="thunder-kirin"] .status-hero small{color:#E6CFFA}
+html[data-world="thunder-kirin"] .side-divider{height:3px;background:linear-gradient(90deg,transparent,#dfc88a,#b694ee,#dfc88a,transparent);margin:12px 0}
+html[data-world="thunder-kirin"] .nav-item.active,html[data-world="thunder-kirin"] .side-link.selected,html[data-world="thunder-kirin"] button.primary{background:linear-gradient(115deg,#a78bdc,#e6c7ff,#d7bb80);border-color:#e2c98f;color:#241b3b;box-shadow:0 0 16px #b487e44a}
+html[data-world="thunder-kirin"] .secondary,html[data-world="thunder-kirin"] .quiet{border-color:#9882bc;color:#e6d8ff;background:#27243e}
+html[data-world="thunder-kirin"] .clean-stage{position:relative;isolation:isolate;overflow:hidden;background:var(--kairen-home) center 60%/cover no-repeat!important;border-radius:10px;min-height:520px}
+html[data-world="thunder-kirin"] .clean-stage .scene-character{position:absolute;inset:4% 7% 3%;z-index:3;display:flex;justify-content:center;align-items:flex-end}
+html[data-world="thunder-kirin"] .stage-ground{display:none}
+.kairen-media{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;pointer-events:auto}
+.kairen-media img,.kairen-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 9px 11px #211b4c8a)}
+.kairen-media video{opacity:0;pointer-events:none}
+.kairen-media video.ready{opacity:1;pointer-events:auto}
+.kairen-media:has(video.ready) img{visibility:hidden}
+.mythic-clouds{position:absolute;inset:-15%;z-index:1;background:radial-gradient(ellipse at 18% 67%,#c5c9e43b,transparent 48%),radial-gradient(ellipse at 80% 32%,#ac94ff33,transparent 52%);pointer-events:none;mix-blend-mode:screen;animation:kairenCloud 18s ease-in-out infinite alternate}
+.mythic-lightning{position:absolute;left:15%;top:-4%;height:65%;width:30%;color:#e8ddff;filter:drop-shadow(0 0 8px #b48dff);z-index:1;pointer-events:none;animation:kairenFlash 12s linear infinite}
+.mythic-lightning svg{width:100%;height:100%}
+.mythic-orbit{position:absolute;left:17%;right:17%;bottom:8%;height:12%;border:1px solid #bfa0f08a;border-radius:50%;box-shadow:0 0 28px #a991ffa3,inset 0 0 24px #b9a1ff4d;pointer-events:none;z-index:2;animation:kairenOrbit 5s ease-in-out infinite alternate}
+.mythic-orbit:after{content:"";position:absolute;inset:12%;border:1px dashed #f2dcb799;border-radius:50%}
+.mythic-motes{position:absolute;inset:0;pointer-events:none;z-index:4}
+.mythic-motes i{position:absolute;left:var(--mx);top:var(--my);width:3px;height:3px;border-radius:50%;background:#fff0db;box-shadow:0 0 8px 2px #b18bec;animation:kairenMote var(--md) ease-in-out var(--ml) infinite alternate;opacity:.35}
+@keyframes kairenCloud{from{transform:translate(-6%,0);opacity:.55}to{transform:translate(5%,-3%);opacity:.9}}
+@keyframes kairenFlash{0%,38%,42%,70%,74%,100%{opacity:0}39%,41%,71%,73%{opacity:.5}40%,72%{opacity:.9}}
+@keyframes kairenOrbit{from{opacity:.4;transform:scale(.95)}to{opacity:.8;transform:scale(1.03)}}
+@keyframes kairenMote{from{opacity:.14;transform:translate(0,9px)}to{opacity:.8;transform:translate(19px,-23px)}}
+html[data-world="thunder-kirin"] .route-art{background:var(--kairen-map) center/100% 100% no-repeat!important;aspect-ratio:628/357;border:1px solid #bda3e1;border-radius:12px;min-height:0}
+html[data-world="thunder-kirin"] .waypoint:nth-child(2){--x:10%;--y:70%}
+html[data-world="thunder-kirin"] .waypoint:nth-child(3){--x:25%;--y:52%}
+html[data-world="thunder-kirin"] .waypoint:nth-child(4){--x:44%;--y:45%}
+html[data-world="thunder-kirin"] .waypoint:nth-child(5){--x:49%;--y:77%}
+html[data-world="thunder-kirin"] .waypoint:nth-child(6){--x:67%;--y:44%}
+html[data-world="thunder-kirin"] .waypoint:nth-child(7){--x:86%;--y:21%}
+html[data-world="thunder-kirin"] .waypoint.current .waypoint-mark{background:#e0c5ff;color:#302349;box-shadow:0 0 20px #d6b0ff}
+html[data-world="thunder-kirin"] .waypoint strong{background:#211b36e8;color:#f7efff;border-color:#ac91d6}
+html[data-world="thunder-kirin"] .activity-card,html[data-world="thunder-kirin"] .map-banner,html[data-world="thunder-kirin"] .chapter-work{border-color:#9885c5;background:linear-gradient(130deg,#2b2547,#3a335b);color:#f6edff}
+html[data-world="thunder-kirin"] .progress i{background:linear-gradient(90deg,#9076cb,#edceff,#eacf8a);box-shadow:0 0 10px #b794f0}
+@media(max-width:999px){
+html[data-world="thunder-kirin"]{--kairen-home:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-home-mobile.webp');--kairen-map:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-map-mobile.webp')}
+html[data-world="thunder-kirin"] .clean-stage{min-height:400px;background-position:center 58%!important}
+html[data-world="thunder-kirin"] .clean-stage .scene-character{inset:5% 2% 5%}
+html[data-world="thunder-kirin"] .route-art{aspect-ratio:628/885}
+html[data-world="thunder-kirin"] .waypoint:nth-child(2){--x:29%;--y:74%}
+html[data-world="thunder-kirin"] .waypoint:nth-child(3){--x:43%;--y:51%}
+html[data-world="thunder-kirin"] .waypoint:nth-child(4){--x:35%;--y:38%}
+html[data-world="thunder-kirin"] .waypoint:nth-child(5){--x:64%;--y:28%}
+html[data-world="thunder-kirin"] .waypoint:nth-child(6){--x:53%;--y:18%}
+html[data-world="thunder-kirin"] .waypoint:nth-child(7){--x:75%;--y:9%}
+.mythic-motes i{width:2px;height:2px}
+}
+@media(prefers-reduced-motion:reduce){.mythic-clouds,.mythic-lightning,.mythic-orbit,.mythic-motes{animation:none!important}.mythic-lightning,.mythic-motes{display:none}}
+html[data-motion-paused="true"] .mythic-clouds,html[data-motion-paused="true"] .mythic-lightning,html[data-motion-paused="true"] .mythic-orbit,html[data-motion-paused="true"] .mythic-motes i{animation-play-state:paused}
+
+html[data-world="thunder-kirin"] .world-stage:before{background:var(--kairen-home) center 66%/cover no-repeat!important;inset:-1.5%;animation:kairenSky 25s ease-in-out infinite alternate;z-index:0}
+html[data-world="thunder-kirin"] .world-stage:after{background:linear-gradient(0deg,#1a133743,transparent 17%,transparent 90%,#30235435)!important;z-index:0;pointer-events:none}
+@keyframes kairenSky{from{transform:scale(1)}to{transform:scale(1.045) translateY(-.8%)}}
+html[data-world="thunder-kirin"] .world-route{background:linear-gradient(145deg,#28243f,#3d315aff)!important;border-color:#a28bc9}
+html[data-world="thunder-kirin"] .game-main:not(.scene-main):has(.world-route){background:linear-gradient(#252039ed,#1b192de8),var(--kairen-map) center/cover!important}
+html[data-world="thunder-kirin"] .route-art{display:block;position:relative;padding:0;overflow:hidden}
+html[data-world="thunder-kirin"] .route-line{display:none}
+html[data-world="thunder-kirin"] .waypoint{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:100px;gap:2px;z-index:1;opacity:1}
+html[data-world="thunder-kirin"] .waypoint-mark{width:34px;height:34px;border:2px solid #d0b1f0;background:#29233edb;color:#e1c9ff;box-shadow:0 2px 9px #1d1738cc;font-size:1rem}
+html[data-world="thunder-kirin"] .waypoint.future .waypoint-mark{opacity:.9}
+html[data-world="thunder-kirin"] .waypoint strong{font-size:.7rem;line-height:1.14;padding:3px 5px;border:1px solid #a590c5;border-radius:6px;text-align:center;white-space:normal}
+html[data-world="thunder-kirin"] .waypoint small{font-size:.65rem;background:#302746bd;border-radius:4px;padding:1px 3px;color:#f3e1ff}
+html[data-world="thunder-kirin"] .game-sidebar>section::before,html[data-world="thunder-kirin"] .game-status>section::before{border:1px solid #bba2da67;background:
+ radial-gradient(ellipse at left top,#f6da95 0 2px,transparent 3px) left top/12px 12px no-repeat,
+ radial-gradient(ellipse at right top,#f6da95 0 2px,transparent 3px) right top/12px 12px no-repeat,
+ radial-gradient(ellipse at left bottom,#f6da95 0 2px,transparent 3px) left bottom/12px 12px no-repeat,
+ radial-gradient(ellipse at right bottom,#f6da95 0 2px,transparent 3px) right bottom/12px 12px no-repeat;box-shadow:0 0 8px #a68bdc26}
+@media(max-width:999px){
+html[data-world="thunder-kirin"] .world-stage:before{background-position:center 78%!important}
+html[data-world="thunder-kirin"] .waypoint{width:85px;gap:1px}
+html[data-world="thunder-kirin"] .waypoint-mark{width:25px;height:25px;font-size:.78rem}
+html[data-world="thunder-kirin"] .waypoint strong{font-size:.64rem;padding:2px 4px}
+html[data-world="thunder-kirin"] .waypoint small{font-size:.58rem}
+html[data-world="thunder-kirin"] .waypoint:nth-child(2){--x:28%;--y:76%}
+html[data-world="thunder-kirin"] .waypoint:nth-child(3){--x:42%;--y:54%}
+html[data-world="thunder-kirin"] .waypoint:nth-child(4){--x:34%;--y:39%}
+html[data-world="thunder-kirin"] .waypoint:nth-child(5){--x:70%;--y:32%}
+html[data-world="thunder-kirin"] .waypoint:nth-child(6){--x:47%;--y:17%}
+html[data-world="thunder-kirin"] .waypoint:nth-child(7){--x:76%;--y:7%}
+}
+html[data-motion-paused="true"][data-world="thunder-kirin"] .world-stage:before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){html[data-world="thunder-kirin"] .world-stage:before{animation:none!important;transform:none!important}}
+
+/* Generated Tempestwild mythic-tier UI: 18 individually sliced original sprites. */
+html[data-world="thunder-kirin"]{
+ --kt-panel:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-panel-large.webp');
+ --kt-texture:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-panel-texture.webp');
+ --kt-button:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-button.webp');
+ --kt-rail:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-progress-rail.webp');
+ --kt-tl:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-corner-top-left.webp');
+ --kt-tr:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-corner-top-right.webp');
+ --kt-bl:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-corner-bottom-left.webp');
+ --kt-br:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-corner-bottom-right.webp');
+ --kt-divider:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-divider-horizontal.webp');
+ --kt-vertical:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-divider-vertical.webp');
+ --kt-crest:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-icon-crest.webp');
+ --kt-map:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-icon-map.webp');
+ --kt-daily:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-icon-daily.webp');
+ --kt-chest:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-icon-chest.webp');
+ --kt-book:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-icon-book.webp');
+ --kt-staff:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-icon-staff.webp');
+ --kt-portal:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-icon-portal.webp');
+ --kt-energy:url('/api/beyond-the-veil/static/assets/tempestwild/tempestwild-ui-icon-energy.webp');
+ --kt-corner-size:48px;
+ --kt-border:#a7925d;
+ --kt-shadow:#0d071d;
+}
+html[data-world="thunder-kirin"] body{background:radial-gradient(ellipse at 50% -10%,#5c477c 0,#2b203f 42%,#110e20 100%)}
+html[data-world="thunder-kirin"] .site-header{
+ background:linear-gradient(180deg,#18122444,#0e0a1bc4),var(--kt-texture) center/100% 100%;
+ border:1px solid #b7a475;border-bottom:2px solid #ae8f57;position:relative;
+ box-shadow:0 0 18px #9b65ce44,inset 0 0 24px #9266b43b
+}
+html[data-world="thunder-kirin"] .site-header::after{content:"";position:absolute;left:22%;right:22%;height:20px;bottom:-11px;background:var(--kt-divider) center/100% 100% no-repeat;pointer-events:none;z-index:3}
+html[data-world="thunder-kirin"] .brand span,html[data-world="thunder-kirin"] .world-emblem{color:transparent;font-size:0;background:var(--kt-crest) center/contain no-repeat;border:0;box-shadow:none;border-radius:0;text-shadow:none}
+html[data-world="thunder-kirin"] .brand span{width:45px;height:48px}
+html[data-world="thunder-kirin"] .world-emblem{width:72px;height:76px;margin:0 auto 12px;filter:drop-shadow(0 0 10px #c493ef66)}
+html[data-world="thunder-kirin"] .game-sidebar>section,html[data-world="thunder-kirin"] .game-status>section,html[data-world="thunder-kirin"] .game-status>details,html[data-world="thunder-kirin"] .modal{
+ position:relative;isolation:isolate;border:1px solid var(--kt-border);border-radius:5px;
+ background:linear-gradient(165deg,#1d142885,#171126c4),var(--kt-texture) center/cover;
+ box-shadow:0 6px 25px #090615aa,inset 0 0 0 2px #69513a6b,inset 0 0 24px #9472cc33
+}
+html[data-world="thunder-kirin"] .game-sidebar>section::before,html[data-world="thunder-kirin"] .game-status>section::before,html[data-world="thunder-kirin"] .game-status>details::before,html[data-world="thunder-kirin"] .modal::before{
+ content:"";position:absolute;inset:-2px;pointer-events:none;z-index:3;border:0;border-radius:0;box-shadow:none;
+ background:var(--kt-tl) left top/var(--kt-corner-size) var(--kt-corner-size) no-repeat,var(--kt-tr) right top/var(--kt-corner-size) var(--kt-corner-size) no-repeat
+}
+html[data-world="thunder-kirin"] .game-sidebar>section::after,html[data-world="thunder-kirin"] .game-status>section::after,html[data-world="thunder-kirin"] .game-status>details::after,html[data-world="thunder-kirin"] .modal::after{
+ content:"";position:absolute;inset:-2px;pointer-events:none;z-index:3;
+ background:var(--kt-bl) left bottom/var(--kt-corner-size) var(--kt-corner-size) no-repeat,var(--kt-br) right bottom/var(--kt-corner-size) var(--kt-corner-size) no-repeat
+}
+html[data-world="thunder-kirin"] .side-world{background:linear-gradient(180deg,#1b1326b5,#21182fe8 65%,#20132be8),var(--kairen-home) center/cover!important}
+html[data-world="thunder-kirin"] .side-world h2{text-align:center;font-style:normal;color:#f6e2b8;text-shadow:0 2px 6px #070412}
+html[data-world="thunder-kirin"] .side-world>small{text-align:center;color:#d2b9ed}
+html[data-world="thunder-kirin"] .side-divider{height:38px;margin:4px 0 10px;background:var(--kt-divider) center/contain no-repeat}
+html[data-world="thunder-kirin"] .side-link,html[data-world="thunder-kirin"] .nav-item{color:#f4e9ff;border-radius:8px}
+html[data-world="thunder-kirin"] .side-link span,html[data-world="thunder-kirin"] .nav-item span{font-size:0;color:transparent;width:36px;height:38px;flex-shrink:0;background:var(--kt-nav-icon) center/contain no-repeat}
+html[data-world="thunder-kirin"] [data-tab="home"]{--kt-nav-icon:var(--kt-crest)}
+html[data-world="thunder-kirin"] [data-tab="map"]{--kt-nav-icon:var(--kt-map)}
+html[data-world="thunder-kirin"] [data-tab="daily"]{--kt-nav-icon:var(--kt-daily)}
+html[data-world="thunder-kirin"] [data-tab="collection"]{--kt-nav-icon:var(--kt-chest)}
+html[data-world="thunder-kirin"] [data-tab="about"]{--kt-nav-icon:var(--kt-book)}
+html[data-world="thunder-kirin"] .side-link.selected{background:var(--kt-button) center/100% 100% no-repeat;color:#fff1d7;border:0;box-shadow:0 0 11px #b180e93d;text-shadow:0 1px 3px #070412}
+html[data-world="thunder-kirin"] .side-link:hover:not(.selected){background:#b790d324}
+html[data-world="thunder-kirin"] .primary{background:var(--kt-button) center/100% 100% no-repeat;border:0;color:#fff4de;font-weight:700;padding:13px 24px;min-height:48px;text-shadow:0 1px 3px #130924,0 0 5px #201034;box-shadow:none}
+html[data-world="thunder-kirin"] .primary:hover:not(:disabled){filter:brightness(1.12) drop-shadow(0 0 7px #cfa2f078)}
+html[data-world="thunder-kirin"] .primary:disabled{filter:grayscale(.65);opacity:.65}
+html[data-world="thunder-kirin"] .secondary,html[data-world="thunder-kirin"] .quiet{color:#f9ebce;border:1px solid #c0a270;background:linear-gradient(180deg,#5a3c6b,#2c1f42);box-shadow:inset 0 0 8px #d6a9ff22}
+html[data-world="thunder-kirin"] .map-banner{background:var(--kt-panel) center/100% 100% no-repeat;border:0;padding:29px 32px 22px;min-height:150px;color:#fff1da;box-shadow:none}
+html[data-world="thunder-kirin"] .map-banner h2{color:#fff0dc;text-shadow:0 2px 5px #1a1029}
+html[data-world="thunder-kirin"] .activity-card,html[data-world="thunder-kirin"] .active-card,html[data-world="thunder-kirin"] .chapter-work{
+ background:linear-gradient(160deg,#23172ec4,#281a3fcf),var(--kt-texture) center/cover;border:1px solid #9b7d52;box-shadow:inset 0 0 13px #a277c12b;color:#fff1df
+}
+html[data-world="thunder-kirin"] .activity-icon{background:var(--kt-staff) center/contain no-repeat;border:0;color:transparent;font-size:0;width:47px;height:49px}
+html[data-world="thunder-kirin"] .world-route{border:1px solid #b8a16c;background:linear-gradient(#1b1328b8,#261a36a8),var(--kt-texture) center/cover!important}
+html[data-world="thunder-kirin"] .world-route summary{color:#ffe3b7}
+html[data-world="thunder-kirin"] .route-art{border:1px solid #b19a5c;border-radius:6px;box-shadow:0 0 18px #7c4fa52b}
+html[data-world="thunder-kirin"] .waypoint-mark{background:var(--kt-portal) center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important;width:46px;height:49px;filter:drop-shadow(0 2px 4px #130c25)}
+html[data-world="thunder-kirin"] .waypoint.future .waypoint-mark{filter:grayscale(.5) brightness(.7);opacity:1}
+html[data-world="thunder-kirin"] .waypoint.current .waypoint-mark{filter:drop-shadow(0 0 9px #f1b1ff)}
+html[data-world="thunder-kirin"] .waypoint.visited .waypoint-mark{filter:drop-shadow(0 0 6px #f5d8a1)}
+html[data-world="thunder-kirin"] .waypoint strong{background:#1e142bcf;color:#fff0dd;border:1px solid #a78a57}
+html[data-world="thunder-kirin"] .progress,html[data-world="thunder-kirin"] .status-hero .progress{
+ background:var(--kt-rail) center/100% 100% no-repeat;border:0;border-radius:0;height:22px;padding:6px 14px;box-sizing:border-box;overflow:hidden
+}
+html[data-world="thunder-kirin"] .progress i{background:linear-gradient(90deg,#8257ca,#d6a3f6,#edd4a2);box-shadow:0 0 6px #d29bff;border-radius:8px}
+html[data-world="thunder-kirin"] .resource-progress b{color:#f7dbad}
+html[data-world="thunder-kirin"] .status-resources>small:before{content:"";display:inline-block;vertical-align:middle;width:27px;height:28px;margin-right:6px;background:var(--kt-energy) center/contain no-repeat}
+html[data-world="thunder-kirin"] .game-main{border:1px solid #b39a67;background:linear-gradient(#1c132bea,#22172ad5),var(--kt-texture) center/cover;box-shadow:0 4px 16px #100a20,inset 0 0 2px #bf9b6b}
+html[data-world="thunder-kirin"] .scene-main{padding:0;overflow:hidden}
+.mythic-ui-edge{position:absolute;inset:0;z-index:7;pointer-events:none;
+ background:var(--kt-tl) left top/64px 64px no-repeat,var(--kt-tr) right top/64px 64px no-repeat,var(--kt-bl) left bottom/64px 64px no-repeat,var(--kt-br) right bottom/64px 64px no-repeat;
+ box-shadow:inset 0 0 0 2px #af925b,inset 0 0 16px #b08cdc73;
+}
+@media(min-width:1000px){
+ html[data-world="thunder-kirin"] .side-link{min-height:52px;padding:7px 15px}
+ html[data-world="thunder-kirin"] .status-hero{padding-top:24px}
+}
+@media(max-width:999px){
+ html[data-world="thunder-kirin"]{--kt-corner-size:32px}
+ html[data-world="thunder-kirin"] .brand span{width:32px;height:36px}
+ html[data-world="thunder-kirin"] .site-header::after{height:15px;left:15%;right:15%;bottom:-8px}
+ html[data-world="thunder-kirin"] .primary-nav{background:linear-gradient(#21162be6,#160d23ee),var(--kt-texture) center/cover;border-top:1px solid #b79d65;box-shadow:0 -4px 17px #160c26a0}
+ html[data-world="thunder-kirin"] .primary-nav .nav-item span{width:31px;height:31px}
+ html[data-world="thunder-kirin"] .primary-nav .nav-item.active{background:radial-gradient(ellipse at 50% 45%,#7852a096,#3d2655);color:#fff1de;border:1px solid #c3a56e;box-shadow:inset 0 0 10px #8d66c05a}
+ html[data-world="thunder-kirin"] .primary-nav .nav-item{padding:4px 2px;min-width:0}
+ html[data-world="thunder-kirin"] .map-banner{padding:23px 21px 17px;min-height:135px}
+ html[data-world="thunder-kirin"] .waypoint-mark{width:30px;height:33px}
+ html[data-world="thunder-kirin"] .progress,html[data-world="thunder-kirin"] .status-hero .progress{height:19px;padding:5px 12px}
+ .mythic-ui-edge{background-size:48px 48px,48px 48px,48px 48px,48px 48px}
+}
+
+/* Final spacing: generated decorative elements never obscure localized copy. */
+html[data-world="thunder-kirin"] .site-header::after{height:30px;width:160px;left:50%;right:auto;bottom:-15px;transform:translateX(-50%);background-size:contain}
+html[data-world="thunder-kirin"]:not([data-world=""]):not([data-world="granite"]) .side-world{background:linear-gradient(180deg,#1b1326c5,#281631da 65%,#20132be8),var(--kairen-home) center/cover!important}
+html[data-world="thunder-kirin"] button.primary{background:var(--kt-button) center/100% 100% no-repeat!important;color:#fff4de!important;text-shadow:0 1px 2px #130924!important;border:0!important;box-shadow:none!important;min-height:46px;padding:12px 25px}
+html[data-world="thunder-kirin"] .map-banner{min-height:215px;padding:72px 42px 42px;background-size:100% 100%;align-content:center}
+html[data-world="thunder-kirin"] .map-banner small{position:relative;z-index:1}
+html[data-world="thunder-kirin"] .map-banner h2{position:relative;z-index:1;font-size:clamp(1.15rem,2vw,1.7rem)}
+html[data-world="thunder-kirin"] .map-banner .map-bond{position:relative;z-index:1}
+html[data-world="thunder-kirin"] .mythic-ui-edge::before,html[data-world="thunder-kirin"] .mythic-ui-edge::after{content:"";position:absolute;top:26%;bottom:26%;width:13px;background:var(--kt-vertical) center/contain no-repeat;pointer-events:none}
+html[data-world="thunder-kirin"] .mythic-ui-edge::before{left:1px}
+html[data-world="thunder-kirin"] .mythic-ui-edge::after{right:1px}
+@media(min-width:1000px){
+ html[data-world="thunder-kirin"] .world-emblem{height:63px;width:63px;margin-bottom:8px}
+ html[data-world="thunder-kirin"] .side-divider{height:29px;margin:4px 0 6px}
+ html[data-world="thunder-kirin"] .side-link{min-height:46px;padding:5px 15px}
+ html[data-world="thunder-kirin"] .side-link span{width:32px;height:34px}
+}
+@media(max-width:999px){
+ html[data-world="thunder-kirin"] .site-header::after{width:112px;height:24px;bottom:-12px}
+ html[data-world="thunder-kirin"] .map-banner{min-height:220px;padding:79px 27px 37px}
+ html[data-world="thunder-kirin"] .map-banner h2{font-size:1.2rem;line-height:1.15}
+ html[data-world="thunder-kirin"] .map-banner .map-bond{font-size:1rem}
+ html[data-world="thunder-kirin"] .mythic-ui-edge::before,html[data-world="thunder-kirin"] .mythic-ui-edge::after{width:9px}
+}
+html[data-world="thunder-kirin"] .map-banner .milestones{position:relative;z-index:2;width:87%;justify-self:center;margin:0 auto;padding:0 5px;gap:3px}
+html[data-world="thunder-kirin"] .map-banner .milestones span{color:#f7e9fe;background:#21152bcf;border-radius:6px;padding:2px 5px;text-shadow:0 1px 2px #170c23}
+html[data-world="thunder-kirin"] .map-banner .progress{width:88%;justify-self:center}
+html[data-world="thunder-kirin"] button.primary{overflow-wrap:anywhere;max-width:100%}
+@media(max-width:999px){html[data-world="thunder-kirin"] .map-banner .milestones{width:100%;padding:0}html[data-world="thunder-kirin"] .map-banner .milestones span{font-size:.55rem;padding:2px 3px}}

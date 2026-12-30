@@ -1,4 +1,5 @@
-import {readFile} from 'node:fs/promises';
+import {readFile,open} from 'node:fs/promises';
+import {Readable} from 'node:stream';
 import path from 'node:path';
 import {randomBytes,randomUUID,randomInt,createHash} from 'node:crypto';
 import {assets} from './asset-manifest.mjs';
@@ -10,9 +11,35 @@ const secretToken=()=>randomBytes(32).toString('base64url');
 const eligible=(s,now)=>!!s.petId&&s.activity?.idleRule===9&&!s.activity.boosted&&s.activity.endsAt-now>BOOST_QUOTE_TTL_MS+30000;
 const publicQuote=i=>({id:i.id,petId:i.pet_id,activityId:i.activity_id,payer:i.payer,mint:i.mint,recipient:i.recipient,decimals:Number(i.decimals),amountAtomic:String(i.amount_atomic),memo:i.memo,expiresAt:Number(i.expires_ms),usdCents:Number(i.usd_cents),priceUsd:String(i.price_usd),action:i.action});
 const root=path.join(process.cwd(),'src','features','beyond-the-veil','runtime');
-const types={'.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.wav':'audio/wav','.html':'text/html; charset=utf-8'};
+const types={'.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.wav':'audio/wav','.webm':'video/webm','.html':'text/html; charset=utf-8'};
 const security={'Cache-Control':'private, no-store, max-age=0','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow, noarchive','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; font-src 'self'"};
 const json=(value,status=200,extra={})=>Response.json(value,{status,headers:{...security,...extra}});
+async function protectedVideo(req,file){
+ const handle=await open(file,'r');
+ try{
+  const stat=await handle.stat(),size=stat.size;
+  if(!stat.isFile()||!Number.isSafeInteger(size)||size<=0){await handle.close();return json({error:'not_found'},404);}
+  const headers={...security,'Content-Type':'video/webm','Accept-Ranges':'bytes','Cross-Origin-Resource-Policy':'same-origin'};
+  let start=0,end=size-1,status=200;
+  const range=req.headers.get('range');
+  if(range&&!req.headers.has('if-range')){
+   const match=/^bytes=(\d*)-(\d*)$/.exec(range);
+   const bad=async()=>{await handle.close();return new Response(null,{status:416,headers:{...headers,'Content-Range':'bytes */'+size,'Content-Length':'0'}})};
+   if(!match||(!match[1]&&!match[2]))return bad();
+   if(!match[1]){
+    const suffix=Number(match[2]);if(!Number.isSafeInteger(suffix)||suffix<=0)return bad();
+    start=Math.max(0,size-suffix);
+   }else{
+    start=Number(match[1]);end=match[2]?Math.min(Number(match[2]),size-1):size-1;
+    if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start>=size||end<start)return bad();
+   }
+   status=206;headers['Content-Range']='bytes '+start+'-'+end+'/'+size;
+  }
+  headers['Content-Length']=String(end-start+1);
+  const stream=Readable.toWeb(handle.createReadStream({start,end,autoClose:true,signal:req.signal}));
+  return new Response(stream,{status,headers});
+ }catch(error){await handle.close().catch(()=>{});throw error;}
+}
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const cookieName=()=>process.env.NODE_ENV==='production'?'__Host-btv-session':'btv-session';
 const cookie=secret=>cookieName()+'='+secret+'; Path=/; Max-Age=2592000; HttpOnly; SameSite=Strict'+(process.env.NODE_ENV==='production'?'; Secure':'');
@@ -24,7 +51,7 @@ export function createGateway({gate,gateCredential,repoFactory=neonRepo,enabled=
   try{gate(req);if(!allowedOrigin(req,req.method==='POST'))return json({error:'origin'},403);
    if(!Array.isArray(segments)||segments.some(s=>typeof s!=='string'||s.includes('/')||s.includes('\\')||s==='.'||s==='..'))return json({error:'not_found'},404);
    const key=segments.join('/');
-   if(req.method==='GET'&&(key==='play'||key.startsWith('static/'))){const file=key==='play'?'index.html':Object.hasOwn(assets,key.slice(7))?assets[key.slice(7)]:null;if(!file||!Object.hasOwn(types,path.extname(file)))return json({error:'not_found'},404);const data=await readFile(path.join(root,file));return new Response(data,{headers:{...security,'Content-Type':types[path.extname(file)]}});}
+   if(req.method==='GET'&&(key==='play'||key.startsWith('static/'))){const file=key==='play'?'index.html':Object.hasOwn(assets,key.slice(7))?assets[key.slice(7)]:null;if(!file||!Object.hasOwn(types,path.extname(file)))return json({error:'not_found'},404);if(path.extname(file)==='.webm')return await protectedVideo(req,path.join(root,file));const data=await readFile(path.join(root,file));return new Response(data,{headers:{...security,'Content-Type':types[path.extname(file)]}});}
    const post=['action','link/start','link/claim','link/confirm','link/reject','link/finish','wallet/restore','wallet/link-current','boost/quote','boost/pending','boost/begin','boost/submitted','boost/cancel','boost/verify'];
    if(!((req.method==='GET'&&(key==='state'||key==='wallet/session'))||(req.method==='POST'&&post.includes(key))))return json({error:'not_found'},404);
    if(!enabled())return json({error:'storage_unavailable'},503);

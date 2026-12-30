@@ -5,8 +5,8 @@ import {modernCampaign,modernVersion,modernTaskByKind,modernWorkByKind} from '..
 import {summonPool,roster} from '../src/features/beyond-the-veil/runtime/roster.mjs';
 import {newAccount,publicState} from '../src/features/beyond-the-veil/server/account-service.mjs';
 
-const ready=['granite','forest-hare','sand-lizard','river-spirit','mushroom-guardian','coal-salamander','ice-owl','sky-ray','aurelia','crystal-fox','thunder-ram','iron-scarab','moss-turtle','ice-serpent','dream-moth'];
-const versions=[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
+const ready=['granite','forest-hare','sand-lizard','river-spirit','mushroom-guardian','coal-salamander','ice-owl','sky-ray','aurelia','crystal-fox','thunder-ram','iron-scarab','moss-turtle','ice-serpent','dream-moth','thunder-kirin'];
+const versions=[4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19];
 const startDate=Date.UTC(2026,0,1,8);
 const roll=id=>summonPool.slice(0,summonPool.findIndex(p=>p.id===id)).reduce((n,p)=>n+p.weightBP,0);
 function create(id,now=startDate){
@@ -49,17 +49,17 @@ function completed(s,id){
  const final=view.story.steps.at(-1).id;
  assert.throws(()=>apply(s,{type:'claim_story_step',storyId:final,revision:s.revision},s.nft.createdAt),{code:'story_claimed'});
 }
-test('fifteen ready companions preserve existing roster odds, exact pool and versions',()=>{
+test('sixteen ready companions preserve existing roster odds, exact pool and versions',()=>{
  assert.deepEqual(Object.values(roster).filter(r=>r.availableStory).map(r=>r.id),ready);
  assert.equal(summonPool.length,25);
  assert.equal(summonPool.reduce((n,p)=>n+p.weightBP,0),10000);
  const publicView=publicState(newAccount('pure-local-fixture',startDate),startDate);
  assert.deepEqual(publicView.summonPool.map(x=>x.id),ready);
  assert.deepEqual(publicView.availablePortraits,ready);
- assert.equal(publicView.collectionLimit,15);
+ assert.equal(publicView.collectionLimit,16);
  assert.deepEqual(ready.map(id=>id==='granite'?4:modernVersion(id)),versions);
- assert.equal(Object.keys(modernTaskByKind).length,210);
- assert.equal(Object.keys(modernWorkByKind).length,168);
+ assert.equal(Object.keys(modernTaskByKind).length,225);
+ assert.equal(Object.keys(modernWorkByKind).length,180);
 });
 for(const id of ready.slice(1)){
  test(id+' completes canonical 14-day schedule with 27 tasks and exactly one manual review',()=>{
@@ -142,9 +142,9 @@ test('previously stored Luma draft progress migrates to v13 without changing eco
  settle(s,startDate);assert.equal(s.storyVersion,13);assert.equal(s.syncBP,720);assert.equal(s.completed,4);assert.equal(s.shards,2);assert.equal(s.story.index,0);
  assert.equal(s.events.filter(e=>e.kind==='story_migrated').length,1);settle(s,startDate+1);assert.equal(s.events.filter(e=>e.kind==='story_migrated').length,1);
 });
-test('all fifteen canonical chapter identifiers are unique across campaigns',()=>{
+test('all sixteen canonical chapter identifiers are unique across campaigns',()=>{
  const ids=ready.flatMap(id=>{const p=projection(create(id),startDate);return p.story.steps.map(s=>s.id)});
- assert.equal(ids.length,75);assert.equal(new Set(ids).size,ids.length);
+ assert.equal(ids.length,80);assert.equal(new Set(ids).size,ids.length);
 });
 test('all five prior rare drafts with legacy story v1 migrate once and retain progress',()=>{
  for(const [id,version] of [['thunder-ram',14],['iron-scarab',15],['moss-turtle',16],['ice-serpent',17],['dream-moth',18]]){

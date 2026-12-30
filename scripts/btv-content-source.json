@@ -10480,5 +10480,491 @@
     "en": "check the rhythms of night",
     "ru": "проверять ритмы ночи",
     "group": "brief-dream-moth"
+  },
+  {
+    "id": 1747,
+    "en": "Tempestwild",
+    "ru": "Вечный шторм",
+    "group": "kairen"
+  },
+  {
+    "id": 1748,
+    "en": "Lightning",
+    "ru": "Молния",
+    "group": "kairen"
+  },
+  {
+    "id": 1749,
+    "en": "Thunder kirin",
+    "ru": "Грозовой кирин",
+    "group": "kairen"
+  },
+  {
+    "id": 1750,
+    "en": "A diplomat and wanderer working to unite distant storm communities.",
+    "ru": "Дипломат и странник, объединяющий отдалённые общины вечной грозы.",
+    "group": "kairen"
+  },
+  {
+    "id": 1751,
+    "en": "Kairen is a thunder kirin, a wanderer and diplomat. He hears distant beacon signals and dreams of connecting the island communities without coercion.",
+    "ru": "Кайрен — грозовой кирин, странник и дипломат. Он слышит отклики далёких маяков и мечтает соединить островные общины без принуждения.",
+    "group": "kairen"
+  },
+  {
+    "id": 1752,
+    "en": "Tempestwild is a realm of floating isles, ancient bridges and observatories above an ocean of clouds. Scattered settlements lost contact during a prolonged storm.",
+    "ru": "Вечный шторм — парящие острова, древние мосты и обсерватории над океаном облаков. Разрозненные поселения потеряли связь во время затяжной грозы.",
+    "group": "kairen"
+  },
+  {
+    "id": 1753,
+    "en": "Connect the settlements through a beacon network and establish a voluntary union of isles.",
+    "ru": "Соединить поселения сетью маяков и создать добровольный союз островов.",
+    "group": "kairen"
+  },
+  {
+    "id": 1754,
+    "en": "Circle of Concord",
+    "ru": "Круг согласия",
+    "group": "kairen"
+  },
+  {
+    "id": 1755,
+    "en": "The Circle of Concord is open. Beacons connect the isles again, and residents govern their shared routes.",
+    "ru": "Круг согласия открыт. Маяки снова связывают острова, а жители самостоятельно управляют общими путями.",
+    "group": "kairen"
+  },
+  {
+    "id": 1756,
+    "en": "Kairen passed his staff and knowledge to the new keepers. At the end of his journey, his bond with the guardian endured beyond the Veil. The union of isles lived on without him.",
+    "ru": "Кайрен передал посох и знания новым смотрителям. Завершив свою историю, он сохранил связь с хранителем за Завесой. Союз островов продолжил жить без него.",
+    "group": "kairen"
+  },
+  {
+    "id": 1757,
+    "en": "Watch Terrace",
+    "ru": "Смотровая терраса",
+    "group": "kairen"
+  },
+  {
+    "id": 1758,
+    "en": "Kairen’s home above the sea of clouds.",
+    "ru": "Дом Кайрена над облачным морем.",
+    "group": "kairen"
+  },
+  {
+    "id": 1759,
+    "en": "Thunder Archive",
+    "ru": "Грозовой архив",
+    "group": "kairen"
+  },
+  {
+    "id": 1760,
+    "en": "Records of the isles’ ancient connections are kept here.",
+    "ru": "Здесь хранятся записи о старых связях островов.",
+    "group": "kairen"
+  },
+  {
+    "id": 1761,
+    "en": "Cloud Bridge",
+    "ru": "Облачный мост",
+    "group": "kairen"
+  },
+  {
+    "id": 1762,
+    "en": "An ancient crossing connecting the communities.",
+    "ru": "Древняя переправа, связывающая общины.",
+    "group": "kairen"
+  },
+  {
+    "id": 1763,
+    "en": "Sheltered Village",
+    "ru": "Укрытое поселение",
+    "group": "kairen"
+  },
+  {
+    "id": 1764,
+    "en": "A meeting place for delegates and shared supplies.",
+    "ru": "Место встречи делегатов и обмена припасами.",
+    "group": "kairen"
+  },
+  {
+    "id": 1765,
+    "en": "Lightning Observatory",
+    "ru": "Грозовая обсерватория",
+    "group": "kairen"
+  },
+  {
+    "id": 1766,
+    "en": "A beacon guiding signals through the storm.",
+    "ru": "Маяк, направляющий сигналы через бурю.",
+    "group": "kairen"
+  },
+  {
+    "id": 1767,
+    "en": "Temple of Concord",
+    "ru": "Храм согласия",
+    "group": "kairen"
+  },
+  {
+    "id": 1768,
+    "en": "The common gathering place of the free union of isles.",
+    "ru": "Общая площадка свободного союза островов.",
+    "group": "kairen"
+  },
+  {
+    "id": 1769,
+    "en": "Voices of Distant Isles",
+    "ru": "Голоса далёких островов",
+    "group": "kairen"
+  },
+  {
+    "id": 1770,
+    "en": "Review the storm journal",
+    "ru": "Сверить журнал гроз",
+    "group": "kairen"
+  },
+  {
+    "id": 1771,
+    "en": "Mark the safe intervals between storm fronts.",
+    "ru": "Отметь безопасные окна между грозовыми фронтами.",
+    "group": "kairen"
+  },
+  {
+    "id": 1772,
+    "en": "Completed",
+    "ru": "Завершено",
+    "group": "kairen"
+  },
+  {
+    "id": 1773,
+    "en": "Prepare the resonator",
+    "ru": "Подготовить резонатор",
+    "group": "kairen"
+  },
+  {
+    "id": 1774,
+    "en": "Tune the staff crystal to beacon signals.",
+    "ru": "Настрой кристалл посоха на сигналы маяков.",
+    "group": "kairen"
+  },
+  {
+    "id": 1775,
+    "en": "Receive three signals",
+    "ru": "Принять три сигнала",
+    "group": "kairen"
+  },
+  {
+    "id": 1776,
+    "en": "Collect replies from three settlements.",
+    "ru": "Собери отклики от трёх поселений.",
+    "group": "kairen"
+  },
+  {
+    "id": 1777,
+    "en": "Find the discrepancies",
+    "ru": "Найти расхождения",
+    "group": "kairen"
+  },
+  {
+    "id": 1778,
+    "en": "Compare the messages with the old archive records.",
+    "ru": "Сравни сообщения с записями старого архива.",
+    "group": "kairen"
+  },
+  {
+    "id": 1779,
+    "en": "Restore contact",
+    "ru": "Восстановить связь",
+    "group": "kairen"
+  },
+  {
+    "id": 1780,
+    "en": "Send every isle confirmation of a safe route.",
+    "ru": "Передай каждому острову подтверждение безопасного маршрута.",
+    "group": "kairen"
+  },
+  {
+    "id": 1781,
+    "en": "The Cloud Crossing",
+    "ru": "Переправа над облаками",
+    "group": "kairen"
+  },
+  {
+    "id": 1782,
+    "en": "Inspect the bridge supports",
+    "ru": "Проверить опоры моста",
+    "group": "kairen"
+  },
+  {
+    "id": 1783,
+    "en": "Mark the sections where the crossing is unstable.",
+    "ru": "Наметь участки, где переход ещё неустойчив.",
+    "group": "kairen"
+  },
+  {
+    "id": 1784,
+    "en": "Inspect the ancient runes",
+    "ru": "Проверить старые руны",
+    "group": "kairen"
+  },
+  {
+    "id": 1785,
+    "en": "Identify the runes that anchor the bridge between the isles.",
+    "ru": "Узнай, какие руны удерживают мост между островами.",
+    "group": "kairen"
+  },
+  {
+    "id": 1786,
+    "en": "Divert the storm",
+    "ru": "Направить бурю мимо моста",
+    "group": "kairen"
+  },
+  {
+    "id": 1787,
+    "en": "Use the staff to guide the storm current along the ravine.",
+    "ru": "Используй посох, чтобы направить грозовой поток вдоль ущелья.",
+    "group": "kairen"
+  },
+  {
+    "id": 1788,
+    "en": "Escort the first caravan",
+    "ru": "Провести первый караван",
+    "group": "kairen"
+  },
+  {
+    "id": 1789,
+    "en": "Help the envoys cross the restored bridge.",
+    "ru": "Помоги посланникам пройти по восстановленному мосту.",
+    "group": "kairen"
+  },
+  {
+    "id": 1790,
+    "en": "The Three Communities",
+    "ru": "Договор трёх общин",
+    "group": "kairen"
+  },
+  {
+    "id": 1791,
+    "en": "Gather the residents’ requests",
+    "ru": "Собрать просьбы жителей",
+    "group": "kairen"
+  },
+  {
+    "id": 1792,
+    "en": "Listen to representatives of the three settlements.",
+    "ru": "Выслушай представителей трёх поселений.",
+    "group": "kairen"
+  },
+  {
+    "id": 1793,
+    "en": "Prepare the meeting hall",
+    "ru": "Подготовить зал встречи",
+    "group": "kairen"
+  },
+  {
+    "id": 1794,
+    "en": "Give each community a place at the shared table.",
+    "ru": "Обеспечь каждой общине место за общим столом.",
+    "group": "kairen"
+  },
+  {
+    "id": 1795,
+    "en": "Deliver crystal samples",
+    "ru": "Доставить образцы кристаллов",
+    "group": "kairen"
+  },
+  {
+    "id": 1796,
+    "en": "Bring samples for studying storm energy.",
+    "ru": "Принеси образцы для изучения грозовой энергии.",
+    "group": "kairen"
+  },
+  {
+    "id": 1797,
+    "en": "Discuss crossing rules",
+    "ru": "Обсудить правила переправы",
+    "group": "kairen"
+  },
+  {
+    "id": 1798,
+    "en": "Agree on bridge access for residents of every isle.",
+    "ru": "Согласуй доступ к мосту для жителей всех островов.",
+    "group": "kairen"
+  },
+  {
+    "id": 1799,
+    "en": "Create a shared reserve",
+    "ru": "Создать общий резерв",
+    "group": "kairen"
+  },
+  {
+    "id": 1800,
+    "en": "Help the communities distribute supplies and protective crystals.",
+    "ru": "Помоги общинам распределить запасы и защитные кристаллы.",
+    "group": "kairen"
+  },
+  {
+    "id": 1801,
+    "en": "Ratify the agreement",
+    "ru": "Закрепить соглашение",
+    "group": "kairen"
+  },
+  {
+    "id": 1802,
+    "en": "Record the commitments freely accepted by every settlement.",
+    "ru": "Запиши добровольно принятые обязательства каждого поселения.",
+    "group": "kairen"
+  },
+  {
+    "id": 1803,
+    "en": "Heart of the Storm Beacon",
+    "ru": "Сердце грозового маяка",
+    "group": "kairen"
+  },
+  {
+    "id": 1804,
+    "en": "Prepare the beacon lenses",
+    "ru": "Подготовить линзы маяка",
+    "group": "kairen"
+  },
+  {
+    "id": 1805,
+    "en": "Clean and align the lenses of the old observatory.",
+    "ru": "Очисти и настрой линзы старой обсерватории.",
+    "group": "kairen"
+  },
+  {
+    "id": 1806,
+    "en": "Awaken the crystal core",
+    "ru": "Разбудить кристаллическое ядро",
+    "group": "kairen"
+  },
+  {
+    "id": 1807,
+    "en": "Feed energy through the staff while maintaining stable resonance.",
+    "ru": "Подай энергию посохом, сохранив устойчивый резонанс.",
+    "group": "kairen"
+  },
+  {
+    "id": 1808,
+    "en": "Synchronize the beacons",
+    "ru": "Согласовать частоты маяков",
+    "group": "kairen"
+  },
+  {
+    "id": 1809,
+    "en": "Bring the signals of the isles into a shared rhythm.",
+    "ru": "Сведи сигналы островов в единый ритм.",
+    "group": "kairen"
+  },
+  {
+    "id": 1810,
+    "en": "Test the beacon network",
+    "ru": "Проверить сеть маяков",
+    "group": "kairen"
+  },
+  {
+    "id": 1811,
+    "en": "Ensure every settlement can transmit a clear signal.",
+    "ru": "Убедись, что любое поселение может передать ясный сигнал.",
+    "group": "kairen"
+  },
+  {
+    "id": 1812,
+    "en": "Chart the new routes",
+    "ru": "Составить карту новых путей",
+    "group": "kairen"
+  },
+  {
+    "id": 1813,
+    "en": "Mark all restored connections on the map.",
+    "ru": "Нанеси на карту все восстановленные связи.",
+    "group": "kairen"
+  },
+  {
+    "id": 1814,
+    "en": "Prepare the treaty archive",
+    "ru": "Подготовить архив договора",
+    "group": "kairen"
+  },
+  {
+    "id": 1815,
+    "en": "Gather copies of the agreements for every isle.",
+    "ru": "Собери копии соглашений для каждого острова.",
+    "group": "kairen"
+  },
+  {
+    "id": 1816,
+    "en": "Train the beacon keepers",
+    "ru": "Обучить смотрителей маяков",
+    "group": "kairen"
+  },
+  {
+    "id": 1817,
+    "en": "Teach the new keepers about the staff and resonators.",
+    "ru": "Передай знания о посохе и резонаторах новым смотрителям.",
+    "group": "kairen"
+  },
+  {
+    "id": 1818,
+    "en": "Test the alternate routes",
+    "ru": "Проверить резервные маршруты",
+    "group": "kairen"
+  },
+  {
+    "id": 1819,
+    "en": "Make sure every community has a second route.",
+    "ru": "Убедись, что у каждой общины есть второй путь.",
+    "group": "kairen"
+  },
+  {
+    "id": 1820,
+    "en": "Invite the delegates",
+    "ru": "Пригласить делегатов",
+    "group": "kairen"
+  },
+  {
+    "id": 1821,
+    "en": "Send invitations to the opening of the Circle of Concord.",
+    "ru": "Передай приглашения на открытие Круга согласия.",
+    "group": "kairen"
+  },
+  {
+    "id": 1822,
+    "en": "Activate the protective vortex",
+    "ru": "Активировать защитный вихрь",
+    "group": "kairen"
+  },
+  {
+    "id": 1823,
+    "en": "Calm the storm current above the temple before the meeting.",
+    "ru": "Успокой грозовой поток над храмом перед встречей.",
+    "group": "kairen"
+  },
+  {
+    "id": 1824,
+    "en": "Entrust the network to the communities",
+    "ru": "Передать управление общинам",
+    "group": "kairen"
+  },
+  {
+    "id": 1825,
+    "en": "Entrust the keepers with the beacon keys and shared governance.",
+    "ru": "Передай смотрителям ключи от маяков и право совместно управлять ими.",
+    "group": "kairen"
+  },
+  {
+    "id": 1826,
+    "en": "Open the Circle of Concord",
+    "ru": "Открыть Круг согласия",
+    "group": "kairen"
+  },
+  {
+    "id": 1827,
+    "en": "Receive the first shared signal of the new union of isles.",
+    "ru": "Прими первый общий сигнал нового союза островов.",
+    "group": "kairen"
   }
 ]
